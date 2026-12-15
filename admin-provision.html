@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIMKAMA | Provisioning Admin</title>
+<style>
+:root{--navy:#10243D;--gold:#B89357;--bg:#f3f5f8;--ink:#172334}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+main{max-width:760px;margin:36px auto;padding:0 16px}.panel{background:#fff;border:1px solid #e1e6ec;border-radius:18px;padding:24px;box-shadow:0 10px 30px #10243d12}
+h1{margin:0;color:var(--navy);font-size:24px}.sub{color:#607086;margin:6px 0 22px}
+label{display:block;font-weight:650;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #ccd5df;border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:#fff}.secondary{background:#edf1f5;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.status{margin-top:18px;padding:13px;border-radius:10px;background:#f2f5f8;white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{font-size:13px;color:#59697b;background:#faf7f1;border-left:3px solid var(--gold);padding:12px;margin-top:16px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}td,th{text-align:left;border-bottom:1px solid #e7ebef;padding:9px 6px}
+.hidden{display:none}.ok{color:#147a45}.err{color:#b42318}
+</style>
+</head>
+<body><main><section class="panel">
+<h1>SIMKAMA UNBAN</h1><div class="sub">Provisioning 12 akun uji • akses khusus Super Admin</div>
+<div id="login">
+<label for="email">Email Super Admin</label><input id="email" type="email" autocomplete="username" value="administrator@unban.ac.id">
+<label for="password">Password Super Admin</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password Admin SIMKAMA">
+<div class="actions"><button class="primary" id="loginBtn">Login terautentikasi</button></div>
+</div>
+<div id="work" class="hidden">
+<div id="who" class="status"></div>
+<p>Setelah login, jalankan provisioning. Sistem akan membuat akun yang belum ada, mengonfirmasi email secara langsung, dan menetapkan role serta scope dari master data uji.</p>
+<div class="actions"><button class="primary" id="runBtn">Buat / lengkapi 12 akun</button><button class="secondary" id="logoutBtn">Keluar</button></div>
+</div>
+<div id="status" class="status" role="status">Menunggu login Super Admin.</div>
+<div id="results" class="hidden"></div>
+<div class="notice">Keamanan: password Admin hanya dikirim langsung ke Supabase Auth melalui koneksi HTTPS. Token sesi tidak dikirim ke pihak lain. Password sementara 12 akun hanya ditampilkan satu kali pada hasil provisioning; simpan CSV secara aman lalu ganti password saat login pertama. Jangan bagikan halaman ini kepada pengguna umum.</div>
+</section></main>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.8";
+const SUPABASE_URL="https://uvkujzzbozugkxieoewh.supabase.co";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const status=(msg,kind="")=>{$("status").textContent=msg;$("status").className="status "+kind};
+let lastRows=[];
+$("loginBtn").onclick=async()=>{
+  const email=$("email").value.trim(),password=$("password").value;
+  if(!email||!password){status("Masukkan email dan password Super Admin.","err");return}
+  $("loginBtn").disabled=true;status("Memverifikasi akun melalui Supabase Auth...");
+  try{
+    const {data,error}=await supabase.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    const {data:roleRows,error:roleError}=await supabase.from("user_roles").select("roles!inner(code)").eq("user_id",data.user.id).eq("is_active",true).eq("roles.code","super_admin");
+    if(roleError)throw roleError;
+    if(!roleRows?.length){await supabase.auth.signOut();throw new Error("Akun ini tidak memiliki role Super Admin aktif.")}
+    $("login").classList.add("hidden");$("work").classList.remove("hidden");
+    $("who").textContent="Terverifikasi sebagai Super Admin: "+data.user.email;
+    status("Login berhasil. Siap menjalankan provisioning.","ok");
+  }catch(e){status("Login gagal: "+e.message,"err")}
+  finally{$("loginBtn").disabled=false}
+};
+$("runBtn").onclick=async()=>{
+  $("runBtn").disabled=true;status("Memanggil provisioning dengan sesi Super Admin. Mohon tunggu...");
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session)throw new Error("Sesi berakhir. Silakan login kembali.");
+    const response=await fetch(SUPABASE_URL+"/functions/v1/simkama-provision-test-accounts",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+session.access_token },
+      body:"{}"
+    });
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||("HTTP "+response.status));
+    lastRows=result.created||[];
+    const rows=lastRows.map(x=>({name:x.name,email:x.email,role:x.role,password:x.temporary_password}));
+    $("results").classList.remove("hidden");
+    $("results").innerHTML="<h3>Hasil provisioning</h3><p>Dibuat: <b>"+result.created_count+"</b> • Sudah ada: <b>"+result.existing_count+"</b> • Error: <b>"+(result.errors?.length||0)+"</b></p>"+
+      (result.errors?.length?("<p class='err'>"+result.errors.map(x=>x.email+": "+x.error).join("<br>")+"</p>"):"")+
+      (rows.length?"<p class='ok'>Password sementara ditampilkan satu kali. Unduh dan simpan dengan aman.</p><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Password sementara</th></tr></thead><tbody>"+rows.map(x=>"<tr>"+[x.name,x.email,x.role,x.password].map(v=>"<td>"+String(v).replaceAll("&","&amp;").replaceAll("<","&lt;")+"</td>").join("")+"</tr>").join("")+"</tbody></table>":"<p>Tidak ada password baru yang dihasilkan pada proses ini.</p>")+
+      (rows.length?"<div class='actions'><button class='secondary' id='csvBtn'>Unduh CSV kredensial</button></div>":"");
+    if(rows.length)$("csvBtn").onclick=downloadCsv;
+    status(result.success?"Provisioning selesai tanpa error.":"Provisioning selesai dengan beberapa error. Periksa rinciannya.","ok");
+  }catch(e){status("Provisioning gagal: "+e.message,"err")}
+  finally{$("runBtn").disabled=false}
+};
+function downloadCsv(){
+  const lines=[["Nama","Email","Role","Password sementara"],...lastRows.map(x=>[x.name,x.email,x.role,x.temporary_password])];
+  const csv=lines.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="SIMKAMA-kredensial-uji.csv";a.click();URL.revokeObjectURL(a.href);
+}
+$("logoutBtn").onclick=async()=>{await supabase.auth.signOut();$("work").classList.add("hidden");$("login").classList.remove("hidden");$("password").value="";status("Sesi Super Admin telah diakhiri.")};
+</script></body></html>
