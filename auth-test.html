@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIMKAMA UNBAN | Uji Login</title>
+<style>
+:root{--n:#10243D;--g:#B89357}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f2f4f7;font:15px system-ui;color:#172334;padding:18px}.panel{width:min(100%,760px);background:white;border-radius:18px;box-shadow:0 12px 40px #10243d18;overflow:hidden}.head{background:var(--n);color:white;padding:25px;border-bottom:4px solid var(--g)}.head small{color:#e4cda7;letter-spacing:.15em}.body{padding:25px}h1{margin:8px 0}label{display:block;font-weight:700;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #ccd5df;border-radius:9px;font:inherit}button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer}.primary{background:var(--n);color:white}.secondary{background:#edf1f5;color:var(--n)}.status,.tile{background:#f4f6f8;padding:12px;border-radius:9px;margin-top:14px;overflow-wrap:anywhere}.good{color:#087443}.bad{color:#b42318}.hidden{display:none}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.pill{display:inline-block;background:#f3eee5;padding:5px 9px;border-radius:18px;margin:3px;font-size:13px}.muted{color:#69788a;font-size:13px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style></head><body><main class="panel"><header class="head"><small>UNIVERSITAS BANDUNG</small><h1>SIMKAMA UNBAN</h1><div>Uji autentikasi dan hak akses pengguna</div></header><section class="body">
+<div id="login"><h2>Login Pengguna</h2><p class="muted">Gunakan akun uji yang sudah diprovisikan. Password diproses langsung oleh Supabase Auth.</p><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="nama@unban.ac.id"><label>Password</label><input id="password" type="password" autocomplete="current-password"><p><button class="primary" id="loginBtn">Masuk & Uji</button></p></div>
+<div id="dash" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Hasil Pengujian</h2><button class="secondary" id="logout">Keluar</button></div><div id="identity" class="tile"></div><h3>Pemeriksaan</h3><div id="checks" class="grid"></div><h3>Role aktif</h3><div id="roles"></div><h3>Permission terdaftar</h3><div id="perms" class="grid"></div><p class="muted">Hasil ini menguji akun yang sedang login, pembacaan profil, role, dan permission yang terlihat oleh akun melalui RLS. Ini belum membuktikan isolasi lintas akun atau seluruh operasi CRUD.</p></div>
+<div id="status" class="status">Siap untuk pengujian.</div></section></main>
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2.49.8";
+const url="https://uvkujzzbozugkxieoewh.supabase.co",key="sb_publishable_ighCtSTyBG530rJpIBiWUA_ZooyGFkO";
+const sb=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=x=>document.getElementById(x),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function msg(s,k=""){$("status").textContent=s;$("status").className="status "+k}
+function item(n,ok,d){return '<div class="tile"><b class="'+(ok?"good":"bad")+'">'+(ok?"LULUS":"GAGAL")+'</b><br>'+esc(n)+'<div class="muted">'+esc(d)+'</div></div>'}
+async function inspect(u){
+ const c=[item("Supabase Auth",!!u.id,"User ID: "+u.id.slice(0,8)+"…"),item("Email terverifikasi",!!u.email_confirmed_at,u.email_confirmed_at?"Terkonfirmasi":"Belum terkonfirmasi")];
+ const {data:p,error:pe}=await sb.from("profiles").select("id,email,full_name,is_active").eq("id",u.id).maybeSingle();if(pe)throw Error("Baca profil: "+pe.message);if(!p)throw Error("Profil tidak ditemukan");
+ c.push(item("Profil tersedia",true,p.full_name||p.email||u.email),item("Profil aktif",p.is_active===true,p.is_active?"Aktif":"Nonaktif"));
+ const {data:ur,error:ue}=await sb.from("user_roles").select("is_active,expires_at,roles(id,code,name,is_active)").eq("user_id",u.id).eq("is_active",true);if(ue)throw Error("Baca role: "+ue.message);
+ const active=(ur||[]).filter(x=>x.roles?.is_active&&(!x.expires_at||new Date(x.expires_at)>new Date()));
+ c.push(item("Tepat satu role aktif",active.length===1,"Ditemukan "+active.length+" role aktif"));
+ $("identity").textContent=(p.full_name||p.email)+" • "+u.email;$("checks").innerHTML=c.join("");
+ $("roles").innerHTML=active.map(x=>'<span class="pill">'+esc(x.roles.name)+' ('+esc(x.roles.code)+')</span>').join("")||"Tidak ada role aktif";
+ if(active.length!==1)throw Error("Akun harus memiliki tepat satu role aktif.");
+ const {data:rp,error:rpe}=await sb.from("role_permissions").select("permissions(action,modules(code,name))").eq("role_id",active[0].roles.id);if(rpe)throw Error("Baca permission: "+rpe.message);
+ const g={};(rp||[]).forEach(x=>{const z=x.permissions?.modules;if(z)(g[z.code]??={name:z.name,a:[]}).a.push(x.permissions.action)});
+ $("perms").innerHTML=Object.entries(g).sort().map(([code,v])=>'<div class="tile"><b>'+esc(v.name)+'</b><div class="muted">'+esc(code)+' · '+esc([...new Set(v.a)].sort().join(", "))+'</div></div>').join("")||"Tidak ada permission terbaca";
+ $("login").classList.add("hidden");$("dash").classList.remove("hidden");msg("Login berhasil. Profil, role, dan permission berhasil diperiksa.","good");
+}
+$("loginBtn").onclick=async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg("Email dan password harus diisi.","bad");return}$("loginBtn").disabled=true;msg("Menghubungkan ke Supabase Auth...");try{const{data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await inspect(data.user)}catch(e){msg("Pengujian gagal: "+e.message,"bad")}finally{$("loginBtn").disabled=false}};
+$("logout").onclick=async()=>{const{error}=await sb.auth.signOut();if(error){msg(error.message,"bad");return}$("dash").classList.add("hidden");$("login").classList.remove("hidden");$("password").value="";msg("Logout berhasil.","good")};
+const{data:{session}}=await sb.auth.getSession();if(session){try{await inspect(session.user)}catch(e){msg("Sesi ada, pemeriksaan gagal: "+e.message,"bad")}}
+</script></body></html>
