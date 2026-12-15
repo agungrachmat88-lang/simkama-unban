@@ -49,12 +49,9 @@ $("loginBtn").onclick=async()=>{
   try{
     const {data,error}=await supabase.auth.signInWithPassword({email,password});
     if(error)throw error;
-    const {data:roleRows,error:roleError}=await supabase.from("user_roles").select("roles!inner(code)").eq("user_id",data.user.id).eq("is_active",true).eq("roles.code","super_admin");
-    if(roleError)throw roleError;
-    if(!roleRows?.length){await supabase.auth.signOut();throw new Error("Akun ini tidak memiliki role Super Admin aktif.")}
     $("login").classList.add("hidden");$("work").classList.remove("hidden");
-    $("who").textContent="Terverifikasi sebagai Super Admin: "+data.user.email;
-    status("Login berhasil. Siap menjalankan provisioning.","ok");
+    $("who").textContent="Sesi Supabase aktif: "+data.user.email;
+    status("Login berhasil. Hak Super Admin akan diverifikasi secara server-side saat provisioning dijalankan.","ok");
   }catch(e){status("Login gagal: "+e.message,"err")}
   finally{$("loginBtn").disabled=false}
 };
