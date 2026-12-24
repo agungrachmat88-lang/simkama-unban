@@ -1,0 +1,17 @@
+{
+  "base_schema": "DATA-KMH-056 v1.0",
+  "base_tables": 54,
+  "base_columns": 402,
+  "auth_extension": "AUTH-KMH-064 v1.2",
+  "auth_tables": 2,
+  "consolidated_tables": 56,
+  "consolidated_columns": 415,
+  "explicit_indexes": 86,
+  "foreign_keys_including_auth_session_fk": 53,
+  "foreign_key_targets_valid": true,
+  "index_targets_valid": true,
+  "duplicate_table_or_column_names": "none detected",
+  "database_create_or_use_statements": 0,
+  "runtime_mysql_mariadb_test": "NOT RUN \u2014 no MySQL/MariaDB server/client or PDO driver in execution environment",
+  "sha256": "1aae84d597ecd6357aeefe92968f7c0643474408bbee72cc877cde105e98c802"
+}
