@@ -1,7 +1,7 @@
 name: RB03-28 integrated PHP application bootstrap verification
 on:
   push:
-    branches: [feature/rb03-28-integrated-autoload]
+    branches: [main, feature/rb03-28-integrated-autoload]
   workflow_dispatch:
 permissions:
   contents: read
