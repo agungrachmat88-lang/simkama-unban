@@ -1,0 +1,57 @@
+name: RB03-07 reproducible baseline package
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/build_rb03_07_package.py'
+      - '.github/workflows/rb03-07-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout package builder and approved evidence documents
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Checkout reconstructed source baseline
+        uses: actions/checkout@v4
+        with:
+          ref: feature/railway-private-php-runner-v1.2
+          path: source
+          fetch-depth: 1
+      - name: Build deterministic archive and SHA-256 manifest
+        run: python3 scripts/build_rb03_07_package.py
+      - name: Verify archive integrity and manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          z=Path('dist/SIMKAMA-UNBAN-RB03-07-baseline.zip')
+          m=Path('dist/SIMKAMA-UNBAN-RB03-07-manifest.json')
+          assert z.is_file() and m.is_file()
+          with zipfile.ZipFile(z) as f:
+              bad=f.testzip()
+              assert bad is None, bad
+              manifest=json.loads(f.read('MANIFEST-SHA256.json'))
+              for item in manifest['files']:
+                  assert hashlib.sha256(f.read(item['path'])).hexdigest()==item['sha256'], item['path']
+          print('ZIP integrity: PASS')
+          print('Manifest entries:', len(manifest['files']))
+          print('Archive SHA-256:', hashlib.sha256(z.read_bytes()).hexdigest())
+          PY
+      - name: Upload immutable build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-07-baseline
+          path: |
+            dist/SIMKAMA-UNBAN-RB03-07-baseline.zip
+            dist/SIMKAMA-UNBAN-RB03-07-manifest.json
+            dist/SIMKAMA-UNBAN-RB03-07-checksums.txt
+          if-no-files-found: error
+          retention-days: 90
