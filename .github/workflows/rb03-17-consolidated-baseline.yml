@@ -64,6 +64,7 @@ jobs:
         run: php reconstruction/rb03-17/tests/baseline_verification.php
       - name: Generate provenance checksums
         run: |
+          mkdir -p dist
           sha256sum reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql > dist/RB03-17-${{ matrix.engine }}-source-sha256.txt
           sha256sum reconstruction/rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql reconstruction/rb03-14/migrations/RB03-14-FK-HARDENING-DELTA.sql reconstruction/rb03-15/migrations/RB03-15-IDENTITY-CMS-DELTA.sql reconstruction/rb03-16/migrations/RB03-16-IAM-SECURITY-DELTA.sql >> dist/RB03-17-${{ matrix.engine }}-source-sha256.txt
       - name: Upload engine-specific evidence
