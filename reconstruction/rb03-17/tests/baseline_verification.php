@@ -47,6 +47,6 @@ $out=[
  'assertions'=>$assertions,'passed'=>count($assertions)-count($failed),'failed'=>count($failed)
 ];
 @mkdir(__DIR__.'/../../../../dist',0775,true);
-file_put_contents(__DIR__.'/../../../../dist/RB03-17-'.(getenv('DB_ENGINE')?:'unknown').'-verification.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
+file_put_contents(__DIR__.'/../../../dist/RB03-17-'.(getenv('DB_ENGINE')?:'unknown').'-verification.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
 echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL;
 if($failed)exit(1);
