@@ -49,7 +49,7 @@ Environment: PHP CLI 8.4.24.
 | RB03-06-AC05 | Module boundaries and safe example configuration | PASS — 7/7 |
 | RB03-06-AC06 | Local HTTP smoke route behavior | PASS — 4/4 |
 | RB03-06-AC07 | Admin remains fail-closed and no unauthorized business/database action is enabled | PASS |
-| RB03-06-AC08 | Test scripts archived and read back from GitHub and Dropbox; register reconciled | PENDING final archive reconciliation |
+| RB03-06-AC08 | Test scripts and report archived/read back; GitHub and Dropbox register records reconciled | PASS — report read back from GitHub and Dropbox; both test scripts read back from GitHub; MPR records synchronized |
 
 ## 7. Explicit limitations
 - No MySQL/MariaDB server or PDO MySQL integration was tested.
@@ -59,4 +59,4 @@ Environment: PHP CLI 8.4.24.
 - This test result does not unblock P65-RB.03-05. Its nine implementation prerequisites remain governed by the readiness gate.
 
 ## 8. Internal acceptance
-The RB03-06 test scope is accepted/closed based on the executed evidence above. Parent P65-RB.03 and Pekerjaan 65 remain IN PROGRESS / OPEN. The next planned work item is RB03-07: manifest, checksums, reproducible package, dual archive and read-back.
+The RB03-06 test scope is accepted/closed based on the executed evidence above. GitHub report commit and blob were read back; Dropbox Paper report revision 1 was read back. Both additional test scripts were read back from the source branch. GitHub MPR and Dropbox MPR addenda record this Work ID and its artifacts. Parent P65-RB.03 and Pekerjaan 65 remain IN PROGRESS / OPEN. The next planned work item is RB03-07: manifest, checksums, reproducible package, dual archive and read-back.
