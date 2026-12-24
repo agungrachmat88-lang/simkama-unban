@@ -68,6 +68,8 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-P65-RB03-DB | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAADw` | Revision 1; body re-read and verified |
 | ART-RB03-01-GH | P65-RB.03-01 | Baseline Inventory and Recovery Boundary v1.0 | GitHub: docs/stage-9/RB03-01-baseline-inventory-recovery-boundary.md | Commit `b34551b6c6ec63020b32d33099d6e83c68339e6f`; content SHA recorded on read-back |
 | ART-RB03-01-DB | P65-RB.03-01 | Baseline Inventory and Recovery Boundary v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAEQ` | Revision 1; body read back |
+| ART-RB03-02-GH | P65-RB.03-02 | PHP/PDO Runner Audit, Hardening, and Verification v1.0 | GitHub: docs/stage-9/RB03-02-runner-audit-hardening-verification.md | Commit `da97a2843992fa072230172b7e8be74c4c3c3b22`; read-back blob `6118f89ebb9b1eec1cef3b925890ebd426cd1b84` |
+| ART-RB03-02-DB | P65-RB.03-02 | PHP/PDO Runner Audit, Hardening, and Verification v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAEw` | Revision 1; body read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
@@ -84,6 +86,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-GOV-004 | GOV-004 | ACCEPTED / CLOSED | 5/5 reconciliation checks PASS | P65-RB.01 source report recovered; GitHub and Dropbox archive copies read back; MPR work/artifact/acceptance rows synchronized; Pekerjaan 65 remains open |
 | ACC-P65-RB03 | P65-RB.03 | IN PROGRESS | Controlled reconstruction plan established; source provenance, implementation, schema, tests and dual archive still to be completed | Plan created in GitHub and Dropbox; content/read-back verification in progress |
 | ACC-RB03-01 | P65-RB.03-01 | ACCEPTED / CLOSED | 8/8 inventory/recovery-boundary criteria PASS | Repository tree/branch and file contents inspected; source and test runner limitations recorded; GitHub and Dropbox evidence re-read |
+| ACC-RB03-02 | P65-RB.03-02 | ACCEPTED / CLOSED | 9/9 runner audit/hardening criteria PASS | PHP 8.4.24 lint 3/3; offline unit tests 8/8; fail-closed preflight; GitHub and Dropbox report read-back; no live DB claim |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
