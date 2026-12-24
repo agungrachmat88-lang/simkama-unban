@@ -18,7 +18,8 @@ $controller=new CmsPageHttpController(
 $checks=[];
 $checks['unauthenticated create']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','origin'=>'https://simkama.test'],[], '{"slug":"about","title":"About","body":"Text"}'))->status===401;
 $checks['missing origin rejected']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Text"}'))->status===403;
-$checks['invalid csrf rejected']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','origin'=>'https://simkama.test','x-csrf-token'=>'bad'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Text"}'))->status===403;\n$checks['public published read']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/about'))->status===200;
+$checks['invalid csrf rejected']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','origin'=>'https://simkama.test','x-csrf-token'=>'bad'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Text"}'))->status===403;
+$checks['public published read']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/about'))->status===200;
 $checks['malformed public route rejected']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/%2e%2e'))->status===404;
 $checks['authenticated draft creation']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','x-csrf-token'=>'csrf-ok','origin'=>'https://simkama.test'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Plain text"}'))->status===201;
 $failed=array_keys(array_filter($checks,static fn(bool $ok):bool=>!$ok));
