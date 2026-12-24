@@ -35,7 +35,7 @@ Every file must be labeled one of: RECOVERED_ORIGINAL, VERIFIED_COPY, DERIVED_FR
 Target a modular PHP monolith with PDO and MySQL/MariaDB compatibility. Keep the final shared-hosting deployment profile free of mandatory Node.js runtime, SSH, Git, or remote database assumptions. Verify actual hosting versions/capabilities before freezing deployment configuration. Default-deny authorization, server-side permission enforcement, separation of duties, prepared statements, CSRF protection, secure session handling, audit trail, and privacy-by-design are mandatory.
 
 ## 6. Execution sequence
-- RB03-01: provenance inventory and recovery boundary (this document).
+- RB03-01: provenance inventory and recovery boundary — ACCEPTED / CLOSED; evidence: `docs/stage-9/RB03-01-baseline-inventory-recovery-boundary.md`.
 - RB03-02: inspect and preserve runner branch assets; identify safe reuse.
 - RB03-03: reconstruct application skeleton and module boundaries from accepted specs.
 - RB03-04: reconcile domain model and database schema; explicitly flag unresolved institutional authority/data definitions.
