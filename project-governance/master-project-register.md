@@ -62,6 +62,8 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-P65-RB02-DB | P65-RB.02 | WF-001 / BP-001 Implementation Contract v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAACw` | Revision 1; 19 sections and 165 lines; AC-15 and WF001-T28 read back |
 | ART-P65-RB01-GH | P65-RB.01 | Baseline Reconciliation and Rebuild Feasibility Audit v1.0 | GitHub: docs/stage-9/P65-RB-01-baseline-reconciliation.md | Commit `6ce5f882b7ee4167e2b37e67d4fe328d6f364bf4`; source report preserved |
 | ART-P65-RB01-DB | P65-RB.01 | Baseline Reconciliation and Rebuild Feasibility Audit v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAADQ` | Revision 1; body and tables read back |
+| ART-P65-RB03-GH | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan v1.0 | GitHub: docs/stage-9/P65-RB-03-controlled-baseline-reconstruction.md | Commit `18cb10e8bb35fa6d5316ea9602205b735eae1090`; re-read SHA `9a4d27042835a740610dc47ec66ff94f71758640` |
+| ART-P65-RB03-DB | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAADw` | Revision 1; body re-read and verified |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
