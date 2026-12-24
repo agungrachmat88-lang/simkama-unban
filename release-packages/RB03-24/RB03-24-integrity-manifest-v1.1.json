@@ -1,0 +1,49 @@
+{
+  "manifest_id": "MAN-RB03-24-002",
+  "work_id": "P65-RB.03-24",
+  "change_request": "GOV-CR-011",
+  "version": "1.1",
+  "date": "2026-12-25",
+  "provenance": "NEWLY_RECONSTRUCTED",
+  "supersedes": "MAN-RB03-24-001 (manifest v1.0; report and work-register files were subsequently updated)",
+  "ci": {
+    "run_id": 51671062303,
+    "conclusion": "success",
+    "apache": "2.4.72",
+    "php": "8.4.29",
+    "assertions_passed": 12,
+    "assertions_failed": 0
+  },
+  "files": [
+    {
+      "path": "reconstruction/rb03-19/public/.htaccess",
+      "git_blob_sha": "b4fc772172baf3c460380848e01ca49a90c62ccd",
+      "sha256": "c824c357b563a04c1a4e80acb8884b3bb00e6c2f1d4dab3f292523e0d76b0f17",
+      "bytes": 577
+    },
+    {
+      "path": "reconstruction/rb03-24/tests/apache_front_controller.sh",
+      "git_blob_sha": "7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3",
+      "sha256": "f2f37e1216aa59b10666c30cebadd79b2f3230540c7564b7420193c895d85cc3",
+      "bytes": 1930
+    },
+    {
+      "path": ".github/workflows/rb03-24-apache-public-root.yml",
+      "git_blob_sha": "ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d",
+      "sha256": "556f6495f87ffaf2055c75a8c4ce292d2ce476bfa5d2bc838568e2252d1677ff",
+      "bytes": 2647
+    },
+    {
+      "path": "docs/stage-9/RB03-24-apache-public-root-hardening.md",
+      "git_blob_sha": "b38a6652da4cb38678b3b3af44433c40c0ad90e0",
+      "sha256": "0881680f6643cc15ba04e703b0b6a0350d69a149295007d4f6c42dbfc3075d95",
+      "bytes": 3878
+    },
+    {
+      "path": "project-governance/change-requests/GOV-CR-011.md",
+      "git_blob_sha": "235cb32ae05725a3eaefaa4077df51706a1a206d",
+      "sha256": "04c09f6fec4f5b7e020be48d3c96fc215360aa53d1687cb923659aad1dbd72e9",
+      "bytes": 2152
+    }
+  ]
+}
