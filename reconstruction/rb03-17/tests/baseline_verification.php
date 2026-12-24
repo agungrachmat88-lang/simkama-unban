@@ -26,7 +26,7 @@ $required=[
  'iam_pengguna','iam_peran','iam_permission','iam_role_permission','iam_penugasan_peran',
  'iam_cakupan_data','iam_auth_session','iam_login_throttle','security_audit_log',
  'cms_navigation','cms_navigation_item','cms_site_setting','workflow_riwayat_status',
- 'workflow_riwayat_keputusan','mahasiswa_profil','mahasiswa_riwayat_akademik'
+ 'workflow_keputusan','mahasiswa_profil','mahasiswa_riwayat_akademik'
 ];
 $present=$pdo->prepare('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name=?');
 foreach($required as $table){$present->execute([$table]);$assert((int)$present->fetchColumn()===1,'Required table exists: '.$table);}
