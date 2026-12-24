@@ -21,7 +21,8 @@ check_status() {
 }
 
 login() {
-  local name="$1" username="$2" jar="$3" response="/tmp/rb031-$name-login.json"
+  local name="$1" username="$2" jar="$3"
+  local response="/tmp/rb031-$name-login.json"
   touch "$jar"
   local code
   code="$(curl "${RESOLVE[@]}" -c "$jar" -b "$jar" -o "$response" -w '%{http_code}' \
