@@ -74,6 +74,8 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03-20 | Authentication and Session HTTP Endpoints | Integrate RB03-16 AuthenticationService, SessionManager and SecureCookie into HTTPS-only login/logout endpoints with generic failures, rate limiting, cookie lifecycle, CSRF and synthetic tests | IN PROGRESS | GOV-CR-006 approved internally; disposable CI/test only; no production credentials, institutional account/role seeds or live user accounts |
 | P65-RB.03-19 | BP-001/WF-001 HTTP Application Integration | Wire the accepted profile-correction service to server-side HTTP request/controller/response handling, session-cookie authentication, CSRF, fail-closed authorization and synthetic end-to-end tests | IN PROGRESS | GOV-CR-005 approved internally; only disposable environments and synthetic principals/data; no client-supplied actor identity, no institutional seed data, no production deployment |
 
+| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening | Apache 2.4 .htaccess routing, narrow public document root, direct-file denial, directory-listing prevention and PHP 8.4 smoke tests | ACCEPTED / CLOSED — Apache smoke-test scope only | GOV-CR-011; 11/11 criteria PASS; GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; no production hosting/DB change; InfinityFree remains UNVERIFIED |
+
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
 ## 3. Artifact Register
@@ -302,6 +304,15 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-17-JSON-MARIADB | P65-RB.03-17 | MariaDB runtime JSON | Dropbox id:bGi8Yah1SZ0AAAAAAAAAdw | SHA-256 ddc170d6e5877a822941b9c5472833418d884a9b7287005aeaacebd70a2ff965 |
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
+| ART-RB03-24-HTACCESS-GH | P65-RB.03-24 | Apache public-root .htaccess | GitHub reconstruction/rb03-19/public/.htaccess; blob b4fc772172baf3c460380848e01ca49a90c62ccd | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev3; read back |
+| ART-RB03-24-TEST-GH | P65-RB.03-24 | Apache front-controller smoke test | GitHub reconstruction/rb03-24/tests/apache_front_controller.sh; blob 7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3 | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev3; read back |
+| ART-RB03-24-CI-GH | P65-RB.03-24 | Apache/PHP 8.4 CI workflow | GitHub .github/workflows/rb03-24-apache-public-root.yml; blob ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev3; read back |
+| ART-RB03-24-DESIGN-GH | P65-RB.03-24 | Apache public-root design | GitHub docs/stage-9/RB03-24-apache-public-root-hardening.md; blob 6528693b8ad490a148fa681a5e7840198b6454c6 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAzA rev1; read back |
+| ART-RB03-24-REPORT-GH | P65-RB.03-24 | Apache public-root verification report | GitHub docs/stage-9/RB03-24-apache-public-root-verification-report.md; commit cce94965fecd4b8b90ecfaf95e3870d3e8453f80 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev1; read back |
+| ART-RB03-24-ARTIFACT-REGISTER-GH | P65-RB.03-24 | Artifact register | GitHub docs/stage-9/RB03-24-artifact-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyA rev1; read back |
+| ART-RB03-24-WORK-REGISTER-GH | P65-RB.03-24 | Work and acceptance register | GitHub docs/stage-9/RB03-24-work-acceptance-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev1; read back |
+| ART-RB03-24-CR-GH | P65-RB.03-24 | GOV-CR-011 | GitHub project-governance/change-requests/GOV-CR-011.md; blob ea279ab5265af38f0b5fabc9aefa35f3d94681ba | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev2; read back |
+
 ## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
@@ -341,6 +352,8 @@ GitHub is the version-controlled source for project code and Markdown specificat
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
+| ACC-RB03-24 | P65-RB.03-24 | ACCEPTED / CLOSED — Apache public-root and front-controller smoke-test scope only | 11/11 acceptance criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; GitHub/Dropbox artifacts, source, report and registers read back; InfinityFree not certified; no production DB/hosting change |
+
 ## 5. Change Register
 
 | GOV-CR-001 | GOV-005 | Establish artifact continuity/recovery controls in response to explicit PO direction to prevent recurrence of missing/unverifiable artifacts | Internal delegated PO authority | Approved for execution; scope limited to additive governance controls; no CLOSED work reopened | Any change to an ACCEPTED or CLOSED item must receive a unique CR ID, reason, scope, impact assessment, decision, affected artifact/version, and validation evidence. Reopening without a proven defect or approved change request is prohibited.
@@ -352,6 +365,8 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | GOV-CR-007 | P65-RB.03-21 | Authorize a separate fail-closed user-to-student identity binding model and self-service authorization guard, with unique/active binding constraints, verification provenance, exact scope and distinct staff/self permissions; implement additive candidate migration and synthetic MySQL/MariaDB tests only | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED; MySQL 8.0.46 and MariaDB 10.11.20 each PASS 24/24 assertions; 15/15 acceptance criteria PASS; 69 tables, 540 columns, 84 FKs, 182 indexes; audit rollback, one-to-one uniqueness, verifier SoD, expired/revoked/pending denial, exact scope and legacy-field isolation verified; GitHub/Dropbox source/report/runtime JSON/SHA archived and read back. No official binding, institutional source data, production DB/hosting or live user accounts.
 | GOV-CR-008 | P65-RB.03-22 | Authorize HTTP integration of RB03-21 StudentBindingManager/Resolver/StudentSelfServiceRequestFacade: self-service request route must derive student ID exclusively from verified binding; staff binding create/verify/revoke routes require distinct permissions, exact scope, verifier SoD, session cookie and CSRF; synthetic HTTP tests only | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED. GitHub Actions run 51597802253 SUCCESS; MySQL 8.0.46 and MariaDB 10.11.20 each PASS 25/25 HTTP assertions and 24/24 binding persistence regression assertions; source, report, JSON, SHA and artifact inventory stored in GitHub/Dropbox and read back. No official binding seed, institutional identity data, production account/role/permission, production DB/hosting or live student data.
 | GOV-CR-009 | P65-RB.03-22 | Correct stale README lifecycle metadata discovered after closure; preserve provenance and functional scope | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — README corrected in GitHub and Dropbox; provenance remains NEWLY_RECONSTRUCTED; no functional source/schema/test changes; correction report and archives read back. |
+
+| GOV-CR-011 | P65-RB.03-24 | Authorize Apache 2.4 public-root .htaccess, front-controller rewrite, direct-file and directory-listing denial, plus disposable PHP 8.4 Apache smoke test | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; GitHub/Dropbox artifacts read back; InfinityFree remains UNVERIFIED; no production hosting/DB changes | 11/11 criteria PASS |
 
 ## 6. Anti-duplication and recovery controls
 
@@ -424,3 +439,11 @@ Artifacts: docs/stage-9/RB03-23-artifact-register.md; Dropbox Paper id:bGi8Yah1S
 Work/acceptance supplement: docs/stage-9/RB03-23-work-acceptance-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwA revision 1.
 Change Request: GOV-CR-010 — EXECUTED; ACCEPTED / CLOSED.
 Parent P65-RB.03 remains IN PROGRESS / OPEN. This work does not authorize production deployment.
+
+## 12. Supplemental Work Register — P65-RB.03-24
+
+| Work ID | Description | Status | Acceptance | Evidence |
+| --- | --- | --- | --- | --- |
+| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening under GOV-CR-011 | ACCEPTED / CLOSED — Apache smoke-test scope only | ACC-RB03-24; 11/11 criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; source/report/artifact register archived in GitHub and Dropbox and read back; no production host/DB change |
+
+Dropbox source snapshot: id:bGi8Yah1SZ0AAAAAAAAAxA revision 3. Design: id:bGi8Yah1SZ0AAAAAAAAAzA revision 1. Report: id:bGi8Yah1SZ0AAAAAAAAAxg revision 1. Artifact register: id:bGi8Yah1SZ0AAAAAAAAAyA revision 1. Work/acceptance register: id:bGi8Yah1SZ0AAAAAAAAAyg revision 1. GOV-CR-011: id:bGi8Yah1SZ0AAAAAAAAAwg revision 2.
