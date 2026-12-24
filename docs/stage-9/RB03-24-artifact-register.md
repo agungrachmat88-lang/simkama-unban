@@ -2,11 +2,13 @@
 
 | Artifact ID | Description | GitHub location / identity | Dropbox archive |
 | --- | --- | --- | --- |
-| ART-RB03-24-HTACCESS-GH | Apache public-root rules | reconstruction/rb03-19/public/.htaccess; blob b4fc772172baf3c460380848e01ca49a90c62ccd | Source snapshot Paper id:bGi8Yah1SZ0AAAAAAAAAxA rev3 |
-| ART-RB03-24-TEST-GH | Apache HTTP smoke suite | reconstruction/rb03-24/tests/apache_front_controller.sh; blob 7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3 | Source snapshot Paper id:bGi8Yah1SZ0AAAAAAAAAxA rev3 |
-| ART-RB03-24-CI-GH | Apache/PHP 8.4 workflow | .github/workflows/rb03-24-apache-public-root.yml; blob ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d | Source snapshot Paper id:bGi8Yah1SZ0AAAAAAAAAxA rev3 |
-| ART-RB03-24-DESIGN-GH | Design and hosting contract | docs/stage-9/RB03-24-apache-public-root-hardening.md | Design Paper id:bGi8Yah1SZ0AAAAAAAAAzA rev1 |
-| ART-RB03-24-REPORT-GH | Verification report | docs/stage-9/RB03-24-apache-public-root-verification-report.md | Report Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev1 |
-| ART-RB03-24-CR-GH | Change request | project-governance/change-requests/GOV-CR-011.md | CR Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev1 |
+| ART-RB03-24-HTACCESS-GH | Apache public-root rules | reconstruction/rb03-19/public/.htaccess; blob b4fc772172baf3c460380848e01ca49a90c62ccd | Source snapshot Paper id:bGi8Yah1SZ0AAAAAAAAAxA rev4 |
+| ART-RB03-24-TEST-GH | Apache HTTP smoke suite | reconstruction/rb03-24/tests/apache_front_controller.sh; blob 7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3 | Source snapshot Paper id:bGi8Yah1SZ0AAAAAAAAAxA rev4 |
+| ART-RB03-24-CI-GH | Apache/PHP 8.4 workflow | .github/workflows/rb03-24-apache-public-root.yml; blob ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d | Source snapshot Paper id:bGi8Yah1SZ0AAAAAAAAAxA rev4 |
+| ART-RB03-24-DESIGN-GH | Design and hosting contract | docs/stage-9/RB03-24-apache-public-root-hardening.md; commit fb65c1327c2b401e2a40e4d2f5c80957063789ad | Design Paper id:bGi8Yah1SZ0AAAAAAAAAzA rev2 |
+| ART-RB03-24-REPORT-GH | Verification report | docs/stage-9/RB03-24-apache-public-root-verification-report.md; commit d87f02c1554ac2c9bfe0796e19afb82d740d1e99 | Report Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev2 |
+| ART-RB03-24-ARTIFACT-REGISTER-GH | Artifact register | docs/stage-9/RB03-24-artifact-register.md | Artifact Paper id:bGi8Yah1SZ0AAAAAAAAAyA rev3 |
+| ART-RB03-24-WORK-REGISTER-GH | Work and acceptance register | docs/stage-9/RB03-24-work-acceptance-register.md; commit 8425dd484465de21a8761ad01e611d00445f10bb | Work Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev2 |
+| ART-RB03-24-CR-GH | Change request | project-governance/change-requests/GOV-CR-011.md; commit 7beb03a99c6ab9532485e000f3ab18e7fd67228b | CR Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev3 |
 
-CI evidence: GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72; PHP 8.4.29; 12/12 assertions PASS; 0 FAIL.
+CI evidence: GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72; PHP 8.4.29; mod_rewrite loaded; 12/12 assertions PASS; 0 FAIL.
