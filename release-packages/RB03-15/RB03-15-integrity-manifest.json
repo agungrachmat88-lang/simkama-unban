@@ -1,0 +1,74 @@
+{
+  "work_id": "P65-RB.03-15",
+  "version": "1.0",
+  "status": "PASS — disposable MySQL and MariaDB identity/CMS migration and guard verification",
+  "workflow_run_id": 51573998784,
+  "tested_commit": "48f6159b7e64d85bd5cf1fe476d3c93eb39f9112",
+  "engines": {
+    "mysql": {
+      "version": "8.0.46",
+      "tables": 64,
+      "columns": 485,
+      "foreign_keys": 73,
+      "secondary_indexes": 168,
+      "checks_passed": 16
+    },
+    "mariadb": {
+      "version": "10.11.20-MariaDB-ubu2204",
+      "tables": 64,
+      "columns": 485,
+      "foreign_keys": 73,
+      "secondary_indexes": 168,
+      "checks_passed": 16
+    }
+  },
+  "checks": [
+    "Base consolidated v1.0 plus RB03-14 import",
+    "Username normalization to lowercase ASCII",
+    "Invalid usernames rejected",
+    "Duplicate canonical username rejected by UNIQUE index",
+    "Read-only username preflight clean on canonical test fixtures",
+    "Shared contact email permitted; email is not a login identifier",
+    "CMS page, revision, navigation, FAQ and site-setting persistence",
+    "Duplicate CMS page slug rejected",
+    "Duplicate CMS revision number rejected",
+    "Allowlisted polymorphic page reference accepted",
+    "Unknown polymorphic type rejected",
+    "Missing polymorphic target rejected",
+    "Injected reference ID rejected",
+    "PAGE/ROUTE/EXTERNAL navigation target policy accepted valid cases",
+    "Unknown route and unapproved/non-HTTPS external hosts rejected",
+    "CMS site setting persistence"
+  ],
+  "historical_checksum": {
+    "embedded_value": "1aae84d597ecd6357aeefe92968f7c0643474408bbee72cc877cde105e98c802",
+    "exact_recovered_sql_sha256": "ae94c886c0c2285bafbf1efd802ca2ec7d633c7cc086b13b2a32df46ed368b47",
+    "disposition": "UNTRUSTED / UNRESOLVED HISTORICAL METADATA; embedded field subject not identified and does not match actual SQL bytes; retained without alteration and excluded from integrity decisions."
+  },
+  "new_integrity_manifest": {
+    "base_schema_sha256": "ae94c886c0c2285bafbf1efd802ca2ec7d633c7cc086b13b2a32df46ed368b47",
+    "rb03_14_fk_delta_sha256": "22baf33376970d6cab3ffc994f8911fefe37dbeeaf760cfd63df14d5b00b6ae3",
+    "rb03_15_identity_cms_delta_sha256": "698fa373502174218cfffb8bb03f7dac677bef8ce024cbcb697ea6324f75517c",
+    "username_preflight_sha256": "b6faf10dd66bdc4095ded201f0f1dc0b94ecfed86f6460b9234743cd863bf7ec",
+    "username_policy_sha256": "ed09449f88cf3ea954f6ee26f869510a9809c21011d6a18aadd5caf88375e96d",
+    "polymorphic_guard_sha256": "00b11ec57a7fd8011e4c52205ed543c6cc496570cee696c31aa3749713fb4d6c",
+    "cms_navigation_policy_sha256": "a5d6a9122871d628c7899130022cd8be4ac78f22f174f61f2b4400aa034b051d"
+  },
+  "ci_artifacts": {
+    "mysql": {
+      "artifact_id": 17763036443,
+      "zip_digest": "sha256:0237974c5acf218f292d84fbd10c9b8bf579ba8070e361f2a240e147723ee6b7"
+    },
+    "mariadb": {
+      "artifact_id": 17763272734,
+      "zip_digest": "sha256:15584d407a40c71faf653c3c377e310c9b745b1962c6defd211d940d9ef3fdaa"
+    }
+  },
+  "limitations": [
+    "Disposable CI databases only; no production or InfinityFree execution.",
+    "No full UI/controller integration, end-to-end publication workflow, media scanning integration, authentication/RBAC authorization, or SoD test.",
+    "No official institutional master data or role assignments were seeded.",
+    "Email remains non-unique and is not a login/recovery identifier until verified identity ownership and recovery rules are approved.",
+    "Historical embedded checksum subject remains unresolved; it is explicitly retired from use as an integrity anchor."
+  ]
+}
