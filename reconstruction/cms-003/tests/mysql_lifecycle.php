@@ -46,7 +46,7 @@ try{$service->publicBySlug('expired-page');throw new RuntimeException('Expired d
 $revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
 $audits=(int)$pdo->query('SELECT COUNT(*) FROM security_audit_log')->fetchColumn();
 $states=$pdo->query('SELECT status_snapshot FROM cms_content_revision WHERE page_id='.(int)$id.' ORDER BY version_no')->fetchAll(PDO::FETCH_COLUMN);
-$events=$pdo->query('SELECT event_code,COUNT(*) AS total FROM security_audit_log GROUP BY event_code')->fetchAll(PDO::FETCH_KEY_PAIR);
+$events=array_map('intval',$pdo->query('SELECT event_code,COUNT(*) AS total FROM security_audit_log GROUP BY event_code')->fetchAll(PDO::FETCH_KEY_PAIR));
 if($revisions!==4||$audits!==4)throw new RuntimeException("Unexpected evidence counts revisions={$revisions}, audits={$audits}.");
 if($states!==['DRAFT','DRAFT','PUBLISHED'])throw new RuntimeException('Revision status history mismatch.');
 if(($events['CMS_PAGE_DRAFT_CREATED']??0)!==2||($events['CMS_PAGE_DRAFT_UPDATED']??0)!==1||($events['CMS_PAGE_PUBLISHED']??0)!==1)throw new RuntimeException('Audit event codes mismatch.');
