@@ -8,6 +8,7 @@ permissions:
 jobs:
   apache-public-root:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,6 +17,7 @@ jobs:
       - name: PHP syntax
         run: php -l reconstruction/rb03-19/public/index.php
       - name: Start disposable Apache PHP 8.4
+        id: start_apache
         run: |
           docker run -d --name simkama-rb03-24 -p 8080:80 \
             -v "$PWD/reconstruction/rb03-19/public:/var/www/html" \
@@ -33,7 +35,7 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:8080
       - name: Apache configuration and runtime evidence
-        if: always()
+        if: always() && steps.start_apache.outcome == 'success'
         run: |
           docker exec simkama-rb03-24 apache2ctl -M | grep rewrite
           docker exec simkama-rb03-24 apache2ctl -S
