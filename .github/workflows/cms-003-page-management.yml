@@ -28,6 +28,13 @@ jobs:
           php -l dist/rb03-29/htdocs/index.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageHttpController.php
+      - name: Archive fixed-htdocs CMS-003 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: cms-003-fixed-htdocs-candidate
+          path: dist/rb03-29/
+          if-no-files-found: error
+          retention-days: 30
   mysql-lifecycle:
     runs-on: ubuntu-latest
     services:
