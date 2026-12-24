@@ -71,7 +71,7 @@ $assert(!str_contains($res->body,'synthetic-session'),'Logout response does not 
 $loginMode='explode';$res=$controller->handle($req('POST','/api/v1/auth/login',[], $headers,$body));
 $assert($res->status===503&&!str_contains($res->body,'SECRET DATABASE PASSWORD'),'Internal login failure is generic');
 $assert(($res->headers['Cache-Control']??'')==='no-store, private'&&($res->headers['X-Content-Type-Options']??'')==='nosniff','Auth responses are no-store and nosniff');
-$httpsBefore=$_SERVER['HTTPS']??null;unset($_SERVER['HTTPS']);$httpsDenied=false;try{Simkama\\Security\\SecureCookie::issue('synthetic-token',60);}catch(RuntimeException $e){$httpsDenied=true;}if($httpsBefore!==null)$_SERVER['HTTPS']=$httpsBefore;
+$httpsBefore=$_SERVER['HTTPS']??null;unset($_SERVER['HTTPS']);$httpsDenied=false;try{Simkama\Security\SecureCookie::issue('synthetic-token',60);}catch(RuntimeException $e){$httpsDenied=true;}if($httpsBefore!==null)$_SERVER['HTTPS']=$httpsBefore;
 $assert($httpsDenied,'SecureCookie refuses to issue authentication cookies without HTTPS');
 $assert($csrfCalls===2&&$authCalls===3,'Logout always authenticates session and validates CSRF before revoke');
 $failed=array_filter($checks,static fn($x)=>$x['result']!=='PASS');
