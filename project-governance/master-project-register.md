@@ -47,6 +47,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan | Provenance inventory, reconstructed application/database baseline, isolated validation, manifest and dual archive | IN PROGRESS | Recovery boundary documented; application/schema reconstruction and tests remain pending |
 | P65-RB.03-01 | Baseline Inventory and Recovery Boundary | Verified repository/branch inventory, source provenance, recovery boundary and decision record | ACCEPTED / CLOSED — sub-work only | 8/8 acceptance criteria PASS; GitHub and Dropbox report copies read back; parent P65-RB.03 remains IN PROGRESS |
 | P65-RB.03-02 | PHP/PDO Runner Audit, Hardening, and Verification | Inspect, correct, test, document, and preserve isolated MySQL runner candidate | ACCEPTED / CLOSED — sub-work only | 9/9 acceptance criteria PASS; 3 PHP lint checks, 8 unit tests, branch read-back and Git blob identity verified; live MySQL integration not claimed |
+| P65-RB.03-03 | Application Skeleton and Module Boundary Reconstruction | Reconstructed PHP 8.4 scaffold, route/module boundaries, architecture spec, test evidence | ACCEPTED / CLOSED — sub-work only | 11/11 design criteria PASS; 14 PHP lint checks, 6 scaffold tests PASS; 16 source files read back from branch; public/admin boundary fail-closed; no DB/auth/production claims |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -70,6 +71,11 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-01-DB | P65-RB.03-01 | Baseline Inventory and Recovery Boundary v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAEQ` | Revision 1; body read back |
 | ART-RB03-02-GH | P65-RB.03-02 | PHP/PDO Runner Audit, Hardening, and Verification v1.0 | GitHub: docs/stage-9/RB03-02-runner-audit-hardening-verification.md | Commit `da97a2843992fa072230172b7e8be74c4c3c3b22`; read-back blob `6118f89ebb9b1eec1cef3b925890ebd426cd1b84` |
 | ART-RB03-02-DB | P65-RB.03-02 | PHP/PDO Runner Audit, Hardening, and Verification v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAEw` | Revision 1; body read back |
+| ART-RB03-03-SRC | P65-RB.03-03 | Reconstructed PHP Application Skeleton v1.0 | GitHub branch `feature/railway-private-php-runner-v1.2`, path `reconstruction/rb03-03/` | 16 files read back; per-file Git blob IDs in RB03-03 report |
+| ART-RB03-03-DESIGN-GH | P65-RB.03-03 | Application Skeleton and Module Boundaries v1.0 | GitHub: docs/stage-9/RB03-03-application-skeleton-module-boundaries.md | Commit `4f9781d229a102835e8d2f61323ad4cf3070aa2d`; blob `2ba435e20b77f7a366a31a8d33b7f3e1f69fdedb` |
+| ART-RB03-03-DESIGN-DB | P65-RB.03-03 | Application Skeleton and Module Boundaries v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAFQ` | Revision 1; body read back |
+| ART-RB03-03-REPORT-GH | P65-RB.03-03 | Implementation and Verification Report v1.0 | GitHub: docs/stage-9/RB03-03-implementation-verification-report.md | Commit `2af97ee74805cfad0fd4aec580f58ba295c263aa`; blob `b85e6ffa73cf7af5f4e6b1a0d2185dae146115c2` |
+| ART-RB03-03-REPORT-DB | P65-RB.03-03 | Implementation and Verification Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAFw` | Revision 1; body read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
@@ -87,6 +93,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-P65-RB03 | P65-RB.03 | IN PROGRESS | Controlled reconstruction plan established; source provenance, implementation, schema, tests and dual archive still to be completed | Plan created in GitHub and Dropbox; content/read-back verification in progress |
 | ACC-RB03-01 | P65-RB.03-01 | ACCEPTED / CLOSED | 8/8 inventory/recovery-boundary criteria PASS | Repository tree/branch and file contents inspected; source and test runner limitations recorded; GitHub and Dropbox evidence re-read |
 | ACC-RB03-02 | P65-RB.03-02 | ACCEPTED / CLOSED | 9/9 runner audit/hardening criteria PASS | PHP 8.4.24 lint 3/3; offline unit tests 8/8; fail-closed preflight; GitHub and Dropbox report read-back; no live DB claim |
+| ACC-RB03-03 | P65-RB.03-03 | ACCEPTED / CLOSED | 11/11 scaffold and module-boundary criteria PASS | PHP 8.4.24 syntax checks 14/14; scaffold tests 6/6; 16 branch source files read back; design/report archived in GitHub and Dropbox; no DB/auth/deployment claim |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
