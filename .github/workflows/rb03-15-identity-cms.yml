@@ -1,0 +1,72 @@
+name: RB03-15 identity and CMS persistence dual-engine verification
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  identity-cms:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: mysql
+            image: mysql:8.0
+          - engine: mariadb
+            image: mariadb:10.11
+    services:
+      db:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: rb03-15-ephemeral-test-only
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: simkama_rb03_15_test
+          MARIADB_ROOT_PASSWORD: rb03-15-ephemeral-test-only
+          MARIADB_ROOT_HOST: '%'
+          MARIADB_DATABASE: simkama_rb03_15_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -p$MYSQL_ROOT_PASSWORD"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: simkama_rb03_15_test
+      DB_USER: root
+      DB_PASSWORD: rb03-15-ephemeral-test-only
+      DB_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4 with PDO MySQL
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Wait for database service
+        run: |
+          for i in $(seq 1 60); do
+            php -r '$p=new PDO("mysql:host=127.0.0.1;port=3306;dbname=simkama_rb03_15_test","root",getenv("DB_PASSWORD")); exit(0);' && exit 0
+            sleep 2
+          done
+          echo "Database service did not become ready" >&2
+          exit 1
+      - name: Apply base, RB03-14 and RB03-15 migrations and test contracts
+        run: php reconstruction/rb03-15/tests/identity_cms.php
+      - name: Upload engine-specific evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-15-${{ matrix.engine }}-evidence
+          path: dist/RB03-15-${{ matrix.engine }}-verification.json
+          if-no-files-found: error
+          retention-days: 90
