@@ -50,7 +50,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | Artifact ID | Work ID | Artifact | Authoritative location | Verification |
 | --- | --- | --- | --- | --- |
 | ART-GOV-001-GH | GOV-001 | Master Project Register v1.0 | GitHub: project-governance/master-project-register.md | Read back after commit |
-| ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 20; 13 sections and 100 lines; P65-RB.02 and prior acceptance records read back |
+| ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 21; 13 sections and 100 lines; P65-RB.02 and prior acceptance records read back |
 | ART-CMS-001-GH | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | GitHub: docs/cms/CMS-001-functional-scope-content-architecture.md | Read back; acceptance and Dropbox archive link present |
 | ART-CMS-001-DB | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | Dropbox Paper | Revision 2; 39 sections and 270 lines; acceptance criteria and final decision present |
 | ART-CMS-002-GH | CMS-002 | CMS-002 Dashboard & Public Portal UX v1.0 | GitHub: docs/cms/CMS-002-admin-dashboard-public-portal-ux.md | Read back; commit `0c1aca16815c5e1238cf3aca5d13aa2694afc4ac`; AC-01–AC-15 present |
