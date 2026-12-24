@@ -63,7 +63,7 @@ final class AuthHttpController
             $ip=$this->clientIp();
             $result=($this->login)($username,$password,$ip);
             $session=$result['session']??null;
-            if(!is_array($session)||!is_string($session['session_token']??null)||!is_string($session['csrf_token']??null)||!is_int($session['expires_in']??null))return HttpResponse::json(503,['error'=>'service_unavailable']);
+            if(!is_array($session)||!is_string($session['session_token']??null)||!preg_match('/^[a-f0-9]{64}$/D',$session['session_token'])||!is_string($session['csrf_token']??null)||!preg_match('/^[a-f0-9]{64}$/D',$session['csrf_token'])||!is_int($session['expires_in']??null)||$session['expires_in']<1||$session['expires_in']>28800)return HttpResponse::json(503,['error'=>'service_unavailable']);
             ($this->issueCookie)($session['session_token'],$session['expires_in']);
             return HttpResponse::json(200,['authenticated'=>true,'csrf_token'=>$session['csrf_token'],'expires_in'=>$session['expires_in']]);
         }catch(AuthenticationDenied $e){return HttpResponse::json(401,['error'=>'invalid_credentials_or_temporarily_unavailable']);}
