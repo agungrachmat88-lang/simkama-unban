@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+
+use Simkama\Http\Bp001HttpController;
+use Simkama\Http\HttpRequest;
+use Simkama\Http\HttpResponse;
+
+$root=dirname(__DIR__);
+spl_autoload_register(static function(string $class)use($root):void{
+    $maps=[
+        'Simkama\\Http\\'=>$root.'/reconstruction/rb03-19/src/',
+        'Simkama\\BP001\\'=>$root.'/reconstruction/rb03-18/src/',
+        'Simkama\\Security\\'=>$root.'/reconstruction/rb03-16/src/'
+    ];
+    foreach($maps as $prefix=>$directory){
+        if(str_starts_with($class,$prefix)){
+            $file=$directory.str_replace('\\','/',substr($class,strlen($prefix))).'.php';
+            if(is_file($file))require_once $file;
+            return;
+        }
+    }
+});
+
+function simkamaBp001Controller():?Bp001HttpController
+{
+    $host=getenv('DB_HOST');$name=getenv('DB_NAME');$user=getenv('DB_USER');
+    if(!is_string($host)||$host===''||!is_string($name)||$name===''||!is_string($user)||$user==='')return null;
+    $port=getenv('DB_PORT')?:'3306';$password=getenv('DB_PASSWORD')?:'';
+    if(!ctype_digit((string)$port)||(int)$port<1||(int)$port>65535)return null;
+    if(!preg_match('/^[A-Za-z0-9_]+$/D',$name))return null;
+    $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$password,[
+        PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES=>false,
+        PDO::ATTR_TIMEOUT=>8
+    ]);
+    return Bp001HttpController::fromPdo($pdo);
+}
+
+try{
+    $controller=simkamaBp001Controller();
+    if(!$controller){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
+    $controller->handle(HttpRequest::fromGlobals())->send();
+}catch(Throwable $e){
+    HttpResponse::json(503,['error'=>'service_unavailable'])->send();
+}
