@@ -1,0 +1,243 @@
+{
+  "work_id": "P65-RB.03-22",
+  "github_actions_run_id": 51597802253,
+  "tested_commit": "6ab310c40e9231f0cf460eedd2d2486834a4ef65",
+  "production_approved": false,
+  "synthetic_only": true,
+  "engines": {
+    "mysql": {
+      "version": "8.0.46",
+      "http_assertions": [
+        {
+          "name": "Missing session rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Missing CSRF rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Verified self-service route invokes facade",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service response returns request ID and DRAFT",
+          "result": "PASS"
+        },
+        {
+          "name": "Actor comes from session and no client student ID reaches facade",
+          "result": "PASS"
+        },
+        {
+          "name": "Client role and scope fields are ignored",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service explicitly rejects client-supplied student_id",
+          "result": "PASS"
+        },
+        {
+          "name": "Staff binding-create route dispatches manager",
+          "result": "PASS"
+        },
+        {
+          "name": "Staff actor is session-derived and target IDs are explicit",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding verify route dispatches with path ID",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding revoke route dispatches with path ID",
+          "result": "PASS"
+        },
+        {
+          "name": "Invalid binding ID rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "GET state mutation route rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Unknown route rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Missing staff target IDs rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Non-JSON body rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Malformed JSON rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Body above 16 KiB rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Exact-scope authorization denial mapped to 403",
+          "result": "PASS"
+        },
+        {
+          "name": "Missing/unverified binding denies self-service",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding conflict mapped to 409",
+          "result": "PASS"
+        },
+        {
+          "name": "Service validation mapped to 422",
+          "result": "PASS"
+        },
+        {
+          "name": "Internal error is generic and redacted",
+          "result": "PASS"
+        },
+        {
+          "name": "Responses are no-store and nosniff",
+          "result": "PASS"
+        },
+        {
+          "name": "CSRF callback is applied across all authenticated mutations",
+          "result": "PASS"
+        }
+      ],
+      "http_passed": 25,
+      "http_failed": 0,
+      "rb03_21_regression": {
+        "tables": 69,
+        "columns": 540,
+        "foreign_keys": 84,
+        "secondary_indexes": 182,
+        "assertions_passed": 24,
+        "assertions_failed": 0
+      },
+      "artifact_id": 17772218034,
+      "zip_sha256": "3ed5b82cd8bfd53cced67717cedd28f5f974d16793dd02d5c6c218fcaa255bd2"
+    },
+    "mariadb": {
+      "version": "10.11.20-MariaDB-ubu2204",
+      "http_assertions": [
+        {
+          "name": "Missing session rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Missing CSRF rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Verified self-service route invokes facade",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service response returns request ID and DRAFT",
+          "result": "PASS"
+        },
+        {
+          "name": "Actor comes from session and no client student ID reaches facade",
+          "result": "PASS"
+        },
+        {
+          "name": "Client role and scope fields are ignored",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service explicitly rejects client-supplied student_id",
+          "result": "PASS"
+        },
+        {
+          "name": "Staff binding-create route dispatches manager",
+          "result": "PASS"
+        },
+        {
+          "name": "Staff actor is session-derived and target IDs are explicit",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding verify route dispatches with path ID",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding revoke route dispatches with path ID",
+          "result": "PASS"
+        },
+        {
+          "name": "Invalid binding ID rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "GET state mutation route rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Unknown route rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Missing staff target IDs rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Non-JSON body rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Malformed JSON rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Body above 16 KiB rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Exact-scope authorization denial mapped to 403",
+          "result": "PASS"
+        },
+        {
+          "name": "Missing/unverified binding denies self-service",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding conflict mapped to 409",
+          "result": "PASS"
+        },
+        {
+          "name": "Service validation mapped to 422",
+          "result": "PASS"
+        },
+        {
+          "name": "Internal error is generic and redacted",
+          "result": "PASS"
+        },
+        {
+          "name": "Responses are no-store and nosniff",
+          "result": "PASS"
+        },
+        {
+          "name": "CSRF callback is applied across all authenticated mutations",
+          "result": "PASS"
+        }
+      ],
+      "http_passed": 25,
+      "http_failed": 0,
+      "rb03_21_regression": {
+        "tables": 69,
+        "columns": 540,
+        "foreign_keys": 84,
+        "secondary_indexes": 182,
+        "assertions_passed": 24,
+        "assertions_failed": 0
+      },
+      "artifact_id": 17772742555,
+      "zip_sha256": "d71db1f5441f47d040809fbcf2636a80c7d37b9152e422fc678df6a1cdd755df"
+    }
+  }
+}
