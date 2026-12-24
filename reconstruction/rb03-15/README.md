@@ -17,7 +17,7 @@ Parent baseline: consolidated DATABASE_KEMAHASISWAAN_UNBAN_v1.0 + RB03-14 FK del
 - Scope references use a separate allowlist: fakultas -> ref_fakultas; program_studi -> ref_program_studi; organisasi -> ormawa_organisasi; periode -> ref_periode_akademik. No caller-supplied table name.
 
 ## CMS persistence
-Seven tables: cms_page, cms_content_revision, cms_navigation, cms_navigation_item, cms_banner, cms_faq_category, cms_faq, cms_site_setting.
+Eight tables: cms_page, cms_content_revision, cms_navigation, cms_navigation_item, cms_banner, cms_faq_category, cms_faq, cms_site_setting.
 - Draft/review/scheduled/published/unpublished/archived lifecycle remains service-enforced; public queries must require PUBLISHED, publication window active, and no expired valid_until.
 - Navigation item target invariants: PAGE requires page_id and no arbitrary external URL; ROUTE requires an allowlisted internal route; EXTERNAL requires HTTPS and host allowlist; all other combinations reject.
 - Banner requires a linked document, nonempty alt text, and a valid time window. Media scan status must be clean before public rendering.
