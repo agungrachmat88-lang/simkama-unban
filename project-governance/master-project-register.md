@@ -448,3 +448,24 @@ Parent P65-RB.03 remains IN PROGRESS / OPEN. This work does not authorize produc
 | P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening under GOV-CR-011 | ACCEPTED / CLOSED — Apache smoke-test scope only | ACC-RB03-24; 11/11 criteria PASS; 12/12 HTTP assertions PASS; 5/5 SHA-256 manifest entries PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; source/report/artifact register/manifest archived in GitHub and Dropbox and read back; no production host/DB change |
 
 Dropbox source snapshot: id:bGi8Yah1SZ0AAAAAAAAAxA revision 4. Design: id:bGi8Yah1SZ0AAAAAAAAAzA revision 2. Report: id:bGi8Yah1SZ0AAAAAAAAAxg revision 5. Artifact register: id:bGi8Yah1SZ0AAAAAAAAAyA revision 7. Work/acceptance register: id:bGi8Yah1SZ0AAAAAAAAAyg revision 4. Integrity manifest MAN-RB03-24-003 v1.2: id:bGi8Yah1SZ0AAAAAAAAA0g revision 1; SHA-256 00952a93d94ab4d6af54aa10157db510f4870ad915e6b7fb720ad23d07cf1498. GOV-CR-011: id:bGi8Yah1SZ0AAAAAAAAAwg revision 3.
+
+
+## 13. GOV-006 — P65-RB.03-25 Master Project Register Reconciliation
+
+| Work ID | Description | Status | Acceptance | Evidence |
+| --- | --- | --- | --- | --- |
+| GOV-006 | Reconcile accepted P65-RB.03-25 work, artifact, acceptance and GOV-CR-012 records across GitHub and Dropbox MPR copies; no audit rerun | ACCEPTED / CLOSED — register synchronization only | 8/8 reconciliation criteria PASS | Existing RB03-25 design/report/artifact/work registers read back; GitHub MPR corrected to mirror Dropbox supplemental register; both MPR copies read back; no hosting/account/DB/production changes |
+
+**Artifact records**
+- ART-GOV-006-CR-GH: project-governance/change-requests/GOV-CR-013.md; commit 2504e4e320818dadff1de8a096d3a2e5737d7213.
+- ART-GOV-006-REPORT-GH: docs/governance/GOV-006-RB03-25-register-reconciliation-report.md; commit 0b88316dae50be56fc746c95d05e07bd05074cac.
+- ART-GOV-006-CR-DB: Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA3g, revision 1.
+- ART-GOV-006-REPORT-DB: Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA4A, revision 1.
+- Existing P65-RB.03-25 artifact register: docs/stage-9/RB03-25-artifact-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA2g revision 1.
+- Existing P65-RB.03-25 work/acceptance register: docs/stage-9/RB03-25-work-acceptance-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA3A revision 1.
+
+**Acceptance ID:** ACC-GOV-006 — ACCEPTED / CLOSED; 8/8 reconciliation criteria PASS.
+
+**Change Request:** GOV-CR-013 — EXECUTED; ACCEPTED / CLOSED; no reopening of P65-RB.03-25.
+
+Parent P65-RB.03 remains IN PROGRESS / OPEN. P65-RB.03-25 remains ACCEPTED / CLOSED — provider-documentation assessment only. InfinityFree production deployment remains NOT APPROVED.
