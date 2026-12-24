@@ -4,6 +4,7 @@ Status: NEWLY_RECONSTRUCTED / TEST-CANDIDATE ONLY. Not production approved.
 Parent baseline: consolidated DATABASE_KEMAHASISWAAN_UNBAN_v1.0 + RB03-14 FK delta. This is not the missing original Database Master v1.1.
 
 ## Identity policy
+- Before applying the username unique index to any non-empty database, run `migrations/RB03-15-USERNAME-PREFLIGHT.sql`; both result sets must be empty. Stop on any result and resolve account identity only with an authorized institutional owner. Never auto-rename or merge accounts.
 - Username is the sole login identifier in this candidate. Canonical form: trim ASCII whitespace, lowercase ASCII, then require 3–100 characters matching [a-z0-9][a-z0-9._-]*.
 - Database stores canonical username and enforces a binary-collation UNIQUE index. The service must normalize before insert/update; never depend on DB default collation for case-folding.
 - Email remains optional contact metadata. It is not a login/recovery identifier and is deliberately not unique. No email login, reset, or ownership assertion until a separately verified identity/contact lifecycle is approved.
