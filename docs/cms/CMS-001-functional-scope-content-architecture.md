@@ -342,6 +342,6 @@ CMS-001 must not be reopened merely because later implementation details are dis
 **Internal Product Owner decision:** ACCEPTED  
 **Work status:** CLOSED — requirements and content architecture complete  
 **Acceptance basis:** AC-01 through AC-10 passed by document inspection.  
-**Limitations:** Dropbox archive has not been created or verified. The connected Dropbox root was inspected and returned no existing entries. The Dropbox integration requires an explicit exact-path upload request and a destination folder before it can mutate storage. No Dropbox upload is claimed.  
-**GitHub archive:** To be committed and verified in the existing project repository as applicable; repository access was confirmed.  
+**Dropbox archive:** Saved as a Dropbox Paper document and re-read successfully at revision 2; 39 sections and 270 content lines were verified. [Open Dropbox Paper document](https://www.dropbox.com/scl/fi/a4e5bx910dn5jkb9qy582/SIMKAMA-UNBAN-CMS-001-Functional-Scope-Content-Architecture-v1.0.paper?rlkey=m8u3jxsyme0rkrguei5k7szg3&dl=0).  
+**GitHub archive:** Committed and re-read successfully from the SIMKAMA UNBAN repository.  
 **Next work item:** CMS-002 — Administrator Dashboard & Public Portal UX Specification. Do not begin CMS-002 until this CMS-001 record is archived and its archive status is recorded according to project governance.
