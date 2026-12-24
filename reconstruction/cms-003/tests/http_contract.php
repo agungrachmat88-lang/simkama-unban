@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../../../reconstruction/rb03-19/src/HttpRequest.php';
 require_once __DIR__.'/../../../reconstruction/rb03-19/src/HttpResponse.php';
+require_once __DIR__.'/../../../reconstruction/rb03-16/src/Exceptions.php';
 require_once __DIR__.'/../src/CmsPageHttpController.php';
 
 use Simkama\Cms\CmsPageHttpController;
@@ -9,14 +10,14 @@ use Simkama\Http\HttpRequest;
 
 $controller=new CmsPageHttpController(
     static fn(?string $token):?array=>$token==='valid'?['user_id'=>7]:null,
-    static function(array $principal,?string $csrf):void { if($csrf!=='csrf-ok') throw new RuntimeException('csrf'); },
+    static function(array $principal,?string $csrf):void { if($csrf!=='csrf-ok') throw new CsrfRejected('csrf'); },
     static fn(string $action,array $args):mixed=>$action==='public'?['id'=>1,'status'=>'PUBLISHED']:41,
     'https://simkama.test'
 );
 $checks=[];
 $checks['unauthenticated create']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','origin'=>'https://simkama.test'],[], '{"slug":"about","title":"About","body":"Text"}'))->status===401;
 $checks['missing origin rejected']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Text"}'))->status===403;
-$checks['public published read']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/about'))->status===200;
+$checks['invalid csrf rejected']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','origin'=>'https://simkama.test','x-csrf-token'=>'bad'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Text"}'))->status===403;\n$checks['public published read']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/about'))->status===200;
 $checks['malformed public route rejected']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/%2e%2e'))->status===404;
 $checks['authenticated draft creation']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','x-csrf-token'=>'csrf-ok','origin'=>'https://simkama.test'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Plain text"}'))->status===201;
 $failed=array_keys(array_filter($checks,static fn(bool $ok):bool=>!$ok));
