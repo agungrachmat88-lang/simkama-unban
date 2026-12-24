@@ -1,0 +1,231 @@
+{
+  "work_id": "P65-RB.03-21",
+  "github_actions_run_id": 51596360480,
+  "tested_commit": "68c1abf0ea6b5402a8c50b876a17413e0ef28728",
+  "production_approved": false,
+  "synthetic_only": true,
+  "engines": {
+    "mysql": {
+      "version": "8.0.46",
+      "metrics": {
+        "tables": 69,
+        "columns": 540,
+        "foreign_keys": 84,
+        "secondary_indexes": 182
+      },
+      "assertions": [
+        {
+          "name": "69 tables after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "540 columns after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "84 foreign keys after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "182 physical secondary indexes after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding and append-only history tables exist",
+          "result": "PASS"
+        },
+        {
+          "name": "All six identity-binding foreign keys exist",
+          "result": "PASS"
+        },
+        {
+          "name": "Legacy iam_pengguna.mahasiswa_id alone never authorizes self-service",
+          "result": "PASS"
+        },
+        {
+          "name": "Unverified student identity cannot be bound even with verifier scope",
+          "result": "PASS"
+        },
+        {
+          "name": "PENDING binding does not resolve",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding creator cannot verify own binding",
+          "result": "PASS"
+        },
+        {
+          "name": "Unapproved verification source rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Audit failure rolls back binding verification and history atomically",
+          "result": "PASS"
+        },
+        {
+          "name": "VERIFIED active binding resolves exact student identity",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service requires distinct permission and exact bound student scope",
+          "result": "PASS"
+        },
+        {
+          "name": "Staff permission alone does not satisfy self-service binding",
+          "result": "PASS"
+        },
+        {
+          "name": "Legacy student ID does not replace verified binding",
+          "result": "PASS"
+        },
+        {
+          "name": "Exact-scope guard denies binding to a student outside creator scope",
+          "result": "PASS"
+        },
+        {
+          "name": "One IAM user cannot be bound to a second student",
+          "result": "PASS"
+        },
+        {
+          "name": "One student cannot be bound to a second IAM user",
+          "result": "PASS"
+        },
+        {
+          "name": "Expired binding fails closed",
+          "result": "PASS"
+        },
+        {
+          "name": "REVOKED binding fails closed",
+          "result": "PASS"
+        },
+        {
+          "name": "Create, verify and revoke lifecycle events are preserved",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding lifecycle events are audited",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service facade denies after binding revoked",
+          "result": "PASS"
+        }
+      ],
+      "passed": 24,
+      "failed": 0,
+      "artifact_id": 17772139755,
+      "artifact_zip_sha256": "e244b5ca1fb314faaea85f13b10805e31a3174712bcd0c21eea3656be2070ea8"
+    },
+    "mariadb": {
+      "version": "10.11.20-MariaDB-ubu2204",
+      "metrics": {
+        "tables": 69,
+        "columns": 540,
+        "foreign_keys": 84,
+        "secondary_indexes": 182
+      },
+      "assertions": [
+        {
+          "name": "69 tables after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "540 columns after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "84 foreign keys after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "182 physical secondary indexes after identity binding delta",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding and append-only history tables exist",
+          "result": "PASS"
+        },
+        {
+          "name": "All six identity-binding foreign keys exist",
+          "result": "PASS"
+        },
+        {
+          "name": "Legacy iam_pengguna.mahasiswa_id alone never authorizes self-service",
+          "result": "PASS"
+        },
+        {
+          "name": "Unverified student identity cannot be bound even with verifier scope",
+          "result": "PASS"
+        },
+        {
+          "name": "PENDING binding does not resolve",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding creator cannot verify own binding",
+          "result": "PASS"
+        },
+        {
+          "name": "Unapproved verification source rejected",
+          "result": "PASS"
+        },
+        {
+          "name": "Audit failure rolls back binding verification and history atomically",
+          "result": "PASS"
+        },
+        {
+          "name": "VERIFIED active binding resolves exact student identity",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service requires distinct permission and exact bound student scope",
+          "result": "PASS"
+        },
+        {
+          "name": "Staff permission alone does not satisfy self-service binding",
+          "result": "PASS"
+        },
+        {
+          "name": "Legacy student ID does not replace verified binding",
+          "result": "PASS"
+        },
+        {
+          "name": "Exact-scope guard denies binding to a student outside creator scope",
+          "result": "PASS"
+        },
+        {
+          "name": "One IAM user cannot be bound to a second student",
+          "result": "PASS"
+        },
+        {
+          "name": "One student cannot be bound to a second IAM user",
+          "result": "PASS"
+        },
+        {
+          "name": "Expired binding fails closed",
+          "result": "PASS"
+        },
+        {
+          "name": "REVOKED binding fails closed",
+          "result": "PASS"
+        },
+        {
+          "name": "Create, verify and revoke lifecycle events are preserved",
+          "result": "PASS"
+        },
+        {
+          "name": "Binding lifecycle events are audited",
+          "result": "PASS"
+        },
+        {
+          "name": "Self-service facade denies after binding revoked",
+          "result": "PASS"
+        }
+      ],
+      "passed": 24,
+      "failed": 0,
+      "artifact_id": 17773270014,
+      "artifact_zip_sha256": "87e478225679b0d0c03147982674a673f7618843c592374e40cbf156bab1b453"
+    }
+  }
+}
