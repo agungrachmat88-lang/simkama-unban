@@ -5,7 +5,7 @@
 **Document ID:** SIMKAMA-CMS-UX-002  
 **Version:** 1.0  
 **Date:** 24 December 2026  
-**Status:** REVIEW — UX specification prepared; validation and archive verification pending  
+**Status:** ACCEPTED — Internal Product Owner  
 **Depends on:** GOV-001 (CLOSED), CMS-001 (CLOSED)  
 **Repository:** agungrachmat88-lang/simkama-unban  
 **Scope boundary:** UX, interaction, navigation, responsive behavior, screen requirements, and acceptance criteria. No production code, physical database schema, or institutional policy approval is claimed.
@@ -608,7 +608,7 @@ Dependencies for later implementation:
 **Internal Product Owner decision:** ACCEPTED  
 **Work status:** CLOSED — UX and interaction specification complete.  
 **Acceptance basis:** AC-01 through AC-15 passed by document inspection; UX-01 through UX-24 are defined as implementation test scenarios, not falsely reported as executed tests.  
-**GitHub archive:** To be committed and read back for this Work ID.  
-**Dropbox archive:** To be stored and read back for this Work ID.  
-**Next eligible Work ID:** To be selected only after this item is archived, verified, and closed in the Master Project Register.  
+**GitHub archive:** Committed and read back successfully; acceptance update committed after initial archive.  
+**Dropbox archive:** Stored and read back successfully; Dropbox Paper revision 1, 60 sections and 524 lines.  
+**Next eligible Work ID:** To be selected after this item is closed in the Master Project Register.  
 **Restriction:** No subsequent Work ID may begin in the same execution cycle.
