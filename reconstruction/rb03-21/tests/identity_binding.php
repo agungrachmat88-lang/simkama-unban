@@ -92,7 +92,8 @@ $assert($resolver->resolveForSelfService($users[3])===$student1,'Self-service re
 $throws(fn()=>$resolver->resolveForSelfService($users[4]),StudentBindingUnavailable::class,'Staff permission alone does not satisfy self-service binding');
 $throws(fn()=>$resolver->resolveForSelfService($users[5]),StudentBindingUnavailable::class,'Legacy student ID does not replace verified binding');
 $throws(fn()=>$manager->createPending($users[1],$users[5],$student3),AuthorizationDenied::class,'Exact-scope guard denies binding to a student outside creator scope');
-$throws(fn()=>$manager->createPending($users[1],$users[5],$student1),PDOException::class,'One student cannot be bound to a second IAM user');
+$throws(fn()=>$manager->createPending($users[1],$users[3],$student2),PDOException::class,'One IAM user cannot be bound to a second student');
+$throws(fn()=>$manager->createPending($users[1],$users[4],$student1),PDOException::class,'One student cannot be bound to a second IAM user');
 $pdo->prepare('UPDATE iam_pengguna_mahasiswa_binding SET valid_until=DATE_SUB(NOW(),INTERVAL 1 DAY) WHERE id=?')->execute([$binding]);
 $throws(fn()=>$resolver->resolveVerifiedStudentId($users[3]),StudentBindingUnavailable::class,'Expired binding fails closed');
 $pdo->prepare('UPDATE iam_pengguna_mahasiswa_binding SET valid_until=NULL WHERE id=?')->execute([$binding]);
@@ -102,7 +103,6 @@ $history=(int)$pdo->query('SELECT COUNT(*) FROM iam_pengguna_mahasiswa_binding_h
 $assert($history===3,'Create, verify and revoke lifecycle events are preserved');
 $auditCount=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE object_type='iam_pengguna_mahasiswa_binding' AND object_id=".$binding)->fetchColumn();
 $assert($auditCount===3,'Binding lifecycle events are audited');
-$throws(fn()=>$manager->createPending($users[1],$users[3],$student2),StudentBindingUnavailable::class,'Exact-scope guard denies binding to a student outside creator scope');
 $throws(fn()=>$facade->createDraft($users[3],['nama_tampil'=>'Synthetic Changed'],'Alasan koreksi data profil mahasiswa sintetis.','rb0321-self-service-0001'),StudentBindingUnavailable::class,'Self-service facade denies after binding revoked');
 $failed=array_filter($assertions,static fn($x)=>$x['result']!=='PASS');
 $out=['work_id'=>'P65-RB.03-21','engine_version'=>$engine,'metrics'=>['tables'=>$tables,'columns'=>$columns,'foreign_keys'=>$fks,'secondary_indexes'=>$indexes],'assertions'=>$assertions,'passed'=>count($assertions)-count($failed),'failed'=>count($failed),'synthetic_only'=>true,'production_approved'=>false];
