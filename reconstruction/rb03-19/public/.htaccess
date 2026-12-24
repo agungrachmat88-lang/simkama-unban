@@ -1,0 +1,18 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+<FilesMatch "(?i)^(?!index\.php$).+\.php$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(?:env|ini|log|sql|sqlite|db|bak|old|orig|dist|md|zip|phar)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)\." - [F,END]
+    RewriteCond %{REQUEST_URI} !^/index\.php$
+    RewriteRule \.php$ - [F,END,NC]
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [END]
+    RewriteRule ^ index.php [END,QSA]
+</IfModule>
