@@ -45,13 +45,18 @@ final class SessionManager
         if (!$row) return null;
         $touch=$this->pdo->prepare('UPDATE iam_auth_session SET last_seen_at=NOW() WHERE id=:id');
         $touch->execute(['id'=>$row['session_id']]);
-        return ['user_id'=>(int)$row['user_id'],'username'=>(string)$row['username'],'session_id'=>(int)$row['session_id'],'csrf_token_hash'=>(string)$row['csrf_token_hash']];
+        return ['user_id'=>(int)$row['user_id'],'username'=>(string)$row['username'],'session_id'=>(int)$row['session_id']];
     }
 
     public function assertCsrf(array $principal, ?string $csrf): void
     {
-        if (!is_string($csrf) || !preg_match('/^[a-f0-9]{64}$/D',$csrf)
-            || !hash_equals((string)$principal['csrf_token_hash'],hash('sha256',$csrf))) {
+        if (!is_string($csrf) || !preg_match('/^[a-f0-9]{64}$/D',$csrf)) {
+            throw new CsrfRejected('CSRF validation failed.');
+        }
+        $stmt=$this->pdo->prepare('SELECT csrf_token_hash FROM iam_auth_session WHERE id=:id AND user_id=:user AND revoked_at IS NULL AND expires_at>NOW()');
+        $stmt->execute(['id'=>$principal['session_id'],'user'=>$principal['user_id']]);
+        $stored=$stmt->fetchColumn();
+        if (!is_string($stored) || !hash_equals($stored,hash('sha256',$csrf))) {
             throw new CsrfRejected('CSRF validation failed.');
         }
     }
