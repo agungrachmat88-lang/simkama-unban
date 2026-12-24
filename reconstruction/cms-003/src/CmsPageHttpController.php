@@ -33,7 +33,8 @@ final class CmsPageHttpController
                     'public'=>$service->publicBySlug($args['slug']),
                     default=>throw new \LogicException('Unknown CMS action')
                 };
-            }
+            },
+            (string)(getenv('APP_ORIGIN') ?: '')
         );
     }
 
