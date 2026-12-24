@@ -12,6 +12,7 @@ spl_autoload_register(static function(string $class)use($root):void{
     $maps=[
         'Simkama\\Http\\'=>$root.'/reconstruction/rb03-19/src/',
         'Simkama\\BP001\\'=>$root.'/reconstruction/rb03-18/src/',
+        'Simkama\\Identity\\'=>$root.'/reconstruction/rb03-21/src/',
         'Simkama\\Security\\'=>$root.'/reconstruction/rb03-16/src/'
     ];
     foreach($maps as $prefix=>$directory){
