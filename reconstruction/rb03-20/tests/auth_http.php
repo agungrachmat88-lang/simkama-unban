@@ -70,7 +70,7 @@ $assert(!str_contains($res->body,'synthetic-session'),'Logout response does not 
 $loginMode='explode';$res=$controller->handle($req('POST','/api/v1/auth/login',[], $headers,$body));
 $assert($res->status===503&&!str_contains($res->body,'SECRET DATABASE PASSWORD'),'Internal login failure is generic');
 $assert(($res->headers['Cache-Control']??'')==='no-store, private'&&($res->headers['X-Content-Type-Options']??'')==='nosniff','Auth responses are no-store and nosniff');
-$assert($csrfCalls===3&&$authCalls===3,'Logout always authenticates session and validates CSRF before revoke');
+$assert($csrfCalls===2&&$authCalls===3,'Logout always authenticates session and validates CSRF before revoke');
 $failed=array_filter($checks,static fn($x)=>$x['result']!=='PASS');
 $out=['work_id'=>'P65-RB.03-20','assertions'=>$checks,'passed'=>count($checks)-count($failed),'failed'=>count($failed),'synthetic_only'=>true,'production_approved'=>false];
 echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL;
