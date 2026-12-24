@@ -487,3 +487,28 @@ Parent P65-RB.03 remains IN PROGRESS / OPEN. P65-RB.03-25 remains ACCEPTED / CLO
 | P65-RB.03-25 | InfinityFree Hosting Compatibility Audit under GOV-CR-012 | ACCEPTED / CLOSED — provider-documentation assessment only | ACC-RB03-25; 9/9 criteria PASS/PASS WITH LIMITATION | GitHub/Dropbox design, report, CR and registers read back; fixed htdocs root conflict and runtime restrictions documented; account-specific behavior UNVERIFIED; no production access or change |
 
 Dropbox Paper: design id:bGi8Yah1SZ0AAAAAAAAA1A revision 1; GOV-CR-012 id:bGi8Yah1SZ0AAAAAAAAA1g revision 1; report id:bGi8Yah1SZ0AAAAAAAAA2A revision 1; artifact register id:bGi8Yah1SZ0AAAAAAAAA2g revision 1; work register id:bGi8Yah1SZ0AAAAAAAAA3A revision 1; change register supplement id:bGi8Yah1SZ0AAAAAAAAAlg revision 13; parent plan id:bGi8Yah1SZ0AAAAAAAAADw revision 31.
+
+
+## 14. P65-RB.03-26 — Fixed-htdocs Deployment Package Boundary Prototype
+
+| Work ID | Description | Status | Acceptance | Evidence |
+| --- | --- | --- | --- | --- |
+| P65-RB.03-26 | Fixed-htdocs package-boundary candidate with private PHP subtree, direct-path denial and disposable Apache/PHP 8.4 verification | ACCEPTED / CLOSED — prototype only | ACC-RB03-26; 12/12 criteria PASS | GitHub Actions run 51676462938 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; GitHub/Dropbox design, report, CR, artifact/work registers read back; no actual InfinityFree account or production app integration |
+
+**Artifact records**
+- ART-RB03-26-CR-GH: project-governance/change-requests/GOV-CR-014.md; blob d870589e4e264112d1a31fe72f7a44aa22229c34.
+- ART-RB03-26-PACKAGE-README: reconstruction/rb03-26/package/README.md; blob 2f3e1c7e35f191b4d3b8e4c540fb7d1022d768ac.
+- ART-RB03-26-ROOT-HTACCESS: reconstruction/rb03-26/package/htdocs/.htaccess; blob 87888a2a716473e7929a4aa2f969260ff14e0acd.
+- ART-RB03-26-INDEX: reconstruction/rb03-26/package/htdocs/index.php; blob a2e2ed63729223b47bf0b60b5ad1cede9ffa5622.
+- ART-RB03-26-PRIVATE-HTACCESS: reconstruction/rb03-26/package/htdocs/_simkama_private/.htaccess; blob b66e80882967080d48181b5b53a8be18cc94d610.
+- ART-RB03-26-PRIVATE-BOOTSTRAP: reconstruction/rb03-26/package/htdocs/_simkama_private/bootstrap.php; blob 7fad3fba50d335b0a38f8a3196657fd4a797d393.
+- ART-RB03-26-TEST: reconstruction/rb03-26/tests/htdocs_package_boundary.sh; blob b47fe783e6733b72e518979f4abdcad5a255d3f5.
+- ART-RB03-26-CI: .github/workflows/rb03-26-htdocs-package-boundary.yml; blob 40377debc1d02c84591fc9abc267822d353286a7.
+- ART-RB03-26-DESIGN: docs/stage-9/RB03-26-fixed-htdocs-package-boundary.md; blob 6be0bbfa5ebd0bd947130badbb1421070c3753ac.
+- ART-RB03-26-REPORT: docs/stage-9/RB03-26-verification-report.md; blob db997540ac809b6620f4fa9d20a650d791fcc9d3.
+- ART-RB03-26-ARTIFACT-REGISTER: docs/stage-9/RB03-26-artifact-register.md; blob f3c0b938a007bd7737fb2f963077f7e20139e18f.
+- ART-RB03-26-WORK-REGISTER: docs/stage-9/RB03-26-work-acceptance-register.md; blob a3151899c0b12faaf073de123721bf5f2a9cb3b6.
+
+Dropbox Paper: GOV-CR-014 id:bGi8Yah1SZ0AAAAAAAAA4g rev1; design id:bGi8Yah1SZ0AAAAAAAAA5A rev1; report id:bGi8Yah1SZ0AAAAAAAAA5g rev1; artifact register id:bGi8Yah1SZ0AAAAAAAAA6A rev1; work/acceptance register id:bGi8Yah1SZ0AAAAAAAAA6g rev1.
+Acceptance ID: ACC-RB03-26 — ACCEPTED / CLOSED; 12/12 criteria PASS.
+Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
