@@ -8,7 +8,7 @@ Status: ACCEPTED / CLOSED — package and archive scope only
 Provenance: NEWLY_RECONSTRUCTED. This is not the original P64 v1.2 source, P65 v1.1 package, or Database Master v1.1 SQL.
 
 ## 1. Scope and package boundary
-Created a deterministic ZIP package from the accepted RB03-03 reconstructed PHP scaffold, RB03-03 architecture and verification documents, and RB03-06 test verification report. The package includes 20 individually inventoried files plus an internal SHA-256 manifest (22 ZIP entries total). It intentionally excludes database_lengkap.sql, any unverified Database Master v1.1 SQL, production credentials, and student personal data.
+Created a deterministic ZIP package from the accepted RB03-03 reconstructed PHP scaffold, RB03-03 architecture and verification documents, and RB03-06 test verification report. The package includes 21 individually inventoried payload files plus an internal SHA-256 manifest (22 ZIP entries total). It intentionally excludes database_lengkap.sql, any unverified Database Master v1.1 SQL, production credentials, and student personal data.
 
 ## 2. Reproducible build
 GitHub Actions workflow: RB03-07 reproducible baseline package
