@@ -4,7 +4,7 @@ $root = dirname(__DIR__, 3);
 $bootstrap = $root . '/dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-28/bootstrap.php';
 if (!is_file($bootstrap)) throw new RuntimeException('Packaged bootstrap is missing.');
 require_once $bootstrap;
-$privateRoot = realpath($root . '/dist/rb03-29/htdocs/_simkama_private');
+$privateRoot = realpath(SIMKAMA_ROOT);
 if ($privateRoot === false) throw new RuntimeException('Private package root is missing.');
 $classes = [
  'Simkama\Http\AuthHttpController','Simkama\Http\BindingHttpController','Simkama\Http\Bp001HttpController',
