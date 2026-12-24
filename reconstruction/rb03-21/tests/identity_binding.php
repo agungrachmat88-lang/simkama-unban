@@ -86,6 +86,12 @@ $binding=$manager->createPending($users[1],$users[3],$student1);
 $throws(fn()=>$resolver->resolveVerifiedStudentId($users[3]),StudentBindingUnavailable::class,'PENDING binding does not resolve');
 $throws(fn()=>$manager->verify($users[1],$binding,'OFFICIAL_SIS','SYNTH-REF-21'),AuthorizationDenied::class,'Binding creator cannot verify own binding');
 $throws(fn()=>$manager->verify($users[2],$binding,'UNTRUSTED_SOURCE','SYNTH-REF-21'),StudentBindingUnavailable::class,'Unapproved verification source rejected');
+$pdo->exec("CREATE TRIGGER rb03_21_fail_audit BEFORE INSERT ON security_audit_log FOR EACH ROW BEGIN IF NEW.event_code='STUDENT_BINDING_VERIFIED' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='forced binding audit failure'; END IF; END");
+$auditFailed=false;try{$manager->verify($users[2],$binding,'OFFICIAL_SIS','SYNTH-REF-21');}catch(Throwable $e){$auditFailed=true;}
+$pdo->exec('DROP TRIGGER rb03_21_fail_audit');
+$state=$pdo->prepare('SELECT binding_status FROM iam_pengguna_mahasiswa_binding WHERE id=?');$state->execute([$binding]);$stateValue=$state->fetchColumn();
+$historyBeforeVerify=(int)$pdo->query('SELECT COUNT(*) FROM iam_pengguna_mahasiswa_binding_history WHERE binding_id='.$binding)->fetchColumn();
+$assert($auditFailed&&$stateValue==='PENDING'&&$historyBeforeVerify===1,'Audit failure rolls back binding verification and history atomically');
 $manager->verify($users[2],$binding,'OFFICIAL_SIS','SYNTH-REF-21');
 $assert($resolver->resolveVerifiedStudentId($users[3])===$student1,'VERIFIED active binding resolves exact student identity');
 $assert($resolver->resolveForSelfService($users[3])===$student1,'Self-service requires distinct permission and exact bound student scope');
