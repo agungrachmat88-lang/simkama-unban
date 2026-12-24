@@ -6,6 +6,7 @@ use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
 
 $root=dirname(__DIR__);
+require_once $root.'/reconstruction/rb03-16/src/Exceptions.php';
 spl_autoload_register(static function(string $class)use($root):void{
     $maps=[
         'Simkama\\Http\\'=>$root.'/reconstruction/rb03-19/src/',
