@@ -28,7 +28,10 @@ final class AuthenticationService
         $stmt=$this->pdo->prepare("SELECT id,username,password_hash,status_akun FROM iam_pengguna WHERE username=:username LIMIT 1");
         $stmt->execute(['username'=>$canonical]);
         $user=$stmt->fetch(PDO::FETCH_ASSOC);
-        if (!$user || $user['status_akun']!=='ACTIVE' || !password_verify($password,(string)$user['password_hash'])) {
+        // Keep unknown/inactive account failure work comparable to a real password check.
+        $dummyHash='$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
+        $passwordValid=$user ? password_verify($password,(string)$user['password_hash']) : password_verify($password,$dummyHash);
+        if (!$user || $user['status_akun']!=='ACTIVE' || !$passwordValid) {
             $this->throttle->recordFailure($canonical,$ip);
             $this->audit->record(null,'AUTH_LOGIN_FAILED',null,null,['reason'=>'INVALID_CREDENTIALS'],$ip);
             throw new AuthenticationDenied('Invalid credentials or authentication temporarily unavailable.');
