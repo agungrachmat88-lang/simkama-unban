@@ -1,0 +1,67 @@
+name: CMS-003 Page Management Vertical Slice
+on:
+  pull_request:
+    paths:
+      - 'reconstruction/cms-003/**'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - '.github/workflows/cms-003-page-management.yml'
+  workflow_dispatch:
+jobs:
+  php-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Lint and HTTP contract tests
+        run: bash reconstruction/cms-003/tests/php_lint.sh
+      - name: Fixed-htdocs package smoke test
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          test -f dist/rb03-29/htdocs/index.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          php -l dist/rb03-29/htdocs/index.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageHttpController.php
+      - name: Archive fixed-htdocs CMS-003 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: cms-003-fixed-htdocs-candidate
+          path: dist/rb03-29/
+          if-no-files-found: error
+          retention-days: 30
+  mysql-lifecycle:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: simkama_cms_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: MySQL lifecycle integration
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-003/tests/mysql_lifecycle.php

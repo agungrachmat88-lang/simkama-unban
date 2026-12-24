@@ -6,6 +6,7 @@ use Simkama\Http\BindingHttpController;
 use Simkama\Http\Bp001HttpController;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
+use Simkama\Cms\CmsPageHttpController;
 
 $root=dirname(__DIR__,3);
 require_once $root.'/reconstruction/rb03-28/bootstrap.php';
@@ -24,7 +25,7 @@ function simkamaControllers():?array
         PDO::ATTR_EMULATE_PREPARES=>false,
         PDO::ATTR_TIMEOUT=>8
     ]);
-    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo)];
+    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo),CmsPageHttpController::fromPdo($pdo)];
 }
 
 try{
@@ -33,6 +34,7 @@ try{
     $request=HttpRequest::fromGlobals();
     if(str_starts_with($request->path,'/api/v1/auth/'))$controllers[0]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/identity-bindings')||$request->path==='/api/v1/student-data-requests/self')$controllers[1]->handle($request)->send();
+    if(str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/'))$controllers[3]->handle($request)->send();
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
