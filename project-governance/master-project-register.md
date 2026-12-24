@@ -176,7 +176,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-15-WORKFLOW-GH | P65-RB.03-15 | MySQL/MariaDB identity and CMS workflow | GitHub .github/workflows/rb03-15-identity-cms.yml | Commit 568675de1446f049393de97cad8ecf91a5d5c43f |
 | ART-RB03-15-README-GH | P65-RB.03-15 | Identity/CMS remediation README | GitHub reconstruction/rb03-15/README.md | Blob 331f3075c3c1876934b6b0a6f50a488de2565b8b |
 | ART-RB03-15-MANIFEST-GH | P65-RB.03-15 | Independent SHA-256 integrity manifest and runtime summary | GitHub release-packages/RB03-15/RB03-15-integrity-manifest.json | Blob c9c60461b40d63882640b55edc976ee29dca1e06 |
-| ART-RB03-15-REPORT-GH | P65-RB.03-15 | Identity/CMS/checksum verification report v1.0 | GitHub docs/stage-9/RB03-15-identity-cms-checksum-verification-report.md | Blob 3ebe2a8fd72d318c06f6e3ccf80e29dddbed2fd7 |
+| ART-RB03-15-REPORT-GH | P65-RB.03-15 | Identity/CMS/checksum verification report v1.0 | GitHub docs/stage-9/RB03-15-identity-cms-checksum-verification-report.md | Blob 301faa207daa0ffc169cf66819b164b65aa7e6e0 |
 | ART-RB03-15-REPORT-DB | P65-RB.03-15 | Identity/CMS/checksum verification report v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAXA | Revision 1; body read back |
 | ART-RB03-15-SOURCE-DB | P65-RB.03-15 | Source archive with SQL, PHP and README snapshots | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAXg | Revision 1; 7 source artifacts read back |
 | ART-RB03-15-MANIFEST-DB | P65-RB.03-15 | Independent SHA-256 integrity manifest JSON | Dropbox /SIMKAMA-UNBAN-RB03-15-independent-integrity-manifest.json | File ID id:bGi8Yah1SZ0AAAAAAAAAYA; 1,542 bytes |
