@@ -279,6 +279,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-22-REPORT-DB | P65-RB.03-22 | Verification and acceptance report | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAArA | Revision 1 |
 | ART-RB03-22-ARTIFACT-REGISTER-DB | P65-RB.03-22 | Full artifact register supplement | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAsA | Revision 2 |
 | ART-GOV-CR-009-GH | GOV-CR-009 | Correction verification report | GitHub docs/stage-9/GOV-CR-009-RB03-22-stale-metadata-correction-report.md | Commit ceb5cfb50b591ae5c370ca34e622d577153aea0d |
+| ART-GOV-CR-009-DB | GOV-CR-009 | Correction verification report | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAtA | Revision 1; read-back verified |
 | ART-RB03-22-CI-MYSQL | P65-RB.03-22 | Temporary MySQL CI artifact | GitHub Actions run 51597802253 artifact 17772218034 | ZIP SHA-256 3ed5b82cd8bfd53cced67717cedd28f5f974d16793dd02d5c6c218fcaa255bd2; expires 2027-03-25 |
 | ART-RB03-22-CI-MARIADB | P65-RB.03-22 | Temporary MariaDB CI artifact | GitHub Actions run 51597802253 artifact 17772742555 | ZIP SHA-256 d71db1f5441f47d040809fbcf2636a80c7d37b9152e422fc678df6a1cdd755df; expires 2027-03-25 |
 | ART-RB03-18-DESIGN-DB | P65-RB.03-18 | Vertical slice design | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAfg | Revision 3 |
