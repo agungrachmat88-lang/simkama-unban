@@ -31,6 +31,7 @@ $tables=(int)$pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE t
 $columns=(int)$pdo->query("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE()")->fetchColumn();
 $fks=(int)$pdo->query("SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema=DATABASE() AND constraint_type='FOREIGN KEY'")->fetchColumn();
 $indexes=(int)$pdo->query("SELECT COUNT(*) FROM (SELECT DISTINCT table_name,index_name FROM information_schema.statistics WHERE table_schema=DATABASE() AND index_name<>'PRIMARY') x")->fetchColumn();
+echo 'RB03-18 schema metrics: tables='.$tables.' columns='.$columns.' fks='.$fks.' indexes='.$indexes.PHP_EOL;
 $assert($tables===67,'67 tables after BP001 request/version delta');
 $assert($columns===516,'516 columns after BP001 request/version delta');
 $assert($fks===78,'78 foreign keys after BP001 request/version delta');
