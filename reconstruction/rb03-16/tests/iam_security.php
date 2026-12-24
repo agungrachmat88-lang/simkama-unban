@@ -79,7 +79,7 @@ $result=[
  'assertions'=>[
  'canonical_username'=>true,'invalid_username_rejected'=>true,'valid_password_login'=>true,
  'session_token_hash_only'=>true,'csrf_token_hash_only'=>true,'valid_session_authentication'=>true,
- 'invalid_csrf_rejected'=>true,'session_revocation'=>true,'invalid_password_rejected'=>true,
+ 'invalid_csrf_rejected'=>true,'session_revocation'=>true,'invalid_password_rejected'=>true,'unknown_account_rejected'=>true,'inactive_account_rejected'=>true,
  'identity_and_ip_rate_limit'=>true,'active_role_permission_scope_granted'=>true,
  'out_of_scope_denied'=>true,'unknown_permission_denied'=>true,'self_approval_denied'=>true,
  'authentication_audit_events'=>true,'throttle_block_window'=>true
