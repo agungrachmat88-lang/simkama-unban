@@ -22,10 +22,11 @@ spl_autoload_register(static function(string $class)use($root):void{
     }
 });
 
-function simkamaBp001Controller():?Bp001HttpController
+function simkamaControllers():?array
 {
     $host=getenv('DB_HOST');$name=getenv('DB_NAME');$user=getenv('DB_USER');
-    if(!is_string($host)||$host===''||!is_string($name)||$name===''||!is_string($user)||$user==='')return null;
+    $appOrigin=getenv('APP_ORIGIN');$fingerprintKey=getenv('LOGIN_FINGERPRINT_KEY');
+    if(!is_string($host)||$host===''||!is_string($name)||$name===''||!is_string($user)||$user===''||!is_string($appOrigin)||!is_string($fingerprintKey)||strlen($fingerprintKey)<32)return null;
     $port=getenv('DB_PORT')?:'3306';$password=getenv('DB_PASSWORD')?:'';
     if(!ctype_digit((string)$port)||(int)$port<1||(int)$port>65535)return null;
     if(!preg_match('/^[A-Za-z0-9_]+$/D',$name))return null;
@@ -35,13 +36,15 @@ function simkamaBp001Controller():?Bp001HttpController
         PDO::ATTR_EMULATE_PREPARES=>false,
         PDO::ATTR_TIMEOUT=>8
     ]);
-    return Bp001HttpController::fromPdo($pdo);
+    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),Bp001HttpController::fromPdo($pdo)];
 }
 
 try{
-    $controller=simkamaBp001Controller();
-    if(!$controller){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
-    $controller->handle(HttpRequest::fromGlobals())->send();
+    $controllers=simkamaControllers();
+    if(!$controllers){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
+    $request=HttpRequest::fromGlobals();
+    if(str_starts_with($request->path,'/api/v1/auth/'))$controllers[0]->handle($request)->send();
+    $controllers[1]->handle($request)->send();
 }catch(Throwable $e){
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
 }
