@@ -49,9 +49,12 @@ final class StudentBindingManager
             $this->authorization->require($actorId,'IAM.STUDENT_BINDING.VERIFY','STUDENT','MAHASISWA',$studentId);
             if((int)$row['created_by_user_id']===$actorId)throw new AuthorizationDenied('Binding creator cannot verify the same binding.');
             if($row['binding_status']!=='PENDING')throw new StudentBindingUnavailable('Only pending bindings can be verified.');
+            $target=$this->pdo->prepare("SELECT status_akun FROM iam_pengguna WHERE id=:id");$target->execute(['id'=>(int)$row['user_id']]);
+            if($target->fetchColumn()!=='ACTIVE')throw new StudentBindingUnavailable('Target account is not active.');
             $student=$this->pdo->prepare('SELECT verified_at FROM mahasiswa_identitas WHERE id=:id');
             $student->execute(['id'=>$studentId]);
-            if($student->fetchColumn()===false||$student->fetchColumn()===null)throw new StudentBindingUnavailable('Official student identity verification is absent.');
+            $verifiedAt=$student->fetchColumn();
+            if($verifiedAt===false||$verifiedAt===null)throw new StudentBindingUnavailable('Official student identity verification is absent.');
             $u=$this->pdo->prepare("UPDATE iam_pengguna_mahasiswa_binding SET binding_status='VERIFIED',source_code=:source,source_reference=:reference,verified_by_user_id=:actor,verified_at=NOW(),valid_from=NOW(),updated_at=NOW(),revoked_at=NULL,revocation_reason=NULL WHERE id=:id AND binding_status='PENDING'");
             $u->execute(['source'=>$sourceCode,'reference'=>$sourceReference,'actor'=>$actorId,'id'=>$bindingId]);
             if($u->rowCount()!==1)throw new StudentBindingUnavailable('Binding state changed concurrently.');
