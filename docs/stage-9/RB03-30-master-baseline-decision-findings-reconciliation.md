@@ -65,9 +65,9 @@ RB03-27, RB03-28 and RB03-29 are not merely append-only report references; they 
 | AC-04 | Historical untyped checksum classified and new integrity manifest adopted | PASS |
 | AC-05 | F01-F08 reconciled to current evidence and remaining boundaries | PASS |
 | AC-06 | MySQL/MariaDB runtime evidence cross-referenced | PASS |
-| AC-07 | Parent execution sequence reconciled through RB03-29 | PASS |
+| AC-07 | Parent execution sequence reconciled through RB03-30 | PASS |
 | AC-08 | RB03-05 remains open; no premature parent closure | PASS |
-| AC-09 | Dropbox/GitHub report and parent register read-back | PENDING ARCHIVE |
+| AC-09 | Dropbox/GitHub report and parent register read-back | PASS |
 
 ## 7. Remaining parent work
 
@@ -77,7 +77,7 @@ External institutional approval, actual InfinityFree account validation, product
 
 ## 8. Final acceptance
 
-P65-RB.03-30: ACCEPTED / CLOSED after Dropbox/GitHub archival and read-back.  
+P65-RB.03-30: ACCEPTED / CLOSED. Dropbox report revision 2, parent Paper plan revision 37, GitHub report and parent register read back; GitHub PR #3 merged to main.  
 GOV-CR-017: APPROVED internally for technical integration baseline only.  
 Parent P65-RB.03: IN PROGRESS / OPEN.  
 Production schema: NOT APPROVED / NOT FROZEN.
