@@ -49,7 +49,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | Artifact ID | Work ID | Artifact | Authoritative location | Verification |
 | --- | --- | --- | --- | --- |
 | ART-GOV-001-GH | GOV-001 | Master Project Register v1.0 | GitHub: project-governance/master-project-register.md | Read back after commit |
-| ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 7; 13 sections and 100 lines; CMS-002 status and acceptance registers read back |
+| ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 10; 13 sections; CMS-002 artifact entries and GOV-002 acceptance read back |
 | ART-CMS-001-GH | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | GitHub: docs/cms/CMS-001-functional-scope-content-architecture.md | Read back; acceptance and Dropbox archive link present |
 | ART-CMS-001-DB | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | Dropbox Paper | Revision 2; 39 sections and 270 lines; acceptance criteria and final decision present |
 | ART-CMS-002-GH | CMS-002 | CMS-002 Dashboard & Public Portal UX v1.0 | GitHub: docs/cms/CMS-002-admin-dashboard-public-portal-ux.md | Read back; commit `0c1aca16815c5e1238cf3aca5d13aa2694afc4ac`; AC-01–AC-15 present |
@@ -64,6 +64,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-CMS-001 | CMS-001 | ACCEPTED / CLOSED | 10/10 criteria PASS | Specification inspected; GitHub and Dropbox copies re-read |
 | ACC-GOV-001 | GOV-001 | ACCEPTED / CLOSED | Register structure, status definitions, lifecycle, baseline, and artifact links complete | GitHub and Dropbox copies re-read |
 | ACC-CMS-002 | CMS-002 | ACCEPTED / CLOSED | 15/15 UX specification criteria PASS | Document inspection; GitHub final version and Dropbox revision 1 re-read; 24 implementation scenarios defined but not claimed executed |
+| ACC-GOV-002 | GOV-002 | ACCEPTED / CLOSED | GitHub and Dropbox master register records synchronized; CMS-002 artifact entries complete | GitHub register read back after correction; Dropbox master register revision 10 read back |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
@@ -115,10 +116,12 @@ CMS-001 is accepted/closed. It defines CMS requirements and content architecture
 
 CMS-002 is accepted/closed. It specifies public portal and admin workspace UX only; it does not claim production UI implementation or browser/device test execution.
 
+GOV-002 is accepted/closed. It reconciles the missing CMS-002 artifact entries between GitHub and Dropbox Master Project Register copies.
+
 ## 10. Final acceptance record
 
 **Internal Product Owner decision:** ACCEPTED  
-**Work status:** CLOSED — Master Project Register and SSOT baseline maintained; GOV-001, CMS-001, and CMS-002 are recorded as accepted/closed.  
+**Work status:** CLOSED — Master Project Register and SSOT baseline maintained; GOV-001, CMS-001, CMS-002, and GOV-002 are recorded as accepted/closed.  
 **Acceptance basis:** All GOV-001 deliverables and controls in Sections 1–9 are present; GitHub and Dropbox copies are verified after storage.  
 **Next eligible Work ID:** Not assigned in this register baseline; create a new Work ID only after a separate scope and dependency review.  
 **Restriction:** Do not begin CMS-002 in the same execution cycle as GOV-001. Preserve the one-work-item-at-a-time rule.
