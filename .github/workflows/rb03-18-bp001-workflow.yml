@@ -1,0 +1,80 @@
+name: RB03-18 BP001 profile-correction vertical-slice dual-engine verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bp001-workflow:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: mysql
+            image: mysql:8.0
+          - engine: mariadb
+            image: mariadb:10.11
+    services:
+      db:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: rb03-18-ephemeral-test-only
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: simkama_rb03_18_test
+          MARIADB_ROOT_PASSWORD: rb03-18-ephemeral-test-only
+          MARIADB_ROOT_HOST: '%'
+          MARIADB_DATABASE: simkama_rb03_18_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -p$MYSQL_ROOT_PASSWORD"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: simkama_rb03_18_test
+      DB_USER: root
+      DB_PASSWORD: rb03-18-ephemeral-test-only
+      DB_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4 with PDO MySQL
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: PHP syntax checks
+        run: |
+          php -l reconstruction/rb03-18/src/StudentDataRequestService.php
+          php -l reconstruction/rb03-18/tests/bp001_workflow.php
+      - name: Wait for disposable database
+        run: |
+          for i in $(seq 1 60); do
+            php -r '$p=new PDO("mysql:host=127.0.0.1;port=3306;dbname=simkama_rb03_18_test","root",getenv("DB_PASSWORD")); exit(0);' && exit 0
+            sleep 2
+          done
+          echo "Database service did not become ready" >&2
+          exit 1
+      - name: Apply candidate and BP001 migration; run vertical-slice tests
+        run: php reconstruction/rb03-18/tests/bp001_workflow.php
+      - name: Generate source checksums
+        run: |
+          mkdir -p dist
+          sha256sum reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql > dist/RB03-18-${{ matrix.engine }}-source-sha256.txt
+          sha256sum reconstruction/rb03-18/migrations/RB03-18-BP001-REQUEST-DELTA.sql reconstruction/rb03-18/src/StudentDataRequestService.php reconstruction/rb03-18/tests/bp001_workflow.php >> dist/RB03-18-${{ matrix.engine }}-source-sha256.txt
+      - name: Upload engine-specific evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-18-${{ matrix.engine }}-evidence
+          path: |
+            dist/RB03-18-${{ matrix.engine }}-verification.json
+            dist/RB03-18-${{ matrix.engine }}-source-sha256.txt
+          if-no-files-found: error
+          retention-days: 90
