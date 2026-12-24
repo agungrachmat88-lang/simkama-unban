@@ -27,7 +27,7 @@ foreach($codes as $i=>$code){$q=$pdo->prepare('INSERT INTO iam_permission(id,kod
 foreach([1,2] as $uid){$q=$pdo->prepare("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES(?,1,NOW(),'ACTIVE',1)");$q->execute([$uid]);$aid=(int)$pdo->lastInsertId();$q=$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'SYSTEM','SYSTEM',1,NOW())");$q->execute([$aid]);}
 $service=CmsPageService::fromPdo($pdo);
 $input=['slug'=>'tentang-simkama','title'=>'Tentang SIMKAMA','summary'=>'Informasi portal','body'=>'Konten teks biasa','page_type'=>'GENERAL'];
-$id=$service->createDraft(1,$input);
+$id=$service->createDraft(1,$input);if($id<1)throw new RuntimeException('Draft ID was not persisted.');
 try{$service->publicBySlug('tentang-simkama');throw new RuntimeException('Draft leaked publicly.');}catch(CmsPageNotFound $e){}
 $input['title']='Tentang SIMKAMA UNBAN';$service->updateDraft(1,$id,$input);
 $preview=$service->preview(1,$id);if($preview['status']!=='DRAFT'||$preview['title']!==$input['title'])throw new RuntimeException('Preview mismatch.');
@@ -35,7 +35,7 @@ try{$service->publish(1,$id);throw new RuntimeException('Author self-published.'
 $service->publish(2,$id);
 $public=$service->publicBySlug('tentang-simkama');if($public['status']!=='PUBLISHED'||$public['title']!==$input['title'])throw new RuntimeException('Published read model mismatch.');
 try{$service->updateDraft(1,$id,$input);throw new RuntimeException('Published page was editable as draft.');}catch(CmsPageConflict $e){}
-$revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
+$expired=$input;$expired['slug']='expired-page';$expired['title']='Expired Page';$expired['valid_until']='2000-01-01 00:00:00';$expiredId=$service->createDraft(1,$expired);\ntry{$service->publish(2,$expiredId);throw new RuntimeException('Expired page was published.');}catch(CmsPageValidation $e){}\ntry{$service->publicBySlug('expired-page');throw new RuntimeException('Expired draft was publicly visible.');}catch(CmsPageNotFound $e){}\n$revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
 $audits=(int)$pdo->query('SELECT COUNT(*) FROM security_audit_log')->fetchColumn();
-if($revisions!==3||$audits!==3)throw new RuntimeException("Unexpected evidence counts revisions={$revisions}, audits={$audits}.");
-echo "CMS-003 MySQL lifecycle integration: 8/8 assertions PASS; revisions=3; audit_events=3\n";
+if($revisions!==4||$audits!==4)throw new RuntimeException("Unexpected evidence counts revisions={$revisions}, audits={$audits}.");
+echo "CMS-003 MySQL lifecycle integration: 12/12 assertions PASS; revisions=4; audit_events=4\n";
