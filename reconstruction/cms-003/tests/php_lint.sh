@@ -5,3 +5,6 @@ php -l "$ROOT/reconstruction/cms-003/src/CmsPageService.php"
 php -l "$ROOT/reconstruction/cms-003/src/CmsPageHttpController.php"
 php -l "$ROOT/reconstruction/cms-003/tests/http_contract.php"
 php "$ROOT/reconstruction/cms-003/tests/http_contract.php"
+if [[ -n "${DB_HOST:-}" ]]; then
+  php "$ROOT/reconstruction/cms-003/tests/mysql_lifecycle.php"
+fi
