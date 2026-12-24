@@ -46,6 +46,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | GOV-004 | P65-RB.01 Register Reconciliation | Recover the accepted P65-RB.01 audit report into GitHub/Dropbox archives and synchronize SSOT work, artifact, and acceptance records | ACCEPTED / CLOSED | Source Library report read; GitHub artifact commit `6ce5f882b7ee4167e2b37e67d4fe328d6f364bf4`; Dropbox Paper revision 1; registers read back |
 | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan | Provenance inventory, reconstructed application/database baseline, isolated validation, manifest and dual archive | IN PROGRESS | Recovery boundary documented; application/schema reconstruction and tests remain pending |
 | P65-RB.03-01 | Baseline Inventory and Recovery Boundary | Verified repository/branch inventory, source provenance, recovery boundary and decision record | ACCEPTED / CLOSED — sub-work only | 8/8 acceptance criteria PASS; GitHub and Dropbox report copies read back; parent P65-RB.03 remains IN PROGRESS |
+| P65-RB.03-02 | PHP/PDO Runner Audit, Hardening, and Verification | Inspect, correct, test, document, and preserve isolated MySQL runner candidate | ACCEPTED / CLOSED — sub-work only | 9/9 acceptance criteria PASS; 3 PHP lint checks, 8 unit tests, branch read-back and Git blob identity verified; live MySQL integration not claimed |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
