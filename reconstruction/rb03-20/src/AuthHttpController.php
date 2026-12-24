@@ -67,7 +67,7 @@ final class AuthHttpController
             ($this->issueCookie)($session['session_token'],$session['expires_in']);
             return HttpResponse::json(200,['authenticated'=>true,'csrf_token'=>$session['csrf_token'],'expires_in'=>$session['expires_in']]);
         }catch(AuthenticationDenied $e){return HttpResponse::json(401,['error'=>'invalid_credentials_or_temporarily_unavailable']);}
-        catch(\\InvalidArgumentException|\\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
+        catch(\InvalidArgumentException|\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
 
@@ -82,7 +82,7 @@ final class AuthHttpController
             ($this->clearCookie)();
             return HttpResponse::json(200,['authenticated'=>false]);
         }catch(CsrfRejected $e){return HttpResponse::json(403,['error'=>'csrf_rejected']);}
-        catch(\\InvalidArgumentException|\\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
+        catch(\InvalidArgumentException|\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
 
