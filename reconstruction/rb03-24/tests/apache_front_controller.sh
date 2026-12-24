@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-BASE="\${BASE_URL:-http://127.0.0.1:8080}"
+BASE="${BASE_URL:-http://127.0.0.1:8080}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 PASS=0
