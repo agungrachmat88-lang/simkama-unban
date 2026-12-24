@@ -1,0 +1,120 @@
+# Master Project Register & SSOT — SIMKAMA UNBAN
+
+**Project:** Sistem Informasi Kemahasiswaan Universitas Bandung  
+**Work ID:** GOV-001  
+**Document ID:** SIMKAMA-GOV-REGISTER-001  
+**Version:** 1.0  
+**Status:** ACCEPTED — Internal Product Owner  
+**Date:** 24 December 2026  
+**Dropbox master:** [SIMKAMA UNBAN — Master Project Register & SSOT v1.0](https://www.dropbox.com/scl/fi/em48vwvxodcp9ybh79cdb/SIMKAMA-UNBAN-Master-Project-Register-SSOT-v1.0.paper?rlkey=8nh4d0qz8vr5gixmo6fzexcyg&dl=0)
+
+## 1. Register governance
+
+This register is the authoritative index for project execution status. Every work item has one unique Work ID. Existing accepted work must be recovered and inspected before new work begins. A conversation reset or missing context is not a reason to repeat completed work.
+
+The register tracks status and links to authoritative artifacts. It does not replace the underlying specifications, source repository, evidence, or approval records.
+
+### 1.1 Work status definitions
+
+| Status | Meaning |
+| --- | --- |
+| NOT STARTED | Registered but execution has not begun |
+| IN PROGRESS | Execution is active |
+| BLOCKED | Cannot proceed due to a documented dependency |
+| REVIEW | Work completed and awaiting validation |
+| FAILED | Acceptance criteria not met |
+| REVISION | Targeted correction of a proven defect |
+| ACCEPTED | All acceptance criteria passed with evidence |
+| CLOSED | Accepted, archived, verified, and no further action open |
+
+### 1.2 Mandatory lifecycle
+
+REGISTER → RECOVER / DUPLICATE CHECK → EXECUTE → VALIDATE → ARCHIVE → VERIFY ARCHIVE → ACCEPT → CLOSE.
+
+No item may be CLOSED if required artifacts or evidence are missing, if the archive has not been verified, or if acceptance criteria remain unmet.
+
+## 2. Master Project Register
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-001 | Master Project Register & SSOT | This register, status model, lifecycle, and anti-duplication control | ACCEPTED / CLOSED | GitHub and Dropbox copies stored and re-read |
+| CMS-001 | Functional Scope & Content Architecture | Public portal, CMS functions, roles, workflow, logical entities, NFRs, acceptance criteria | ACCEPTED / CLOSED | GitHub document and Dropbox Paper document re-read; AC-01–AC-10 PASS |
+| CMS-002 | Administrator Dashboard & Public Portal UX Specification | Information architecture, page layouts, responsive behavior, admin dashboard screens, content editor UX | NOT STARTED | Next eligible item; prior archives verified |
+
+This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
+
+## 3. Artifact Register
+
+| Artifact ID | Work ID | Artifact | Authoritative location | Verification |
+| --- | --- | --- | --- | --- |
+| ART-GOV-001-GH | GOV-001 | Master Project Register v1.0 | GitHub: project-governance/master-project-register.md | Read back after commit |
+| ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 1; 13 sections and 100 lines; key content re-read |
+| ART-CMS-001-GH | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | GitHub: docs/cms/CMS-001-functional-scope-content-architecture.md | Read back; acceptance and Dropbox archive link present |
+| ART-CMS-001-DB | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | Dropbox Paper | Revision 2; 39 sections and 270 lines; acceptance criteria and final decision present |
+
+GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
+
+## 4. Acceptance Register
+
+| Acceptance ID | Work ID | Decision | Criteria | Evidence |
+| --- | --- | --- | --- | --- |
+| ACC-CMS-001 | CMS-001 | ACCEPTED / CLOSED | 10/10 criteria PASS | Specification inspected; GitHub and Dropbox copies re-read |
+| ACC-GOV-001 | GOV-001 | ACCEPTED / CLOSED | Register structure, status definitions, lifecycle, baseline, and artifact links complete | GitHub and Dropbox copies re-read |
+
+Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
+
+## 5. Change Register
+
+No approved change requests are recorded at this baseline. Any change to an ACCEPTED or CLOSED item must receive a unique CR ID, reason, scope, impact assessment, decision, affected artifact/version, and validation evidence. Reopening without a proven defect or approved change request is prohibited.
+
+## 6. Anti-duplication and recovery controls
+
+Before starting any work item, AI must:
+1. Read this register and identify the next eligible Work ID.
+2. Retrieve referenced artifacts from GitHub and Dropbox where applicable.
+3. Compare version, revision, commit, and content before creating or replacing anything.
+4. Search for an existing artifact with the same purpose or Work ID.
+5. Reuse accepted work and only create missing, genuinely new deliverables.
+6. If an artifact appears missing, inspect revision history, alternate archive, repository, and backups before considering reconstruction.
+7. Record any recovery action or proven defect as evidence.
+
+A CLOSED item must not be repeated because of lost conversation context, a new chat, or an assistant's inability to recall the work. The artifact and register are the durable project memory.
+
+## 7. Artifact protection and storage rules
+
+- AI performs all uploads to connected project plugins, including GitHub and Dropbox.
+- The user is not asked to upload or download project artifacts during development.
+- The user's only planned manual upload responsibility is final deployment of source code and database to production hosting at project handover.
+- Secrets, passwords, API keys, production credentials, and unnecessary personal data must not be committed or placed in ordinary project archives.
+- Every archive operation must be followed by read-back verification.
+- ZIP packages, checksums, and deployment bundles are created when relevant; do not claim they exist until generated and checked.
+
+## 8. Work item closure checklist
+
+A work item can be marked CLOSED only if all applicable checks pass:
+
+- [ ] Work ID and scope are registered.
+- [ ] Deliverables are complete and internally consistent.
+- [ ] Acceptance criteria are explicit and satisfied.
+- [ ] Evidence supports each acceptance claim.
+- [ ] No unresolved defect or blocker remains within scope.
+- [ ] Artifact is stored in the required repository/archive.
+- [ ] Stored artifact has been read back and verified.
+- [ ] Acceptance decision and limitation/scope boundary are recorded.
+- [ ] Master Project Register is updated and archived.
+
+## 9. Current project position
+
+GOV-001 establishes the project SSOT and is accepted/closed after its GitHub and Dropbox copies are verified.
+
+CMS-001 is accepted/closed. It defines CMS requirements and content architecture only; no application code or physical database schema is claimed complete.
+
+CMS-002 is the next eligible work item. It must be executed as a single bounded work item, validated, archived, read back, accepted, and closed before any later work begins.
+
+## 10. Final acceptance record
+
+**Internal Product Owner decision:** ACCEPTED  
+**Work status:** CLOSED — Master Project Register and SSOT baseline established.  
+**Acceptance basis:** All GOV-001 deliverables and controls in Sections 1–9 are present; GitHub and Dropbox copies are verified after storage.  
+**Next eligible Work ID:** CMS-002 — Administrator Dashboard & Public Portal UX Specification.  
+**Restriction:** Do not begin CMS-002 in the same execution cycle as GOV-001. Preserve the one-work-item-at-a-time rule.
