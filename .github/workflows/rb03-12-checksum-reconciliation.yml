@@ -1,0 +1,26 @@
+name: RB03-12 checksum provenance reconciliation
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Reconcile embedded checksum subject
+        run: python3 scripts/rb03_12_checksum_reconciliation.py
+      - name: Upload reconciliation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-12-checksum-reconciliation
+          path: dist/RB03-12-checksum-reconciliation.json
+          if-no-files-found: error
+          retention-days: 90
