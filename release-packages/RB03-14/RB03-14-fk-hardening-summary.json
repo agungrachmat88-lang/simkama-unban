@@ -1,0 +1,44 @@
+{
+  "work_id": "P65-RB.03-14",
+  "status": "PASS — FK hardening delta applied in disposable MySQL and MariaDB test databases",
+  "migration_id": "RB03-14-FK-HARDENING-DELTA-v1.0",
+  "foreign_key_count_before": 53,
+  "foreign_key_count_after": 61,
+  "added_constraints": [
+    "FK_MAHASISWA_RIWAYAT_AKADEMIK_PERIODE_ID",
+    "FK_IAM_PENUGASAN_PERAN_ASSIGNED_BY_USER_ID",
+    "FK_MAHASISWA_PROFIL_UPDATED_BY_USER_ID",
+    "FK_WORKFLOW_TUGAS_ASSIGNED_USER_ID",
+    "FK_WORKFLOW_TUGAS_ASSIGNED_ROLE_ID",
+    "FK_WORKFLOW_TUGAS_CREATED_BY_USER_ID",
+    "FK_WORKFLOW_KEPUTUSAN_DECISION_BY_USER_ID",
+    "FK_WORKFLOW_RIWAYAT_STATUS_CHANGED_BY_USER_ID"
+  ],
+  "engines": {
+    "mysql": {
+      "version": "8.0.46",
+      "ddl_import": true,
+      "migration_import": true,
+      "all_8_constraints_present": true,
+      "valid_workflow_actor_insert": true,
+      "invalid_assigned_user_rejected": true,
+      "invalid_assigned_role_rejected": true,
+      "invalid_creator_rejected": true
+    },
+    "mariadb": {
+      "version": "10.11.20-MariaDB-ubu2204",
+      "ddl_import": true,
+      "migration_import": true,
+      "all_8_constraints_present": true,
+      "valid_workflow_actor_insert": true,
+      "invalid_assigned_user_rejected": true,
+      "invalid_assigned_role_rejected": true,
+      "invalid_creator_rejected": true
+    }
+  },
+  "limitations": [
+    "Disposable CI only; no production or InfinityFree execution.",
+    "Does not resolve username/email uniqueness, polymorphic references, CMS persistence, institutional authority or original checksum provenance.",
+    "Migration is one-time/non-idempotent and requires preflight before any future application."
+  ]
+}
