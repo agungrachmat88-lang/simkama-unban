@@ -34,7 +34,7 @@ $indexes=(int)$pdo->query("SELECT COUNT(*) FROM (SELECT DISTINCT table_name,inde
 $assert($tables===67,'67 tables after BP001 request/version delta');
 $assert($columns===516,'516 columns after BP001 request/version delta');
 $assert($fks===78,'78 foreign keys after BP001 request/version delta');
-$assert($indexes===172,'172 secondary indexes after BP001 request/version delta');
+$assert($indexes===173,'173 secondary indexes after BP001 request/version delta');
 $assert((int)$pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name IN ('bp001_permintaan_data','bp001_permintaan_versi')")->fetchColumn()===2,'BP001 request and immutable version tables exist');
 $assert((int)$pdo->query("SELECT COUNT(*) FROM information_schema.referential_constraints WHERE constraint_schema=DATABASE() AND constraint_name IN ('FK_BP001_REQUEST_STUDENT','FK_BP001_REQUEST_REQUESTER','FK_BP001_REQUEST_VERIFIER','FK_BP001_VERSION_REQUEST','FK_BP001_VERSION_ACTOR')")->fetchColumn()===5,'All five BP001 foreign keys exist');
 
