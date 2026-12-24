@@ -1,0 +1,41 @@
+<?php
+declare(strict_types=1);
+$host=getenv('DB_HOST')?:'127.0.0.1';$name=getenv('DB_NAME')?:'simkama_cms_test';$user=getenv('DB_USER')?:'root';$pass=getenv('DB_PASSWORD')?:'root';$port=getenv('DB_PORT')?:'3306';
+$pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);
+require_once __DIR__.'/../../../reconstruction/rb03-28/bootstrap.php';
+use Simkama\Cms\CmsPageService;
+use Simkama\Cms\CmsPageNotFound;
+use Simkama\Cms\CmsPageConflict;
+use Simkama\Security\AuthorizationDenied;
+
+$ddl=[
+"CREATE TABLE iam_pengguna(id BIGINT UNSIGNED PRIMARY KEY,username VARCHAR(100) NOT NULL,email VARCHAR(254),password_hash VARCHAR(255) NOT NULL,status_akun VARCHAR(40) NOT NULL,last_login_at DATETIME NULL,mahasiswa_id BIGINT UNSIGNED NULL) ENGINE=InnoDB",
+"CREATE TABLE iam_peran(id BIGINT UNSIGNED PRIMARY KEY,kode_peran VARCHAR(60),nama_peran VARCHAR(120),deskripsi TEXT,status_aktif TINYINT) ENGINE=InnoDB",
+"CREATE TABLE iam_permission(id BIGINT UNSIGNED PRIMARY KEY,kode_permission VARCHAR(100),nama_permission VARCHAR(150),domain VARCHAR(60),deskripsi TEXT) ENGINE=InnoDB",
+"CREATE TABLE iam_role_permission(role_id BIGINT UNSIGNED,permission_id BIGINT UNSIGNED,PRIMARY KEY(role_id,permission_id)) ENGINE=InnoDB",
+"CREATE TABLE iam_penugasan_peran(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_id BIGINT UNSIGNED,role_id BIGINT UNSIGNED,periode_mulai DATETIME,periode_selesai DATETIME NULL,status_penugasan VARCHAR(30),assigned_by_user_id BIGINT UNSIGNED) ENGINE=InnoDB",
+"CREATE TABLE iam_cakupan_data(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_role_assignment_id BIGINT UNSIGNED,scope_type VARCHAR(40),scope_ref_type VARCHAR(60),scope_ref_id BIGINT UNSIGNED,valid_from DATETIME,valid_until DATETIME NULL) ENGINE=InnoDB",
+"CREATE TABLE cms_page(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,slug VARCHAR(220) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL UNIQUE,title VARCHAR(200) NOT NULL,summary VARCHAR(500),body LONGTEXT NOT NULL,page_type VARCHAR(40) NOT NULL,status VARCHAR(30) NOT NULL DEFAULT 'DRAFT',author_user_id BIGINT UNSIGNED NOT NULL,reviewer_user_id BIGINT UNSIGNED NULL,published_at DATETIME NULL,valid_until DATETIME NULL,created_at DATETIME NOT NULL,updated_at DATETIME NOT NULL) ENGINE=InnoDB",
+"CREATE TABLE cms_content_revision(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,page_id BIGINT UNSIGNED NOT NULL,version_no INT UNSIGNED NOT NULL,slug_snapshot VARCHAR(220) NOT NULL,title_snapshot VARCHAR(200) NOT NULL,body_snapshot LONGTEXT NOT NULL,status_snapshot VARCHAR(30) NOT NULL,changed_by_user_id BIGINT UNSIGNED NOT NULL,change_note VARCHAR(500),created_at DATETIME NOT NULL,UNIQUE KEY uq_page_version(page_id,version_no)) ENGINE=InnoDB",
+"CREATE TABLE security_audit_log(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,actor_user_id BIGINT UNSIGNED NULL,event_code VARCHAR(100) NOT NULL,object_type VARCHAR(60),object_id BIGINT UNSIGNED,event_at DATETIME NOT NULL,ip_address VARBINARY(16),metadata JSON NULL) ENGINE=InnoDB"
+];
+foreach($ddl as $sql)$pdo->exec($sql);
+$pdo->exec("INSERT INTO iam_pengguna(id,username,password_hash,status_akun) VALUES(1,'author','x','ACTIVE'),(2,'reviewer','x','ACTIVE')");
+$pdo->exec("INSERT INTO iam_peran(id,kode_peran,nama_peran,status_aktif) VALUES(1,'CMS_TEST','CMS test role',1)");
+$codes=['CMS_PAGE_CREATE','CMS_PAGE_EDIT','CMS_PAGE_PREVIEW','CMS_PAGE_PUBLISH'];
+foreach($codes as $i=>$code){$q=$pdo->prepare('INSERT INTO iam_permission(id,kode_permission,nama_permission,domain) VALUES(?,?,?,?)');$q->execute([$i+1,$code,$code,'CMS']);$pdo->prepare('INSERT INTO iam_role_permission(role_id,permission_id) VALUES(1,?)')->execute([$i+1]);}
+foreach([1,2] as $uid){$q=$pdo->prepare("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES(?,1,NOW(),'ACTIVE',1)");$q->execute([$uid]);$aid=(int)$pdo->lastInsertId();$q=$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'SYSTEM','SYSTEM',1,NOW())");$q->execute([$aid]);}
+$service=CmsPageService::fromPdo($pdo);
+$input=['slug'=>'tentang-simkama','title'=>'Tentang SIMKAMA','summary'=>'Informasi portal','body'=>'Konten teks biasa','page_type'=>'GENERAL'];
+$id=$service->createDraft(1,$input);
+try{$service->publicBySlug('tentang-simkama');throw new RuntimeException('Draft leaked publicly.');}catch(CmsPageNotFound $e){}
+$input['title']='Tentang SIMKAMA UNBAN';$service->updateDraft(1,$id,$input);
+$preview=$service->preview(1,$id);if($preview['status']!=='DRAFT'||$preview['title']!==$input['title'])throw new RuntimeException('Preview mismatch.');
+try{$service->publish(1,$id);throw new RuntimeException('Author self-published.');}catch(AuthorizationDenied $e){}
+$service->publish(2,$id);
+$public=$service->publicBySlug('tentang-simkama');if($public['status']!=='PUBLISHED'||$public['title']!==$input['title'])throw new RuntimeException('Published read model mismatch.');
+try{$service->updateDraft(1,$id,$input);throw new RuntimeException('Published page was editable as draft.');}catch(CmsPageConflict $e){}
+$revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
+$audits=(int)$pdo->query('SELECT COUNT(*) FROM security_audit_log')->fetchColumn();
+if($revisions!==3||$audits!==3)throw new RuntimeException("Unexpected evidence counts revisions={$revisions}, audits={$audits}.");
+echo "CMS-003 MySQL lifecycle integration: 8/8 assertions PASS; revisions=3; audit_events=3\n";
