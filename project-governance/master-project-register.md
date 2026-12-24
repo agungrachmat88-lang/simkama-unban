@@ -321,7 +321,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 
 The primary Artifact Register has reached its practical row capacity. The following append-only supplemental register records permanent report locations and Git blob identities:
 - GitHub: docs/stage-9/RB03-27-32-artifact-register-supplement.md (blob bb20fbcc8d4321af434642092383f20157ae4142).
-- Dropbox Paper: id:bGi8Yah1SZ0AAAAAAAABAg, revision 1.
+- Dropbox Paper: id:bGi8Yah1SZ0AAAAAAAABAg, revision 2.
 - GOV-CR-020: project-governance/change-requests/GOV-CR-020.md (blob 6112a9889ce9f6e1fa355dfaab39dad8be191bc6); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA_g, revision 1.
 - GOV-007 reconciliation report: docs/governance/GOV-007-MPR-reconciliation-report.md (blob ba6f7d8ab38df8a1d6bbc6e6f21c22533ed22639); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABAA, revision 1.
 - RB03-27 through RB03-32 GitHub and Dropbox report references are listed in the linked supplemental artifact register.
