@@ -45,6 +45,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | GOV-003 | P65-RB.02 Register Reconciliation | Synchronize P65-RB.02 work, artifact, and acceptance records across GitHub and Dropbox SSOT copies | ACCEPTED / CLOSED | GitHub/Dropbox register read-back; P65-RB.02 artifact read-back; exact scope and test limitations preserved |
 | GOV-004 | P65-RB.01 Register Reconciliation | Recover the accepted P65-RB.01 audit report into GitHub/Dropbox archives and synchronize SSOT work, artifact, and acceptance records | ACCEPTED / CLOSED | Source Library report read; GitHub artifact commit `6ce5f882b7ee4167e2b37e67d4fe328d6f364bf4`; Dropbox Paper revision 1; registers read back |
 | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan | Provenance inventory, reconstructed application/database baseline, isolated validation, manifest and dual archive | IN PROGRESS | Recovery boundary documented; application/schema reconstruction and tests remain pending |
+| P65-RB.03-01 | Baseline Inventory and Recovery Boundary | Verified repository/branch inventory, source provenance, recovery boundary and decision record | ACCEPTED / CLOSED — sub-work only | 8/8 acceptance criteria PASS; GitHub and Dropbox report copies read back; parent P65-RB.03 remains IN PROGRESS |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -64,6 +65,8 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-P65-RB01-DB | P65-RB.01 | Baseline Reconciliation and Rebuild Feasibility Audit v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAADQ` | Revision 1; body and tables read back |
 | ART-P65-RB03-GH | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan v1.0 | GitHub: docs/stage-9/P65-RB-03-controlled-baseline-reconstruction.md | Commit `18cb10e8bb35fa6d5316ea9602205b735eae1090`; re-read SHA `9a4d27042835a740610dc47ec66ff94f71758640` |
 | ART-P65-RB03-DB | P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAADw` | Revision 1; body re-read and verified |
+| ART-RB03-01-GH | P65-RB.03-01 | Baseline Inventory and Recovery Boundary v1.0 | GitHub: docs/stage-9/RB03-01-baseline-inventory-recovery-boundary.md | Commit `b34551b6c6ec63020b32d33099d6e83c68339e6f`; content SHA recorded on read-back |
+| ART-RB03-01-DB | P65-RB.03-01 | Baseline Inventory and Recovery Boundary v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAEQ` | Revision 1; body read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
@@ -79,6 +82,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-GOV-003 | GOV-003 | ACCEPTED / CLOSED | 5/5 reconciliation checks PASS | Dropbox register aligned to GitHub P65-RB.02 record; P65-RB.02 artifact read back; no code/runtime claim added |
 | ACC-GOV-004 | GOV-004 | ACCEPTED / CLOSED | 5/5 reconciliation checks PASS | P65-RB.01 source report recovered; GitHub and Dropbox archive copies read back; MPR work/artifact/acceptance rows synchronized; Pekerjaan 65 remains open |
 | ACC-P65-RB03 | P65-RB.03 | IN PROGRESS | Controlled reconstruction plan established; source provenance, implementation, schema, tests and dual archive still to be completed | Plan created in GitHub and Dropbox; content/read-back verification in progress |
+| ACC-RB03-01 | P65-RB.03-01 | ACCEPTED / CLOSED | 8/8 inventory/recovery-boundary criteria PASS | Repository tree/branch and file contents inspected; source and test runner limitations recorded; GitHub and Dropbox evidence re-read |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
