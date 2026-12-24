@@ -6,6 +6,7 @@ require_once __DIR__.'/../../../reconstruction/rb03-28/bootstrap.php';
 use Simkama\Cms\CmsPageService;
 use Simkama\Cms\CmsPageNotFound;
 use Simkama\Cms\CmsPageConflict;
+use Simkama\Cms\CmsPageValidation;
 use Simkama\Security\AuthorizationDenied;
 
 $ddl=[
