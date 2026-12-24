@@ -29,5 +29,18 @@ check "/.env" "403" "Hidden environment file is denied"
 check "/.git/config" "403" "Hidden VCS path is denied"
 check "/database.sql" "403" "Database dump extension is denied"
 check "/source.md" "403" "Source/document extension is denied"
+check_body() {
+  local path="$1" expected="$2" label="$3" actual
+  actual="$(curl --silent --show-error --max-time 8 "$BASE$path")"
+  if [[ "$actual" == "$expected" ]]; then
+    printf 'PASS | %s\\n' "$label"
+    PASS=$((PASS+1))
+  else
+    printf 'FAIL | %s | body: %s\\n' "$label" "$actual"
+    FAIL=$((FAIL+1))
+  fi
+}
+check_body "/" '{"error":"service_unavailable"}' "Root response is clean JSON with no PHP warning output"
+check_body "/api/v1/auth/login" '{"error":"service_unavailable"}' "Deep route response is clean JSON from the same front controller"
 printf 'SUMMARY | passed=%s | failed=%s\n' "$PASS" "$FAIL"
 [[ "$FAIL" -eq 0 ]]
