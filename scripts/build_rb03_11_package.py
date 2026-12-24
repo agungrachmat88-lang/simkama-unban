@@ -51,7 +51,7 @@ manifest={
  'project':'SIMKAMA UNBAN','provenance':'NEWLY_RECONSTRUCTED package; SQL is a VERIFIED_COPY of DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql',
  'not_originals':['DATABASE_MASTER_KEMAHASISWAAN_UNBAN_v1.1.sql','P64 v1.2 source','P65 v1.1 package','database_lengkap.sql'],
  'status':'CANDIDATE / NOT FROZEN / NOT EXECUTED',
- 'static_sql_inventory':actual,'validation_record':validation,
+ 'static_sql_inventory':actual,'validation_record':validation,\n 'known_inconsistencies':[{'field':'validation_record.sha256','recorded_value':validation.get('sha256'),'copied_sql_sha256':next(x['sha256'] for x in files if x['path'].endswith('.sql')),'decision':'UNRECONCILED — field subject not identified; actual copied SQL hash is separately recorded in files[]'}],
  'limitations':['No MySQL/MariaDB runtime execution','No PDO MySQL integration','No production import/deployment','No legacy SQL merge','No institutional seed data'],
  'files':files
 }
