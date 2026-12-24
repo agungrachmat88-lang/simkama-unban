@@ -80,6 +80,10 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-04-DESIGN-DB | P65-RB.03-04 | Domain and Database Schema Reconciliation v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAGQ | Revision 2; body read back |
 | ART-RB03-04-REPORT-GH | P65-RB.03-04 | Reconciliation Verification Report v1.0 | GitHub: docs/stage-9/RB03-04-verification-report.md | Branch feature/railway-private-php-runner-v1.2; blob 570481f5d0af94999a7e334f7ad583e6adea0a59 |
 | ART-RB03-04-REPORT-DB | P65-RB.03-04 | Reconciliation Verification Report v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAGw | Revision 2; body read back |
+| ART-RB03-05-GATE-GH | P65-RB.03-05-GATE | BP-001/WF-001 Implementation Readiness Gate v1.0 | GitHub docs/stage-9/RB03-05-wf001-readiness-gate.md | Branch feature/railway-private-php-runner-v1.2; blob 9b9800b786a2715b4d187e692b0627c2c80775e7 |
+| ART-RB03-05-GATE-DB | P65-RB.03-05-GATE | BP-001/WF-001 Implementation Readiness Gate v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAHQ | Revision 1; body read back |
+| ART-RB03-05-REPORT-GH | P65-RB.03-05-GATE | Readiness Verification Report v1.0 | GitHub docs/stage-9/RB03-05-readiness-verification-report.md | Branch feature/railway-private-php-runner-v1.2; blob b892c3cf4f5a3aeab9861d216e3763d80e6bfcaf |
+| ART-RB03-05-REPORT-DB | P65-RB.03-05-GATE | Readiness Verification Report v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAHw | Revision 1; body read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
@@ -99,6 +103,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-RB03-02 | P65-RB.03-02 | ACCEPTED / CLOSED | 9/9 runner audit/hardening criteria PASS | PHP 8.4.24 lint 3/3; offline unit tests 8/8; fail-closed preflight; GitHub and Dropbox report read-back; no live DB claim |
 | ACC-RB03-03 | P65-RB.03-03 | ACCEPTED / CLOSED | 11/11 scaffold and module-boundary criteria PASS | PHP 8.4.24 syntax checks 14/14; scaffold tests 6/6; 16 branch source files read back; design/report archived in GitHub and Dropbox; no DB/auth/deployment claim |
 | ACC-RB03-04 | P65-RB.03-04 | ACCEPTED / CLOSED | 12/12 reconciliation criteria PASS | Static DDL inventory, consolidated schema comparison, legacy and WF-001 crosswalk, F01–F08 documented; GitHub/Dropbox read-back; no SQL executed or runtime claim |
+| ACC-RB03-05-GATE | P65-RB.03-05-GATE | ACCEPTED / CLOSED — assessment only | 12/12 readiness assessment records complete; gate result BLOCKED | 3 PASS and 9 FAIL/BLOCKER recorded with recovery checklist; GitHub/Dropbox archives and parent plan read-back; no code/SQL/runtime operation performed |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
