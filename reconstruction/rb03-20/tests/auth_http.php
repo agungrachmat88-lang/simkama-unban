@@ -57,7 +57,7 @@ $payload=json_decode($res->body,true);
 $assert($res->status===200&&$payload['authenticated']===true,'Valid login returns authenticated state');
 $assert($payload['csrf_token']==='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'&&$payload['expires_in']===28800,'CSRF token and expiry delivered once');
 $assert(count($issued)===1&&$issued[0]['token']==='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'&&$issued[0]['expires']===28800,'Session bearer sent only to secure-cookie issuer');
-$assert(!str_contains($res->body,'BEARER_SECRET_64')&&!str_contains($res->body,'session_token'),'Bearer token never returned in JSON');
+$assert(!str_contains($res->body,'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')&&!str_contains($res->body,'session_token'),'Bearer token never returned in JSON');
 $logoutHeaders=['origin'=>$headers['origin'],'content-type'=>'application/json','x-csrf-token'=>'csrf-valid'];
 $res=$controller->handle($req('POST','/api/v1/auth/logout',[], $logoutHeaders,'{}'));
 $assert($res->status===401,'Logout without session cookie rejected');
