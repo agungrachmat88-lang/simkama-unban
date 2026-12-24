@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Simkama\Cms;
 
 use PDO;
+use PDOException;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
 use Simkama\Security\AuditLogger;
@@ -64,6 +65,7 @@ final class CmsPageHttpController
         catch(AuthorizationDenied $e){return HttpResponse::json(403,['error'=>'forbidden']);}
         catch(CmsPageNotFound $e){return HttpResponse::json(404,['error'=>'not_found']);}
         catch(CmsPageConflict $e){return HttpResponse::json(409,['error'=>'conflict']);}
+        catch(PDOException $e){return HttpResponse::json(409,['error'=>'conflict']);}
         catch(CmsPageValidation $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
