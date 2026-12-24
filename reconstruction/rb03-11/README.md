@@ -29,3 +29,5 @@ This package is NOT the missing original DATABASE_MASTER_KEMAHASISWAAN_UNBAN_v1.
 
 ## Safe use
 Static parser and package-integrity checks only. Any future engine test must use a disposable empty database after schema review and must not touch production. This artifact is a candidate for controlled review, not a deployment release.
+
+Build note: the reproducible package workflow uses the main-branch copies of the accepted RB03-04 design and verification reports.
