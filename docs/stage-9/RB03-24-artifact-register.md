@@ -9,4 +9,4 @@
 | ART-RB03-24-REPORT-GH | Verification report | docs/stage-9/RB03-24-apache-public-root-verification-report.md | Report Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev1 |
 | ART-RB03-24-CR-GH | Change request | project-governance/change-requests/GOV-CR-011.md | CR Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev1 |
 
-CI evidence: GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72; PHP 8.4.29; 12/12 assertions PASS; 0 FAIL.
+CI evidence: GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72; PHP 8.4.29; 12/12 assertions PASS; 0 FAIL.
