@@ -1,0 +1,60 @@
+name: RB03-13 isolated MariaDB 10.11 compatibility verification
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  mariadb-runtime:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: rb03-13-ephemeral-test-only
+          MARIADB_ROOT_HOST: '%'
+          MARIADB_DATABASE: simkama_rb03_13_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: simkama_rb03_13_test
+      DB_USER: root
+      DB_PASSWORD: rb03-13-ephemeral-test-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4 with PDO MySQL
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Wait for MariaDB
+        run: |
+          for i in $(seq 1 60); do
+            php -r '$p=new PDO("mysql:host=127.0.0.1;port=3306;dbname=simkama_rb03_13_test","root",getenv("DB_PASSWORD")); exit(0);' && exit 0
+            sleep 2
+          done
+          echo "MariaDB did not become ready" >&2
+          exit 1
+      - name: Import candidate SQL and execute metadata/FK/UNIQUE tests
+        run: php reconstruction/rb03-13/tests/mariadb_runtime.php
+      - name: Upload MariaDB verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-13-mariadb-runtime-evidence
+          path: dist/RB03-13-mariadb-runtime-verification.json
+          if-no-files-found: error
+          retention-days: 90
