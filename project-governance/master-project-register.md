@@ -88,7 +88,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-05-GATE-DB | P65-RB.03-05-GATE | BP-001/WF-001 Implementation Readiness Gate v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAHQ | Revision 1; body read back |
 | ART-RB03-05-REPORT-GH | P65-RB.03-05-GATE | Readiness Verification Report v1.0 | GitHub docs/stage-9/RB03-05-readiness-verification-report.md | Branch feature/railway-private-php-runner-v1.2; blob b892c3cf4f5a3aeab9861d216e3763d80e6bfcaf |
 | ART-RB03-05-REPORT-DB | P65-RB.03-05-GATE | Readiness Verification Report v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAHw | Revision 1; body read back |
-| ART-GOV-005-GH | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | GitHub: project-governance/artifact-continuity-recovery-standard.md | Commit `d9683f858f4beb4c9179af7108abb2cfc9b3440c`; read-back pending |
+| ART-GOV-005-GH | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | GitHub: project-governance/artifact-continuity-recovery-standard.md | Commit `d9683f858f4beb4c9179af7108abb2cfc9b3440c`; blob `062bad13b034dad75883ebf4a8b5a3a198a57624`; content read back |
 | ART-GOV-005-DB | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIQ` | Revision 1; full body read back |
 | ART-GOV-005-REPORT-GH | GOV-005 | Verification and Internal Acceptance Report v1.0 | GitHub: project-governance/GOV-005-verification-acceptance-report.md | Commit 63619d63e2a071681df7e190f8247675159609e9; report read back |
 | ART-GOV-005-REPORT-DB | GOV-005 | Verification and Internal Acceptance Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIw` | Revision 1; read-back pending |
