@@ -17,4 +17,4 @@ Acceptance:
 - Existing fail-closed behavior and endpoint dispatch are preserved.
 - GitHub and Dropbox artifacts are read back; MPR and parent plan agree.
 Authority: internal delegated PO authority.
-Decision: APPROVED FOR EXECUTION — narrow bootstrap-path correction.
+Decision: EXECUTED; ACCEPTED / CLOSED — 13/13 bootstrap regression checks PASS on PHP 8.4.29; 0 FAIL; GitHub/Dropbox artifacts and registers read back. No production DB/hosting/live-user test.
