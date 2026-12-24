@@ -1,0 +1,41 @@
+{
+  "artifact_id": "ART-RB03-07-PACKAGE",
+  "work_id": "P65-RB.03-07",
+  "project": "SIMKAMA UNBAN",
+  "version": "1.0",
+  "provenance": "NEWLY_RECONSTRUCTED source snapshot; not original P64/P65 source",
+  "source_branch": "feature/railway-private-php-runner-v1.2",
+  "source_commit": "eca2e06541b876ccb918b4d2c82ea27c3f2b2841",
+  "evidence_branch": "main",
+  "evidence_commit": "7a2e3c0304f326b20cefff8714034a1bdbadb68f",
+  "package_scope": "RB03-03 PHP scaffold, accepted architecture/verification documents, and RB03-06 report",
+  "limitations": [
+    "No Database Master v1.1 SQL included",
+    "No legacy database_lengkap.sql included",
+    "No production credentials or student data included",
+    "No authentication/RBAC or production deployment claim"
+  ],
+  "files": [
+    {"path":"docs/stage-9/RB03-03-application-skeleton-module-boundaries.md","size":8778,"sha256":"3a349e098d4075ea5daf8c97d991c3b74b8950be48aba0ccd828c7f2dba0ae7c","source":"docs/stage-9/RB03-03-application-skeleton-module-boundaries.md"},
+    {"path":"docs/stage-9/RB03-03-implementation-verification-report.md","size":3643,"sha256":"c5636cbbe4e067f64f1b44b4cef888cda64e217c5426949b97d67d280a1f0370","source":"docs/stage-9/RB03-03-implementation-verification-report.md"},
+    {"path":"docs/stage-9/RB03-06-isolated-test-verification-report.md","size":4509,"sha256":"3c1b0d8fcc1842090e47ac55ee25ee44561c2eccc17d1e7958cdc91d93f7829f","source":"docs/stage-9/RB03-06-isolated-test-verification-report.md"},
+    {"path":"reconstruction/rb03-03/.gitignore","size":61,"sha256":"de166973d057bc2cb350637d0101cfdef580b835580f01f4bd30b979e551bd9c","source":"source/reconstruction/rb03-03/.gitignore"},
+    {"path":"reconstruction/rb03-03/README.md","size":1886,"sha256":"c8c1c3ad730a5f623cd01868a3f51123d3d73442fd17764fbdfc24c0ee9fd343","source":"source/reconstruction/rb03-03/README.md"},
+    {"path":"reconstruction/rb03-03/app/Core/ModuleProvider.php","size":128,"sha256":"c27d4a0ae75886adecb2c800ed468b211b2b6690463f455ac95b9473fe186ff7","source":"source/reconstruction/rb03-03/app/Core/ModuleProvider.php"},
+    {"path":"reconstruction/rb03-03/app/Core/Request.php","size":577,"sha256":"8029adaf7152ea30a70fb2238cca619ef1771c2df920e30e69e9017ded876256","source":"source/reconstruction/rb03-03/app/Core/Request.php"},
+    {"path":"reconstruction/rb03-03/app/Core/Response.php","size":465,"sha256":"087b2f15a375b5b025c0922c6c036dbfce49d870144fdf7cf4a20b0f08fb97c3","source":"source/reconstruction/rb03-03/app/Core/Response.php"},
+    {"path":"reconstruction/rb03-03/app/Core/Router.php","size":1142,"sha256":"207e049ac842a46bfb65de0c1347b34d388e0e6fc0bdf633dd6426bafc967014","source":"source/reconstruction/rb03-03/app/Core/Router.php"},
+    {"path":"reconstruction/rb03-03/app/Modules/Admin/Routes.php","size":618,"sha256":"051975b1a63f4057f02ee476094731040f7040df695fff48b061dd64ad8b1298","source":"source/reconstruction/rb03-03/app/Modules/Admin/Routes.php"},
+    {"path":"reconstruction/rb03-03/app/Modules/Content/ModuleBoundary.php","size":587,"sha256":"afa8ecfc203c250867305a4558200c6404ca156ffa719a7bbdb2060ca24ecb38","source":"source/reconstruction/rb03-03/app/Modules/Content/ModuleBoundary.php"},
+    {"path":"reconstruction/rb03-03/app/Modules/Identity/ModuleBoundary.php","size":375,"sha256":"f4bed6016f44ce7303cfda9361db19ea71f1e166051eef1daeef07570e197312","source":"source/reconstruction/rb03-03/app/Modules/Identity/ModuleBoundary.php"},
+    {"path":"reconstruction/rb03-03/app/Modules/Media/ModuleBoundary.php","size":321,"sha256":"5eab6510cdfe3b979708fc5889fa6299804e636455ae1beb5971cd8c1229c5c2","source":"source/reconstruction/rb03-03/app/Modules/Media/ModuleBoundary.php"},
+    {"path":"reconstruction/rb03-03/app/Modules/PublicPortal/Routes.php","size":990,"sha256":"391bdb9bdc09e1f550ba1e6b6a4618da84406bf99dde587833704c888a3198bd","source":"source/reconstruction/rb03-03/app/Modules/PublicPortal/Routes.php"},
+    {"path":"reconstruction/rb03-03/app/Modules/StudentServices/ModuleBoundary.php","size":406,"sha256":"c83f1b16e4dcb594dd11895dc275fa01b4228fcf9a409d3bdca737ab6e94fc76","source":"source/reconstruction/rb03-03/app/Modules/StudentServices/ModuleBoundary.php"},
+    {"path":"reconstruction/rb03-03/bootstrap.php","size":608,"sha256":"86461c6d6c7b605c33207798f5b439e5860f56f4be59028118cb2c14556c806a","source":"source/reconstruction/rb03-03/bootstrap.php"},
+    {"path":"reconstruction/rb03-03/config/app.example.php","size":241,"sha256":"0fbfa781556d95cc77fd440d6c0509dc66ee553a05fc882a187b4c5d76743df2","source":"source/reconstruction/rb03-03/config/app.example.php"},
+    {"path":"reconstruction/rb03-03/public/index.php","size":155,"sha256":"75e88e9ada2e262df903c0f281c23c036b389c145adf6c27615745b97907a588","source":"source/reconstruction/rb03-03/public/index.php"},
+    {"path":"reconstruction/rb03-03/tests/rb03_06_boundary_test.php","size":1531,"sha256":"f3cfb86faf22c684d9bce3dfe3ed9fc775e7559321b06d1455d81987659ad198","source":"source/reconstruction/rb03-03/tests/rb03_06_boundary_test.php"},
+    {"path":"reconstruction/rb03-03/tests/rb03_06_extended_test.php","size":2115,"sha256":"03446ac7f6ad3a09a23b3e73e7289fe1942db29f5c8f81fee3f0c2c4a555f77a","source":"source/reconstruction/rb03-03/tests/rb03_06_extended_test.php"},
+    {"path":"reconstruction/rb03-03/tests/scaffold_test.php","size":1147,"sha256":"51101a194c4959f39fc1a33d8fa1bb26fd3ffd2a35d7f7e433078d3e5e756a2d","source":"source/reconstruction/rb03-03/tests/scaffold_test.php"}
+  ]
+}
