@@ -7,6 +7,7 @@ require_once __DIR__.'/../src/CmsPageHttpController.php';
 
 use Simkama\Cms\CmsPageHttpController;
 use Simkama\Http\HttpRequest;
+use Simkama\Security\CsrfRejected;
 
 $controller=new CmsPageHttpController(
     static fn(?string $token):?array=>$token==='valid'?['user_id'=>7]:null,
