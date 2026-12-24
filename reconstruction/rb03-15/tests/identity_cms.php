@@ -14,7 +14,8 @@ $pdo = new PDO($dsn, getenv('DB_USER') ?: 'root', getenv('DB_PASSWORD') ?: '', [
 $base = file_get_contents(__DIR__ . '/../../rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql');
 $fk = file_get_contents(__DIR__ . '/../../rb03-14/migrations/RB03-14-FK-HARDENING-DELTA.sql');
 $delta = file_get_contents(__DIR__ . '/../migrations/RB03-15-IDENTITY-CMS-DELTA.sql');
-if ($base === false || $fk === false || $delta === false) throw new RuntimeException('Required SQL input is missing.');
+$preflight = file_get_contents(__DIR__ . '/../migrations/RB03-15-USERNAME-PREFLIGHT.sql');
+if ($base === false || $fk === false || $delta === false || $preflight === false) throw new RuntimeException('Required SQL input is missing.');
 $pdo->exec($base);
 $pdo->exec($fk);
 $pdo->exec($delta);
@@ -38,6 +39,9 @@ $rejects(fn() => $pdo->exec("INSERT INTO iam_pengguna (username,password_hash,st
 // Same email is intentionally permitted because email is contact metadata, not login identity.
 $pdo->exec("INSERT INTO iam_pengguna (username,password_hash,status_akun,email) VALUES ('admin.test-02','not-a-real-hash','ACTIVE','shared@example.test')");
 $assert((int) $pdo->query("SELECT COUNT(*) FROM iam_pengguna WHERE email='shared@example.test'")->fetchColumn() === 2, 'Shared contact email policy unexpectedly enforced uniqueness.');
+$invalidCanonical = (int)$pdo->query("SELECT COUNT(*) FROM iam_pengguna WHERE username <> LOWER(TRIM(username)) OR username REGEXP '[^a-z0-9._-]' OR CHAR_LENGTH(username)<3 OR CHAR_LENGTH(username)>100")->fetchColumn();
+$canonicalDuplicates = (int)$pdo->query("SELECT COUNT(*) FROM (SELECT LOWER(TRIM(username)) AS canonical_username FROM iam_pengguna GROUP BY LOWER(TRIM(username)) HAVING COUNT(*)>1) d")->fetchColumn();
+$assert($invalidCanonical === 0 && $canonicalDuplicates === 0, 'Username preflight did not return clean results on canonical test fixtures.');
 
 $now = date('Y-m-d H:i:s');
 $page = $pdo->prepare("INSERT INTO cms_page (slug,title,summary,body,page_type,status,author_user_id,created_at,updated_at) VALUES ('rb03-15-test-page','Test Page','Summary','Safe body','INFORMATION','DRAFT',?,?,?)");
@@ -84,6 +88,7 @@ $result=[
   'username_normalization'=>true,
   'invalid_username_rejected'=>true,
   'duplicate_username_rejected'=>true,
+  'username_preflight_clean_fixture'=>true,
   'shared_contact_email_allowed'=>true,
   'cms_page_revision_navigation_faq_persistence'=>true,
   'duplicate_page_slug_rejected'=>true,
@@ -100,6 +105,7 @@ $result=[
   'base_schema_sha256'=>hash_file('sha256',__DIR__.'/../../rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql'),
   'rb03_14_fk_delta_sha256'=>hash_file('sha256',__DIR__.'/../../rb03-14/migrations/RB03-14-FK-HARDENING-DELTA.sql'),
   'rb03_15_identity_cms_delta_sha256'=>hash_file('sha256',__DIR__.'/../migrations/RB03-15-IDENTITY-CMS-DELTA.sql'),
+  'username_preflight_sha256'=>hash_file('sha256',__DIR__.'/../migrations/RB03-15-USERNAME-PREFLIGHT.sql'),
   'username_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Identity/UsernamePolicy.php'),
   'polymorphic_guard_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Reference/PolymorphicReferenceGuard.php'),
   'cms_navigation_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Content/CmsNavigationTargetPolicy.php'),
