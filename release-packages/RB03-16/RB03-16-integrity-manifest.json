@@ -1,0 +1,62 @@
+{
+  "work_id": "P65-RB.03-16",
+  "version": "1.0",
+  "date": "2026-12-24",
+  "provenance": "NEWLY_RECONSTRUCTED",
+  "tested_commit": "01a5a9fe367973a8231623aa9ef3c22408fe93dd",
+  "workflow_run_id": 51577090471,
+  "workflow_conclusion": "success",
+  "engines": {
+    "mysql": {
+      "version": "8.0.46",
+      "tables": 65,
+      "columns": 492,
+      "foreign_keys": 73,
+      "secondary_indexes": 169,
+      "assertions_passed": 19,
+      "ci_artifact_id": 17764473801,
+      "ci_zip_sha256": "eb173bf6cc2efd7927ec750bb57e9363272c6766c7b97a40c0e328ee9e73f919",
+      "runtime_json_sha256": "8f4ac918e402190cccd368a95faf0accef1eb5b41d2108249b07383fbd69e0f7",
+      "dropbox_json_file_id": "id:bGi8Yah1SZ0AAAAAAAAAZQ",
+      "dropbox_zip_file_id": "id:bGi8Yah1SZ0AAAAAAAAAZw"
+    },
+    "mariadb": {
+      "version": "10.11.20-MariaDB-ubu2204",
+      "tables": 65,
+      "columns": 492,
+      "foreign_keys": 73,
+      "secondary_indexes": 169,
+      "assertions_passed": 19,
+      "ci_artifact_id": 17764930865,
+      "ci_zip_sha256": "b72ed27d0a5d34f116396254e19f1aa82ef825f7dc8a250be1cc3e2aea236947",
+      "runtime_json_sha256": "7856ca63374d5f120c951db678cb74661eb02a8f5b6a2c1aa3a5aefec057335e",
+      "dropbox_json_file_id": "id:bGi8Yah1SZ0AAAAAAAAAZg",
+      "dropbox_zip_file_id": "id:bGi8Yah1SZ0AAAAAAAAAaA"
+    }
+  },
+  "source_files": {
+    "reconstruction/rb03-16/migrations/RB03-16-IAM-SECURITY-DELTA.sql": "2d904c9d790e7fc40a786bac51206c7c18933bf4",
+    "reconstruction/rb03-16/src/UsernameCanonicalizer.php": "facc823f74a14ba989e54c153ad5cca16c7023f6",
+    "reconstruction/rb03-16/src/Exceptions.php": "09e81acbebed192c8a771b0b788598087cae362b",
+    "reconstruction/rb03-16/src/AuditLogger.php": "b9fd5cc7e330575da255163aacfa8b527617211e",
+    "reconstruction/rb03-16/src/LoginThrottle.php": "294b1e69fb4776c95f9fd27c59527a0bdfbe2f5e",
+    "reconstruction/rb03-16/src/SessionManager.php": "0df6d6b3d0c6bfd4a67a26bc0f4cce96ec1ffbbb",
+    "reconstruction/rb03-16/src/AuthenticationService.php": "d0906592cb4b4a87483179996613a80298ca50c0",
+    "reconstruction/rb03-16/src/AuthorizationService.php": "d782300c24ddada0d4adff72f106616783d0d48b",
+    "reconstruction/rb03-16/src/SecureCookie.php": "80c79ec6d3bed5178825383770b3d03799ac6f96",
+    "reconstruction/rb03-16/tests/iam_security.php": "10688a375bde07aca49adaa5e1564298989088c6",
+    "reconstruction/rb03-16/README.md": "3b900484e5a065cf1b661112eed9ab513fe6bd23",
+    ".github/workflows/rb03-16-iam-security.yml": "b2f442295735cc00c8698fe8199a6f1971e09972"
+  },
+  "dropbox_archives": {
+    "design_paper": "id:bGi8Yah1SZ0AAAAAAAAAYQ",
+    "source_archive_paper": "id:bGi8Yah1SZ0AAAAAAAAAYw"
+  },
+  "limitations": [
+    "Disposable CI only; no production or InfinityFree runtime.",
+    "No institutional role, permission, scope, delegation or account is seeded; tests use isolated synthetic fixtures only.",
+    "Delegation is denied until separately verified and implemented.",
+    "No password reset, MFA, email login, account recovery, external identity provider, idle timeout or session concurrency policy.",
+    "No complete controller/UI integration or BP-001 workflow execution."
+  ]
+}
