@@ -446,4 +446,4 @@ Parent P65-RB.03 remains IN PROGRESS / OPEN. This work does not authorize produc
 | --- | --- | --- | --- | --- |
 | P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening under GOV-CR-011 | ACCEPTED / CLOSED — Apache smoke-test scope only | ACC-RB03-24; 11/11 criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; source/report/artifact register archived in GitHub and Dropbox and read back; no production host/DB change |
 
-Dropbox source snapshot: id:bGi8Yah1SZ0AAAAAAAAAxA revision 3. Design: id:bGi8Yah1SZ0AAAAAAAAAzA revision 1. Report: id:bGi8Yah1SZ0AAAAAAAAAxg revision 1. Artifact register: id:bGi8Yah1SZ0AAAAAAAAAyA revision 1. Work/acceptance register: id:bGi8Yah1SZ0AAAAAAAAAyg revision 1. GOV-CR-011: id:bGi8Yah1SZ0AAAAAAAAAwg revision 2.
+Dropbox source snapshot: id:bGi8Yah1SZ0AAAAAAAAAxA revision 4. Design: id:bGi8Yah1SZ0AAAAAAAAAzA revision 2. Report: id:bGi8Yah1SZ0AAAAAAAAAxg revision 2. Artifact register: id:bGi8Yah1SZ0AAAAAAAAAyA revision 4. Work/acceptance register: id:bGi8Yah1SZ0AAAAAAAAAyg revision 2. GOV-CR-011: id:bGi8Yah1SZ0AAAAAAAAAwg revision 3.
