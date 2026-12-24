@@ -10,6 +10,7 @@ require dirname(__DIR__,2).'/rb03-19/src/HttpRequest.php';
 require dirname(__DIR__,2).'/rb03-19/src/HttpResponse.php';
 require dirname(__DIR__,2).'/rb03-20/src/AuthHttpController.php';
 require dirname(__DIR__,2).'/rb03-16/src/Exceptions.php';
+require dirname(__DIR__,2).'/rb03-16/src/SecureCookie.php';
 
 $checks=[];$assert=static function(bool $ok,string $name)use(&$checks):void{$checks[]=['name'=>$name,'result'=>$ok?'PASS':'FAIL'];if(!$ok)throw new RuntimeException('RB03-20 assertion failed: '.$name);};
 $loginMode='ok';$logoutMode='ok';$issued=[];$revoked=[];$cleared=0;$authCalls=0;$csrfCalls=0;
@@ -70,6 +71,8 @@ $assert(!str_contains($res->body,'synthetic-session'),'Logout response does not 
 $loginMode='explode';$res=$controller->handle($req('POST','/api/v1/auth/login',[], $headers,$body));
 $assert($res->status===503&&!str_contains($res->body,'SECRET DATABASE PASSWORD'),'Internal login failure is generic');
 $assert(($res->headers['Cache-Control']??'')==='no-store, private'&&($res->headers['X-Content-Type-Options']??'')==='nosniff','Auth responses are no-store and nosniff');
+$httpsBefore=$_SERVER['HTTPS']??null;unset($_SERVER['HTTPS']);$httpsDenied=false;try{Simkama\\Security\\SecureCookie::issue('synthetic-token',60);}catch(RuntimeException $e){$httpsDenied=true;}if($httpsBefore!==null)$_SERVER['HTTPS']=$httpsBefore;
+$assert($httpsDenied,'SecureCookie refuses to issue authentication cookies without HTTPS');
 $assert($csrfCalls===2&&$authCalls===3,'Logout always authenticates session and validates CSRF before revoke');
 $failed=array_filter($checks,static fn($x)=>$x['result']!=='PASS');
 $out=['work_id'=>'P65-RB.03-20','assertions'=>$checks,'passed'=>count($checks)-count($failed),'failed'=>count($failed),'synthetic_only'=>true,'production_approved'=>false];
