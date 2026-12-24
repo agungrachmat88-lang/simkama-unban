@@ -44,6 +44,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.02 | WF-001 / BP-001 Implementation Contract | Detailed workflow, guards, data mapping candidate, transaction contract, and 28 future test scenarios | ACCEPTED / CLOSED — contract only | AC-01–AC-15 PASS by document inspection; code/runtime tests NOT EXECUTED; Pekerjaan 65 remains open |
 | GOV-003 | P65-RB.02 Register Reconciliation | Synchronize P65-RB.02 work, artifact, and acceptance records across GitHub and Dropbox SSOT copies | ACCEPTED / CLOSED | GitHub/Dropbox register read-back; P65-RB.02 artifact read-back; exact scope and test limitations preserved |
 | GOV-004 | P65-RB.01 Register Reconciliation | Recover the accepted P65-RB.01 audit report into GitHub/Dropbox archives and synchronize SSOT work, artifact, and acceptance records | ACCEPTED / CLOSED | Source Library report read; GitHub artifact commit `6ce5f882b7ee4167e2b37e67d4fe328d6f364bf4`; Dropbox Paper revision 1; registers read back |
+| P65-RB.03 | Controlled Baseline Reconstruction and Continuity Plan | Provenance inventory, reconstructed application/database baseline, isolated validation, manifest and dual archive | IN PROGRESS | Recovery boundary documented; application/schema reconstruction and tests remain pending |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -75,6 +76,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-P65-RB02 | P65-RB.02 | ACCEPTED / CLOSED | 15/15 contract criteria PASS | GitHub and Dropbox read-back verified; 28 test scenarios explicitly NOT EXECUTED; no code/runtime claim |
 | ACC-GOV-003 | GOV-003 | ACCEPTED / CLOSED | 5/5 reconciliation checks PASS | Dropbox register aligned to GitHub P65-RB.02 record; P65-RB.02 artifact read back; no code/runtime claim added |
 | ACC-GOV-004 | GOV-004 | ACCEPTED / CLOSED | 5/5 reconciliation checks PASS | P65-RB.01 source report recovered; GitHub and Dropbox archive copies read back; MPR work/artifact/acceptance rows synchronized; Pekerjaan 65 remains open |
+| ACC-P65-RB03 | P65-RB.03 | IN PROGRESS | Controlled reconstruction plan established; source provenance, implementation, schema, tests and dual archive still to be completed | Plan created in GitHub and Dropbox; content/read-back verification in progress |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
@@ -132,12 +134,12 @@ P65-RB.02 is accepted/closed for the WF-001/BP-001 implementation contract only.
 
 GOV-003 is accepted/closed. It reconciles P65-RB.02 work, artifact, and acceptance records between the GitHub and Dropbox Master Project Register copies.
 
-P65-RB.01 is accepted/closed for its baseline reconciliation and rebuild feasibility audit, with the original report recovered from Library and archived in GitHub and Dropbox. Its PASS WITH LIMITATIONS decision and all unexecuted runtime/database tests remain unchanged. GOV-004 is accepted/closed for synchronizing P65-RB.01 records in both Master Project Register copies. Pekerjaan 65 remains open.
+P65-RB.01 is accepted/closed for its baseline reconciliation and rebuild feasibility audit, with the original report recovered from Library and archived in GitHub and Dropbox. Its PASS WITH LIMITATIONS decision and all unexecuted runtime/database tests remain unchanged. GOV-004 is accepted/closed for synchronizing P65-RB.01 records in both Master Project Register copies. Pekerjaan 65 remains open. P65-RB.03 is now the active Work ID for controlled baseline reconstruction. It preserves all CLOSED work and uses the discovered PHP/PDO test-runner branch only as a candidate test asset; it does not represent the missing P64/P65 application or Database Master v1.1.
 
 ## 10. Final acceptance record
 
 **Internal Product Owner decision:** ACCEPTED  
 **Work status:** CLOSED — GOV-001, CMS-001, CMS-002, GOV-002, P65-RB.01, P65-RB.02, GOV-003, and GOV-004 are recorded as accepted/closed within their stated scopes.  
 **Acceptance basis:** GitHub and Dropbox Master Project Register copies contain the same P65-RB.02 work, artifact, and acceptance records; the underlying P65-RB.02 document was read back. Parent Pekerjaan 65 remains open.  
-**Next eligible Work ID:** Not assigned. Pekerjaan 65 implementation remains gated by live recovery and verification of source P64/P65 and Database Master v1.1.  
+**Active Work ID:** P65-RB.03 — Controlled Baseline Reconstruction and Continuity Plan (IN PROGRESS). Parent Pekerjaan 65 remains OPEN. Original P64/P65 source and Database Master v1.1 are not recovered; reconstructed artifacts must receive new version identifiers.  
 **Restriction:** Do not begin CMS-002 in the same execution cycle as GOV-001. Preserve the one-work-item-at-a-time rule.
