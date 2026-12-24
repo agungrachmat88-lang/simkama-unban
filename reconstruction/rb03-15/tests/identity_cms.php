@@ -54,7 +54,7 @@ $rejects(fn() => $pdo->exec("INSERT INTO cms_content_revision (page_id,version_n
 
 $guard = new PolymorphicReferenceGuard($pdo);
 $guard->assertRecordExists('halaman_cms', $pageId);
-$guard->assertScopeExists('fakultas', 1) if (false); // scope table may be empty; no fake master data is seeded.
+// Scope existence is tested only when an authorized institutional master row exists; no fake master data is seeded.
 $rejects(fn() => $guard->assertRecordExists('arbitrary_table', 1), 'Unknown polymorphic type was accepted.');
 $rejects(fn() => $guard->assertRecordExists('halaman_cms', 999999999), 'Missing polymorphic target was accepted.');
 $rejects(fn() => $guard->assertRecordExists('halaman_cms', '1 OR 1=1'), 'Injected polymorphic ID was accepted.');
