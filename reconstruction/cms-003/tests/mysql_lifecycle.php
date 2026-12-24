@@ -43,4 +43,4 @@ try{$service->publicBySlug('expired-page');throw new RuntimeException('Expired d
 $revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
 $audits=(int)$pdo->query('SELECT COUNT(*) FROM security_audit_log')->fetchColumn();
 if($revisions!==4||$audits!==4)throw new RuntimeException("Unexpected evidence counts revisions={$revisions}, audits={$audits}.");
-echo "CMS-003 MySQL lifecycle integration: PASS; revisions=4; audit_events=4\n";
+echo "CMS-003 MySQL lifecycle integration: 14/14 assertions PASS; revisions=4; audit_events=4\n";
