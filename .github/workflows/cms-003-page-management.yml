@@ -11,15 +11,36 @@ on:
 jobs:
   php-contract:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: simkama_cms_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     steps:
       - uses: actions/checkout@v4
       - name: PHP 8.4 setup
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring, pdo_mysql
+          extensions: pdo_mysql
       - name: Lint and HTTP contract tests
         run: bash reconstruction/cms-003/tests/php_lint.sh
+      - name: MySQL lifecycle integration
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-003/tests/mysql_lifecycle.php
       - name: Fixed-htdocs package smoke test
         run: |
           bash reconstruction/rb03-29/build_package.sh
