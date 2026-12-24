@@ -38,7 +38,7 @@ Target a modular PHP monolith with PDO and MySQL/MariaDB compatibility. Keep the
 - RB03-01: provenance inventory and recovery boundary — ACCEPTED / CLOSED; evidence: `docs/stage-9/RB03-01-baseline-inventory-recovery-boundary.md`.
 - RB03-02: inspect and preserve runner branch assets; identify safe reuse — ACCEPTED / CLOSED; evidence: `docs/stage-9/RB03-02-runner-audit-hardening-verification.md`.
 - RB03-03: reconstruct application skeleton and module boundaries from accepted specs — ACCEPTED / CLOSED; source: reconstruction/rb03-03/; evidence: RB03-03 design and verification reports archived in GitHub and Dropbox.
-- RB03-04: reconcile domain model and database schema; explicitly flag unresolved institutional authority/data definitions.
+- RB03-04: reconcile domain model and database schema; explicitly flag unresolved institutional authority/data definitions — ACCEPTED / CLOSED (reconciliation scope only); evidence: docs/stage-9/RB03-04-domain-schema-reconciliation.md and docs/stage-9/RB03-04-verification-report.md. Physical schema remains NOT FROZEN.
 - RB03-05: implement one vertical slice at a time, starting BP-001/WF-001 only after source and schema contracts are consistent.
 - RB03-06: automated/static/runtime tests in isolated environment; no fabricated pass claims.
 - RB03-07: manifest, checksums, reproducible package, archive, read-back verification.
