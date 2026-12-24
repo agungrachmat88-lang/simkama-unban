@@ -33,14 +33,21 @@ $denied=false;try{$service->createDraft(3,$input);}catch(AuthorizationDenied $e)
 try{$service->publicBySlug('tentang-simkama');throw new RuntimeException('Draft leaked publicly.');}catch(CmsPageNotFound $e){}
 $input['title']='Tentang SIMKAMA UNBAN';$service->updateDraft(1,$id,$input);
 $preview=$service->preview(1,$id);if($preview['status']!=='DRAFT'||$preview['title']!==$input['title'])throw new RuntimeException('Preview mismatch.');
+$previewDenied=false;try{$service->preview(3,$id);}catch(AuthorizationDenied $e){$previewDenied=true;}if(!$previewDenied)throw new RuntimeException('Unassigned user bypassed preview authorization.');
 try{$service->publish(1,$id);throw new RuntimeException('Author self-published.');}catch(AuthorizationDenied $e){}
 $service->publish(2,$id);
 $public=$service->publicBySlug('tentang-simkama');if($public['status']!=='PUBLISHED'||$public['title']!==$input['title'])throw new RuntimeException('Published read model mismatch.');
+$pdo->prepare('UPDATE cms_page SET valid_until=\'2000-01-01 00:00:00\' WHERE id=?')->execute([$id]);
+try{$service->publicBySlug('tentang-simkama');throw new RuntimeException('Expired published page was publicly visible.');}catch(CmsPageNotFound $e){}
 try{$service->updateDraft(1,$id,$input);throw new RuntimeException('Published page was editable as draft.');}catch(CmsPageConflict $e){}
 $expired=$input;$expired['slug']='expired-page';$expired['title']='Expired Page';$expired['valid_until']='2000-01-01 00:00:00';$expiredId=$service->createDraft(1,$expired);
 try{$service->publish(2,$expiredId);throw new RuntimeException('Expired page was published.');}catch(CmsPageValidation $e){}
 try{$service->publicBySlug('expired-page');throw new RuntimeException('Expired draft was publicly visible.');}catch(CmsPageNotFound $e){}
 $revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
 $audits=(int)$pdo->query('SELECT COUNT(*) FROM security_audit_log')->fetchColumn();
+$states=$pdo->query('SELECT status_snapshot FROM cms_content_revision WHERE page_id='.(int)$id.' ORDER BY version_no')->fetchAll(PDO::FETCH_COLUMN);
+$events=$pdo->query('SELECT event_code,COUNT(*) AS total FROM security_audit_log GROUP BY event_code')->fetchAll(PDO::FETCH_KEY_PAIR);
 if($revisions!==4||$audits!==4)throw new RuntimeException("Unexpected evidence counts revisions={$revisions}, audits={$audits}.");
-echo "CMS-003 MySQL lifecycle integration: 14/14 assertions PASS; revisions=4; audit_events=4\n";
+if($states!==['DRAFT','DRAFT','PUBLISHED'])throw new RuntimeException('Revision status history mismatch.');
+if(($events['CMS_PAGE_DRAFT_CREATED']??0)!==2||($events['CMS_PAGE_DRAFT_UPDATED']??0)!==1||($events['CMS_PAGE_PUBLISHED']??0)!==1)throw new RuntimeException('Audit event codes mismatch.');
+echo "CMS-003 MySQL lifecycle integration: 18/18 assertions PASS; revisions=4; audit_events=4\n";
