@@ -19,6 +19,9 @@ This package is NOT the missing original DATABASE_MASTER_KEMAHASISWAAN_UNBAN_v1.
 - No executable CREATE DATABASE or USE statement.
 - Validation record reports FK and index targets valid and no duplicate table/column names.
 
+## Evidence reconciliation note
+The validation JSON contains an embedded field sha256=1aae84d597ecd6357aeefe92968f7c0643474408bbee72cc877cde105e98c802. The exact SQL copy in this package has its own independently calculated SHA-256 in the package manifest. These values do not match; the embedded validation field has no explicit subject label and is therefore treated as an unreconciled historical checksum, not as the checksum of this copied SQL file. Do not silently overwrite or reinterpret it.
+
 ## Unresolved items / implementation gates
 - Original Database Master v1.1 SQL and manifest remain NOT RECOVERED.
 - DATA-KMH-056/consolidated v1.0 schema is not frozen; do not import into production.
