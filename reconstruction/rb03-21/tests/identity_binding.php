@@ -67,6 +67,8 @@ $grant($users[1],['IAM.STUDENT_BINDING.CREATE','IAM.STUDENT_BINDING.REVOKE'],$st
 $actorAssignment=(int)$pdo->query('SELECT id FROM iam_penugasan_peran WHERE user_id='.$users[1].' ORDER BY id DESC LIMIT 1')->fetchColumn();
 $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'STUDENT','MAHASISWA',?,DATE_SUB(NOW(),INTERVAL 1 DAY))")->execute([$actorAssignment,$student2]);
 $grant($users[2],['IAM.STUDENT_BINDING.VERIFY','IAM.STUDENT_BINDING.REVOKE'],$student1);
+$verifierAssignment=(int)$pdo->query('SELECT id FROM iam_penugasan_peran WHERE user_id='.$users[2].' ORDER BY id DESC LIMIT 1')->fetchColumn();
+$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'STUDENT','MAHASISWA',?,DATE_SUB(NOW(),INTERVAL 1 DAY))")->execute([$verifierAssignment,$student2]);
 $grant($users[3],['BP001.REQUEST.CREATE_SELF','BP001.REQUEST.CREATE'],$student1);
 $grant($users[4],['BP001.REQUEST.CREATE'],$student1);
 $grant($users[5],['BP001.REQUEST.CREATE_SELF','BP001.REQUEST.CREATE'],$student1);
@@ -78,6 +80,8 @@ $facade=new StudentSelfServiceRequestFacade($resolver,$requests);
 
 $pdo->prepare('UPDATE iam_pengguna SET mahasiswa_id=? WHERE id=?')->execute([$student1,$users[5]]);
 $throws(fn()=>$resolver->resolveVerifiedStudentId($users[5]),StudentBindingUnavailable::class,'Legacy iam_pengguna.mahasiswa_id alone never authorizes self-service');
+$unverifiedBinding=$manager->createPending($users[1],$users[5],$student2);
+$throws(fn()=>$manager->verify($users[2],$unverifiedBinding,'OFFICIAL_SIS','SYNTH-UNVERIFIED-21'),StudentBindingUnavailable::class,'Unverified student identity cannot be bound even with verifier scope');
 $binding=$manager->createPending($users[1],$users[3],$student1);
 $throws(fn()=>$resolver->resolveVerifiedStudentId($users[3]),StudentBindingUnavailable::class,'PENDING binding does not resolve');
 $throws(fn()=>$manager->verify($users[1],$binding,'OFFICIAL_SIS','SYNTH-REF-21'),AuthorizationDenied::class,'Binding creator cannot verify own binding');
