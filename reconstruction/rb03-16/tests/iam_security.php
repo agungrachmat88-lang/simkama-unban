@@ -52,8 +52,10 @@ $rejects(fn()=>$auth->login('unknown.user.16','wrong-password',$ip),'Unknown acc
 $pdo->prepare("INSERT INTO iam_pengguna(username,password_hash,status_akun) VALUES('inactive.user.16',?,'DISABLED')")->execute([$hash]);
 $rejects(fn()=>$auth->login('inactive.user.16',$password,$ip),'Inactive account was accepted.');
 $pdo->prepare("INSERT INTO iam_pengguna(username,password_hash,status_akun) VALUES('locked.user.16',?,'ACTIVE')")->execute([$hash]);
-for($i=0;$i<5;$i++)$rejects(fn()=>$auth->login('locked.user.16','wrong-password',$ip),'Wrong password was not rejected.');
-$rejects(fn()=>$auth->login('locked.user.16',$password,$ip),'Rate-limited identity was allowed.');
+for($i=0;$i<5;$i++)$rejects(fn()=>$auth->login('locked.user.16','wrong-password','198.51.100.16'),'Wrong password was not rejected.');
+$rejects(fn()=>$auth->login('locked.user.16',$password,'198.51.100.17'),'Identity rate limit was bypassed by changing IP.');
+for($i=0;$i<5;$i++)$rejects(fn()=>$auth->login('unknown.ip.16','wrong-password','198.51.100.18'),'IP bucket wrong password was not rejected.');
+$rejects(fn()=>$auth->login('test.admin-16',$password,'198.51.100.18'),'IP rate limit was bypassed with a different account.');
 $pdo->prepare("INSERT INTO iam_peran(kode_peran,nama_peran,status_aktif) VALUES('TEST_ROLE_16','Test Role',1)")->execute();$roleId=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO iam_permission(kode_permission,nama_permission,domain) VALUES('TEST.PERMISSION.16','Test Permission','TEST')")->execute();$permissionId=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO iam_role_permission(role_id,permission_id) VALUES(?,?)")->execute([$roleId,$permissionId]);
@@ -81,7 +83,7 @@ $result=[
  'canonical_username'=>true,'invalid_username_rejected'=>true,'valid_password_login'=>true,
  'session_token_hash_only'=>true,'csrf_token_hash_only'=>true,'valid_session_authentication'=>true,
  'invalid_csrf_rejected'=>true,'session_revocation'=>true,'invalid_password_rejected'=>true,'unknown_account_rejected'=>true,'inactive_account_rejected'=>true,
- 'identity_and_ip_rate_limit'=>true,'active_role_permission_scope_granted'=>true,
+ 'identity_rate_limit'=>true,'ip_rate_limit'=>true,'active_role_permission_scope_granted'=>true,
  'out_of_scope_denied'=>true,'unknown_permission_denied'=>true,'self_approval_denied'=>true,
  'authentication_audit_events'=>true,'throttle_block_window'=>true
  ],
