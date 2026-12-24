@@ -39,8 +39,8 @@ final class AuthHttpController
             static fn(?string $token):?array=>$sessions->authenticate($token),
             static function(array $principal,?string $csrf)use($sessions):void{$sessions->assertCsrf($principal,$csrf);},
             static function(array $principal)use($sessions):void{$sessions->revoke($principal);},
-            static fn(string $token,int $expires):mixed=>SecureCookie::issue($token,$expires),
-            static fn():mixed=>SecureCookie::clear(),
+            static function(string $token,int $expires):void{SecureCookie::issue($token,$expires);},
+            static function():void{SecureCookie::clear();},
             $appOrigin
         );
     }
@@ -67,6 +67,7 @@ final class AuthHttpController
             ($this->issueCookie)($session['session_token'],$session['expires_in']);
             return HttpResponse::json(200,['authenticated'=>true,'csrf_token'=>$session['csrf_token'],'expires_in'=>$session['expires_in']]);
         }catch(AuthenticationDenied $e){return HttpResponse::json(401,['error'=>'invalid_credentials_or_temporarily_unavailable']);}
+        catch(\\InvalidArgumentException|\\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
 
@@ -81,6 +82,7 @@ final class AuthHttpController
             ($this->clearCookie)();
             return HttpResponse::json(200,['authenticated'=>false]);
         }catch(CsrfRejected $e){return HttpResponse::json(403,['error'=>'csrf_rejected']);}
+        catch(\\InvalidArgumentException|\\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
 
