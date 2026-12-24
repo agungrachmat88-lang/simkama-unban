@@ -1,0 +1,89 @@
+{
+  "work_id": "P65-RB.03-17",
+  "change_request": "GOV-CR-003",
+  "release": "SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0",
+  "version": "1.0.0",
+  "date": "2026-12-24",
+  "provenance": "NEWLY_RECONSTRUCTED",
+  "historical_equivalence": false,
+  "production_approved": false,
+  "candidate": {
+    "path": "reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql",
+    "git_blob": "499f4e30bc1dc684dad6d047510e4500c17d6c2a",
+    "sha256": "d1d250cd68e0ef0c7687d404d64c6ec2f4e8381341e5e97ac1178497fa7c496f",
+    "utf8_bytes": 57242
+  },
+  "source_lineage": [
+    {
+      "path": "reconstruction/rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql",
+      "git_blob": "987b94bdf07a18ebf313663b007d5a43207c0c00",
+      "sha256": "ae94c886c0c2285bafbf1efd802ca2ec7d633c7cc086b13b2a32df46ed368b47"
+    },
+    {
+      "path": "reconstruction/rb03-14/migrations/RB03-14-FK-HARDENING-DELTA.sql",
+      "git_blob": "448310bfa73303d5d60e7834d1ebaeaa3c09ea9e",
+      "sha256": "22baf33376970d6cab3ffc994f8911fefe37dbeeaf760cfd63df14d5b00b6ae3"
+    },
+    {
+      "path": "reconstruction/rb03-15/migrations/RB03-15-IDENTITY-CMS-DELTA.sql",
+      "git_blob": "1286feb92998a5523f8ffe74fa3ebbe2a12baf1f",
+      "sha256": "698fa373502174218cfffb8bb03f7dac677bef8ce024cbcb697ea6324f75517c"
+    },
+    {
+      "path": "reconstruction/rb03-16/migrations/RB03-16-IAM-SECURITY-DELTA.sql",
+      "git_blob": "2d904c9d790e7fc40a786bac51206c7c18933bf4",
+      "sha256": "b2667d8f2cd37078de85e861ab9261c831571221a727cea60af964e9fb86b7ea"
+    }
+  ],
+  "verification": {
+    "github_actions_run_id": 51583417757,
+    "tested_commit": "5725eaa599db508daee257f7e84576b83f4c4f44",
+    "workflow_path": ".github/workflows/rb03-17-consolidated-baseline.yml",
+    "test_path": "reconstruction/rb03-17/tests/baseline_verification.php",
+    "assertions_per_engine": 24,
+    "mysql": {
+      "version": "8.0.46",
+      "tables": 65,
+      "columns": 492,
+      "foreign_keys": 73,
+      "secondary_indexes": 169,
+      "passed": 24,
+      "failed": 0,
+      "runtime_json_sha256": "51cf1100c407bda23ccbc2b8502705b4a2e2a0ca5ec1cff9a42672c7871fbdcf",
+      "source_sha256_file_sha256": "5ca9dca1c4e3e2e5ce3eff6f0b9e57d34a10f1bc2ddd78d0a049b98873944c8c",
+      "github_artifact_id": 17766267822,
+      "github_artifact_zip_sha256": "30ba7ea1b8834ca39c057643fd2d19e5218e8e99069d64bc9e369e3e2a09739a",
+      "dropbox_zip_file_id": "id:bGi8Yah1SZ0AAAAAAAAAdA",
+      "dropbox_json_file_id": "id:bGi8Yah1SZ0AAAAAAAAAdg",
+      "dropbox_sha_file_id": "id:bGi8Yah1SZ0AAAAAAAAAeA"
+    },
+    "mariadb": {
+      "version": "10.11.20-MariaDB-ubu2204",
+      "tables": 65,
+      "columns": 492,
+      "foreign_keys": 73,
+      "secondary_indexes": 169,
+      "passed": 24,
+      "failed": 0,
+      "runtime_json_sha256": "ddc170d6e5877a822941b9c5472833418d884a9b7287005aeaacebd70a2ff965",
+      "source_sha256_file_sha256": "5ca9dca1c4e3e2e5ce3eff6f0b9e57d34a10f1bc2ddd78d0a049b98873944c8c",
+      "github_artifact_id": 17766498340,
+      "github_artifact_zip_sha256": "85a3f3a6d56ce213745382139425586a95213536dba16142ecd66ad61ec62f73",
+      "dropbox_zip_file_id": "id:bGi8Yah1SZ0AAAAAAAAAdQ",
+      "dropbox_json_file_id": "id:bGi8Yah1SZ0AAAAAAAAAdw",
+      "dropbox_sha_file_id": "id:bGi8Yah1SZ0AAAAAAAAAeQ"
+    }
+  },
+  "archives": {
+    "design_paper": "id:bGi8Yah1SZ0AAAAAAAAAbg",
+    "source_archive_paper": "id:bGi8Yah1SZ0AAAAAAAAAcA",
+    "mpr_supplement_paper": "id:bGi8Yah1SZ0AAAAAAAAAcg"
+  },
+  "restrictions": [
+    "Not original P64 v1.2, P65 v1.1 or Database Master v1.1.",
+    "Disposable clean-import verification only; not approved for production.",
+    "No institutional account, role, permission, scope, student or content seed data.",
+    "Historical original source search status remains NOT RECOVERED / LOCATION UNCONFIRMED.",
+    "Official university authority and master-data values remain PENDING_EXTERNAL_VERIFICATION."
+  ]
+}
