@@ -57,11 +57,11 @@ final class CmsPageService
         if($pageId<1)throw new CmsPageValidation('Invalid page identifier.');
         $this->pdo->beginTransaction();
         try {
-            $q=$this->pdo->prepare('SELECT id,slug,title,summary,body,page_type,status,author_user_id,valid_until FROM cms_page WHERE id=:id FOR UPDATE');
+            $q=$this->pdo->prepare('SELECT id,slug,title,summary,body,page_type,status,author_user_id,valid_until,CASE WHEN valid_until IS NOT NULL AND valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired FROM cms_page WHERE id=:id FOR UPDATE');
             $q->execute(['id'=>$pageId]); $p=$q->fetch(PDO::FETCH_ASSOC);
             if(!$p)throw new CmsPageNotFound(); if($p['status']!=='DRAFT')throw new CmsPageConflict();
             if((int)$p['author_user_id']===$actorId)throw new AuthorizationDenied('Self-publication is not allowed.');
-            if($p['valid_until']!==null && strtotime((string)$p['valid_until'])<=time())throw new CmsPageValidation('Expiry must be in the future.');
+            if((int)$p['is_expired']===1)throw new CmsPageValidation('Expiry must be in the future.');
             $u=$this->pdo->prepare("UPDATE cms_page SET status='PUBLISHED',reviewer_user_id=:actor,published_at=NOW(),updated_at=NOW() WHERE id=:id AND status='DRAFT'");
             $u->execute(['actor'=>$actorId,'id'=>$pageId]); if($u->rowCount()!==1)throw new CmsPageConflict();
             $this->snapshot($pageId,['slug'=>$p['slug'],'title'=>$p['title'],'body'=>$p['body'],'summary'=>$p['summary'],'page_type'=>$p['page_type'],'valid_until'=>$p['valid_until']],'PUBLISHED',$actorId,'Published');
@@ -98,7 +98,8 @@ final class CmsPageService
         if(!is_string($body)||trim($body)===''||strlen($body)>100000||preg_match('//u',$body)!==1)throw new CmsPageValidation('Invalid body.');
         if($summary!==null&&(!is_string($summary)||$this->charLength($summary)>500))throw new CmsPageValidation('Invalid summary.');
         if(!is_string($type)||!in_array($type,self::PAGE_TYPES,true))throw new CmsPageValidation('Invalid page type.');
-        if($until!==null&&(!is_string($until)||strtotime($until)===false))throw new CmsPageValidation('Invalid expiry.');
+        if($until!==null){
+            if(!is_string($until)||!preg_match('/^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$/D',$until))throw new CmsPageValidation('Invalid expiry.');\n            $date=\\DateTimeImmutable::createFromFormat('!Y-m-d H:i:s',$until);$errors=\\DateTimeImmutable::getLastErrors();\n            if(!$date||($errors!==false&&($errors['warning_count']>0||$errors['error_count']>0))||$date->format('Y-m-d H:i:s')!==$until)throw new CmsPageValidation('Invalid expiry.');\n        }
         return ['slug'=>$slug,'title'=>trim($title),'summary'=>$summary,'body'=>$body,'page_type'=>$type,'valid_until'=>$until];
     }
     private function charLength(string $value):int
