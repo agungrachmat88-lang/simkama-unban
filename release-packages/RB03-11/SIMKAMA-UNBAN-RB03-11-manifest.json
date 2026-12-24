@@ -1,0 +1,60 @@
+{
+  "artifact_id": "ART-RB03-11-CANDIDATE-PACKAGE",
+  "work_id": "P65-RB.03-11",
+  "version": "1.0",
+  "project": "SIMKAMA UNBAN",
+  "provenance": "NEWLY_RECONSTRUCTED package; SQL is a VERIFIED_COPY of DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql",
+  "not_originals": [
+    "DATABASE_MASTER_KEMAHASISWAAN_UNBAN_v1.1.sql",
+    "P64 v1.2 source",
+    "P65 v1.1 package",
+    "database_lengkap.sql"
+  ],
+  "status": "CANDIDATE / NOT FROZEN / NOT EXECUTED",
+  "static_sql_inventory": {
+    "tables": 56,
+    "columns": 415,
+    "primary_keys": 56,
+    "foreign_keys": 53,
+    "inline_foreign_keys": 1,
+    "alter_foreign_keys": 52,
+    "explicit_create_indexes": 86,
+    "inline_indexes": 4,
+    "create_database": 0,
+    "use_statements": 0,
+    "duplicate_table_names": false
+  },
+  "validation_record": {
+    "base_schema": "DATA-KMH-056 v1.0",
+    "base_tables": 54,
+    "base_columns": 402,
+    "auth_extension": "AUTH-KMH-064 v1.2",
+    "auth_tables": 2,
+    "consolidated_tables": 56,
+    "consolidated_columns": 415,
+    "explicit_indexes": 86,
+    "foreign_keys_including_auth_session_fk": 53,
+    "foreign_key_targets_valid": true,
+    "index_targets_valid": true,
+    "duplicate_table_or_column_names": "none detected",
+    "database_create_or_use_statements": 0,
+    "runtime_mysql_mariadb_test": "NOT RUN — no MySQL/MariaDB server/client or PDO driver in execution environment",
+    "sha256": "1aae84d597ecd6357aeefe92968f7c0643474408bbee72cc877cde105e98c802"
+  },
+  "limitations": [
+    "No MySQL/MariaDB runtime execution",
+    "No PDO MySQL integration",
+    "No production import/deployment",
+    "No legacy SQL merge",
+    "No institutional seed data"
+  ],
+  "files": [
+    {"path":"docs/stage-9/RB03-04-domain-schema-reconciliation.md","size":15349,"sha256":"48a84216ced62fede2bc475a6981deb89b8fc573b80324a1bc7149bcdb0e0542"},
+    {"path":"docs/stage-9/RB03-04-verification-report.md","size":4912,"sha256":"307a03b4f89d63cc043d295dbdab846c0e51e7c30607f7a68179d727e750f76f"},
+    {"path":"reconstruction/rb03-11/README.md","size":2402,"sha256":"c6799025508268f0422171f90ca892d70a74efea77fe08ba8d395e2082d24524"},
+    {"path":"reconstruction/rb03-11/evidence/DATA-KMH-056_v1.0_MIGRATION_SPEC.md","size":5361,"sha256":"71672dadd947f90c579a1bee915416d7787a3eb606b844cd8eb93b44f50ce186"},
+    {"path":"reconstruction/rb03-11/evidence/DATABASE_KEMAHASISWAAN_UNBAN_v1.0_VALIDATION.json","size":643,"sha256":"b47abe69f0d07bf7e0057bfcd173851e836e007090f432688e9add74fc16d081"},
+    {"path":"reconstruction/rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql","size":44731,"sha256":"ae94c886c0c2285bafbf1efd802ca2ec7d633c7cc086b13b2a32df46ed368b47"
+    }
+  ]
+}
