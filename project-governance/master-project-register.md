@@ -304,14 +304,14 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-17-JSON-MARIADB | P65-RB.03-17 | MariaDB runtime JSON | Dropbox id:bGi8Yah1SZ0AAAAAAAAAdw | SHA-256 ddc170d6e5877a822941b9c5472833418d884a9b7287005aeaacebd70a2ff965 |
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
-| ART-RB03-24-HTACCESS-GH | P65-RB.03-24 | Apache public-root .htaccess | GitHub reconstruction/rb03-19/public/.htaccess; blob b4fc772172baf3c460380848e01ca49a90c62ccd | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev3; read back |
-| ART-RB03-24-TEST-GH | P65-RB.03-24 | Apache front-controller smoke test | GitHub reconstruction/rb03-24/tests/apache_front_controller.sh; blob 7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3 | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev3; read back |
-| ART-RB03-24-CI-GH | P65-RB.03-24 | Apache/PHP 8.4 CI workflow | GitHub .github/workflows/rb03-24-apache-public-root.yml; blob ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev3; read back |
-| ART-RB03-24-DESIGN-GH | P65-RB.03-24 | Apache public-root design | GitHub docs/stage-9/RB03-24-apache-public-root-hardening.md; blob 6528693b8ad490a148fa681a5e7840198b6454c6 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAzA rev1; read back |
-| ART-RB03-24-REPORT-GH | P65-RB.03-24 | Apache public-root verification report | GitHub docs/stage-9/RB03-24-apache-public-root-verification-report.md; commit cce94965fecd4b8b90ecfaf95e3870d3e8453f80 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev1; read back |
-| ART-RB03-24-ARTIFACT-REGISTER-GH | P65-RB.03-24 | Artifact register | GitHub docs/stage-9/RB03-24-artifact-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyA rev1; read back |
-| ART-RB03-24-WORK-REGISTER-GH | P65-RB.03-24 | Work and acceptance register | GitHub docs/stage-9/RB03-24-work-acceptance-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev1; read back |
-| ART-RB03-24-CR-GH | P65-RB.03-24 | GOV-CR-011 | GitHub project-governance/change-requests/GOV-CR-011.md; blob ea279ab5265af38f0b5fabc9aefa35f3d94681ba | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev2; read back |
+| ART-RB03-24-HTACCESS-GH | P65-RB.03-24 | Apache public-root .htaccess | GitHub reconstruction/rb03-19/public/.htaccess; blob b4fc772172baf3c460380848e01ca49a90c62ccd | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev4; read back |
+| ART-RB03-24-TEST-GH | P65-RB.03-24 | Apache front-controller smoke test | GitHub reconstruction/rb03-24/tests/apache_front_controller.sh; blob 7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3 | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev4; read back |
+| ART-RB03-24-CI-GH | P65-RB.03-24 | Apache/PHP 8.4 CI workflow | GitHub .github/workflows/rb03-24-apache-public-root.yml; blob ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev4; read back |
+| ART-RB03-24-DESIGN-GH | P65-RB.03-24 | Apache public-root design | GitHub docs/stage-9/RB03-24-apache-public-root-hardening.md; blob 6528693b8ad490a148fa681a5e7840198b6454c6 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAzA rev2; read back |
+| ART-RB03-24-REPORT-GH | P65-RB.03-24 | Apache public-root verification report | GitHub docs/stage-9/RB03-24-apache-public-root-verification-report.md; commit d87f02c1554ac2c9bfe0796e19afb82d740d1e99 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev2; read back |
+| ART-RB03-24-ARTIFACT-REGISTER-GH | P65-RB.03-24 | Artifact register | GitHub docs/stage-9/RB03-24-artifact-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyA rev4; read back |
+| ART-RB03-24-WORK-REGISTER-GH | P65-RB.03-24 | Work and acceptance register | GitHub docs/stage-9/RB03-24-work-acceptance-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev2; read back |
+| ART-RB03-24-CR-GH | P65-RB.03-24 | GOV-CR-011 | GitHub project-governance/change-requests/GOV-CR-011.md; commit 7beb03a99c6ab9532485e000f3ab18e7fd67228b | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev3; read back |
 
 ## 4. Acceptance Register
 
