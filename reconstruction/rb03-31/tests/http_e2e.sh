@@ -32,7 +32,7 @@ login() {
     -H 'Origin: https://simkama.example.test' -H 'Content-Type: application/json' \
     -d "{\"username\":\"$username\",\"password\":\"Synthetic-RB031!\"}" \
     "$BASE/api/v1/auth/login")"
-  check_status "$name login" 200 "$code"
+  if ! check_status "$name login" 200 "$code" >&2; then return 1; fi
   jq -e '.authenticated == true and (.csrf_token|length == 64)' "$response" >/dev/null
   jq -r '.csrf_token' "$response"
 }
@@ -55,11 +55,11 @@ student_jar=/tmp/rb031-student.cookies
 workflow_verifier_jar=/tmp/rb031-workflow-verifier.cookies
 reviewer_jar=/tmp/rb031-reviewer.cookies
 
-creator_csrf="$(login creator rb031.binding_creator "$creator_jar")"
-binding_verifier_csrf="$(login binding-verifier rb031.binding_verifier "$binding_verifier_jar")"
-student_csrf="$(login student rb031.student "$student_jar")"
-workflow_verifier_csrf="$(login workflow-verifier rb031.workflow_verifier "$workflow_verifier_jar")"
-reviewer_csrf="$(login reviewer rb031.reviewer "$reviewer_jar")"
+creator_csrf="$(login creator rb031.binding_creator "$creator_jar")"; PASS=$((PASS+1))
+binding_verifier_csrf="$(login binding-verifier rb031.binding_verifier "$binding_verifier_jar")"; PASS=$((PASS+1))
+student_csrf="$(login student rb031.student "$student_jar")"; PASS=$((PASS+1))
+workflow_verifier_csrf="$(login workflow-verifier rb031.workflow_verifier "$workflow_verifier_jar")"; PASS=$((PASS+1))
+reviewer_csrf="$(login reviewer rb031.reviewer "$reviewer_jar")"; PASS=$((PASS+1))
 
 create_binding_body="$(jq -n --argjson user "$student_user" --argjson student "$student_id" '{user_id:$user,student_id:$student,actor_id:999999}')"
 post_json binding-create "$creator_jar" "$creator_csrf" /api/v1/identity-bindings "$create_binding_body" 200
