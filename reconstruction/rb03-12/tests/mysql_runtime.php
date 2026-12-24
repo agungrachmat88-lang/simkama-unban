@@ -13,7 +13,7 @@ $pdo = new PDO($dsn, getenv('DB_USER') ?: 'root', getenv('DB_PASSWORD') ?: '', [
     PDO::MYSQL_ATTR_MULTI_STATEMENTS => true,
 ]);
 
-$sqlPath = __DIR__ . '/../rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql';
+$sqlPath = __DIR__ . '/../../rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql';
 $sql = file_get_contents($sqlPath);
 if ($sql === false) {
     throw new RuntimeException('Cannot read candidate SQL source');
