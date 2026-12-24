@@ -1,0 +1,1 @@
+RB03-29 package tests verify the assembled private module tree using resolved real paths under the private deployment root, then exercise the public front controller and HTTP-denied private subtree in disposable Apache 2.4/PHP 8.4. No production database or credentials are used.
