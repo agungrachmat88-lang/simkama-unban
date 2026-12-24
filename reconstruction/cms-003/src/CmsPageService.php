@@ -25,9 +25,8 @@ final class CmsPageService
         $this->authorization->require($actorId,'CMS_PAGE_CREATE',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
         $d=$this->validate($input); $this->pdo->beginTransaction();
         try {
-            $now=gmdate('Y-m-d H:i:s');
-            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,summary,body,page_type,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:summary,:body,:type,'DRAFT',:actor,NULL,NULL,:until,:created,:updated)");
-            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'type'=>$d['page_type'],'actor'=>$actorId,'until'=>$d['valid_until'],'created'=>$now,'updated'=>$now]);
+            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,summary,body,page_type,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:summary,:body,:type,'DRAFT',:actor,NULL,NULL,:until,NOW(),NOW())");
+            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'type'=>$d['page_type'],'actor'=>$actorId,'until'=>$d['valid_until']]);
             $id=(int)$this->pdo->lastInsertId();
             $this->snapshot($id,$d,'DRAFT',$actorId,'Initial draft');
             $this->audit->record($actorId,'CMS_PAGE_DRAFT_CREATED','cms_page',$id,[],$ip);
