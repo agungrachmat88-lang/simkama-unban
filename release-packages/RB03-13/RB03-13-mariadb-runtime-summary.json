@@ -1,0 +1,30 @@
+{
+  "work_id": "P65-RB.03-13",
+  "status": "PASS — disposable MariaDB runtime import and smoke tests",
+  "dbms_version": "10.11.20-MariaDB-ubu2204",
+  "database": "simkama_rb03_13_test",
+  "metadata_inventory": {
+    "tables": 56,
+    "columns": 415,
+    "primary_keys": 56,
+    "foreign_keys": 53,
+    "indexes": 141
+  },
+  "expected_core_inventory": {
+    "tables": 56,
+    "columns": 415,
+    "primary_keys": 56,
+    "foreign_keys": 53
+  },
+  "checks": {
+    "ddl_import": true,
+    "valid_fk_insert": true,
+    "invalid_fk_rejected": true,
+    "duplicate_unique_rejected": true
+  },
+  "limitations": [
+    "Disposable CI MariaDB only; not production or InfinityFree.",
+    "No app integration, all-domain CRUD, authentication flow, RBAC authorization, or workflow E2E tests.",
+    "Validates consolidated DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql, not unrecovered Database Master v1.1."
+  ]
+}
