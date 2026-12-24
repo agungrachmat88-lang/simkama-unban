@@ -90,7 +90,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-05-REPORT-DB | P65-RB.03-05-GATE | Readiness Verification Report v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAHw | Revision 1; body read back |
 | ART-GOV-005-GH | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | GitHub: project-governance/artifact-continuity-recovery-standard.md | Commit `d9683f858f4beb4c9179af7108abb2cfc9b3440c`; read-back pending |
 | ART-GOV-005-DB | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIQ` | Revision 1; full body read back |
-| ART-GOV-005-REPORT-GH | GOV-005 | Verification and Internal Acceptance Report v1.0 | GitHub: project-governance/GOV-005-verification-acceptance-report.md | Commit 63619d63e2a071681df7e190f8247675159609e9; read-back pending |
+| ART-GOV-005-REPORT-GH | GOV-005 | Verification and Internal Acceptance Report v1.0 | GitHub: project-governance/GOV-005-verification-acceptance-report.md | Commit 63619d63e2a071681df7e190f8247675159609e9; report read back |
 | ART-GOV-005-REPORT-DB | GOV-005 | Verification and Internal Acceptance Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIw` | Revision 1; read-back pending |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
@@ -112,7 +112,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-RB03-03 | P65-RB.03-03 | ACCEPTED / CLOSED | 11/11 scaffold and module-boundary criteria PASS | PHP 8.4.24 syntax checks 14/14; scaffold tests 6/6; 16 branch source files read back; design/report archived in GitHub and Dropbox; no DB/auth/deployment claim |
 | ACC-RB03-04 | P65-RB.03-04 | ACCEPTED / CLOSED | 12/12 reconciliation criteria PASS | Static DDL inventory, consolidated schema comparison, legacy and WF-001 crosswalk, F01–F08 documented; GitHub/Dropbox read-back; no SQL executed or runtime claim |
 | ACC-RB03-05-GATE | P65-RB.03-05-GATE | ACCEPTED / CLOSED — assessment only | 12/12 readiness assessment records complete; gate result BLOCKED | 3 PASS and 9 FAIL/BLOCKER recorded with recovery checklist; GitHub/Dropbox archives and parent plan read-back; no code/SQL/runtime operation performed |
-| ACC-GOV-005 | GOV-005 | IN PROGRESS | AC-01–AC-09; dual archive/read-back and register reconciliation pending | GitHub commit and Dropbox Paper creation recorded; final read-back pending |
+| ACC-GOV-005 | GOV-005 | ACCEPTED / CLOSED — governance standard scope | AC-01–AC-09 PASS within defined applicability | GitHub/Dropbox standard and verification report read back; GitHub MPR updated; Dropbox MPR append-only acceptance addendum read back |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
