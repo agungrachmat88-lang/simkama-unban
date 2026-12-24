@@ -5,12 +5,12 @@ require_once __DIR__ . '/../runner_lib.php';
 
 function fail(string $message, int $code = 1): never
 {
-    fwrite(STDERR, "[FAIL] {$message}\\n");
+    fwrite(STDERR, "[FAIL] {$message}\n");
     exit($code);
 }
 function pass(string $message): void
 {
-    fwrite(STDOUT, "[PASS] {$message}\\n");
+    fwrite(STDOUT, "[PASS] {$message}\n");
 }
 
 if (!extension_loaded('pdo_mysql')) {
@@ -31,13 +31,7 @@ try {
     fail($e->getMessage());
 }
 
-$dsn = sprintf(
-    'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-    $config['host'],
-    $config['port'],
-    $config['name']
-);
-
+$dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $config['host'], $config['port'], $config['name']);
 try {
     $pdo = new PDO($dsn, $config['user'], $config['password'], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -46,18 +40,13 @@ try {
         PDO::ATTR_TIMEOUT => 8,
     ]);
 } catch (Throwable $e) {
-    // Do not print exception messages: they may expose hostnames or connection details.
     fail('Private MySQL connection failed (' . get_class($e) . ')');
 }
 pass('Private MySQL connection established');
 
 $server = (string)$pdo->query('SELECT VERSION()')->fetchColumn();
 if (!mysqlVersionMatchesExpectedMajor($server, $config['expectedMajor'])) {
-    fail(sprintf(
-        'Unexpected MySQL major version; expected %d.x, received %s',
-        $config['expectedMajor'],
-        $server
-    ));
+    fail(sprintf('Unexpected MySQL major version; expected %d.x, received %s', $config['expectedMajor'], $server));
 }
 pass('MySQL server major version matches EXPECTED_MYSQL_MAJOR: ' . $server);
 
@@ -70,7 +59,7 @@ pass('Database selected: ' . $db);
 $tables = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchColumn();
 $fks = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.referential_constraints WHERE constraint_schema = DATABASE()")->fetchColumn();
 $pks = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND constraint_type = 'PRIMARY KEY'")->fetchColumn();
-printf("[INFO] base_tables=%d foreign_key_constraints=%d primary_key_constraints=%d\\n", $tables, $fks, $pks);
+printf("[INFO] base_tables=%d foreign_key_constraints=%d primary_key_constraints=%d\n", $tables, $fks, $pks);
 if ($tables < 1) {
     fail('No base tables found in target database');
 }
@@ -81,8 +70,8 @@ $diagnosticNames = ['users', 'roles', 'permissions', 'user_roles', 'role_permiss
 $existing = $pdo->query("SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'")->fetchAll(PDO::FETCH_COLUMN);
 $missing = array_values(array_diff($diagnosticNames, $existing));
 if ($missing) {
-    printf("[WARN] Diagnostic table-name candidates not found: %s\\n", implode(', ', $missing));
-    fwrite(STDOUT, "[INFO] Diagnostic only; this is not a schema acceptance failure. Reconcile names with the approved DDL before RBAC tests.\\n");
+    printf("[WARN] Diagnostic table-name candidates not found: %s\n", implode(', ', $missing));
+    fwrite(STDOUT, "[INFO] Diagnostic only; this is not a schema acceptance failure. Reconcile names with the approved DDL before RBAC tests.\n");
 } else {
     pass('Diagnostic identity/RBAC table-name candidates found');
 }
