@@ -47,7 +47,7 @@ for($i=1;$i<=4;$i++){
 $pdo->prepare("INSERT INTO mahasiswa_identitas(identifier_resmi,sumber_identitas,verified_at) VALUES('SYNTHETIC-18','CI_FIXTURE',NOW())")->execute();
 $studentId=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO mahasiswa_profil(mahasiswa_id,nama_tampil,email) VALUES(?,?,?)")->execute([$studentId,'Synthetic Original','original@example.test']);
-$permissions=['BP001.REQUEST.create','BP001.REQUEST.submit','BP001.REQUEST.resubmit','BP001.REQUEST.verify','BP001.REQUEST.review'];
+$permissions=['BP001.REQUEST.CREATE','BP001.REQUEST.SUBMIT','BP001.REQUEST.RESUBMIT','BP001.REQUEST.VERIFY','BP001.REQUEST.REVIEW'];
 $permissionIds=[];
 foreach($permissions as $code){$pdo->prepare("INSERT INTO iam_permission(kode_permission,nama_permission,domain) VALUES(?,?,'BP001')")->execute([$code,$code]);$permissionIds[$code]=(int)$pdo->lastInsertId();}
 $grant=static function(int $userId,array $codes,int $scopeId)use($pdo,$users,$permissionIds):void{
@@ -59,10 +59,10 @@ $grant=static function(int $userId,array $codes,int $scopeId)use($pdo,$users,$pe
  $assignmentId=(int)$pdo->lastInsertId();
  $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'STUDENT','MAHASISWA',?,DATE_SUB(NOW(),INTERVAL 1 DAY))")->execute([$assignmentId,$scopeId]);
 };
-$grant($users[1],['BP001.REQUEST.create','BP001.REQUEST.submit','BP001.REQUEST.resubmit','BP001.REQUEST.verify'],$studentId);
-$grant($users[2],['BP001.REQUEST.verify'],$studentId);
-$grant($users[3],['BP001.REQUEST.review'],$studentId);
-$grant($users[4],['BP001.REQUEST.create'],$studentId+999);
+$grant($users[1],['BP001.REQUEST.CREATE','BP001.REQUEST.SUBMIT','BP001.REQUEST.RESUBMIT','BP001.REQUEST.VERIFY'],$studentId);
+$grant($users[2],['BP001.REQUEST.VERIFY'],$studentId);
+$grant($users[3],['BP001.REQUEST.REVIEW'],$studentId);
+$grant($users[4],['BP001.REQUEST.CREATE'],$studentId+999);
 $authz=new AuthorizationService($pdo);$audit=new AuditLogger($pdo);
 $service=new StudentDataRequestService($pdo,$authz,$audit);
 $reason='Pemohon meminta koreksi profil dengan alasan administrasi yang dapat ditelusuri.';
