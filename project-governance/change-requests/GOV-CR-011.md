@@ -18,4 +18,4 @@ Acceptance:
 - PHP 8.4 Apache CI smoke suite passes.
 - GitHub/Dropbox copies, MPR and parent plan are reconciled and read back.
 Authority: internal delegated PO authority.
-Decision: APPROVED FOR EXECUTION — narrow Apache public-root hardening.
+Decision: EXECUTED; ACCEPTED / CLOSED — Apache 2.4.72/PHP 8.4.29 smoke run 51671005916 SUCCESS; 12/12 assertions PASS; GitHub/Dropbox archives and registers read back. InfinityFree support remains UNVERIFIED; no production hosting or DB change.
