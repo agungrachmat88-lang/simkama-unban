@@ -10,13 +10,14 @@ use Simkama\Http\HttpRequest;
 $controller=new CmsPageHttpController(
     static fn(?string $token):?array=>$token==='valid'?['user_id'=>7]:null,
     static function(array $principal,?string $csrf):void { if($csrf!=='csrf-ok') throw new RuntimeException('csrf'); },
-    static fn(string $action,array $args):mixed=>$action==='public'?['id'=>1,'status'=>'PUBLISHED']:41
+    static fn(string $action,array $args):mixed=>$action==='public'?['id'=>1,'status'=>'PUBLISHED']:41,
+    'https://simkama.test'
 );
 $checks=[];
 $checks['unauthenticated create']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json'],[], '{"slug":"about","title":"About","body":"Text"}'))->status===401;
 $checks['public published read']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/about'))->status===200;
 $checks['malformed public route rejected']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/%2e%2e'))->status===404;
-$checks['authenticated draft creation']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','x-csrf-token'=>'csrf-ok'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Plain text"}'))->status===201;
+$checks['authenticated draft creation']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','x-csrf-token'=>'csrf-ok','origin'=>'https://simkama.test'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Plain text"}'))->status===201;
 $failed=array_keys(array_filter($checks,static fn(bool $ok):bool=>!$ok));
 if($failed){fwrite(STDERR,"FAIL: ".implode(', ',$failed)."\n");exit(1);}
 echo 'CMS-003 HTTP contract: '.count($checks).'/'.count($checks)." PASS\n";
