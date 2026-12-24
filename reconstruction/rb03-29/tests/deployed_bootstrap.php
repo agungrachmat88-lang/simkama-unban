@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+$root = dirname(__DIR__, 3);
+$bootstrap = $root . '/dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-28/bootstrap.php';
+if (!is_file($bootstrap)) throw new RuntimeException('Packaged bootstrap is missing.');
+require_once $bootstrap;
+$classes = [
+ 'Simkama\Http\AuthHttpController','Simkama\Http\BindingHttpController','Simkama\Http\Bp001HttpController',
+ 'Simkama\Http\HttpRequest','Simkama\BP001\StudentDataRequestService',
+ 'Simkama\Identity\StudentBindingManager','Simkama\Identity\StudentBindingResolver',
+ 'Simkama\Identity\StudentSelfServiceRequestFacade','Simkama\Security\AuthenticationService',
+ 'Simkama\Security\AuthorizationService','Simkama\Security\AuditLogger',
+ 'Simkama\Security\SessionManager','Simkama\Security\LoginThrottle','Simkama\Security\SecureCookie'
+];
+foreach ($classes as $class) {
+ if (!class_exists($class)) throw new RuntimeException('Packaged class failed to autoload: '.$class);
+ $file=(new ReflectionClass($class))->getFileName();
+ if (!is_string($file)||!str_starts_with($file,$root.'/dist/rb03-29/htdocs/_simkama_private/')) throw new RuntimeException('Class escaped private subtree: '.$class);
+}
+$public=file_get_contents($root.'/dist/rb03-29/htdocs/index.php');
+if (!is_string($public)||str_contains($public,'DB_PASSWORD')||str_contains($public,'LOGIN_FINGERPRINT_KEY')) throw new RuntimeException('Public entry point contains configuration material.');
+echo json_encode(['work_id'=>'P65-RB.03-29','provenance'=>'NEWLY_RECONSTRUCTED','production_approved'=>false,'classes_verified'=>count($classes),'all_sources_inside_private_subtree'=>true,'public_entrypoint_has_no_credentials'=>true],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL;
