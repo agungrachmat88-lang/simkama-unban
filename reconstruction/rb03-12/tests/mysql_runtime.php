@@ -34,7 +34,7 @@ $indexes = $count($pdo, "SELECT COUNT(DISTINCT CONCAT(table_name, ':', index_nam
 $indexRows = $pdo->query("SELECT DISTINCT table_name, index_name FROM information_schema.statistics WHERE table_schema = DATABASE() AND index_name <> 'PRIMARY' ORDER BY table_name, index_name")->fetchAll();
 preg_match_all('/(?:CREATE\\s+(?:UNIQUE\\s+)?INDEX|(?:UNIQUE\\s+)?(?:KEY|INDEX))\\s+`([^`]+)`/i', $sql, $declaredMatches);
 $declaredIndexNames = array_values(array_unique($declaredMatches[1]));
-$extraEngineIndexes = array_values(array_filter($indexRows, static fn(array $row): bool => !in_array($row['index_name'], $declaredIndexNames, true)));
+$extraEngineIndexes = array_values(array_filter($indexRows, static function (array $row) use ($declaredIndexNames): bool {\n    $name = $row['INDEX_NAME'] ?? $row['index_name'] ?? '';\n    return !in_array($name, $declaredIndexNames, true);\n}));
 
 $expected = ['tables' => 56, 'columns' => 415, 'primary_keys' => 56, 'foreign_keys' => 53, 'indexes' => 141];
 $actual = ['tables' => $tables, 'columns' => $columns, 'primary_keys' => $primaryKeys, 'foreign_keys' => $foreignKeys, 'indexes' => $indexes];
@@ -91,7 +91,7 @@ $result = [
         'This validates consolidated DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql, not the unrecovered Database Master v1.1.',
     ],
 ];
-$out = __DIR__ . '/../../dist/RB03-12-mysql-runtime-verification.json';
+$out = __DIR__ . '/../../../dist/RB03-12-mysql-runtime-verification.json';
 @mkdir(dirname($out), 0777, true);
 file_put_contents($out, json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
 echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), PHP_EOL;
