@@ -53,6 +53,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03-05-GATE | BP-001 / WF-001 Implementation Readiness Assessment | Verify source, schema, IAM, authority, runtime, and fail-closed prerequisites before coding | ACCEPTED / CLOSED — assessment only | 12 readiness gates documented; 3 PASS, 9 FAIL/BLOCKER; implementation decision BLOCKED; GitHub and Dropbox copies archived |
 | P65-RB.03-06 | Isolated Static, Runtime, and Security-Boundary Tests | Verify reconstructed PHP scaffold using static lint, regression, boundary, and local HTTP tests | ACCEPTED / CLOSED — test scope only | 16/16 PHP lint; 22/22 CLI assertions; 4/4 HTTP routes; 16/16 source Git blob identities; no DB/auth/production claims |
 | GOV-005 | Artifact Continuity and Recovery Control Standard | Artifact identity, provenance, dual archive, checksum, append-only change control, recovery and failure handling | ACCEPTED / CLOSED — governance standard scope | AC-01–AC-09 PASS within scope; verification report read back from GitHub and Dropbox; historical binary recovery and restore drills remain separate work |
+| P65-RB.03-07 | Reproducible Baseline Package and Dual-Archive Verification | Build deterministic baseline ZIP, 21-file manifest, SHA-256 checksums, verify integrity, archive GitHub/Dropbox | ACCEPTED / CLOSED — package/archive scope only | GitHub Actions run 4 PASS; 21 manifest files, 22 ZIP entries; ZIP SHA-256 e59b21e057d1d0a9c76ed5808a62f8901484fdc82211e2a2f4f6d418a33abc44; Dropbox package/manifest/checksums and CI bundle metadata read back |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -97,6 +98,14 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-GOV-005-DB | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIQ` | Revision 1; full body read back |
 | ART-GOV-005-REPORT-GH | GOV-005 | Verification and Internal Acceptance Report v1.0 | GitHub: project-governance/GOV-005-verification-acceptance-report.md | Commit 63619d63e2a071681df7e190f8247675159609e9; report read back |
 | ART-GOV-005-REPORT-DB | GOV-005 | Verification and Internal Acceptance Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIw` | Revision 1; read-back pending |
+| ART-RB03-07-PACKAGE-DB | P65-RB.03-07 | Reconstructed Baseline ZIP v1.0 | Dropbox: /SIMKAMA-UNBAN-RB03-07-baseline.zip | File ID id:bGi8Yah1SZ0AAAAAAAAAKA; 20,415 bytes; SHA-256 e59b21e057d1d0a9c76ed5808a62f8901484fdc82211e2a2f4f6d418a33abc44 |
+| ART-RB03-07-MANIFEST-GH | P65-RB.03-07 | 21-file SHA-256 Manifest v1.0 | GitHub: release-packages/RB03-07/SIMKAMA-UNBAN-RB03-07-manifest.json | Commit fa77ecaf04e679c628ed1a3c4d395010a6e881fc; blob 640feb0f52a8095cf795326c9fc6d7791d8d052f; read back |
+| ART-RB03-07-MANIFEST-DB | P65-RB.03-07 | 21-file SHA-256 Manifest v1.0 | Dropbox: /SIMKAMA-UNBAN-RB03-07-manifest.json | File ID id:bGi8Yah1SZ0AAAAAAAAAKQ; 6,240 bytes; SHA-256 d75074c81745ebdc6eda8f97b4e1f3c5ad45cd65175eddd62fc08b1dc626a662 |
+| ART-RB03-07-CHECKSUMS-GH | P65-RB.03-07 | Package/manifest checksums v1.0 | GitHub: release-packages/RB03-07/SIMKAMA-UNBAN-RB03-07-checksums.txt | Commit f05fc9e7ae4595faef0c703cd5d6e90b82501221; blob 30c1f404e8562392732bc000972ec7cd1b5a2fbc; read back |
+| ART-RB03-07-CHECKSUMS-DB | P65-RB.03-07 | Package/manifest checksums v1.0 | Dropbox: /SIMKAMA-UNBAN-RB03-07-checksums.txt | File ID id:bGi8Yah1SZ0AAAAAAAAAKg; 203 bytes; SHA-256 07d9642d98afe8b23596b635b9a8be983972cddf073ce0457d41af6ade57fc7d |
+| ART-RB03-07-CI-BUNDLE-DB | P65-RB.03-07 | GitHub Actions artifact bundle v1.0 | Dropbox: /SIMKAMA-UNBAN-RB03-07-ci-artifact-bundle.zip | File ID id:bGi8Yah1SZ0AAAAAAAAAJw; 20,294 bytes; preserved separately from inner baseline ZIP |
+| ART-RB03-07-REPORT-GH | P65-RB.03-07 | Package and Archive Verification Report v1.0 | GitHub: docs/stage-9/RB03-07-package-and-archive-verification-report.md | Commit b746f4ea90e02077944bfc0f7c775929312cdc08; report read back |
+| ART-RB03-07-REPORT-DB | P65-RB.03-07 | Package and Archive Verification Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAKw` | Revision 1; report body read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
@@ -119,6 +128,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-RB03-05-GATE | P65-RB.03-05-GATE | ACCEPTED / CLOSED — assessment only | 12/12 readiness assessment records complete; gate result BLOCKED | 3 PASS and 9 FAIL/BLOCKER recorded with recovery checklist; GitHub/Dropbox archives and parent plan read-back; no code/SQL/runtime operation performed |
 | ACC-RB03-06 | P65-RB.03-06 | ACCEPTED / CLOSED — test scope only | 8/8 report acceptance criteria PASS; 16/16 lint, 22/22 CLI assertions, 4/4 HTTP routes, 16/16 Git blob identities | GitHub/Dropbox report read-back; two test scripts archived in GitHub; no MySQL/auth/production validation claimed |
 | ACC-GOV-005 | GOV-005 | ACCEPTED / CLOSED — governance standard scope | AC-01–AC-09 PASS within defined applicability | GitHub/Dropbox standard and verification report read back; GitHub MPR updated; Dropbox MPR append-only acceptance addendum read back |
+| ACC-RB03-07 | P65-RB.03-07 | ACCEPTED / CLOSED — package/archive scope only | 8/8 criteria PASS; 21-file manifest, ZIP integrity, dual archive | GitHub Actions run 51564890126 passed; ZIP SHA-256 verified; Dropbox file metadata and GitHub manifest/checksum/report read back; no DB/auth/production claims |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
