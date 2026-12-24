@@ -4,12 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'reconstruction/rb03-11/**'
-      - 'docs/stage-9/RB03-04-domain-schema-reconciliation.md'
-      - 'docs/stage-9/RB03-04-verification-report.md'
-      - 'scripts/build_rb03_11_package.py'
-      - '.github/workflows/rb03-11-package.yml'
   workflow_dispatch:
 permissions:
   contents: read
