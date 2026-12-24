@@ -8,22 +8,7 @@ use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
 
 $root=dirname(__DIR__,3);
-require_once $root.'/reconstruction/rb03-16/src/Exceptions.php';
-spl_autoload_register(static function(string $class)use($root):void{
-    $maps=[
-        'Simkama\\Http\\'=>$root.'/reconstruction/rb03-19/src/',
-        'Simkama\\BP001\\'=>$root.'/reconstruction/rb03-18/src/',
-        'Simkama\\Identity\\'=>$root.'/reconstruction/rb03-21/src/',
-        'Simkama\\Security\\'=>$root.'/reconstruction/rb03-16/src/'
-    ];
-    foreach($maps as $prefix=>$directory){
-        if(str_starts_with($class,$prefix)){
-            $file=$directory.str_replace('\\','/',substr($class,strlen($prefix))).'.php';
-            if(is_file($file))require_once $file;
-            return;
-        }
-    }
-});
+require_once $root.'/reconstruction/rb03-28/bootstrap.php';
 
 function simkamaControllers():?array
 {
