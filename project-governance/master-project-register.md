@@ -40,6 +40,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | GOV-001 | Master Project Register & SSOT | This register, status model, lifecycle, and anti-duplication control | ACCEPTED / CLOSED | GitHub and Dropbox copies stored and re-read |
 | CMS-001 | Functional Scope & Content Architecture | Public portal, CMS functions, roles, workflow, logical entities, NFRs, acceptance criteria | ACCEPTED / CLOSED | GitHub document and Dropbox Paper document re-read; AC-01–AC-10 PASS |
 | CMS-002 | Administrator Dashboard & Public Portal UX Specification | Public portal screens, admin workspace, navigation, forms, responsive/accessibility/security UX, 24 test scenarios | ACCEPTED / CLOSED | AC-01–AC-15 PASS by document inspection; GitHub and Dropbox archives re-read |
+| GOV-002 | Master Project Register Reconciliation | Repair missing CMS-002 GitHub artifact register entries and synchronize authoritative register records | IN PROGRESS | Reconciliation in progress |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
