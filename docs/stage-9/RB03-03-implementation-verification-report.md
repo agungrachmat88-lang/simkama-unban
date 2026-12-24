@@ -12,22 +12,22 @@ A provenance-labelled PHP 8.4 application skeleton was reconstructed under recon
 ## 2. Files committed
 | File | Classification | GitHub blob SHA |
 | --- | --- | --- |
-| README.md | NEWLY_RECONSTRUCTED | 02d895ccc74ff6196546525c36fa18d79d204fbb |
-| .gitignore | NEWLY_RECONSTRUCTED | de166973d057bc2cb350637d0101cfdef580b835 |
-| app/Core/Response.php | NEWLY_RECONSTRUCTED | a077d47846738ef1c3d58b672d9c45c479d4ad4 |
-| app/Core/Request.php | NEWLY_RECONSTRUCTED | 9f597bb8f6ca5385d94675ef3bba5fd7368d7359 |
-| app/Core/Router.php | NEWLY_RECONSTRUCTED | f9c1a5ffa51d18b4cd98e077b583e6d7052c7abe |
-| app/Core/ModuleProvider.php | NEWLY_RECONSTRUCTED | c2e9440bb361b4334fcc5fb3cf2546026ca724d |
-| app/Modules/PublicPortal/Routes.php | NEWLY_RECONSTRUCTED | 69161bb1c1e3ec05eefd0462bcfbf58ff05a363c |
-| app/Modules/Admin/Routes.php | NEWLY_RECONSTRUCTED | abff7ea1ac746ef61c7291580291305ec8361b7c |
-| app/Modules/Content/ModuleBoundary.php | NEWLY_RECONSTRUCTED | 8f4d0d88817cd6bfe80184579d3e1ebac9c2cb28 |
-| app/Modules/Identity/ModuleBoundary.php | NEWLY_RECONSTRUCTED | 35e73858cc90cc79152ef318e096111127632bc4 |
-| app/Modules/Media/ModuleBoundary.php | NEWLY_RECONSTRUCTED | edae5ede7f946e694f87f03f1219b3d650cd2f24 |
-| app/Modules/StudentServices/ModuleBoundary.php | NEWLY_RECONSTRUCTED | c03366dc1f203a91fdeb42062d0728b905b9c8e6 |
-| config/app.example.php | NEWLY_RECONSTRUCTED | 8263a968757a152b2b8c0e9a86469e3297e39f663 |
-| bootstrap.php | NEWLY_RECONSTRUCTED | 5cfc1b676437cede10587feaa17b8a424181754f |
-| public/index.php | NEWLY_RECONSTRUCTED | a0f90f273003969ee3a1746c6aaa51c4730cf7ca |
-| tests/scaffold_test.php | NEWLY_RECONSTRUCTED | 99bb21d150d26a0b3a658525ebc09569490d73ec |
+| README.md | NEWLY_RECONSTRUCTED | cc1d6399344fa566593886305fc8599f65b49859 |
+| .gitignore | NEWLY_RECONSTRUCTED | 9e3dba6f431b6e672fc5b5c35b989d0fc0c3ce2c |
+| app/Core/Response.php | NEWLY_RECONSTRUCTED | 3b717428b9b5aaafed01cc9bd4bed49165c8bee6 |
+| app/Core/Request.php | NEWLY_RECONSTRUCTED | 2219e28435a3fc21757d6122634c891cdb1e0223 |
+| app/Core/Router.php | NEWLY_RECONSTRUCTED | 04f57cd5b887e1e39213217d7be8e0b75d5f461e |
+| app/Core/ModuleProvider.php | NEWLY_RECONSTRUCTED | 3b87c9176da5a3d82172b966e0294bf44b076bae |
+| app/Modules/PublicPortal/Routes.php | NEWLY_RECONSTRUCTED | 3940a956b95663bea4def95760d86762cc23be78 |
+| app/Modules/Admin/Routes.php | NEWLY_RECONSTRUCTED | 87f90e63139f69612376b87821e6403f4f8f9d80 |
+| app/Modules/Content/ModuleBoundary.php | NEWLY_RECONSTRUCTED | 125676f5f28487862c94e2e02f6536001ad36504 |
+| app/Modules/Identity/ModuleBoundary.php | NEWLY_RECONSTRUCTED | 79d129870c1b6a8eb911f84b4fa9ce844755d276 |
+| app/Modules/Media/ModuleBoundary.php | NEWLY_RECONSTRUCTED | 9ed9f7cba7a10b3d7f09a57948e161bbbe72abf8 |
+| app/Modules/StudentServices/ModuleBoundary.php | NEWLY_RECONSTRUCTED | 642adef64a6ebb1a9b29717c6dbaaca459ce548d |
+| config/app.example.php | NEWLY_RECONSTRUCTED | 09635e0a58a66acd850a1fd2859707298346507c |
+| bootstrap.php | NEWLY_RECONSTRUCTED | f137809bcbc6b9092f73bfa54caf97eaa9ceab6f |
+| public/index.php | NEWLY_RECONSTRUCTED | 083550b00ceab48232f921215d8845331fddaa08 |
+| tests/scaffold_test.php | NEWLY_RECONSTRUCTED | e7ef01cd05234c8a65a5e4568067589a79cb3190 |
 
 The values above are Git blob object IDs, not SHA-256 checksums. No SHA-256 claim is made for the remote GitHub files in this report.
 
@@ -51,7 +51,7 @@ The values above are Git blob object IDs, not SHA-256 checksums. No SHA-256 clai
 | AC07 | PHP lint 14/14 | PASS |
 | AC08 | Route tests 6/6 | PASS |
 | AC09 | Hosting shape and limitations documented | PASS |
-| AC10 | Files committed and identifiers recorded | PASS — subject to read-back confirmation |
+| AC10 | Files committed and identifiers recorded | PASS — 16/16 branch files read back; exact blob IDs recorded |
 
 ## 5. Final disposition
 This work item is limited to a minimal reconstructed application skeleton and module boundary specification. It does not complete the application or authorize production deployment.
