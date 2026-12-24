@@ -18,7 +18,7 @@ $controller=new AuthHttpController(
  static function(string $username,string $password,string $ip)use(&$loginMode):array{
   if($loginMode==='denied')throw new AuthenticationDenied('username existence must not leak');
   if($loginMode==='explode')throw new RuntimeException('SECRET DATABASE PASSWORD');
-  return ['principal'=>['user_id'=>41,'username'=>'synthetic.actor'],'session'=>['session_token'=>'BEARER_SECRET_64','csrf_token'=>'CSRF_ONCE_SECRET','expires_in'=>28800,'session_id'=>9001]];
+  return ['principal'=>['user_id'=>41,'username'=>'synthetic.actor'],'session'=>['session_token'=>'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','csrf_token'=>'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb','expires_in'=>28800,'session_id'=>9001]];
  },
  static function(?string $token)use(&$authCalls,&$logoutMode):?array{$authCalls++;if($logoutMode==='invalid'||$token!=='synthetic-session')return null;return ['user_id'=>41,'username'=>'synthetic.actor','session_id'=>9001];},
  static function(array $principal,?string $csrf)use(&$csrfCalls,&$logoutMode):void{$csrfCalls++;if($logoutMode==='badcsrf'||$csrf!=='csrf-valid')throw new CsrfRejected('internal csrf detail');},
@@ -55,8 +55,8 @@ $assert($res->status===401&&$res->body==='{"error":"invalid_credentials_or_tempo
 $loginMode='ok';$res=$controller->handle($req('POST','/api/v1/auth/login',[], $headers,$body));
 $payload=json_decode($res->body,true);
 $assert($res->status===200&&$payload['authenticated']===true,'Valid login returns authenticated state');
-$assert($payload['csrf_token']==='CSRF_ONCE_SECRET'&&$payload['expires_in']===28800,'CSRF token and expiry delivered once');
-$assert(count($issued)===1&&$issued[0]['token']==='BEARER_SECRET_64'&&$issued[0]['expires']===28800,'Session bearer sent only to secure-cookie issuer');
+$assert($payload['csrf_token']==='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'&&$payload['expires_in']===28800,'CSRF token and expiry delivered once');
+$assert(count($issued)===1&&$issued[0]['token']==='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'&&$issued[0]['expires']===28800,'Session bearer sent only to secure-cookie issuer');
 $assert(!str_contains($res->body,'BEARER_SECRET_64')&&!str_contains($res->body,'session_token'),'Bearer token never returned in JSON');
 $logoutHeaders=['origin'=>$headers['origin'],'content-type'=>'application/json','x-csrf-token'=>'csrf-valid'];
 $res=$controller->handle($req('POST','/api/v1/auth/logout',[], $logoutHeaders,'{}'));
