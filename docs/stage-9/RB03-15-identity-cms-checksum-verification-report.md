@@ -130,7 +130,7 @@ No production database was changed. The candidate schema remains NOT FROZEN / NO
 - GitHub source tree: https://github.com/agungrachmat88-lang/simkama-unban/tree/main/reconstruction/rb03-15
 - GitHub report: https://github.com/agungrachmat88-lang/simkama-unban/blob/main/docs/stage-9/RB03-15-identity-cms-checksum-verification-report.md
 - GitHub independent manifest: https://github.com/agungrachmat88-lang/simkama-unban/blob/main/release-packages/RB03-15/RB03-15-integrity-manifest.json
-- Dropbox Paper report: doc_ref id:bGi8Yah1SZ0AAAAAAAAAXA, revision 1.
+- Dropbox Paper report: doc_ref id:bGi8Yah1SZ0AAAAAAAAAXA, revision 2.
 - Dropbox Paper source archive: doc_ref id:bGi8Yah1SZ0AAAAAAAAAXg, revision 1; exact snapshots of seven source artifacts.
 - Dropbox integrity manifest: file id id:bGi8Yah1SZ0AAAAAAAAAYA.
 - Dropbox MySQL/MariaDB JSON and CI ZIP evidence: file IDs id:bGi8Yah1SZ0AAAAAAAAAWA, id:bGi8Yah1SZ0AAAAAAAAAWQ, id:bGi8Yah1SZ0AAAAAAAAAWg, id:bGi8Yah1SZ0AAAAAAAAAWw.
