@@ -317,6 +317,15 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ART-RB03-25-REGISTER-GH | P65-RB.03-25 | Artifact register | GitHub docs/stage-9/RB03-25-artifact-register.md; blob 2764f7905d1e24281ea90f440ae640583922d061 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA2g rev1 |
 | ART-RB03-25-WORK-REGISTER-GH | P65-RB.03-25 | Work and acceptance register | GitHub docs/stage-9/RB03-25-work-acceptance-register.md; blob 685f034f100bf1d8859283ebe78f4653c529e516 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA3A rev1 |
 
+## 3.1 Supplemental Artifact Register — RB03-27 through RB03-32 and GOV-007
+
+The primary Artifact Register has reached its practical row capacity. The following append-only supplemental register records permanent report locations and Git blob identities:
+- GitHub: docs/stage-9/RB03-27-32-artifact-register-supplement.md (blob 9dbf93b16338f991f479eef2bad7812eb7cab1a3).
+- Dropbox Paper: id:bGi8Yah1SZ0AAAAAAAABAg, revision 1.
+- GOV-CR-020: project-governance/change-requests/GOV-CR-020.md (blob 6112a9889ce9f6e1fa355dfaab39dad8be191bc6); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA_g, revision 1.
+- GOV-007 reconciliation report: docs/governance/GOV-007-MPR-reconciliation-report.md (blob ba6f7d8ab38df8a1d6bbc6e6f21c22533ed22639); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABAA, revision 1.
+- RB03-27 through RB03-32 GitHub and Dropbox report references are listed in the linked supplemental artifact register.
+
 ## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
@@ -358,6 +367,12 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 
 | ACC-RB03-24 | P65-RB.03-24 | ACCEPTED / CLOSED — Apache public-root and front-controller smoke-test scope only | 11/11 acceptance criteria PASS; 12/12 HTTP assertions PASS; 5/5 manifest hashes PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; GitHub/Dropbox artifacts, source, report, manifest and registers read back; InfinityFree not certified; no production DB/hosting change |
 | ACC-RB03-25 | P65-RB.03-25 | ACCEPTED / CLOSED — provider-capability assessment only; production deployment NOT APPROVED | 9/9 assessment criteria PASS/PASS WITH LIMITATION | Provider documentation reviewed; fixed htdocs root mismatch recorded; actual account tests UNVERIFIED; no production access or change |
+| ACC-RB03-27 | P65-RB.03-27 | ACCEPTED / CLOSED — parent ledger synchronization only | 8/8 criteria PASS | Parent execution history through RB03-26 reconciled; GitHub/Dropbox report read-back |
+| ACC-RB03-28 | P65-RB.03-28 | ACCEPTED / CLOSED — integrated bootstrap/autoload scope only | 13/13 criteria PASS; 31/31 integrated assertions PASS | Run 51684122718 SUCCESS; 14 classes resolve; source/report read-back; PR #1 merged |
+| ACC-RB03-29 | P65-RB.03-29 | ACCEPTED / CLOSED — integrated fixed-htdocs package scope only | 13/13 criteria PASS; 10/10 Apache HTTP assertions PASS | Runs 51684772838 and 51684971124 SUCCESS; package artifact 17807952306; PR #2 merged |
+| ACC-RB03-30 | P65-RB.03-30 | ACCEPTED / CLOSED — technical baseline decision only | 9/9 criteria PASS | GOV-CR-017; RB03-17 candidate selected for technical integration; F01-F08 dispositions recorded; production schema not frozen |
+| ACC-RB03-31 | P65-RB.03-31 | ACCEPTED / CLOSED — integrated HTTP/database vertical-slice only | 15/15 criteria PASS; 23/23 assertions PASS on each DB engine | Run 51686872503 SUCCESS; MySQL/MariaDB E2E; synthetic data; final ON_HOLD; no official profile mutation |
+| ACC-RB03-32 | P65-RB.03-32 | ACCEPTED / CLOSED — final technical reconstruction acceptance only | 5/5 mandatory parent gates PASS | GOV-CR-019; RB03-01 through RB03-31 dispositioned; P65-RB.03 ACCEPTED/CLOSED for technical scope; production approval NO |
 
 ## 5. Change Register
 
@@ -375,6 +390,12 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | GOV-CR-012 | P65-RB.03-25 | Authorize InfinityFree provider-capability and compatibility audit only; no account access, upload, database mutation or deployment | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — 9/9 assessment criteria met; fixed htdocs root conflict documented; production deployment NOT APPROVED | 9/9 criteria PASS/PASS WITH LIMITATION |
 | GOV-CR-013 | GOV-006 | Reconcile accepted P65-RB.03-25 work, artifact, acceptance and GOV-CR-012 records across GitHub and Dropbox MPR copies; no audit rerun | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — GitHub/Dropbox MPR records reconciled; no hosting/account/DB/production changes | 8/8 reconciliation criteria PASS |
 | GOV-CR-014 | P65-RB.03-26 | Authorize fixed-htdocs package-boundary prototype with private PHP subtree, direct-path denial rules and disposable Apache/PHP 8.4 verification only | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED within prototype/test scope; 12/12 HTTP assertions PASS; no production app source integration, actual InfinityFree account test, DB, credential, student data, upload or deployment approval |
+| GOV-CR-015 | P65-RB.03-28 | Authorize integrated PHP controller autoload/bootstrap correction for accepted authentication and binding modules | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — run 51684122718 SUCCESS; 31/31 integrated assertions PASS; 14 classes resolve; PR #1 merged; no production account/data |
+| GOV-CR-016 | P65-RB.03-29 | Authorize deterministic fixed-htdocs package assembly from accepted modules and disposable Apache boundary verification | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — runs 51684772838 and 51684971124 SUCCESS; 14/14 classes, 10/10 HTTP assertions PASS; package artifact 17807952306; no actual provider account certification |
+| GOV-CR-017 | P65-RB.03-30 | Select reconstructed RB03-17 database candidate as technical integration baseline and reconcile F01-F08 | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — candidate NEWLY_RECONSTRUCTED only; original Database Master v1.1 NOT RECOVERED; production schema NOT FROZEN |
+| GOV-CR-018 | P65-RB.03-31 | Authorize integrated BP-001 identity-binding HTTP/database E2E on disposable MySQL/MariaDB with synthetic identities/data | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — run 51686872503 SUCCESS; 23/23 assertions PASS on each engine; final ON_HOLD due unverified authority; no official profile mutation |
+| GOV-CR-019 | P65-RB.03-32 | Authorize final completeness audit and bounded internal acceptance of P65-RB.03 technical reconstruction | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — five mandatory parent gates PASS; P65-RB.03 technical reconstruction ACCEPTED/CLOSED; no production schema freeze, institutional approval or deployment |
+| GOV-CR-020 | GOV-007 | Reconcile stale and incomplete GitHub/Dropbox MPR records through RB03-32 without reopening accepted work | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — 10/10 MPR reconciliation criteria PASS; both MPR copies and referenced reports read back; no application/production change |
 
 ## 6. Anti-duplication and recovery controls
 
