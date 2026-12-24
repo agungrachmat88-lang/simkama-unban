@@ -1,4 +1,5 @@
 name: RB03-11 candidate database baseline package
+run-name: RB03-11 reproducible build from complete main snapshot
 on:
   push:
     branches:
