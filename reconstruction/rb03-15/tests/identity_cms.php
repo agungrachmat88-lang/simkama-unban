@@ -82,6 +82,13 @@ $result=[
   'missing_target_rejected'=>true,
   'injection_id_rejected'=>true
  ],
+ 'new_integrity_manifest'=>[
+  'base_schema_sha256'=>hash_file('sha256',__DIR__.'/../../rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql'),
+  'rb03_14_fk_delta_sha256'=>hash_file('sha256',__DIR__.'/../../rb03-14/migrations/RB03-14-FK-HARDENING-DELTA.sql'),
+  'rb03_15_identity_cms_delta_sha256'=>hash_file('sha256',__DIR__.'/../migrations/RB03-15-IDENTITY-CMS-DELTA.sql'),
+  'username_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Identity/UsernamePolicy.php'),
+  'polymorphic_guard_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Reference/PolymorphicReferenceGuard.php')
+ ],
  'limitations'=>[
   'Disposable CI only; no production or InfinityFree execution.',
   'No full UI/controller integration, publication workflow, media scanning integration, or authorization/SoD test.',
