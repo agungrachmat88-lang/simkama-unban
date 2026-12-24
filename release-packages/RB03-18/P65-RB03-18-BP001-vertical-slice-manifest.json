@@ -1,0 +1,91 @@
+{
+  "work_id": "P65-RB.03-18",
+  "change_request": "GOV-CR-004",
+  "version": "1.0",
+  "date": "2026-12-24",
+  "provenance": "NEWLY_RECONSTRUCTED",
+  "production_approved": false,
+  "scope": "BP-001/WF-001 profile-correction request lifecycle only; synthetic disposable test fixtures",
+  "tested_commit": "459177e0a55fb6bd4f5bad1180355e2c98f0212d",
+  "github_actions_run_id": 51586621014,
+  "source_files": [
+    {
+      "path": "reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql",
+      "git_blob": "499f4e30bc1dc684dad6d047510e4500c17d6c2a",
+      "sha256": "d1d250cd68e0ef0c7687d404d64c6ec2f4e8381341e5e97ac1178497fa7c496f"
+    },
+    {
+      "path": "reconstruction/rb03-18/migrations/RB03-18-BP001-REQUEST-DELTA.sql",
+      "git_blob": "48e955cef3c9a2efd0cd11a8ab15fd544be75c5f",
+      "sha256": "f8a4a557f9fc224f5f6a2c4822ca91c5ce833caae371d48a98cc03c8a591e7da"
+    },
+    {
+      "path": "reconstruction/rb03-18/src/StudentDataRequestService.php",
+      "git_blob": "16134874e25ade04d2f01a9f950cffe060476e01",
+      "sha256": "3ac9e53df1003fa36ce3828a6b2cc4c3acc17a2ed8de1ec04f02a77c925c6817"
+    },
+    {
+      "path": "reconstruction/rb03-18/tests/bp001_workflow.php",
+      "git_blob": "9dfe159df8823a3a985dbc20103ac8c62ad98573",
+      "sha256": "dd7f9411daaf17cf38e22365e96665e408407a9394ce91a12a35d58f2d6e0cf3"
+    },
+    {
+      "path": ".github/workflows/rb03-18-bp001-workflow.yml",
+      "git_blob": "7058b9ed83093ebca01251a6138fa7719532da25"
+    },
+    {
+      "path": "reconstruction/rb03-18/README.md",
+      "git_blob": "b48c491575b74385ebd644498a0e67ef4f35dd1e"
+    }
+  ],
+  "engines": {
+    "mysql": {
+      "version": "8.0.46",
+      "tables": 67,
+      "columns": 516,
+      "foreign_keys": 78,
+      "secondary_indexes": 175,
+      "assertions_passed": 19,
+      "assertions_failed": 0,
+      "runtime_json_sha256": "609fcf8bf50a44bec97e8c1af308fc99380e1c87279330763276ba143601b0c2",
+      "source_sha256_list_sha256": "756849ca5e74042b02e6aa14f9e69024562055dbc8f0ec923e75bbfeecc0144e",
+      "github_artifact_id": 17767124906,
+      "zip_sha256": "ba283d56f5f82320c40d7c621b466463a99e71a81703bce16069a82d4df9bfd8",
+      "dropbox_zip": "id:bGi8Yah1SZ0AAAAAAAAAgg",
+      "dropbox_json": "id:bGi8Yah1SZ0AAAAAAAAAhA",
+      "dropbox_sha": "id:bGi8Yah1SZ0AAAAAAAAAhg"
+    },
+    "mariadb": {
+      "version": "10.11.20-MariaDB-ubu2204",
+      "tables": 67,
+      "columns": 516,
+      "foreign_keys": 78,
+      "secondary_indexes": 175,
+      "assertions_passed": 19,
+      "assertions_failed": 0,
+      "runtime_json_sha256": "7b5706780c3cf820116dc9a104bc139ab961aeebac9801521ce6c04cde1bef86",
+      "source_sha256_list_sha256": "756849ca5e74042b02e6aa14f9e69024562055dbc8f0ec923e75bbfeecc0144e",
+      "github_artifact_id": 17768800493,
+      "zip_sha256": "263659ae0db1309db2a810f0ffe2455f6fb88d9744f9b09265e778c243bbd081",
+      "dropbox_zip": "id:bGi8Yah1SZ0AAAAAAAAAgw",
+      "dropbox_json": "id:bGi8Yah1SZ0AAAAAAAAAhQ",
+      "dropbox_sha": "id:bGi8Yah1SZ0AAAAAAAAAhw"
+    }
+  },
+  "workflow_final_state": "ON_HOLD",
+  "request_versions": 2,
+  "workflow_history_events": 7,
+  "audit_events": 8,
+  "dropbox": {
+    "design": "id:bGi8Yah1SZ0AAAAAAAAAfg",
+    "source_archive": "id:bGi8Yah1SZ0AAAAAAAAAgA",
+    "source_archive_revision": 6
+  },
+  "limitations": [
+    "No production DB, InfinityFree or student data was accessed.",
+    "No official master profile or academic status is mutated.",
+    "No APPROVED or REJECTED transition is implemented because formal university authority is PENDING_EXTERNAL_VERIFICATION.",
+    "No UI/controller/browser integration, evidence upload, external academic-source integration or production approval is included.",
+    "Synthetic accounts, roles, permissions, scopes and student fixtures are CI-only."
+  ]
+}
