@@ -20,16 +20,16 @@ jobs:
         id: start_apache
         run: |
           docker run -d --name simkama-rb03-24 -p 8080:80 \
-            -v "$PWD/reconstruction/rb03-19/public:/var/www/html" \
+            -v "$PWD:/workspace" \
             php:8.4-apache \
-            bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+            bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && sed -ri 's#DocumentRoot /var/www/html#DocumentRoot /workspace/reconstruction/rb03-19/public#' /etc/apache2/sites-available/000-default.conf && printf '<Directory /workspace/reconstruction/rb03-19/public>\\nAllowOverride All\\nRequire all granted\\n</Directory>\\n' >> /etc/apache2/apache2.conf && apache2-foreground"
       - name: Prepare ephemeral HTTP fixtures
         run: |
           for i in $(seq 1 30); do
             code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/index.php || true)"; if [[ "$code" == "503" ]]; then break; fi
             sleep 2
           done
-          docker exec simkama-rb03-24 bash -lc 'printf "STATIC_FIXTURE" > /var/www/html/fixture.txt; mkdir -p /var/www/html/fixture-dir /var/www/html/.git; printf "no-index" > /var/www/html/fixture-dir/private.txt; printf "do-not-serve" > /var/www/html/denied.php; printf "secret" > /var/www/html/.env; printf "secret" > /var/www/html/.git/config; printf "secret" > /var/www/html/database.sql; printf "secret" > /var/www/html/source.md'
+          docker exec simkama-rb03-24 bash -lc 'printf "STATIC_FIXTURE" > /workspace/reconstruction/rb03-19/public/fixture.txt; mkdir -p /workspace/reconstruction/rb03-19/public/fixture-dir /workspace/reconstruction/rb03-19/public/.git; printf "no-index" > /workspace/reconstruction/rb03-19/public/fixture-dir/private.txt; printf "do-not-serve" > /workspace/reconstruction/rb03-19/public/denied.php; printf "secret" > /workspace/reconstruction/rb03-19/public/.env; printf "secret" > /workspace/reconstruction/rb03-19/public/.git/config; printf "secret" > /workspace/reconstruction/rb03-19/public/database.sql; printf "secret" > /workspace/reconstruction/rb03-19/public/source.md'
       - name: Verify Apache routing and deny rules
         run: bash reconstruction/rb03-24/tests/apache_front_controller.sh
         env:
