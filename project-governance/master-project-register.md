@@ -64,7 +64,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-CMS-001 | CMS-001 | ACCEPTED / CLOSED | 10/10 criteria PASS | Specification inspected; GitHub and Dropbox copies re-read |
 | ACC-GOV-001 | GOV-001 | ACCEPTED / CLOSED | Register structure, status definitions, lifecycle, baseline, and artifact links complete | GitHub and Dropbox copies re-read |
 | ACC-CMS-002 | CMS-002 | ACCEPTED / CLOSED | 15/15 UX specification criteria PASS | Document inspection; GitHub final version and Dropbox revision 1 re-read; 24 implementation scenarios defined but not claimed executed |
-| ACC-GOV-002 | GOV-002 | ACCEPTED / CLOSED | GitHub and Dropbox master register records synchronized; CMS-002 artifact entries complete | GitHub register read back after correction; Dropbox master register revision 10 read back |
+| ACC-GOV-002 | GOV-002 | ACCEPTED / CLOSED | GitHub and Dropbox master register records synchronized; CMS-002 artifact entries complete | GitHub register read back after correction; Dropbox master register re-read after synchronized closure update |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
