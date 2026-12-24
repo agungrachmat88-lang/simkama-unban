@@ -10,7 +10,7 @@ mkdir -p "$OUT" "$PRIVATE"
 cp "$PACKAGE/.htaccess" "$OUT/.htaccess"
 cp "$PACKAGE/index.php" "$OUT/index.php"
 cp "$PACKAGE/_simkama_private/.htaccess" "$OUT/_simkama_private/.htaccess"
-for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28; do
+for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003; do
   test -d "$SOURCE/$module"
   cp -a "$SOURCE/$module" "$PRIVATE/$module"
 done
