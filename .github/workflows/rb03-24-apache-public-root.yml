@@ -1,0 +1,43 @@
+name: RB03-24 Apache public-root and front-controller smoke
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apache-public-root:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.sha }}
+          fetch-depth: 1
+      - name: PHP syntax
+        run: php -l reconstruction/rb03-19/public/index.php
+      - name: Start disposable Apache PHP 8.4
+        run: |
+          docker run -d --name simkama-rb03-24 -p 8080:80 \
+            -v "$PWD/reconstruction/rb03-19/public:/var/www/html" \
+            php:8.4-apache \
+            bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+      - name: Prepare ephemeral HTTP fixtures
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/index.php >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          docker exec simkama-rb03-24 bash -lc 'printf "STATIC_FIXTURE" > /var/www/html/fixture.txt; mkdir -p /var/www/html/fixture-dir /var/www/html/.git; printf "no-index" > /var/www/html/fixture-dir/private.txt; printf "do-not-serve" > /var/www/html/denied.php; printf "secret" > /var/www/html/.env; printf "secret" > /var/www/html/.git/config; printf "secret" > /var/www/html/database.sql; printf "secret" > /var/www/html/source.md'
+      - name: Verify Apache routing and deny rules
+        run: bash reconstruction/rb03-24/tests/apache_front_controller.sh
+        env:
+          BASE_URL: http://127.0.0.1:8080
+      - name: Apache configuration and runtime evidence
+        if: always()
+        run: |
+          docker exec simkama-rb03-24 apache2ctl -M | grep rewrite
+          docker exec simkama-rb03-24 apache2ctl -S
+          docker logs simkama-rb03-24
+      - name: Cleanup disposable server
+        if: always()
+        run: docker rm -f simkama-rb03-24 || true
