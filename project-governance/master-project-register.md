@@ -56,6 +56,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03-07 | Reproducible Baseline Package and Dual-Archive Verification | Build deterministic baseline ZIP, 21-file manifest, SHA-256 checksums, verify integrity, archive GitHub/Dropbox | ACCEPTED / CLOSED — package/archive scope only | GitHub Actions run 4 PASS; 21 manifest files, 22 ZIP entries; ZIP SHA-256 e59b21e057d1d0a9c76ed5808a62f8901484fdc82211e2a2f4f6d418a33abc44; Dropbox package/manifest/checksums and CI bundle metadata read back |
 | P65-RB.03-08 | Controlled Recovery, Restore Drill, and Cross-Location Integrity Verification | Recover retained baseline, clean extraction, verify 21 payload hashes, compare Dropbox content_hash, archive restore receipt and recovered bundle | ACCEPTED / CLOSED — recovery scope with direct Dropbox binary retrieval limitation explicitly recorded | Clean extraction; 21/21 SHA-256 PASS; ZIP integrity PASS; Dropbox content_hash matched local bytes 3/3; GitHub/Dropbox report, receipt and recovery bundle archived/read back; no MacBook backup claim |
 | P65-RB.03-09 | Parent Acceptance Readiness Assessment | Evaluate parent P65-RB.03 against five acceptance gates and record open findings/decision | ACCEPTED / CLOSED — assessment only; parent remains open | G1 FAIL, G2 PASS WITH LIMITATIONS, G3 FAIL, G4 PASS WITH LIMITATIONS, G5 FAIL; no unsupported parent closure |
+| P65-RB.03-10 | Historical Artifact Recovery Expansion | Search Dropbox, Project/Library and GitHub for exact original P64/P65/Database Master artifacts; document provenance and recovery decision | ACCEPTED / CLOSED — search/inventory scope only; originals remain NOT RECOVERED | Dropbox 8 searches + 26-entry root inventory; Project/Library search; GitHub trees 39/59 entries; no original artifact fabricated |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -116,6 +117,8 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-08-REPORT-DB | P65-RB.03-08 | Recovery and Restore Verification Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAALw` | Revision 1; body read back |
 | ART-RB03-09-REPORT-GH | P65-RB.03-09 | Parent Acceptance Readiness Assessment v1.0 | GitHub: docs/stage-9/RB03-09-parent-acceptance-readiness-assessment.md | Commit a8076054abb2c0d7b65406408dc75027dc4f4ff5; read back |
 | ART-RB03-09-REPORT-DB | P65-RB.03-09 | Parent Acceptance Readiness Assessment v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAMQ` | Revision 1; body read back |
+| ART-RB03-10-REPORT-GH | P65-RB.03-10 | Historical Artifact Recovery Expansion v1.0 | GitHub: docs/stage-9/RB03-10-historical-artifact-recovery-expansion.md | Commit 3070c39bd688a4f5fa678156927806ceccb918a2; read back |
+| ART-RB03-10-REPORT-DB | P65-RB.03-10 | Historical Artifact Recovery Expansion v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAMw` | Revision 1; body read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
@@ -141,6 +144,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-RB03-07 | P65-RB.03-07 | ACCEPTED / CLOSED — package/archive scope only | 8/8 criteria PASS; 21-file manifest, ZIP integrity, dual archive | GitHub Actions run 51564890126 passed; ZIP SHA-256 verified; Dropbox file metadata and GitHub manifest/checksum/report read back; no DB/auth/production claims |
 | ACC-RB03-08 | P65-RB.03-08 | ACCEPTED / CLOSED — recovery scope with explicit limitation | 8/8 criteria PASS; 21/21 payload hashes; Dropbox content_hash 3/3 | Restore receipt, recovered bundle and report stored; Dropbox metadata and Paper report revision 1 read back; direct Dropbox binary download not claimed |
 | ACC-RB03-09 | P65-RB.03-09 | ACCEPTED / CLOSED — assessment only | Five parent gates assessed; G1/G3/G5 FAIL, G2/G4 PASS WITH LIMITATIONS | GitHub/Dropbox assessment reports read back; parent P65-RB.03 explicitly remains IN PROGRESS / OPEN |
+| ACC-RB03-10 | P65-RB.03-10 | ACCEPTED / CLOSED — search/inventory only | 6/6 search and provenance criteria PASS; original artifacts remain NOT RECOVERED | Dropbox, Library/Project and GitHub searches documented; report archived/read back; no substitution or fabrication |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
