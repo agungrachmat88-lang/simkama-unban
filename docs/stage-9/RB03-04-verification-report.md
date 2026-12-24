@@ -4,7 +4,7 @@ Work ID: P65-RB.03-04
 Parent: P65-RB.03 (IN PROGRESS)
 Tanggal: 24 Desember 2026
 Versi: 1.0
-Status: REVIEW
+Status: ACCEPTED / CLOSED — reconciliation scope only
 Klasifikasi: DERIVED_FROM_ACCEPTED_SPEC + VERIFIED_LIBRARY_ARTIFACTS
 
 ## 1. Hasil kerja
@@ -56,7 +56,7 @@ Important differences/gaps are documented in RB03-04 design report: period FK, a
 | AC05–AC08 | PASS | Domain crosswalk, BP-001 13-table check, gap register |
 | AC09–AC10 | PASS | No DDL/migration/seed/runtime/deployment actions |
 | AC11 | PASS | Findings and decision controls recorded |
-| AC12 | PENDING | Archive and register read-back |
+| AC12 | PASS | GitHub/Dropbox design and report read-back; GitHub/Dropbox MPR and parent plan reconciled |
 
 ## 7. Final disposition
 Internal acceptance is limited to the domain/schema reconciliation report. It must not be interpreted as a frozen physical schema, successful MySQL import, valid production database, completed WF-001, or authorization to migrate legacy data. All F01–F08 remain explicitly registered for later controlled resolution.
