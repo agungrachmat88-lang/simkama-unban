@@ -1,0 +1,30 @@
+name: RB03-28 integrated PHP application bootstrap verification
+on:
+  push:
+    branches: [feature/rb03-28-integrated-autoload]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration-bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: PHP syntax validation
+        run: |
+          php -l reconstruction/rb03-28/bootstrap.php
+          php -l reconstruction/rb03-28/tests/integrated_http_bootstrap.php
+          php -l reconstruction/rb03-19/public/index.php
+          php -l reconstruction/rb03-19/src/Bp001HttpController.php
+          php -l reconstruction/rb03-20/src/AuthHttpController.php
+          php -l reconstruction/rb03-22/src/BindingHttpController.php
+      - name: Integrated controller autoload and fail-closed routing
+        run: php reconstruction/rb03-28/tests/integrated_http_bootstrap.php
