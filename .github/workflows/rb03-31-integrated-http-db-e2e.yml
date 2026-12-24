@@ -1,0 +1,99 @@
+name: RB03-31 integrated HTTP and database end-to-end verification
+on:
+  push:
+    branches: [feature/rb03-31-http-db-e2e, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: mysql-8.0
+            image: mysql:8.0.46
+          - engine: mariadb-10.11
+            image: mariadb:10.11.20
+    services:
+      db:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: rootpass
+          MYSQL_DATABASE: simkama_e2e
+          MARIADB_ROOT_PASSWORD: rootpass
+          MARIADB_DATABASE: simkama_e2e
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -prootpass"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=15
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: simkama_e2e
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4 with PDO MySQL
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Build fixed-htdocs integrated package
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          php -l dist/rb03-29/htdocs/index.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+      - name: Import candidate database and create synthetic fixture identities
+        run: php reconstruction/rb03-31/tests/seed_e2e.php
+      - name: Start HTTPS Apache application with PDO MySQL
+        run: |
+          docker run -d --name simkama-rb03-31 --network host \
+            -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_e2e \
+            -e DB_USER=root -e DB_PASSWORD=rootpass \
+            -e APP_ORIGIN=https://simkama.example.test \
+            -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
+            php:8.4-apache \
+            bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite ssl && a2ensite default-ssl && openssl req -x509 -nodes -days 1 -newkey rsa:2048 -keyout /etc/ssl/private/simkama.key -out /etc/ssl/certs/simkama.crt -subj '/CN=simkama.example.test' >/dev/null 2>&1 && sed -i 's#/etc/ssl/certs/ssl-cert-snakeoil.pem#/etc/ssl/certs/simkama.crt#' /etc/apache2/sites-available/default-ssl.conf && sed -i 's#/etc/ssl/private/ssl-cert-snakeoil.key#/etc/ssl/private/simkama.key#' /etc/apache2/sites-available/default-ssl.conf && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          for i in $(seq 1 45); do
+            code="$(curl --silent --insecure --resolve simkama.example.test:443:127.0.0.1 --output /dev/null --write-out '%{http_code}' https://simkama.example.test/ || true)"
+            if [[ "$code" != "000" ]]; then break; fi
+            sleep 2
+          done
+          test "$code" != "000"
+      - name: Run authenticated BP-001 and binding end-to-end HTTP workflow
+        run: bash reconstruction/rb03-31/tests/http_e2e.sh
+      - name: Capture engine and application logs
+        if: always()
+        run: |
+          docker logs simkama-rb03-31 || true
+          docker exec simkama-rb03-31 apache2ctl -M | grep -E 'rewrite|ssl' || true
+      - name: Build SHA-256 evidence bundle
+        if: always()
+        run: |
+          mkdir -p dist/rb03-31
+          find reconstruction/rb03-31 -type f -print0 | sort -z | xargs -0 sha256sum > dist/rb03-31/SOURCE-SHA256SUMS.txt
+          find dist/rb03-31 -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > dist/rb03-31/RESULT-SHA256SUMS.txt
+      - name: Upload end-to-end evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-31-${{ matrix.engine }}-e2e-evidence
+          path: dist/rb03-31/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Stop Apache
+        if: always()
+        run: docker rm -f simkama-rb03-31 || true
