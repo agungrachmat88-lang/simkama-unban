@@ -3,20 +3,20 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/bootstrap.php';
 
-use Simkama\\Http\\AuthHttpController;
-use Simkama\\Http\\BindingHttpController;
-use Simkama\\Http\\Bp001HttpController;
-use Simkama\\Http\\HttpRequest;
-use Simkama\\BP001\\StudentDataRequestService;
-use Simkama\\Identity\\StudentBindingManager;
-use Simkama\\Identity\\StudentBindingResolver;
-use Simkama\\Identity\\StudentSelfServiceRequestFacade;
-use Simkama\\Security\\AuthenticationService;
-use Simkama\\Security\\AuthorizationService;
-use Simkama\\Security\\AuditLogger;
-use Simkama\\Security\\SessionManager;
-use Simkama\\Security\\LoginThrottle;
-use Simkama\\Security\\SecureCookie;
+use Simkama\Http\AuthHttpController;
+use Simkama\Http\BindingHttpController;
+use Simkama\Http\Bp001HttpController;
+use Simkama\Http\HttpRequest;
+use Simkama\BP001\StudentDataRequestService;
+use Simkama\Identity\StudentBindingManager;
+use Simkama\Identity\StudentBindingResolver;
+use Simkama\Identity\StudentSelfServiceRequestFacade;
+use Simkama\Security\AuthenticationService;
+use Simkama\Security\AuthorizationService;
+use Simkama\Security\AuditLogger;
+use Simkama\Security\SessionManager;
+use Simkama\Security\LoginThrottle;
+use Simkama\Security\SecureCookie;
 
 $checks = [];
 $check = static function (bool $ok, string $name) use (&$checks): void {
