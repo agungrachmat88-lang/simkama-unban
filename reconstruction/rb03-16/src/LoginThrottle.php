@@ -22,10 +22,9 @@ final class LoginThrottle
     public function assertAllowed(string $username, string $ip): void
     {
         foreach ($this->buckets($username, $ip) as [$type, $hash]) {
-            $stmt = $this->pdo->prepare('SELECT blocked_until FROM iam_login_throttle WHERE bucket_type=:type AND bucket_hash=:hash');
+            $stmt = $this->pdo->prepare('SELECT 1 FROM iam_login_throttle WHERE bucket_type=:type AND bucket_hash=:hash AND blocked_until>NOW()');
             $stmt->execute(['type'=>$type,'hash'=>$hash]);
-            $blocked = $stmt->fetchColumn();
-            if (is_string($blocked) && strtotime($blocked) > time()) {
+            if ($stmt->fetchColumn() !== false) {
                 throw new AuthenticationDenied('Authentication temporarily unavailable.');
             }
         }
@@ -41,21 +40,20 @@ final class LoginThrottle
                      VALUES (:type,:hash,0,NOW(),NULL,NOW())'
                 );
                 $insert->execute(['type'=>$type,'hash'=>$hash]);
-                $select = $this->pdo->prepare('SELECT failure_count,window_started_at FROM iam_login_throttle WHERE bucket_type=:type AND bucket_hash=:hash FOR UPDATE');
+                $select = $this->pdo->prepare('SELECT failure_count,(window_started_at < DATE_SUB(NOW(), INTERVAL 15 MINUTE)) AS window_expired FROM iam_login_throttle WHERE bucket_type=:type AND bucket_hash=:hash FOR UPDATE');
                 $select->execute(['type'=>$type,'hash'=>$hash]);
                 $row = $select->fetch(PDO::FETCH_ASSOC);
                 if (!$row) throw new RuntimeException('Throttle bucket could not be locked.');
-                $windowStart = strtotime((string)$row['window_started_at']);
-                $count = $windowStart < time() - self::WINDOW_SECONDS ? 1 : ((int)$row['failure_count'] + 1);
-                $blockedUntil = $count >= self::MAX_FAILURES ? date('Y-m-d H:i:s', time() + self::BLOCK_SECONDS) : null;
+                $resetWindow = (int)$row['window_expired'] === 1;
+                $count = $resetWindow ? 1 : ((int)$row['failure_count'] + 1);
                 $update = $this->pdo->prepare(
-                    'UPDATE iam_login_throttle SET failure_count=:count,window_started_at=:window,blocked_until=:blocked,updated_at=NOW()
+                    'UPDATE iam_login_throttle SET failure_count=:count,window_started_at=IF(:reset_window=1,NOW(),window_started_at),blocked_until=IF(:count_for_block>=5,DATE_ADD(NOW(),INTERVAL 15 MINUTE),NULL),updated_at=NOW()
                      WHERE bucket_type=:type AND bucket_hash=:hash'
                 );
                 $update->execute([
                     'count'=>$count,
-                    'window'=>$count === 1 ? date('Y-m-d H:i:s') : $row['window_started_at'],
-                    'blocked'=>$blockedUntil,
+                    'reset_window'=>$resetWindow ? 1 : 0,
+                    'count_for_block'=>$count,
                     'type'=>$type,
                     'hash'=>$hash
                 ]);
