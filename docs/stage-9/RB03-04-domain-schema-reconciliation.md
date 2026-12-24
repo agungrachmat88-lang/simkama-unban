@@ -4,7 +4,7 @@ Work ID: P65-RB.03-04
 Parent: P65-RB.03 (IN PROGRESS)
 Tanggal: 24 Desember 2026
 Versi: 1.0
-Status: REVIEW — rekonsiliasi desain, bukan persetujuan DDL untuk eksekusi
+Status: ACCEPTED / CLOSED — rekonsiliasi desain, bukan persetujuan DDL untuk eksekusi
 Provenance: DERIVED_FROM_ACCEPTED_SPEC + VERIFIED_LIBRARY_ARTIFACTS. Dokumen ini bukan Database Master v1.1.
 
 ## 1. Tujuan dan batas
@@ -135,7 +135,7 @@ Perbandingan nama menunjukkan hanya mahasiswa_profil yang sama persis; tabel lai
 | AC09 | Tidak membuat DDL/migration/seed atau mengubah database | PASS |
 | AC10 | Batas runtime dan hosting tidak dilebihkan | PASS |
 | AC11 | Findings, dependency, dan keputusan desain didokumentasikan | PASS |
-| AC12 | GitHub dan Dropbox archive read-back serta register reconciliation | PENDING |
+| AC12 | GitHub dan Dropbox archive read-back serta register reconciliation | PASS — 4 artefak read-back; GitHub dan Dropbox MPR/plan direkonsiliasi |
 
 ## 11. Keputusan akhir ruang lingkup
 RB03-04 dapat diterima sebagai pekerjaan rekonsiliasi desain dan identifikasi gap setelah AC12 lulus. Penerimaan ini tidak membekukan schema, tidak menutup findings F01–F08, dan tidak mengizinkan integrasi database. Parent P65-RB.03 dan Pekerjaan 65 tetap OPEN.
