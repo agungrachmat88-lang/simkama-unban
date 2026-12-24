@@ -74,7 +74,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03-20 | Authentication and Session HTTP Endpoints | Integrate RB03-16 AuthenticationService, SessionManager and SecureCookie into HTTPS-only login/logout endpoints with generic failures, rate limiting, cookie lifecycle, CSRF and synthetic tests | IN PROGRESS | GOV-CR-006 approved internally; disposable CI/test only; no production credentials, institutional account/role seeds or live user accounts |
 | P65-RB.03-19 | BP-001/WF-001 HTTP Application Integration | Wire the accepted profile-correction service to server-side HTTP request/controller/response handling, session-cookie authentication, CSRF, fail-closed authorization and synthetic end-to-end tests | IN PROGRESS | GOV-CR-005 approved internally; only disposable environments and synthetic principals/data; no client-supplied actor identity, no institutional seed data, no production deployment |
 
-| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening | Apache 2.4 .htaccess routing, narrow public document root, direct-file denial, directory-listing prevention and PHP 8.4 smoke tests | ACCEPTED / CLOSED — Apache smoke-test scope only | GOV-CR-011; 11/11 criteria PASS; GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; no production hosting/DB change; InfinityFree remains UNVERIFIED |
+| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening | Apache 2.4 .htaccess routing, narrow public document root, direct-file denial, directory-listing prevention and PHP 8.4 smoke tests | ACCEPTED / CLOSED — Apache smoke-test scope only | GOV-CR-011; 11/11 criteria PASS; GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; 5/5 SHA-256 manifest entries verified; no production hosting/DB change; InfinityFree remains UNVERIFIED |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -308,9 +308,10 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ART-RB03-24-TEST-GH | P65-RB.03-24 | Apache front-controller smoke test | GitHub reconstruction/rb03-24/tests/apache_front_controller.sh; blob 7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3 | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev4; read back |
 | ART-RB03-24-CI-GH | P65-RB.03-24 | Apache/PHP 8.4 CI workflow | GitHub .github/workflows/rb03-24-apache-public-root.yml; blob ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d | Dropbox Paper source snapshot id:bGi8Yah1SZ0AAAAAAAAAxA rev4; read back |
 | ART-RB03-24-DESIGN-GH | P65-RB.03-24 | Apache public-root design | GitHub docs/stage-9/RB03-24-apache-public-root-hardening.md; blob 6528693b8ad490a148fa681a5e7840198b6454c6 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAzA rev2; read back |
-| ART-RB03-24-REPORT-GH | P65-RB.03-24 | Apache public-root verification report | GitHub docs/stage-9/RB03-24-apache-public-root-verification-report.md; commit d87f02c1554ac2c9bfe0796e19afb82d740d1e99 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev2; read back |
-| ART-RB03-24-ARTIFACT-REGISTER-GH | P65-RB.03-24 | Artifact register | GitHub docs/stage-9/RB03-24-artifact-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyA rev4; read back |
-| ART-RB03-24-WORK-REGISTER-GH | P65-RB.03-24 | Work and acceptance register | GitHub docs/stage-9/RB03-24-work-acceptance-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev2; read back |
+| ART-RB03-24-REPORT-GH | P65-RB.03-24 | Apache public-root verification report | GitHub docs/stage-9/RB03-24-apache-public-root-verification-report.md; commit 8ee007e5883f60a2885ea4aaa96acb0bbc8ec85e | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAxg rev4; read back |
+| ART-RB03-24-ARTIFACT-REGISTER-GH | P65-RB.03-24 | Artifact register | GitHub docs/stage-9/RB03-24-artifact-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyA rev6; read back |
+| ART-RB03-24-WORK-REGISTER-GH | P65-RB.03-24 | Work and acceptance register | GitHub docs/stage-9/RB03-24-work-acceptance-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev4; read back |
+| ART-RB03-24-MANIFEST-GH | P65-RB.03-24 | SHA-256 integrity manifest MAN-RB03-24-003 v1.2 | GitHub release-packages/RB03-24/RB03-24-integrity-manifest-v1.2.json; blob 77080b44806e92466ddc2b241e7f93ec6801b887; SHA-256 00952a93d94ab4d6af54aa10157db510f4870ad915e6b7fb720ad23d07cf1498 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA0g rev1; 5/5 files verified |
 | ART-RB03-24-CR-GH | P65-RB.03-24 | GOV-CR-011 | GitHub project-governance/change-requests/GOV-CR-011.md; commit 7beb03a99c6ab9532485e000f3ab18e7fd67228b | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev3; read back |
 
 ## 4. Acceptance Register
@@ -352,7 +353,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
-| ACC-RB03-24 | P65-RB.03-24 | ACCEPTED / CLOSED — Apache public-root and front-controller smoke-test scope only | 11/11 acceptance criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; GitHub/Dropbox artifacts, source, report and registers read back; InfinityFree not certified; no production DB/hosting change |
+| ACC-RB03-24 | P65-RB.03-24 | ACCEPTED / CLOSED — Apache public-root and front-controller smoke-test scope only | 11/11 acceptance criteria PASS; 12/12 HTTP assertions PASS; 5/5 manifest hashes PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; GitHub/Dropbox artifacts, source, report, manifest and registers read back; InfinityFree not certified; no production DB/hosting change |
 
 ## 5. Change Register
 
