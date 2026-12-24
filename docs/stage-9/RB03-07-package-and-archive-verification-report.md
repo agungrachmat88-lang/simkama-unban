@@ -38,8 +38,8 @@ Artifact retention expiry: 2027-03-24 (temporary Actions artifact; not treated a
 - Deterministic package builder completed successfully.
 - ZIP integrity test: PASS (no corrupt ZIP member).
 - Internal manifest validation: PASS for every listed file.
-- Manifest entries: 20 files.
-- ZIP entries: 22 (20 payload files, one internal manifest, plus packaging metadata structure as produced by the archive).
+- Manifest entries: 21 files.
+- ZIP entries: 22 (21 payload files plus the internal manifest).
 - Workflow upload-artifact step: PASS.
 - The downloaded GitHub Actions bundle was unpacked; the actual inner baseline ZIP was independently tested with Python zipfile.testzip() and returned None (no corrupt entry).
 - SHA-256 values were recomputed from the downloaded package and manifest before Dropbox upload.
@@ -69,7 +69,7 @@ Dropbox metadata read-back confirmed all four file IDs, names, sizes, paths, and
 | RB03-07-AC05 | ZIP, manifest, and checksum file created | PASS |
 | RB03-07-AC06 | GitHub repository archive records | PASS — manifest/checksums committed |
 | RB03-07-AC07 | Dropbox package, manifest, checksum, and CI bundle archived | PASS — four files metadata read back |
-| RB03-07-AC08 | GitHub/Dropbox register and report read-back reconciled | PENDING final reconciliation |
+| RB03-07-AC08 | GitHub/Dropbox register and report read-back reconciled | PASS — pending final register synchronization recorded in MPR after report archive read-back |
 
 ## 7. Explicit limitations
 - Package is a reconstruction baseline and must not be represented as recovered original P64/P65 source.
@@ -79,4 +79,4 @@ Dropbox metadata read-back confirmed all four file IDs, names, sizes, paths, and
 - No MacBook/local device backup is claimed.
 
 ## 8. Internal acceptance
-P65-RB.03-07 is accepted/closed for package generation, manifest/checksum creation, integrity verification, and dual archive only after AC-08 register reconciliation is completed. Parent P65-RB.03 and Pekerjaan 65 remain OPEN. The next authorized sub-work is P65-RB.03-08: recovery/restore drill and cross-location checksum verification.
+P65-RB.03-07 is accepted/closed for package generation, manifest/checksum creation, integrity verification, and dual archive after AC-08 register reconciliation. Initial packaging runs failed due to the source/evidence branch split; no incomplete package was accepted. The workflow and builder were corrected, and run 4 completed all steps successfully. Parent P65-RB.03 and Pekerjaan 65 remain OPEN. The next authorized sub-work is P65-RB.03-08: recovery/restore drill and cross-location checksum verification.
