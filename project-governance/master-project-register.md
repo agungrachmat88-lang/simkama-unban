@@ -412,3 +412,15 @@ P65-RB.01 is accepted/closed for its baseline reconciliation and rebuild feasibi
 **Acceptance basis:** GitHub and Dropbox Master Project Register copies contain the same P65-RB.02 work, artifact, and acceptance records; the underlying P65-RB.02 document was read back. Parent Pekerjaan 65 remains open.  
 **Active Work ID:** P65-RB.03 — Controlled Baseline Reconstruction and Continuity Plan (IN PROGRESS). Parent Pekerjaan 65 remains OPEN. Original P64/P65 source and Database Master v1.1 are not recovered; reconstructed artifacts must receive new version identifiers.  
 **Restriction:** Do not begin CMS-002 in the same execution cycle as GOV-001. Preserve the one-work-item-at-a-time rule.
+
+## 11. Supplemental Work Register — P65-RB.03-23
+
+| Work ID | Description | Status | Acceptance | Evidence |
+| --- | --- | --- | --- | --- |
+| P65-RB.03-23 | Application entrypoint bootstrap root correction under GOV-CR-010 | ACCEPTED / CLOSED — narrow bootstrap-path correction only | 7/7 acceptance criteria PASS; PHP 8.4.29 syntax checks PASS; bootstrap regression 13/13 PASS; 0 FAIL | GitHub Actions run 51668823048 SUCCESS; GitHub/Dropbox source snapshot, report, artifact register and CR read back. No production DB/hosting/live-user test. |
+
+Acceptance ID: ACC-RB03-23 — ACCEPTED / CLOSED.
+Artifacts: docs/stage-9/RB03-23-artifact-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAvA revision 1.
+Work/acceptance supplement: docs/stage-9/RB03-23-work-acceptance-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAfg revision 1.
+Change Request: GOV-CR-010 — EXECUTED; ACCEPTED / CLOSED.
+Parent P65-RB.03 remains IN PROGRESS / OPEN. This work does not authorize production deployment.
