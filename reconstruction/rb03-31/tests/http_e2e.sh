@@ -16,7 +16,10 @@ check_status() {
     PASS=$((PASS+1))
   else
     printf 'FAIL %s expected=%s actual=%s\n' "$name" "$expected" "$actual" | tee -a "$log"
+    local response="/tmp/rb031-$name.json"
+    if [[ -f "$response" ]]; then cat "$response" | tee -a "$log"; fi
     FAIL=$((FAIL+1))
+    return 1
   fi
 }
 
