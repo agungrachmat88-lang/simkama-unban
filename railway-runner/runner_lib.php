@@ -20,7 +20,6 @@ function validateRunnerConfig(array $config): array
     if (!ctype_digit($port) || (int)$port < 1 || (int)$port > 65535) {
         throw new InvalidArgumentException('DB_PORT has invalid format');
     }
-    // Restrict the schema identifier to avoid PDO DSN delimiter injection.
     if (!preg_match('/^[A-Za-z0-9_]+$/', $name)) {
         throw new InvalidArgumentException('DB_NAME has invalid format');
     }
@@ -40,7 +39,7 @@ function validateRunnerConfig(array $config): array
 
 function mysqlVersionMatchesExpectedMajor(string $serverVersion, int $expectedMajor): bool
 {
-    if (!preg_match('/^(\\d+)\\./', $serverVersion, $matches)) {
+    if (!preg_match('/^([0-9]+)\./', $serverVersion, $matches)) {
         return false;
     }
     return (int)$matches[1] === $expectedMajor;
