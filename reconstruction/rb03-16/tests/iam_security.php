@@ -47,6 +47,9 @@ $assert($pdo->query("SELECT COUNT(*) FROM iam_auth_session WHERE user_id={$userI
 $sessions->revoke($principal,$ip);
 $assert($sessions->authenticate($login['session']['session_token'],$ip)===null,'Revoked session remained valid.');
 $rejects(fn()=>$auth->login('test.admin-16','wrong-password',$ip),'Invalid password accepted.');
+$rejects(fn()=>$auth->login('unknown.user.16','wrong-password',$ip),'Unknown account was accepted.');
+$pdo->prepare("INSERT INTO iam_pengguna(username,password_hash,status_akun) VALUES('inactive.user.16',?,'DISABLED')")->execute([$hash]);
+$rejects(fn()=>$auth->login('inactive.user.16',$password,$ip),'Inactive account was accepted.');
 $pdo->prepare("INSERT INTO iam_pengguna(username,password_hash,status_akun) VALUES('locked.user.16',?,'ACTIVE')")->execute([$hash]);
 for($i=0;$i<5;$i++)$rejects(fn()=>$auth->login('locked.user.16','wrong-password',$ip),'Wrong password was not rejected.');
 $rejects(fn()=>$auth->login('locked.user.16',$password,$ip),'Rate-limited identity was allowed.');
