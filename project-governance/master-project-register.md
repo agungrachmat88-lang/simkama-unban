@@ -373,6 +373,7 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | ACC-RB03-30 | P65-RB.03-30 | ACCEPTED / CLOSED — technical baseline decision only | 9/9 criteria PASS | GOV-CR-017; RB03-17 candidate selected for technical integration; F01-F08 dispositions recorded; production schema not frozen |
 | ACC-RB03-31 | P65-RB.03-31 | ACCEPTED / CLOSED — integrated HTTP/database vertical-slice only | 15/15 criteria PASS; 23/23 assertions PASS on each DB engine | Run 51686872503 SUCCESS; MySQL/MariaDB E2E; synthetic data; final ON_HOLD; no official profile mutation |
 | ACC-RB03-32 | P65-RB.03-32 | ACCEPTED / CLOSED — final technical reconstruction acceptance only | 5/5 mandatory parent gates PASS | GOV-CR-019; RB03-01 through RB03-31 dispositioned; P65-RB.03 ACCEPTED/CLOSED for technical scope; production approval NO |
+| ACC-GOV-007 | GOV-007 | ACCEPTED / CLOSED — MPR reconciliation only | 10/10 reconciliation criteria PASS | GitHub/Dropbox MPR work, artifact, acceptance and change records through RB03-32 synchronized and read back; no application/production changes |
 
 ## 5. Change Register
 
@@ -519,6 +520,7 @@ Dropbox Paper: design id:bGi8Yah1SZ0AAAAAAAAA1A revision 1; GOV-CR-012 id:bGi8Ya
 | P65-RB.03-30 | Master baseline decision and findings reconciliation | Select reconstructed database candidate for technical integration and disposition F01-F08 | ACCEPTED / CLOSED under GOV-CR-017 — technical baseline decision only | RB03-17 candidate selected as NEWLY_RECONSTRUCTED; original Database Master v1.1 remains NOT RECOVERED; F01-F08 dispositions recorded; production schema NOT FROZEN |
 | P65-RB.03-31 | Integrated HTTP/database BP-001 and identity-binding E2E | Execute packaged application against disposable MySQL/MariaDB with synthetic accounts and data | ACCEPTED / CLOSED under GOV-CR-018 — integrated vertical-slice scope only | GitHub Actions 51686872503 SUCCESS; each engine PASS 14 HTTP + 9 DB assertions (23/23); final ON_HOLD, four history rows, five audit events, official profile fixture unchanged; PR #5 merged |
 | P65-RB.03-32 | Final completeness audit and parent acceptance | Audit completeness, quality, consistency, evidence and internal acceptance for P65-RB.03 | ACCEPTED / CLOSED under GOV-CR-019 — technical reconstruction only | Five mandatory parent gates PASS (5/5); RB03-01 through RB03-31 dispositioned; RB03-05 closed by RB03-31; P65-RB.03 ACCEPTED/CLOSED; production approval NO |
+| GOV-007 | Master Project Register Reconciliation | Reconcile GitHub and Dropbox MPR work, artifact, acceptance and change records through RB03-32 without reopening accepted work | ACCEPTED / CLOSED — MPR reconciliation only | GOV-CR-020; 10/10 reconciliation criteria PASS; both MPR copies and six RB03 reports read back; no application or production changes |
 
 **Artifact records**
 - ART-RB03-26-CR-GH: project-governance/change-requests/GOV-CR-014.md; blob d870589e4e264112d1a31fe72f7a44aa22229c34.
