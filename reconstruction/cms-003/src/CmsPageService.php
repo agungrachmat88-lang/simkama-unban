@@ -95,12 +95,18 @@ final class CmsPageService
     {
         $slug=$i['slug']??null;$title=$i['title']??null;$body=$i['body']??null;$summary=$i['summary']??null;$type=$i['page_type']??'GENERAL';$until=$i['valid_until']??null;
         if(!is_string($slug)||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug)||strlen($slug)>220)throw new CmsPageValidation('Invalid slug.');
-        if(!is_string($title)||trim($title)===''||mb_strlen($title)>200)throw new CmsPageValidation('Invalid title.');
-        if(!is_string($body)||trim($body)===''||strlen($body)>100000)throw new CmsPageValidation('Invalid body.');
-        if($summary!==null&&(!is_string($summary)||mb_strlen($summary)>500))throw new CmsPageValidation('Invalid summary.');
+        if(!is_string($title)||trim($title)===''||$this->charLength($title)>200)throw new CmsPageValidation('Invalid title.');
+        if(!is_string($body)||trim($body)===''||strlen($body)>100000||preg_match('//u',$body)!==1)throw new CmsPageValidation('Invalid body.');
+        if($summary!==null&&(!is_string($summary)||$this->charLength($summary)>500))throw new CmsPageValidation('Invalid summary.');
         if(!is_string($type)||!in_array($type,self::PAGE_TYPES,true))throw new CmsPageValidation('Invalid page type.');
         if($until!==null&&(!is_string($until)||strtotime($until)===false))throw new CmsPageValidation('Invalid expiry.');
         return ['slug'=>$slug,'title'=>trim($title),'summary'=>$summary,'body'=>$body,'page_type'=>$type,'valid_until'=>$until];
+    }
+    private function charLength(string $value):int
+    {
+        if(preg_match('//u',$value)!==1)throw new CmsPageValidation('Invalid UTF-8 text.');
+        preg_match_all('/./us',$value,$matches);
+        return count($matches[0]);
     }
     private function normalize(array $p):array
     {
