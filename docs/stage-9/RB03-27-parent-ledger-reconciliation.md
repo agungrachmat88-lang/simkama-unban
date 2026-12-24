@@ -46,13 +46,13 @@ The authoritative per-work reports, artifact registers and integrity manifests r
 | AC-03 | Each scope limitation preserved; no production claims inferred | PASS |
 | AC-04 | Previously CLOSED work remains CLOSED; no retest or reopening | PASS |
 | AC-05 | Parent plan receives a dated reconciliation supplement | PASS |
-| AC-06 | New report is archived in Dropbox and GitHub | PENDING ARCHIVE |
-| AC-07 | Dropbox and GitHub content read-back agrees | PENDING ARCHIVE |
+| AC-06 | New report is archived in Dropbox and GitHub | PASS |
+| AC-07 | Dropbox and GitHub content read-back agrees | PASS |
 | AC-08 | Parent P65-RB.03 status remains OPEN; no unauthorized release | PASS |
 
 ## 5. Finding disposition
 
-RB27-F01: pending final dual-archive read-back.
+RB27-F01: CLOSED. The parent plan supplement is present at revision 33, and the report and its GitHub archive have both been read back.
 
 ## 6. Limitations and decision
 
@@ -62,4 +62,4 @@ No new technical sub-work is activated by this report. The next sub-work must be
 
 ## 7. Final acceptance
 
-Final status is conditional until AC-06 and AC-07 are evidenced. On successful dual-archive read-back, P65-RB.03-27 is ACCEPTED / CLOSED within the bounded ledger-reconciliation scope.
+Final status: ACCEPTED / CLOSED. All eight acceptance criteria PASS within the bounded parent-ledger synchronization scope.
