@@ -206,7 +206,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-17-TEST-GH | P65-RB.03-17 | Dual-engine clean-import verifier | GitHub reconstruction/rb03-17/tests/baseline_verification.php | Blob fe747c61414057c2f7a104a098b21eeaef8e337b |
 | ART-RB03-17-WORKFLOW-GH | P65-RB.03-17 | MySQL/MariaDB CI workflow | GitHub .github/workflows/rb03-17-consolidated-baseline.yml | Blob 53dc180fb352276ed07bb4cdfc951e15fdbbdaaa |
 | ART-RB03-17-MANIFEST-GH | P65-RB.03-17 | Provenance and integrity manifest | GitHub release-packages/RB03-17/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0-manifest.json | Blob 2d4d6ca06be7af9207934cb73c315be4b0adca36 |
-| ART-RB03-17-REPORT-GH | P65-RB.03-17 | Verification and acceptance report | GitHub docs/stage-9/RB03-17-consolidated-baseline-verification-report.md | Blob 029abe02a18e502deb84aa7a6848be841b11bd6f |
+| ART-RB03-17-REPORT-GH | P65-RB.03-17 | Verification and acceptance report | GitHub docs/stage-9/RB03-17-consolidated-baseline-verification-report.md | Blob 34ca41a453c443b6a3b025cd72051463ca19fb4b |
 | ART-RB03-17-DESIGN-DB | P65-RB.03-17 | Candidate design | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAbg | Revision 1 |
 | ART-RB03-17-SOURCE-DB | P65-RB.03-17 | Complete source snapshot | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAcA | Revision 3 |
 | ART-RB03-17-REPORT-DB | P65-RB.03-17 | Verification and acceptance report | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAeg | Revision 1 |
