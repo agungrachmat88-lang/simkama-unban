@@ -41,6 +41,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | CMS-001 | Functional Scope & Content Architecture | Public portal, CMS functions, roles, workflow, logical entities, NFRs, acceptance criteria | ACCEPTED / CLOSED | GitHub document and Dropbox Paper document re-read; AC-01–AC-10 PASS |
 | CMS-002 | Administrator Dashboard & Public Portal UX Specification | Public portal screens, admin workspace, navigation, forms, responsive/accessibility/security UX, 24 test scenarios | ACCEPTED / CLOSED | AC-01–AC-15 PASS by document inspection; GitHub and Dropbox archives re-read |
 | GOV-002 | Master Project Register Reconciliation | Repair missing CMS-002 GitHub artifact register entries and synchronize authoritative register records | ACCEPTED / CLOSED | CMS-002 GitHub artifact rows restored and read back; Dropbox master register synchronized and re-read |
+| P65-RB.02 | WF-001 / BP-001 Implementation Contract | Detailed workflow, guards, data mapping candidate, transaction contract, and 28 future test scenarios | ACCEPTED / CLOSED — contract only | AC-01–AC-15 PASS by document inspection; code/runtime tests NOT EXECUTED; Pekerjaan 65 remains open |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -54,6 +55,8 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-CMS-001-DB | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | Dropbox Paper | Revision 2; 39 sections and 270 lines; acceptance criteria and final decision present |
 | ART-CMS-002-GH | CMS-002 | CMS-002 Dashboard & Public Portal UX v1.0 | GitHub: docs/cms/CMS-002-admin-dashboard-public-portal-ux.md | Read back; commit `0c1aca16815c5e1238cf3aca5d13aa2694afc4ac`; AC-01–AC-15 present |
 | ART-CMS-002-DB | CMS-002 | CMS-002 Dashboard & Public Portal UX v1.0 | Dropbox Paper | Revision 1; 60 sections and 524 lines; AC-15 and UX-24 present |
+| ART-P65-RB02-GH | P65-RB.02 | WF-001 / BP-001 Implementation Contract v1.0 | GitHub: docs/stage-9/P65-RB-02-wf-001-implementation-contract.md | Read back; AC-01–AC-15 and WF001-T01–T28 present |
+| ART-P65-RB02-DB | P65-RB.02 | WF-001 / BP-001 Implementation Contract v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAACw` | Revision 1; 19 sections and 165 lines; AC-15 and WF001-T28 read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
@@ -65,6 +68,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-GOV-001 | GOV-001 | ACCEPTED / CLOSED | Register structure, status definitions, lifecycle, baseline, and artifact links complete | GitHub and Dropbox copies re-read |
 | ACC-CMS-002 | CMS-002 | ACCEPTED / CLOSED | 15/15 UX specification criteria PASS | Document inspection; GitHub final version and Dropbox revision 1 re-read; 24 implementation scenarios defined but not claimed executed |
 | ACC-GOV-002 | GOV-002 | ACCEPTED / CLOSED | GitHub and Dropbox master register records synchronized; CMS-002 artifact entries complete | GitHub register read back after correction; Dropbox master register re-read after synchronized closure update |
+| ACC-P65-RB02 | P65-RB.02 | ACCEPTED / CLOSED | 15/15 contract criteria PASS | GitHub and Dropbox read-back verified; 28 test scenarios explicitly NOT EXECUTED; no code/runtime claim |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
@@ -118,10 +122,12 @@ CMS-002 is accepted/closed. It specifies public portal and admin workspace UX on
 
 GOV-002 is accepted/closed. It reconciles the missing CMS-002 artifact entries between GitHub and Dropbox Master Project Register copies.
 
+P65-RB.02 is accepted/closed for the WF-001/BP-001 implementation contract only. It does not claim code integration or runtime testing. Pekerjaan 65 remains open pending recovery of the P64/P65 source baseline, Database Master v1.1, and implementation/runtime evidence.
+
 ## 10. Final acceptance record
 
 **Internal Product Owner decision:** ACCEPTED  
-**Work status:** CLOSED — Master Project Register and SSOT baseline maintained; GOV-001, CMS-001, CMS-002, and GOV-002 are recorded as accepted/closed.  
-**Acceptance basis:** All GOV-001 deliverables and controls in Sections 1–9 are present; GitHub and Dropbox copies are verified after storage.  
+**Work status:** CLOSED — Master Project Register and SSOT baseline maintained; GOV-001, CMS-001, CMS-002, GOV-002, and P65-RB.02 are recorded as accepted/closed within their stated scope.  
+**Acceptance basis:** Register baseline and current cross-archive records are maintained; P65-RB.02 contract is archived and read back. Parent Pekerjaan 65 remains open.  
 **Next eligible Work ID:** Not assigned in this register baseline; create a new Work ID only after a separate scope and dependency review.  
 **Restriction:** Do not begin CMS-002 in the same execution cycle as GOV-001. Preserve the one-work-item-at-a-time rule.
