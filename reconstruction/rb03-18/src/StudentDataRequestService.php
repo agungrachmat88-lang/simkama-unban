@@ -31,7 +31,7 @@ final class StudentDataRequestService
         $keyHash=hash('sha256',$idempotencyKey);
         $payloadHash=hash('sha256',json_encode(['type'=>'PROFILE_CORRECTION','changes'=>$payload,'reason'=>$reason],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
         return $this->transaction(function()use($actorId,$studentId,$payload,$reason,$keyHash,$payloadHash):int{
-            $this->authorization->require($actorId,'BP001.REQUEST.create','STUDENT','MAHASISWA',$studentId);
+            $this->authorization->require($actorId,'BP001.REQUEST.CREATE','STUDENT','MAHASISWA',$studentId);
             $existing=$this->pdo->prepare('SELECT id,payload_hash FROM bp001_permintaan_data WHERE requester_user_id=:actor AND idempotency_key_hash=:key FOR UPDATE');
             $existing->execute(['actor'=>$actorId,'key'=>$keyHash]);
             $row=$existing->fetch(PDO::FETCH_ASSOC);
@@ -53,18 +53,18 @@ final class StudentDataRequestService
 
     public function submit(int $actorId,int $requestId,int $expectedVersion): void
     {
-        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.submit',['DRAFT'],'SUBMITTED',null,false,'',[],true);
+        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.SUBMIT',['DRAFT'],'SUBMITTED',null,false,'',[],true);
     }
 
     public function beginVerification(int $actorId,int $requestId,int $expectedVersion): void
     {
-        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.verify',['SUBMITTED','RESUBMITTED'],'UNDER_VERIFICATION',null,true);
+        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.VERIFY',['SUBMITTED','RESUBMITTED'],'UNDER_VERIFICATION',null,true);
     }
 
     public function requestRevision(int $actorId,int $requestId,int $expectedVersion,string $reason): void
     {
         $this->requireReason($reason);
-        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.verify',['UNDER_VERIFICATION'],'REVISION_REQUIRED',$reason,true);
+        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.VERIFY',['UNDER_VERIFICATION'],'REVISION_REQUIRED',$reason,true);
     }
 
     public function resubmit(int $actorId,int $requestId,int $expectedVersion,array $changes,string $reason): void
@@ -73,7 +73,7 @@ final class StudentDataRequestService
         $payload=$this->normalizeChanges($changes);
         $this->transaction(function()use($actorId,$requestId,$expectedVersion,$payload,$reason):void{
             $row=$this->lockRequest($requestId);
-            $this->authorization->require($actorId,'BP001.REQUEST.resubmit','STUDENT','MAHASISWA',(int)$row['mahasiswa_id']);
+            $this->authorization->require($actorId,'BP001.REQUEST.RESUBMIT','STUDENT','MAHASISWA',(int)$row['mahasiswa_id']);
             if((int)$row['requester_user_id']!==$actorId) throw new AuthorizationDenied('Only the original requester may resubmit.');
             $this->assertVersion($row,$expectedVersion,'REVISION_REQUIRED');
             $next=(int)$row['current_revision_no']+1;
@@ -93,7 +93,7 @@ final class StudentDataRequestService
     public function completeVerification(int $actorId,int $requestId,int $expectedVersion,string $basisRef): void
     {
         if($basisRef===''||strlen($basisRef)>150) throw new WorkflowValidation('Verification basis reference is required.');
-        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.verify',['UNDER_VERIFICATION'],'UNDER_REVIEW',null,true,
+        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.VERIFY',['UNDER_VERIFICATION'],'UNDER_REVIEW',null,true,
             ',verification_basis_ref=:basis,verified_by_user_id=:actor,verified_at=NOW()',['basis'=>$basisRef,'actor'=>$actorId]);
     }
 
@@ -101,7 +101,7 @@ final class StudentDataRequestService
     public function holdForAuthority(int $actorId,int $requestId,int $expectedVersion,string $reason): void
     {
         $this->requireReason($reason);
-        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.review',['UNDER_REVIEW'],'ON_HOLD',$reason,true,
+        $this->transition($actorId,$requestId,$expectedVersion,'BP001.REQUEST.REVIEW',['UNDER_REVIEW'],'ON_HOLD',$reason,true,
             ',hold_reason=:hold',['hold'=>$reason]);
     }
 
