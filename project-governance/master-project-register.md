@@ -74,7 +74,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03-20 | Authentication and Session HTTP Endpoints | Integrate RB03-16 AuthenticationService, SessionManager and SecureCookie into HTTPS-only login/logout endpoints with generic failures, rate limiting, cookie lifecycle, CSRF and synthetic tests | IN PROGRESS | GOV-CR-006 approved internally; disposable CI/test only; no production credentials, institutional account/role seeds or live user accounts |
 | P65-RB.03-19 | BP-001/WF-001 HTTP Application Integration | Wire the accepted profile-correction service to server-side HTTP request/controller/response handling, session-cookie authentication, CSRF, fail-closed authorization and synthetic end-to-end tests | IN PROGRESS | GOV-CR-005 approved internally; only disposable environments and synthetic principals/data; no client-supplied actor identity, no institutional seed data, no production deployment |
 
-| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening | Apache 2.4 .htaccess routing, narrow public document root, direct-file denial, directory-listing prevention and PHP 8.4 smoke tests | ACCEPTED / CLOSED — Apache smoke-test scope only | GOV-CR-011; 11/11 criteria PASS; GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; no production hosting/DB change; InfinityFree remains UNVERIFIED |
+| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening | Apache 2.4 .htaccess routing, narrow public document root, direct-file denial, directory-listing prevention and PHP 8.4 smoke tests | ACCEPTED / CLOSED — Apache smoke-test scope only | GOV-CR-011; 11/11 criteria PASS; GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; no production hosting/DB change; InfinityFree remains UNVERIFIED |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -352,7 +352,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
-| ACC-RB03-24 | P65-RB.03-24 | ACCEPTED / CLOSED — Apache public-root and front-controller smoke-test scope only | 11/11 acceptance criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; GitHub/Dropbox artifacts, source, report and registers read back; InfinityFree not certified; no production DB/hosting change |
+| ACC-RB03-24 | P65-RB.03-24 | ACCEPTED / CLOSED — Apache public-root and front-controller smoke-test scope only | 11/11 acceptance criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; GitHub/Dropbox artifacts, source, report and registers read back; InfinityFree not certified; no production DB/hosting change |
 
 ## 5. Change Register
 
@@ -366,7 +366,7 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | GOV-CR-008 | P65-RB.03-22 | Authorize HTTP integration of RB03-21 StudentBindingManager/Resolver/StudentSelfServiceRequestFacade: self-service request route must derive student ID exclusively from verified binding; staff binding create/verify/revoke routes require distinct permissions, exact scope, verifier SoD, session cookie and CSRF; synthetic HTTP tests only | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED. GitHub Actions run 51597802253 SUCCESS; MySQL 8.0.46 and MariaDB 10.11.20 each PASS 25/25 HTTP assertions and 24/24 binding persistence regression assertions; source, report, JSON, SHA and artifact inventory stored in GitHub/Dropbox and read back. No official binding seed, institutional identity data, production account/role/permission, production DB/hosting or live student data.
 | GOV-CR-009 | P65-RB.03-22 | Correct stale README lifecycle metadata discovered after closure; preserve provenance and functional scope | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — README corrected in GitHub and Dropbox; provenance remains NEWLY_RECONSTRUCTED; no functional source/schema/test changes; correction report and archives read back. |
 
-| GOV-CR-011 | P65-RB.03-24 | Authorize Apache 2.4 public-root .htaccess, front-controller rewrite, direct-file and directory-listing denial, plus disposable PHP 8.4 Apache smoke test | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; GitHub/Dropbox artifacts read back; InfinityFree remains UNVERIFIED; no production hosting/DB changes | 11/11 criteria PASS |
+| GOV-CR-011 | P65-RB.03-24 | Authorize Apache 2.4 public-root .htaccess, front-controller rewrite, direct-file and directory-listing denial, plus disposable PHP 8.4 Apache smoke test | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; GitHub/Dropbox artifacts read back; InfinityFree remains UNVERIFIED; no production hosting/DB changes | 11/11 criteria PASS |
 
 ## 6. Anti-duplication and recovery controls
 
@@ -444,6 +444,6 @@ Parent P65-RB.03 remains IN PROGRESS / OPEN. This work does not authorize produc
 
 | Work ID | Description | Status | Acceptance | Evidence |
 | --- | --- | --- | --- | --- |
-| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening under GOV-CR-011 | ACCEPTED / CLOSED — Apache smoke-test scope only | ACC-RB03-24; 11/11 criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72/PHP 8.4.29; source/report/artifact register archived in GitHub and Dropbox and read back; no production host/DB change |
+| P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening under GOV-CR-011 | ACCEPTED / CLOSED — Apache smoke-test scope only | ACC-RB03-24; 11/11 criteria PASS; 12/12 HTTP assertions PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; source/report/artifact register archived in GitHub and Dropbox and read back; no production host/DB change |
 
 Dropbox source snapshot: id:bGi8Yah1SZ0AAAAAAAAAxA revision 3. Design: id:bGi8Yah1SZ0AAAAAAAAAzA revision 1. Report: id:bGi8Yah1SZ0AAAAAAAAAxg revision 1. Artifact register: id:bGi8Yah1SZ0AAAAAAAAAyA revision 1. Work/acceptance register: id:bGi8Yah1SZ0AAAAAAAAAyg revision 1. GOV-CR-011: id:bGi8Yah1SZ0AAAAAAAAAwg revision 2.
