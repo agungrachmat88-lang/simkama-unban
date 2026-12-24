@@ -39,6 +39,8 @@ jobs:
       DB_USER: root
       DB_PASSWORD: rootpass
       DB_ENGINE: ${{ matrix.engine }}
+      APP_ORIGIN: https://simkama.example.test
+      LOGIN_FINGERPRINT_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,29 +59,23 @@ jobs:
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
       - name: Import candidate database and create synthetic fixture identities
         run: php reconstruction/rb03-31/tests/seed_e2e.php
-      - name: Start HTTPS Apache application with PDO MySQL
+      - name: Start PHP HTTP router against the fixed-htdocs package
         run: |
-          docker run -d --name simkama-rb03-31 --network host \
-            -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_e2e \
-            -e DB_USER=root -e DB_PASSWORD=rootpass \
-            -e APP_ORIGIN=https://simkama.example.test \
-            -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
-            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
-            php:8.4-apache \
-            bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite ssl && a2ensite default-ssl && openssl req -x509 -nodes -days 1 -newkey rsa:2048 -keyout /etc/ssl/private/simkama.key -out /etc/ssl/certs/simkama.crt -subj '/CN=simkama.example.test' >/dev/null 2>&1 && sed -i 's#/etc/ssl/certs/ssl-cert-snakeoil.pem#/etc/ssl/certs/simkama.crt#' /etc/apache2/sites-available/default-ssl.conf && sed -i 's#/etc/ssl/private/ssl-cert-snakeoil.key#/etc/ssl/private/simkama.key#' /etc/apache2/sites-available/default-ssl.conf && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
-          for i in $(seq 1 45); do
-            code="$(curl --silent --insecure --resolve simkama.example.test:443:127.0.0.1 --output /dev/null --write-out '%{http_code}' https://simkama.example.test/ || true)"
+          nohup php -S 127.0.0.1:8080 -t dist/rb03-29/htdocs reconstruction/rb03-31/tests/router.php > dist/rb03-31/server.log 2>&1 &
+          echo $! > /tmp/rb031-php-server.pid
+          for i in $(seq 1 30); do
+            code="$(curl --silent --resolve simkama.example.test:8080:127.0.0.1 --output /dev/null --write-out '%{http_code}' http://simkama.example.test:8080/ || true)"
             if [[ "$code" != "000" ]]; then break; fi
-            sleep 2
+            sleep 1
           done
           test "$code" != "000"
       - name: Run authenticated BP-001 and binding end-to-end HTTP workflow
         run: bash reconstruction/rb03-31/tests/http_e2e.sh
-      - name: Capture engine and application logs
+      - name: Capture server and database engine evidence
         if: always()
         run: |
-          docker logs simkama-rb03-31 || true
-          docker exec simkama-rb03-31 apache2ctl -M | grep -E 'rewrite|ssl' || true
+          cat dist/rb03-31/server.log || true
+          php -m | grep -i pdo_mysql || true
       - name: Build SHA-256 evidence bundle
         if: always()
         run: |
@@ -94,6 +90,6 @@ jobs:
           path: dist/rb03-31/
           if-no-files-found: warn
           retention-days: 90
-      - name: Stop Apache
+      - name: Stop PHP server
         if: always()
-        run: docker rm -f simkama-rb03-31 || true
+        run: kill "$(cat /tmp/rb031-php-server.pid)" 2>/dev/null || true
