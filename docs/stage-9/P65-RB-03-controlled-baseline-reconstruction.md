@@ -43,7 +43,8 @@ Target a modular PHP monolith with PDO and MySQL/MariaDB compatibility. Keep the
 - RB03-06: isolated static/runtime/security-boundary tests — ACCEPTED / CLOSED (test scope only); 16/16 PHP lint, 22/22 CLI assertions, 4/4 local HTTP route checks, 16/16 source Git blob identities; report archived in GitHub and Dropbox. No MySQL, authentication/RBAC, production hosting, or business workflow test claimed.
 - RB03-07: reproducible baseline package, 21-file SHA-256 manifest, ZIP integrity verification, GitHub and Dropbox dual archive — ACCEPTED / CLOSED (package/archive scope only); evidence: docs/stage-9/RB03-07-package-and-archive-verification-report.md and Dropbox Paper report id:bGi8Yah1SZ0AAAAAAAAAKw.
 - RB03-08: controlled recovery/restore drill, clean extraction, 21/21 SHA-256 validation, Dropbox content_hash comparison — ACCEPTED / CLOSED (scope and direct Dropbox download limitation documented); evidence: docs/stage-9/RB03-08-recovery-restore-verification-report.md and Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAALw.
-- RB03-09: final parent acceptance review and closure readiness — NEXT ACTIVE SUB-WORK.
+- RB03-09: parent acceptance readiness assessment — ACCEPTED / CLOSED (assessment only); G1 Completeness FAIL, G2 Quality PASS WITH LIMITATIONS, G3 Consistency FAIL, G4 Evidence PASS WITH LIMITATIONS, G5 Acceptance FAIL. Parent remains IN PROGRESS / OPEN; evidence: docs/stage-9/RB03-09-parent-acceptance-readiness-assessment.md and Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAMQ.
+- RB03-10: historical artifact recovery expansion and database baseline resolution — NEXT ACTIVE SUB-WORK.
 - RB03-09: five-gate parent acceptance and close only when all applicable evidence passes.
 
 ## 7. Acceptance gates
