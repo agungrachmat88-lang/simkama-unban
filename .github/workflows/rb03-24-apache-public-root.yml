@@ -24,7 +24,7 @@ jobs:
       - name: Prepare ephemeral HTTP fixtures
         run: |
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8080/index.php >/dev/null 2>&1; then break; fi
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/index.php || true)"; if [[ "$code" == "503" ]]; then break; fi
             sleep 2
           done
           docker exec simkama-rb03-24 bash -lc 'printf "STATIC_FIXTURE" > /var/www/html/fixture.txt; mkdir -p /var/www/html/fixture-dir /var/www/html/.git; printf "no-index" > /var/www/html/fixture-dir/private.txt; printf "do-not-serve" > /var/www/html/denied.php; printf "secret" > /var/www/html/.env; printf "secret" > /var/www/html/.git/config; printf "secret" > /var/www/html/database.sql; printf "secret" > /var/www/html/source.md'
