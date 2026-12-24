@@ -98,6 +98,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ACC-RB03-01 | P65-RB.03-01 | ACCEPTED / CLOSED | 8/8 inventory/recovery-boundary criteria PASS | Repository tree/branch and file contents inspected; source and test runner limitations recorded; GitHub and Dropbox evidence re-read |
 | ACC-RB03-02 | P65-RB.03-02 | ACCEPTED / CLOSED | 9/9 runner audit/hardening criteria PASS | PHP 8.4.24 lint 3/3; offline unit tests 8/8; fail-closed preflight; GitHub and Dropbox report read-back; no live DB claim |
 | ACC-RB03-03 | P65-RB.03-03 | ACCEPTED / CLOSED | 11/11 scaffold and module-boundary criteria PASS | PHP 8.4.24 syntax checks 14/14; scaffold tests 6/6; 16 branch source files read back; design/report archived in GitHub and Dropbox; no DB/auth/deployment claim |
+| ACC-RB03-04 | P65-RB.03-04 | ACCEPTED / CLOSED | 11/11 reconciliation criteria PASS | Static DDL inventory, consolidated schema comparison, legacy and WF-001 crosswalk, F01–F08 documented; GitHub/Dropbox read-back; no SQL executed or runtime claim |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
