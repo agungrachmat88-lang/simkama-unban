@@ -8,7 +8,7 @@ $required=[
     'reconstruction/rb03-20/src/AuthHttpController.php',
     'reconstruction/rb03-21/src/StudentBindingManager.php',
     'reconstruction/rb03-22/src/BindingHttpController.php',
-    'reconstruction/rb03-18/src/Bp001HttpController.php',
+    'reconstruction/rb03-19/src/Bp001HttpController.php',
     'reconstruction/rb03-19/src/HttpRequest.php',
     'reconstruction/rb03-19/src/HttpResponse.php',
 ];
