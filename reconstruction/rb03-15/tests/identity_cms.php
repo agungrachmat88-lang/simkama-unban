@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/Domain/Identity/UsernamePolicy.php';
 require __DIR__ . '/../src/Domain/Reference/PolymorphicReferenceGuard.php';
+require __DIR__ . '/../src/Domain/Content/CmsNavigationTargetPolicy.php';
 
 $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', getenv('DB_HOST') ?: '127.0.0.1', getenv('DB_PORT') ?: '3306', getenv('DB_NAME') ?: 'simkama_rb03_15_test');
 $pdo = new PDO($dsn, getenv('DB_USER') ?: 'root', getenv('DB_PASSWORD') ?: '', [
@@ -54,6 +55,14 @@ $rejects(fn() => $pdo->exec("INSERT INTO cms_content_revision (page_id,version_n
 
 $guard = new PolymorphicReferenceGuard($pdo);
 $guard->assertRecordExists('halaman_cms', $pageId);
+$navigationPolicy = new CmsNavigationTargetPolicy($guard, ['unban.ac.id']);
+$navigationPolicy->assertValid('PAGE', $pageId, null);
+$navigationPolicy->assertValid('ROUTE', null, '/informasi');
+$navigationPolicy->assertValid('EXTERNAL', null, 'https://unban.ac.id/kemahasiswaan');
+$rejects(fn() => $navigationPolicy->assertValid('ROUTE', null, 'https://evil.example'), 'Arbitrary route/URL was accepted as an internal route.');
+$rejects(fn() => $navigationPolicy->assertValid('EXTERNAL', null, 'http://unban.ac.id'), 'Non-HTTPS external destination was accepted.');
+$rejects(fn() => $navigationPolicy->assertValid('EXTERNAL', null, 'https://evil.example'), 'Non-allowlisted external host was accepted.');
+$pdo->prepare("INSERT INTO cms_site_setting (setting_key,value_text,is_public,updated_by_user_id,updated_at) VALUES ('site_title','SIMKAMA UNBAN',1,?,?)")->execute([$userId,$now]);
 // Scope existence is tested only when an authorized institutional master row exists; no fake master data is seeded.
 $rejects(fn() => $guard->assertRecordExists('arbitrary_table', 1), 'Unknown polymorphic type was accepted.');
 $rejects(fn() => $guard->assertRecordExists('halaman_cms', 999999999), 'Missing polymorphic target was accepted.');
@@ -62,6 +71,8 @@ $rejects(fn() => $guard->assertRecordExists('halaman_cms', '1 OR 1=1'), 'Injecte
 $tables=(int)$pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='BASE TABLE'")->fetchColumn();
 $columns=(int)$pdo->query("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE()")->fetchColumn();
 $fks=(int)$pdo->query("SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema=DATABASE() AND constraint_type='FOREIGN KEY'")->fetchColumn();
+$assert($tables === 64, 'Expected 64 total tables after eight CMS tables; got '.$tables);
+$assert($fks === 73, 'Expected 73 total FKs after RB03-14 and CMS actor/content FKs; got '.$fks);
 $indexes=(int)$pdo->query("SELECT COUNT(DISTINCT CONCAT(table_name,':',index_name)) FROM information_schema.statistics WHERE table_schema=DATABASE() AND index_name <> 'PRIMARY'")->fetchColumn();
 $result=[
  'work_id'=>'P65-RB.03-15',
@@ -80,14 +91,18 @@ $result=[
   'allowlisted_polymorphic_reference'=>true,
   'unknown_type_rejected'=>true,
   'missing_target_rejected'=>true,
-  'injection_id_rejected'=>true
+  'injection_id_rejected'=>true,
+  'navigation_page_route_external_policy'=>true,
+  'unknown_route_and_unapproved_external_host_rejected'=>true,
+  'cms_site_setting_persistence'=>true
  ],
  'new_integrity_manifest'=>[
   'base_schema_sha256'=>hash_file('sha256',__DIR__.'/../../rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql'),
   'rb03_14_fk_delta_sha256'=>hash_file('sha256',__DIR__.'/../../rb03-14/migrations/RB03-14-FK-HARDENING-DELTA.sql'),
   'rb03_15_identity_cms_delta_sha256'=>hash_file('sha256',__DIR__.'/../migrations/RB03-15-IDENTITY-CMS-DELTA.sql'),
   'username_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Identity/UsernamePolicy.php'),
-  'polymorphic_guard_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Reference/PolymorphicReferenceGuard.php')
+  'polymorphic_guard_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Reference/PolymorphicReferenceGuard.php'),
+  'cms_navigation_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Content/CmsNavigationTargetPolicy.php')
  ],
  'limitations'=>[
   'Disposable CI only; no production or InfinityFree execution.',
