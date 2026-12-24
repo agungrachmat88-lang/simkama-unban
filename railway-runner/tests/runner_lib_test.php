@@ -9,10 +9,10 @@ function check(bool $condition, string $label): void
     global $passed, $failed;
     if ($condition) {
         $passed++;
-        echo "[PASS] {$label}\\n";
+        echo "[PASS] {$label}\n";
     } else {
         $failed++;
-        echo "[FAIL] {$label}\\n";
+        echo "[FAIL] {$label}\n";
     }
 }
 function baseConfig(): array
@@ -34,5 +34,5 @@ try { validateRunnerConfig($bad); check(false, 'DSN delimiter in DB name rejecte
 $bad = baseConfig(); $bad['DB_PORT'] = '65536';
 try { validateRunnerConfig($bad); check(false, 'out-of-range port rejected'); } catch (InvalidArgumentException) { check(true, 'out-of-range port rejected'); }
 
-printf("RESULT passed=%d failed=%d\\n", $passed, $failed);
+printf("RESULT passed=%d failed=%d\n", $passed, $failed);
 exit($failed === 0 ? 0 : 1);
