@@ -1,0 +1,65 @@
+# P65-RB.03 — Controlled Baseline Reconstruction and Continuity Plan
+
+Work ID: P65-RB.03
+Version: 1.0
+Date: 2026-12-24
+Status: IN PROGRESS
+Owner: AI project delivery (internal delegated PO authority)
+Parent: Pekerjaan 65 (OPEN)
+Repository: agungrachmat88-lang/simkama-unban
+
+## 1. Decision
+Continue SIMKAMA UNBAN through controlled baseline reconstruction. Do not restart or invalidate previously accepted work. This work item establishes a traceable, buildable replacement baseline only where original source artifacts cannot be recovered. Reconstructed artifacts must never be represented as original P64 v1.2, P65 v1.1, or Database Master v1.1.
+
+## 2. Recovery results and evidence
+- GitHub main at 6ebac2bdd845d6ccca638f3fdae869d45d47e65b contains governance, CMS-001, CMS-002, P65-RB.01, P65-RB.02 and a small static frontend; no P64/P65 application source ZIP or Database Master v1.1 SQL was present in the inspected tree.
+- GitHub branch feature/railway-private-php-runner-v1.2 at 789aa416dc7a8e95e66b69454fd6d2a334e81eef contains railway-runner/Dockerfile, README, railway.json and tests/railway_runner.php. This is preserved as a test-runner asset, not the missing application.
+- GitHub branch feature/homepage-login was also enumerated; no release or Actions artifacts were available (releases=[]; actions artifacts total_count=0).
+- Dropbox name/content searches previously found the accepted P65-RB.01 and P65-RB.02 Papers, but no P64 source package or Database Master v1.1. Restore-event pagination inspected the recent and preceding pages; events showed Paper additions/edits, not deletion or movement of the missing source packages. This is not proof of permanent deletion.
+- Accepted specifications and audit records remain authoritative: CMS-001, CMS-002, P65-RB.01 and P65-RB.02.
+
+## 3. Scope
+1. Preserve all previously CLOSED Work IDs and their artifacts.
+2. Establish a new provenance-controlled source baseline, based only on verified repository files, accepted specifications, and explicit technical decisions.
+3. Reconstruct the PHP application in a new versioned directory/package; do not overwrite legacy or accepted artifacts.
+4. Reconstruct database design from verified evidence. Keep DATABASE_MASTER_KEMAHASISWAAN_UNBAN_v1.1.sql (if recovered later), database_lengkap.sql (legacy), and any new reconstructed schema separate. Never merge or execute them without a migration review.
+5. Reuse the discovered Railway PHP/PDO MySQL runner only as an isolated test harness after reviewing its code and secret-handling.
+6. Create manifest, SHA-256 checksums, build/run instructions, environment requirements, automated validation, test evidence, and known limitations.
+7. Archive source and evidence in GitHub and Dropbox; verify both by read-back. Do not claim Mac local backup.
+8. No production migration, production data access, or deployment in this Work ID.
+
+## 4. Provenance classification
+Every file must be labeled one of: RECOVERED_ORIGINAL, VERIFIED_COPY, DERIVED_FROM_ACCEPTED_SPEC, NEWLY_RECONSTRUCTED, or UNRESOLVED. Record source path/ref, commit/blob SHA or Paper doc/revision, transformation, and SHA-256. No guessed institutional facts, role authorities, student identifiers, or permissions.
+
+## 5. Technical baseline
+Target a modular PHP monolith with PDO and MySQL/MariaDB compatibility. Keep the final shared-hosting deployment profile free of mandatory Node.js runtime, SSH, Git, or remote database assumptions. Verify actual hosting versions/capabilities before freezing deployment configuration. Default-deny authorization, server-side permission enforcement, separation of duties, prepared statements, CSRF protection, secure session handling, audit trail, and privacy-by-design are mandatory.
+
+## 6. Execution sequence
+- RB03-01: provenance inventory and recovery boundary (this document).
+- RB03-02: inspect and preserve runner branch assets; identify safe reuse.
+- RB03-03: reconstruct application skeleton and module boundaries from accepted specs.
+- RB03-04: reconcile domain model and database schema; explicitly flag unresolved institutional authority/data definitions.
+- RB03-05: implement one vertical slice at a time, starting BP-001/WF-001 only after source and schema contracts are consistent.
+- RB03-06: automated/static/runtime tests in isolated environment; no fabricated pass claims.
+- RB03-07: manifest, checksums, reproducible package, archive, read-back verification.
+- RB03-08: five-gate acceptance and close only when all applicable evidence passes.
+
+## 7. Acceptance gates
+Completeness: required files, modules and docs exist.
+Quality: code review, static checks, security checks and runtime tests pass where executable.
+Consistency: implementation matches accepted specs and schema contracts.
+Evidence: logs, test outputs, manifest and checksums are reproducible.
+Acceptance: internal PO decision recorded; external institutional approvals remain outside AI authority.
+
+## 8. Explicit limitations / blockers
+- Original P64 v1.2 source package, P65 v1.1 ZIP and Database Master v1.1 SQL are not currently recovered from inspected locations.
+- No claim is made that their original contents have been reconstructed.
+- No MySQL runtime or production hosting validation is implied by the presence of a test runner.
+- Institutional master data, official authority, identity scope and permission assignments must remain configurable/awaiting institutional verification; never fabricate them.
+- Parent Pekerjaan 65 remains OPEN until implementation and validation work is completed.
+
+## 9. Change and recovery control
+If original artifacts are later found, preserve the reconstructed baseline and compare them file-by-file using hashes and semantic diff. Adopt original material only through a documented change/reconciliation; never silently replace the reconstructed baseline. CLOSED prior work is not reopened unless a concrete defect is proven.
+
+## 10. Current decision
+P65-RB.03 is OPEN / IN PROGRESS. This plan is an accepted execution baseline for continuity, not a claim that application reconstruction or Pekerjaan 65 is complete.
