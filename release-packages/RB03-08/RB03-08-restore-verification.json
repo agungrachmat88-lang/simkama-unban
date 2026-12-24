@@ -1,0 +1,17 @@
+{
+  "work_id": "P65-RB.03-08",
+  "artifact_id": "ART-RB03-08-RESTORE-RECEIPT",
+  "version": "1.0",
+  "recovery_source": "Retained GitHub Actions artifact bundle; Dropbox server content_hash independently matched",
+  "archive_sha256": "e59b21e057d1d0a9c76ed5808a62f8901484fdc82211e2a2f4f6d418a33abc44",
+  "manifest_sha256": "d75074c81745ebdc6eda8f97b4e1f3c5ad45cd65175eddd62fc08b1dc626a662",
+  "restored_payload_count": 21,
+  "restored_payload_sha256_pass": 21,
+  "mismatches": 0,
+  "restored_bundle_sha256": "9e3faf5decf6acbe018ce4040fcad85daced7f323df1dff0d410e953c4d9a006",
+  "limitations": [
+    "Direct Dropbox binary download was not performed; server content_hash matched local bytes.",
+    "No MacBook/local device backup is claimed.",
+    "No database or production data included."
+  ]
+}
