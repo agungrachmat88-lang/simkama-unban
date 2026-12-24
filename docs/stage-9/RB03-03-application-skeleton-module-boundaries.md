@@ -117,7 +117,7 @@ Environment: PHP CLI 8.4.24. PDO core present; pdo_mysql absent.
 | RB03-03-AC08 | PHP syntax checks pass 14/14 | PASS |
 | RB03-03-AC09 | Scaffold route tests pass 6/6 | PASS |
 | RB03-03-AC10 | Hosting/private-code boundary and limitations documented | PASS |
-| RB03-03-AC11 | GitHub branch artifacts read back and manifest identifiers verified | PENDING ARCHIVE READ-BACK |
+| RB03-03-AC11 | GitHub branch artifacts read back and manifest identifiers verified | PASS — 16/16 files read back |
 
 ## 11. Final disposition
 This work may be internally accepted only for the reconstructed scaffold and module-boundary scope. It must not be represented as application feature completion, authentication readiness, database readiness, production readiness, or recovery of original P64/P65 source.
