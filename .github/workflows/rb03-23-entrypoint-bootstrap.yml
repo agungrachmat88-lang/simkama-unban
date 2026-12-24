@@ -1,0 +1,26 @@
+name: RB03-23 application entrypoint bootstrap regression
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: PHP syntax
+        run: |
+          php -l reconstruction/rb03-19/public/index.php
+          php -l reconstruction/rb03-19/tests/entrypoint_bootstrap.php
+      - name: Bootstrap root and include-path regression
+        run: php reconstruction/rb03-19/tests/entrypoint_bootstrap.php
