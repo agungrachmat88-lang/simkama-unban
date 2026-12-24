@@ -76,6 +76,10 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-03-DESIGN-DB | P65-RB.03-03 | Application Skeleton and Module Boundaries v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAFQ` | Revision 1; body read back |
 | ART-RB03-03-REPORT-GH | P65-RB.03-03 | Implementation and Verification Report v1.0 | GitHub: docs/stage-9/RB03-03-implementation-verification-report.md | Commit `2af97ee74805cfad0fd4aec580f58ba295c263aa`; blob `b85e6ffa73cf7af5f4e6b1a0d2185dae146115c2` |
 | ART-RB03-03-REPORT-DB | P65-RB.03-03 | Implementation and Verification Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAFw` | Revision 1; body read back |
+| ART-RB03-04-DESIGN-GH | P65-RB.03-04 | Domain and Database Schema Reconciliation v1.0 | GitHub: docs/stage-9/RB03-04-domain-schema-reconciliation.md | Branch feature/railway-private-php-runner-v1.2; blob a6a4d98c560656d5fe3cf59419d79db36039bb2a |
+| ART-RB03-04-DESIGN-DB | P65-RB.03-04 | Domain and Database Schema Reconciliation v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAGQ | Revision 1; body read back |
+| ART-RB03-04-REPORT-GH | P65-RB.03-04 | Reconciliation Verification Report v1.0 | GitHub: docs/stage-9/RB03-04-verification-report.md | Branch feature/railway-private-php-runner-v1.2; blob 2d64c9bb18159fa47194577be1a7aecc81f3ea0c |
+| ART-RB03-04-REPORT-DB | P65-RB.03-04 | Reconciliation Verification Report v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAGw | Revision 1; body read back |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
