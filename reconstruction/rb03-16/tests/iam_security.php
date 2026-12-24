@@ -89,5 +89,6 @@ $result=[
  'No complete controller/UI integration or workflow BP-001 execution.'
  ]
 ];
+@mkdir(__DIR__.'/../../../dist',0777,true);
 file_put_contents(__DIR__.'/../../../dist/RB03-16-'.(getenv('DB_ENGINE')?:'engine').'-verification.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL);
 echo json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),PHP_EOL;
