@@ -263,6 +263,22 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-21-SOURCE-DB | P65-RB.03-21 | Full source/evidence snapshot | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAog | Revision 3 |
 | ART-RB03-21-REPORT-DB | P65-RB.03-21 | Verification and acceptance report | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAApA | Revision 1 |
 | ART-RB03-21-SUPPLEMENT-DB | P65-RB.03-21 | Full artifact register supplement | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAApg | Revision 1 |
+| ART-RB03-22-DESIGN-GH | P65-RB.03-22 | Binding HTTP API integration design | GitHub docs/stage-9/RB03-22-binding-http-api-integration-design.md | Archived in main |
+| ART-RB03-22-CONTROLLER-GH | P65-RB.03-22 | BindingHttpController | GitHub reconstruction/rb03-22/src/BindingHttpController.php | SHA-256 6e71f3cfd38b7b7885b1100062fcf283aaaee40891e8f75f81e7309041f34009 |
+| ART-RB03-22-TEST-GH | P65-RB.03-22 | Synthetic HTTP contract tests | GitHub reconstruction/rb03-22/tests/binding_http.php | SHA-256 d8a565a5e89e9ad47dd835f65023bcdade051541606a3f753a388db79190e6ce |
+| ART-RB03-22-WORKFLOW-GH | P65-RB.03-22 | Dual-engine CI workflow | GitHub .github/workflows/rb03-22-binding-api.yml | Archived in main |
+| ART-RB03-22-README-GH | P65-RB.03-22 | Scope and safety README | GitHub reconstruction/rb03-22/README.md | Archived in main |
+| ART-RB03-22-ENTRY-GH | P65-RB.03-22 | Shared public entry point integration | GitHub reconstruction/rb03-19/public/index.php | SHA-256 9c10005af352473d3f065dc720ef59955afdb459b59c9e195350d3ac53e8c32e |
+| ART-RB03-22-JSON-GH | P65-RB.03-22 | Dual-engine HTTP verification JSON | GitHub release-packages/RB03-22/RB03-22-dual-engine-http-verification.json | Archived in main |
+| ART-RB03-22-SHA-GH | P65-RB.03-22 | Source SHA-256 evidence | GitHub release-packages/RB03-22/RB03-22-source-sha256.txt | Archived in main |
+| ART-RB03-22-REPORT-GH | P65-RB.03-22 | Verification and acceptance report | GitHub docs/stage-9/RB03-22-binding-http-api-verification-report.md | Commit 03d4161309b00b646f964d46449ec4cea4b8403b |
+| ART-RB03-22-ARTIFACT-REGISTER-GH | P65-RB.03-22 | Full artifact register supplement | GitHub docs/stage-9/RB03-22-artifact-register.md | Commit 7dc236eb73f07a3a619b2e1938b4b541f19e6829 |
+| ART-RB03-22-DESIGN-DB | P65-RB.03-22 | Design specification | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAqA | Revision 1 |
+| ART-RB03-22-SOURCE-DB | P65-RB.03-22 | Full source/evidence snapshot | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAqg | Revision 2 |
+| ART-RB03-22-REPORT-DB | P65-RB.03-22 | Verification and acceptance report | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAArA | Revision 1 |
+| ART-RB03-22-ARTIFACT-REGISTER-DB | P65-RB.03-22 | Full artifact register supplement | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAsA | Revision 2 |
+| ART-RB03-22-CI-MYSQL | P65-RB.03-22 | Temporary MySQL CI artifact | GitHub Actions run 51597802253 artifact 17772218034 | ZIP SHA-256 3ed5b82cd8bfd53cced67717cedd28f5f974d16793dd02d5c6c218fcaa255bd2; expires 2027-03-25 |
+| ART-RB03-22-CI-MARIADB | P65-RB.03-22 | Temporary MariaDB CI artifact | GitHub Actions run 51597802253 artifact 17772742555 | ZIP SHA-256 d71db1f5441f47d040809fbcf2636a80c7d37b9152e422fc678df6a1cdd755df; expires 2027-03-25 |
 | ART-RB03-18-DESIGN-DB | P65-RB.03-18 | Vertical slice design | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAfg | Revision 3 |
 | ART-RB03-18-SOURCE-DB | P65-RB.03-18 | Full source snapshot | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAgA | Revision 6 |
 | ART-RB03-18-REPORT-DB | P65-RB.03-18 | Verification and acceptance report | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAiA | Revision 1 |
