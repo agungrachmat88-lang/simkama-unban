@@ -40,9 +40,15 @@ $permissionCodes = [
 ];
 $permissionIds = [];
 foreach ($permissionCodes as $code) {
-    $stmt = $pdo->prepare("INSERT INTO iam_permission(kode_permission,nama_permission,domain) VALUES(?,?,'RB03-31-CI')");
-    $stmt->execute([$code,$code]);
-    $permissionIds[$code] = (int)$pdo->lastInsertId();
+    $stmt = $pdo->prepare('SELECT id FROM iam_permission WHERE kode_permission=? LIMIT 1');
+    $stmt->execute([$code]);
+    $id = $stmt->fetchColumn();
+    if ($id === false) {
+        $insert = $pdo->prepare("INSERT INTO iam_permission(kode_permission,nama_permission,domain) VALUES(?,?,'RB03-31-CI')");
+        $insert->execute([$code,$code]);
+        $id = $pdo->lastInsertId();
+    }
+    $permissionIds[$code] = (int)$id;
 }
 $roleMap = [
     'student' => ['BP001.REQUEST.CREATE_SELF','BP001.REQUEST.CREATE','BP001.REQUEST.SUBMIT'],
