@@ -6,7 +6,7 @@ Parent: P65-RB.03 (IN PROGRESS); Pekerjaan 65 remains OPEN.
 ## Scope
 This work establishes a minimal server-side IAM security foundation that can be integrated later:
 - canonical username handling and password verification using PHP password_hash/password_verify;
-- uniform credential failure responses;
+- uniform credential failure responses with a dummy password-hash verification path for unknown accounts to reduce username-enumeration timing differences;
 - independent identity and IP throttling using keyed HMAC fingerprints;
 - opaque 256-bit bearer sessions; only SHA-256 token hashes are persisted;
 - one-time CSRF token delivery and server-side hash validation;
