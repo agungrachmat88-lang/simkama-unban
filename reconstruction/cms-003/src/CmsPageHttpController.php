@@ -17,7 +17,7 @@ use Throwable;
 final class CmsPageHttpController
 {
     private const COOKIE='__Host-simkama_session';
-    public function __construct(private readonly mixed $authenticate,private readonly mixed $assertCsrf,private readonly mixed $invoke) {}
+    public function __construct(private readonly mixed $authenticate,private readonly mixed $assertCsrf,private readonly mixed $invoke,private readonly string $appOrigin='') {}
     public static function fromPdo(PDO $pdo):self
     {
         $audit=new AuditLogger($pdo);$sessions=new SessionManager($pdo,$audit);$service=CmsPageService::fromPdo($pdo);
@@ -46,6 +46,7 @@ final class CmsPageHttpController
             catch(CmsPageNotFound $e){return HttpResponse::json(404,['error'=>'not_found']);}
             catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
         }
+        if(in_array($request->method,['POST','PUT'],true)&&!$this->validOrigin($request->header('origin')))return HttpResponse::json(403,['error'=>'origin_rejected']);
         try{
             $cookie=$request->cookies[self::COOKIE]??null;
             $principal=($this->authenticate)(is_string($cookie)?$cookie:null);
@@ -92,6 +93,15 @@ final class CmsPageHttpController
         try{$data=json_decode($request->body,true,24,JSON_THROW_ON_ERROR);}catch(Throwable $e){throw new CmsPageValidation('Malformed JSON.');}
         if(!is_array($data)||array_is_list($data))throw new CmsPageValidation('JSON object required.');
         return $data;
+    }
+    private function validOrigin(?string $origin):bool
+    {
+        if($origin===null||$this->appOrigin===''||$origin!==$this->appOrigin)return false;
+        $expected=parse_url($this->appOrigin);$actual=parse_url($origin);
+        if(!is_array($expected)||!is_array($actual)||($expected['scheme']??null)!=='https'||($actual['scheme']??null)!=='https')return false;
+        foreach(['user','pass','query','fragment'] as $part)if(isset($expected[$part])||isset($actual[$part]))return false;
+        if(($expected['path']??'')!==''||!isset($expected['host'],$actual['host']))return false;
+        return strtolower((string)$expected['host'])===strtolower((string)$actual['host'])&&($expected['port']??443)===($actual['port']??443);
     }
     private function clientIp():?string
     {
