@@ -51,7 +51,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03-04 | Domain Model and Database Schema Reconciliation | Evidence-based domain-to-schema crosswalk, legacy comparison, WF-001 candidate mapping, schema gaps and institutional blockers | ACCEPTED / CLOSED — reconciliation scope only | 12/12 criteria PASS; static DDL inventory and schema comparison; no DDL/runtime claim |
 | P65-RB.03-05 | BP-001 / WF-001 Vertical Slice Implementation | Implement BP-001/WF-001 only after original source, physical schema, IAM authority, and isolated runtime prerequisites are verified | BLOCKED — NOT READY | Readiness gate RG01–RG12: 3 PASS, 9 FAIL/BLOCKER; no implementation or database mutation authorized |
 | P65-RB.03-05-GATE | BP-001 / WF-001 Implementation Readiness Assessment | Verify source, schema, IAM, authority, runtime, and fail-closed prerequisites before coding | ACCEPTED / CLOSED — assessment only | 12 readiness gates documented; 3 PASS, 9 FAIL/BLOCKER; implementation decision BLOCKED; GitHub and Dropbox copies archived |
-| GOV-005 | Artifact Continuity and Recovery Control Standard | Artifact identity, provenance, dual archive, checksum, append-only change control, recovery and failure handling | IN PROGRESS | GOV-CR-001; standard archived in GitHub and Dropbox; register synchronization and final acceptance pending |
+| GOV-005 | Artifact Continuity and Recovery Control Standard | Artifact identity, provenance, dual archive, checksum, append-only change control, recovery and failure handling | ACCEPTED / CLOSED — governance standard scope | AC-01–AC-09 PASS within scope; verification report read back from GitHub and Dropbox; historical binary recovery and restore drills remain separate work |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -89,7 +89,9 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-05-REPORT-GH | P65-RB.03-05-GATE | Readiness Verification Report v1.0 | GitHub docs/stage-9/RB03-05-readiness-verification-report.md | Branch feature/railway-private-php-runner-v1.2; blob b892c3cf4f5a3aeab9861d216e3763d80e6bfcaf |
 | ART-RB03-05-REPORT-DB | P65-RB.03-05-GATE | Readiness Verification Report v1.0 | Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAHw | Revision 1; body read back |
 | ART-GOV-005-GH | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | GitHub: project-governance/artifact-continuity-recovery-standard.md | Commit `d9683f858f4beb4c9179af7108abb2cfc9b3440c`; read-back pending |
-| ART-GOV-005-DB | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIQ` | Revision 1; read-back pending |
+| ART-GOV-005-DB | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIQ` | Revision 1; full body read back |
+| ART-GOV-005-REPORT-GH | GOV-005 | Verification and Internal Acceptance Report v1.0 | GitHub: project-governance/GOV-005-verification-acceptance-report.md | Commit 63619d63e2a071681df7e190f8247675159609e9; read-back pending |
+| ART-GOV-005-REPORT-DB | GOV-005 | Verification and Internal Acceptance Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIw` | Revision 1; read-back pending |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
