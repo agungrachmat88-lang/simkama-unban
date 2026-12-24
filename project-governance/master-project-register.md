@@ -421,6 +421,6 @@ P65-RB.01 is accepted/closed for its baseline reconciliation and rebuild feasibi
 
 Acceptance ID: ACC-RB03-23 — ACCEPTED / CLOSED.
 Artifacts: docs/stage-9/RB03-23-artifact-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAvA revision 1.
-Work/acceptance supplement: docs/stage-9/RB03-23-work-acceptance-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAfg revision 1.
+Work/acceptance supplement: docs/stage-9/RB03-23-work-acceptance-register.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwA revision 1.
 Change Request: GOV-CR-010 — EXECUTED; ACCEPTED / CLOSED.
 Parent P65-RB.03 remains IN PROGRESS / OPEN. This work does not authorize production deployment.
