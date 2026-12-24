@@ -1,6 +1,6 @@
 # P65-RB.03-22 — BP001 Self-Service and Staff Binding HTTP API
 
-Status: IN PROGRESS — NEWLY_RECONSTRUCTED.
+Status: ACCEPTED / CLOSED — NEWLY_RECONSTRUCTED provenance; scope limited to synthetic HTTP integration and verification.
 Change Request: GOV-CR-008.
 Production approved: NO.
 
