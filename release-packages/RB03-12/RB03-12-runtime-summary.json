@@ -1,0 +1,33 @@
+{
+  "work_id": "P65-RB.03-12",
+  "mysql_version": "8.0.46",
+  "status": "PASS — disposable runtime",
+  "inventory": {
+    "tables": 56,
+    "columns": 415,
+    "primary_keys": 56,
+    "foreign_keys": 53,
+    "declared_secondary_indexes": 90,
+    "engine_visible_secondary_indexes": 141,
+    "additional_fk_support_indexes": 51
+  },
+  "checks": {
+    "ddl_import": true,
+    "valid_fk_insert": true,
+    "invalid_fk_rejected": true,
+    "duplicate_unique_rejected": true
+  },
+  "checksum_reconciliation": {
+    "embedded_sha256": "1aae84d597ecd6357aeefe92968f7c0643474408bbee72cc877cde105e98c802",
+    "base_ddl_sha256": "f29aefd9bbe652a8e1ed4f137f5997dbc15edeaf17c54f9c70aee72cd1d8fedc",
+    "consolidated_sql_sha256": "ae94c886c0c2285bafbf1efd802ca2ec7d633c7cc086b13b2a32df46ed368b47",
+    "validation_json_sha256": "b47abe69f0d07bf7e0057bfcd173851e836e007090f432688e9add74fc16d081",
+    "decision": "UNRESOLVED_SUBJECT"
+  },
+  "limitations": [
+    "No MariaDB test",
+    "No app integration/RBAC/CRUD/E2E",
+    "No production or InfinityFree test",
+    "Not original Database Master v1.1"
+  ]
+}
