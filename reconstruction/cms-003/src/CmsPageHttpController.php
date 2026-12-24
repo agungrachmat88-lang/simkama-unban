@@ -67,7 +67,7 @@ final class CmsPageHttpController
         catch(AuthorizationDenied $e){return HttpResponse::json(403,['error'=>'forbidden']);}
         catch(CmsPageNotFound $e){return HttpResponse::json(404,['error'=>'not_found']);}
         catch(CmsPageConflict $e){return HttpResponse::json(409,['error'=>'conflict']);}
-        catch(PDOException $e){return HttpResponse::json(409,['error'=>'conflict']);}
+        catch(PDOException $e){$conflict=(string)$e->getCode()==='23000';return HttpResponse::json($conflict?409:503,['error'=>$conflict?'conflict':'service_unavailable']);}
         catch(CmsPageValidation $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
