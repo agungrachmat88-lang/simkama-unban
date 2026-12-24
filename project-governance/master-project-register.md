@@ -75,6 +75,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | P65-RB.03-19 | BP-001/WF-001 HTTP Application Integration | Wire the accepted profile-correction service to server-side HTTP request/controller/response handling, session-cookie authentication, CSRF, fail-closed authorization and synthetic end-to-end tests | IN PROGRESS | GOV-CR-005 approved internally; only disposable environments and synthetic principals/data; no client-supplied actor identity, no institutional seed data, no production deployment |
 
 | P65-RB.03-24 | Apache Front Controller and Public Document-Root Hardening | Apache 2.4 .htaccess routing, narrow public document root, direct-file denial, directory-listing prevention and PHP 8.4 smoke tests | ACCEPTED / CLOSED — Apache smoke-test scope only | GOV-CR-011; 11/11 criteria PASS; GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; 5/5 SHA-256 manifest entries verified; no production hosting/DB change; InfinityFree remains UNVERIFIED |
+| P65-RB.03-25 | InfinityFree Hosting Compatibility Audit | Provider capability, document-root, PHP/MySQL, deployment-channel, runtime, storage and operational constraint assessment | ACCEPTED / CLOSED — provider-documentation assessment only; production deployment NOT APPROVED | GOV-CR-012; 9/9 criteria PASS/PASS WITH LIMITATION; fixed htdocs root conflicts with RB03-24 nested public root; account-specific tests UNVERIFIED; no account access or production changes |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -313,6 +314,11 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | ART-RB03-24-WORK-REGISTER-GH | P65-RB.03-24 | Work and acceptance register | GitHub docs/stage-9/RB03-24-work-acceptance-register.md | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev4; read back |
 | ART-RB03-24-MANIFEST-GH | P65-RB.03-24 | SHA-256 integrity manifest MAN-RB03-24-003 v1.2 | GitHub release-packages/RB03-24/RB03-24-integrity-manifest-v1.2.json; blob 77080b44806e92466ddc2b241e7f93ec6801b887; SHA-256 00952a93d94ab4d6af54aa10157db510f4870ad915e6b7fb720ad23d07cf1498 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA0g rev1; 5/5 files verified |
 | ART-RB03-24-CR-GH | P65-RB.03-24 | GOV-CR-011 | GitHub project-governance/change-requests/GOV-CR-011.md; commit 7beb03a99c6ab9532485e000f3ab18e7fd67228b | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev3; read back |
+| ART-RB03-25-DESIGN-GH | P65-RB.03-25 | InfinityFree compatibility audit | GitHub docs/stage-9/RB03-25-infinityfree-hosting-compatibility-audit.md; blob d484c2496c1a28e4475ff0e5835f94573a9f1a52 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA1A rev1 |
+| ART-RB03-25-CR-GH | P65-RB.03-25 | GOV-CR-012 | GitHub project-governance/change-requests/GOV-CR-012.md; blob 26aa17ff3470290dd4a7bb98dd9ffc65dc99ae5e | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA1g rev1 |
+| ART-RB03-25-REPORT-GH | P65-RB.03-25 | Verification and acceptance report | GitHub docs/stage-9/RB03-25-infinityfree-hosting-verification-report.md; blob 2369464315d0dfde1c8dbbf9cb2926eb9009a5c3 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA2A rev1 |
+| ART-RB03-25-REGISTER-GH | P65-RB.03-25 | Artifact register | GitHub docs/stage-9/RB03-25-artifact-register.md; blob 2764f7905d1e24281ea90f440ae640583922d061 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA2g rev1 |
+| ART-RB03-25-WORK-REGISTER-GH | P65-RB.03-25 | Work and acceptance register | GitHub docs/stage-9/RB03-25-work-acceptance-register.md; blob 685f034f100bf1d8859283ebe78f4653c529e516 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA3A rev1 |
 
 ## 4. Acceptance Register
 
@@ -354,6 +360,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
 | ACC-RB03-24 | P65-RB.03-24 | ACCEPTED / CLOSED — Apache public-root and front-controller smoke-test scope only | 11/11 acceptance criteria PASS; 12/12 HTTP assertions PASS; 5/5 manifest hashes PASS | GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; GitHub/Dropbox artifacts, source, report, manifest and registers read back; InfinityFree not certified; no production DB/hosting change |
+| ACC-RB03-25 | P65-RB.03-25 | ACCEPTED / CLOSED — provider-capability assessment only; production deployment NOT APPROVED | 9/9 assessment criteria PASS/PASS WITH LIMITATION | Provider documentation reviewed; fixed htdocs root mismatch recorded; actual account tests UNVERIFIED; no production access or change |
 
 ## 5. Change Register
 
@@ -368,6 +375,7 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | GOV-CR-009 | P65-RB.03-22 | Correct stale README lifecycle metadata discovered after closure; preserve provenance and functional scope | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — README corrected in GitHub and Dropbox; provenance remains NEWLY_RECONSTRUCTED; no functional source/schema/test changes; correction report and archives read back. |
 
 | GOV-CR-011 | P65-RB.03-24 | Authorize Apache 2.4 public-root .htaccess, front-controller rewrite, direct-file and directory-listing denial, plus disposable PHP 8.4 Apache smoke test | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — run 51671062303 SUCCESS; Apache 2.4.72/PHP 8.4.29; 12/12 HTTP assertions PASS; GitHub/Dropbox artifacts read back; InfinityFree remains UNVERIFIED; no production hosting/DB changes | 11/11 criteria PASS |
+| GOV-CR-012 | P65-RB.03-25 | Authorize InfinityFree provider-capability and compatibility audit only; no account access, upload, database mutation or deployment | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — 9/9 assessment criteria met; fixed htdocs root conflict documented; production deployment NOT APPROVED | 9/9 criteria PASS/PASS WITH LIMITATION |
 
 ## 6. Anti-duplication and recovery controls
 
@@ -469,3 +477,12 @@ Dropbox source snapshot: id:bGi8Yah1SZ0AAAAAAAAAxA revision 4. Design: id:bGi8Ya
 **Change Request:** GOV-CR-013 — EXECUTED; ACCEPTED / CLOSED; no reopening of P65-RB.03-25.
 
 Parent P65-RB.03 remains IN PROGRESS / OPEN. P65-RB.03-25 remains ACCEPTED / CLOSED — provider-documentation assessment only. InfinityFree production deployment remains NOT APPROVED.
+
+
+## 13. Supplemental Work Register — P65-RB.03-25
+
+| Work ID | Description | Status | Acceptance | Evidence |
+| --- | --- | --- | --- | --- |
+| P65-RB.03-25 | InfinityFree Hosting Compatibility Audit under GOV-CR-012 | ACCEPTED / CLOSED — provider-documentation assessment only | ACC-RB03-25; 9/9 criteria PASS/PASS WITH LIMITATION | GitHub/Dropbox design, report, CR and registers read back; fixed htdocs root conflict and runtime restrictions documented; account-specific behavior UNVERIFIED; no production access or change |
+
+Dropbox Paper: design id:bGi8Yah1SZ0AAAAAAAAA1A revision 1; GOV-CR-012 id:bGi8Yah1SZ0AAAAAAAAA1g revision 1; report id:bGi8Yah1SZ0AAAAAAAAA2A revision 1; artifact register id:bGi8Yah1SZ0AAAAAAAAA2g revision 1; work register id:bGi8Yah1SZ0AAAAAAAAA3A revision 1; change register supplement id:bGi8Yah1SZ0AAAAAAAAAlg revision 12; parent plan id:bGi8Yah1SZ0AAAAAAAAADw revision 31.
