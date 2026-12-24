@@ -39,7 +39,7 @@ Target a modular PHP monolith with PDO and MySQL/MariaDB compatibility. Keep the
 - RB03-02: inspect and preserve runner branch assets; identify safe reuse — ACCEPTED / CLOSED; evidence: `docs/stage-9/RB03-02-runner-audit-hardening-verification.md`.
 - RB03-03: reconstruct application skeleton and module boundaries from accepted specs — ACCEPTED / CLOSED; source: reconstruction/rb03-03/; evidence: RB03-03 design and verification reports archived in GitHub and Dropbox.
 - RB03-04: reconcile domain model and database schema; explicitly flag unresolved institutional authority/data definitions — ACCEPTED / CLOSED (reconciliation scope only); evidence: docs/stage-9/RB03-04-domain-schema-reconciliation.md and docs/stage-9/RB03-04-verification-report.md. Physical schema remains NOT FROZEN.
-- RB03-05: implement one vertical slice at a time, starting BP-001/WF-001 only after source and schema contracts are consistent.
+- RB03-05: BP-001/WF-001 vertical-slice implementation — BLOCKED pending mandatory source/schema/authority/runtime prerequisites. Readiness assessment P65-RB.03-05-GATE is ACCEPTED / CLOSED as an assessment only; decision record: docs/stage-9/RB03-05-wf001-readiness-gate.md and docs/stage-9/RB03-05-readiness-verification-report.md. Do not implement until all nine blockers are evidenced as resolved.
 - RB03-06: automated/static/runtime tests in isolated environment; no fabricated pass claims.
 - RB03-07: manifest, checksums, reproducible package, archive, read-back verification.
 - RB03-08: five-gate acceptance and close only when all applicable evidence passes.
