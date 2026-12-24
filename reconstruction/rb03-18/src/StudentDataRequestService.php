@@ -28,10 +28,10 @@ final class StudentDataRequestService
         if (!preg_match('/^[A-Za-z0-9._:-]{16,128}$/D',$idempotencyKey)) {
             throw new WorkflowValidation('A valid idempotency key is required.');
         }
-        $this->authorization->require($actorId,'bp001.request.create','STUDENT','MAHASISWA',$studentId);
         $keyHash=hash('sha256',$idempotencyKey);
         $payloadHash=hash('sha256',json_encode(['type'=>'PROFILE_CORRECTION','changes'=>$payload,'reason'=>$reason],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
         return $this->transaction(function()use($actorId,$studentId,$payload,$reason,$keyHash,$payloadHash):int{
+            $this->authorization->require($actorId,'bp001.request.create','STUDENT','MAHASISWA',$studentId);
             $existing=$this->pdo->prepare('SELECT id,payload_hash FROM bp001_permintaan_data WHERE requester_user_id=:actor AND idempotency_key_hash=:key FOR UPDATE');
             $existing->execute(['actor'=>$actorId,'key'=>$keyHash]);
             $row=$existing->fetch(PDO::FETCH_ASSOC);
@@ -53,7 +53,7 @@ final class StudentDataRequestService
 
     public function submit(int $actorId,int $requestId,int $expectedVersion): void
     {
-        $this->transition($actorId,$requestId,$expectedVersion,'bp001.request.submit',['DRAFT'],'SUBMITTED',null);
+        $this->transition($actorId,$requestId,$expectedVersion,'bp001.request.submit',['DRAFT'],'SUBMITTED',null,false,'',[],true);
     }
 
     public function beginVerification(int $actorId,int $requestId,int $expectedVersion): void
@@ -105,12 +105,13 @@ final class StudentDataRequestService
             ',hold_reason=:hold',['hold'=>$reason]);
     }
 
-    private function transition(int $actorId,int $requestId,int $expectedVersion,string $permission,array $from,string $to,?string $reason,bool $differentActor=false,string $extraSql='',array $extraParams=[]):void
+    private function transition(int $actorId,int $requestId,int $expectedVersion,string $permission,array $from,string $to,?string $reason,bool $differentActor=false,string $extraSql='',array $extraParams=[],bool $requesterOnly=false):void
     {
-        $this->transaction(function()use($actorId,$requestId,$expectedVersion,$permission,$from,$to,$reason,$differentActor,$extraSql,$extraParams):void{
+        $this->transaction(function()use($actorId,$requestId,$expectedVersion,$permission,$from,$to,$reason,$differentActor,$extraSql,$extraParams,$requesterOnly):void{
             $row=$this->lockRequest($requestId);
             $studentId=(int)$row['mahasiswa_id'];
             $this->authorization->require($actorId,$permission,'STUDENT','MAHASISWA',$studentId);
+            if($requesterOnly && (int)$row['requester_user_id']!==$actorId) throw new AuthorizationDenied('Only the original requester may submit this request.');
             if($differentActor) $this->authorization->assertDifferentActor($actorId,(int)$row['requester_user_id']);
             $this->assertVersion($row,$expectedVersion,(string)$row['status'],$from);
             $params=['to'=>$to,'id'=>$requestId,'version'=>$expectedVersion,'from'=>(string)$row['status']];
