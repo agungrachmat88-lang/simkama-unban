@@ -50,6 +50,7 @@ for($i=1;$i<=5;$i++){
 }
 $pdo->prepare("INSERT INTO mahasiswa_identitas(identifier_resmi,sumber_identitas,verified_at) VALUES('SYNTH-21-01','CI_FIXTURE',NOW())")->execute();$student1=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO mahasiswa_identitas(identifier_resmi,sumber_identitas,verified_at) VALUES('SYNTH-21-02','CI_FIXTURE',NULL)")->execute();$student2=(int)$pdo->lastInsertId();
+$pdo->prepare("INSERT INTO mahasiswa_identitas(identifier_resmi,sumber_identitas,verified_at) VALUES('SYNTH-21-03','CI_FIXTURE',NOW())")->execute();$student3=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO mahasiswa_profil(mahasiswa_id,nama_tampil,email) VALUES(?,?,?)")->execute([$student1,'Synthetic Student 21','student21@example.test']);
 
 $codes=['IAM.STUDENT_BINDING.CREATE','IAM.STUDENT_BINDING.VERIFY','IAM.STUDENT_BINDING.REVOKE','BP001.REQUEST.CREATE_SELF','BP001.REQUEST.CREATE'];
@@ -63,6 +64,8 @@ $grant=static function(int $userId,array $codes,int $scopeStudent)use($pdo,$user
  $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'STUDENT','MAHASISWA',?,DATE_SUB(NOW(),INTERVAL 1 DAY))")->execute([$assignment,$scopeStudent]);
 };
 $grant($users[1],['IAM.STUDENT_BINDING.CREATE','IAM.STUDENT_BINDING.REVOKE'],$student1);
+$actorAssignment=(int)$pdo->query('SELECT id FROM iam_penugasan_peran WHERE user_id='.$users[1].' ORDER BY id DESC LIMIT 1')->fetchColumn();
+$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'STUDENT','MAHASISWA',?,DATE_SUB(NOW(),INTERVAL 1 DAY))")->execute([$actorAssignment,$student2]);
 $grant($users[2],['IAM.STUDENT_BINDING.VERIFY','IAM.STUDENT_BINDING.REVOKE'],$student1);
 $grant($users[3],['BP001.REQUEST.CREATE_SELF','BP001.REQUEST.CREATE'],$student1);
 $grant($users[4],['BP001.REQUEST.CREATE'],$student1);
@@ -84,7 +87,7 @@ $assert($resolver->resolveVerifiedStudentId($users[3])===$student1,'VERIFIED act
 $assert($resolver->resolveForSelfService($users[3])===$student1,'Self-service requires distinct permission and exact bound student scope');
 $throws(fn()=>$resolver->resolveForSelfService($users[4]),StudentBindingUnavailable::class,'Staff permission alone does not satisfy self-service binding');
 $throws(fn()=>$resolver->resolveForSelfService($users[5]),StudentBindingUnavailable::class,'Legacy student ID does not replace verified binding');
-$throws(fn()=>$manager->createPending($users[1],$users[3],$student2),PDOException::class,'One IAM user cannot be bound to a second student');
+$throws(fn()=>$manager->createPending($users[1],$users[5],$student3),AuthorizationDenied::class,'Exact-scope guard denies binding to a student outside creator scope');
 $throws(fn()=>$manager->createPending($users[1],$users[5],$student1),PDOException::class,'One student cannot be bound to a second IAM user');
 $pdo->prepare('UPDATE iam_pengguna_mahasiswa_binding SET valid_until=DATE_SUB(NOW(),INTERVAL 1 DAY) WHERE id=?')->execute([$binding]);
 $throws(fn()=>$resolver->resolveVerifiedStudentId($users[3]),StudentBindingUnavailable::class,'Expired binding fails closed');
