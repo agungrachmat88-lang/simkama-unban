@@ -39,7 +39,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | --- | --- | --- | --- | --- |
 | GOV-001 | Master Project Register & SSOT | This register, status model, lifecycle, and anti-duplication control | ACCEPTED / CLOSED | GitHub and Dropbox copies stored and re-read |
 | CMS-001 | Functional Scope & Content Architecture | Public portal, CMS functions, roles, workflow, logical entities, NFRs, acceptance criteria | ACCEPTED / CLOSED | GitHub document and Dropbox Paper document re-read; AC-01–AC-10 PASS |
-| CMS-002 | Administrator Dashboard & Public Portal UX Specification | Information architecture, page layouts, responsive behavior, admin dashboard screens, content editor UX | NOT STARTED | Next eligible item; prior archives verified |
+| CMS-002 | Administrator Dashboard & Public Portal UX Specification | Public portal screens, admin workspace, navigation, forms, responsive/accessibility/security UX, 24 test scenarios | ACCEPTED / CLOSED | AC-01–AC-15 PASS by document inspection; GitHub and Dropbox archives re-read |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -60,6 +60,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 | --- | --- | --- | --- | --- |
 | ACC-CMS-001 | CMS-001 | ACCEPTED / CLOSED | 10/10 criteria PASS | Specification inspected; GitHub and Dropbox copies re-read |
 | ACC-GOV-001 | GOV-001 | ACCEPTED / CLOSED | Register structure, status definitions, lifecycle, baseline, and artifact links complete | GitHub and Dropbox copies re-read |
+| ACC-CMS-002 | CMS-002 | ACCEPTED / CLOSED | 15/15 UX specification criteria PASS | Document inspection; GitHub final version and Dropbox revision 1 re-read; 24 implementation scenarios defined but not claimed executed |
 
 Acceptance is limited to the scope explicitly named in each work item. Acceptance of a requirements document is not acceptance of implemented software, database migrations, runtime behavior, security testing, or production deployment.
 
@@ -109,12 +110,12 @@ GOV-001 establishes the project SSOT and is accepted/closed after its GitHub and
 
 CMS-001 is accepted/closed. It defines CMS requirements and content architecture only; no application code or physical database schema is claimed complete.
 
-CMS-002 is the next eligible work item. It must be executed as a single bounded work item, validated, archived, read back, accepted, and closed before any later work begins.
+CMS-002 is accepted/closed. It specifies public portal and admin workspace UX only; it does not claim production UI implementation or browser/device test execution.
 
 ## 10. Final acceptance record
 
 **Internal Product Owner decision:** ACCEPTED  
-**Work status:** CLOSED — Master Project Register and SSOT baseline established.  
+**Work status:** CLOSED — Master Project Register and SSOT baseline maintained; GOV-001, CMS-001, and CMS-002 are recorded as accepted/closed.  
 **Acceptance basis:** All GOV-001 deliverables and controls in Sections 1–9 are present; GitHub and Dropbox copies are verified after storage.  
-**Next eligible Work ID:** CMS-002 — Administrator Dashboard & Public Portal UX Specification.  
+**Next eligible Work ID:** Not assigned in this register baseline; create a new Work ID only after a separate scope and dependency review.  
 **Restriction:** Do not begin CMS-002 in the same execution cycle as GOV-001. Preserve the one-work-item-at-a-time rule.
