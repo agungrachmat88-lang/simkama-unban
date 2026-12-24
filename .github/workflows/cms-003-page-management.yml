@@ -46,4 +46,6 @@ jobs:
           bash reconstruction/rb03-29/build_package.sh
           test -f dist/rb03-29/htdocs/index.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          php -l dist/rb03-29/htdocs/index.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageHttpController.php
