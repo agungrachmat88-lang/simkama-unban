@@ -44,7 +44,8 @@ Target a modular PHP monolith with PDO and MySQL/MariaDB compatibility. Keep the
 - RB03-07: reproducible baseline package, 21-file SHA-256 manifest, ZIP integrity verification, GitHub and Dropbox dual archive — ACCEPTED / CLOSED (package/archive scope only); evidence: docs/stage-9/RB03-07-package-and-archive-verification-report.md and Dropbox Paper report id:bGi8Yah1SZ0AAAAAAAAAKw.
 - RB03-08: controlled recovery/restore drill, clean extraction, 21/21 SHA-256 validation, Dropbox content_hash comparison — ACCEPTED / CLOSED (scope and direct Dropbox download limitation documented); evidence: docs/stage-9/RB03-08-recovery-restore-verification-report.md and Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAALw.
 - RB03-09: parent acceptance readiness assessment — ACCEPTED / CLOSED (assessment only); G1 Completeness FAIL, G2 Quality PASS WITH LIMITATIONS, G3 Consistency FAIL, G4 Evidence PASS WITH LIMITATIONS, G5 Acceptance FAIL. Parent remains IN PROGRESS / OPEN; evidence: docs/stage-9/RB03-09-parent-acceptance-readiness-assessment.md and Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAMQ.
-- RB03-10: historical artifact recovery expansion and database baseline resolution — NEXT ACTIVE SUB-WORK.
+- RB03-10: expanded historical artifact recovery search across Dropbox, Project/Library and GitHub — ACCEPTED / CLOSED (search/inventory only); originals P64 v1.2, P65 v1.1 and Database Master v1.1 remain NOT RECOVERED; evidence: docs/stage-9/RB03-10-historical-artifact-recovery-expansion.md and Dropbox Paper doc_ref id:bGi8Yah1SZ0AAAAAAAAAMw.
+- RB03-11: new candidate database baseline package from verified design evidence — NEXT ACTIVE SUB-WORK; provenance DERIVED_FROM_ACCEPTED_SPEC / NEWLY_RECONSTRUCTED; NOT FROZEN / NOT EXECUTED until isolated DB runtime validation.
 - RB03-09: five-gate parent acceptance and close only when all applicable evidence passes.
 
 ## 7. Acceptance gates
