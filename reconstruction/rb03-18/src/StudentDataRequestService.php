@@ -46,7 +46,7 @@ final class StudentDataRequestService
             $id=(int)$this->pdo->lastInsertId();
             $v=$this->pdo->prepare('INSERT INTO bp001_permintaan_versi(request_id,version_no,requested_changes,reason,created_by_user_id,created_at) VALUES(:id,1,:changes,:reason,:actor,NOW())');
             $v->execute(['id'=>$id,'changes'=>json_encode($payload,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES),'reason'=>$reason,'actor'=>$actorId]);
-            $this->audit->record($actorId,'BP001_REQUEST_DRAFT_CREATED','BP001_REQUEST',$id,['reason'=>$reason,'scope_type'=>'STUDENT','scope_ref_type'=>'MAHASISWA','scope_ref_id'=>$studentId]);
+            $this->audit->record($actorId,'BP001_REQUEST_DRAFT_CREATED','BP001_REQUEST',$id,['reason'=>'provided','scope_type'=>'STUDENT','scope_ref_type'=>'MAHASISWA','scope_ref_id'=>$studentId]);
             return $id;
         });
     }
@@ -120,7 +120,7 @@ final class StudentDataRequestService
             $u->execute($params);
             if($u->rowCount()!==1) throw new WorkflowConflict('Concurrent update detected; reload the request.');
             $this->history($requestId,(string)$row['status'],$to,$actorId,$reason);
-            $this->audit->record($actorId,'BP001_REQUEST_'.strtoupper($to),'BP001_REQUEST',$requestId,['reason'=>$reason??'','scope_type'=>'STUDENT','scope_ref_type'=>'MAHASISWA','scope_ref_id'=>$studentId]);
+            $this->audit->record($actorId,'BP001_REQUEST_'.strtoupper($to),'BP001_REQUEST',$requestId,['reason'=>$reason!==null?'provided':'','scope_type'=>'STUDENT','scope_ref_type'=>'MAHASISWA','scope_ref_id'=>$studentId]);
         });
     }
 
