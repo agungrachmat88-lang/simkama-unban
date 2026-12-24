@@ -1,0 +1,40 @@
+name: RB03-19 BP001 HTTP boundary verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  http-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: Syntax checks
+        run: |
+          php -l reconstruction/rb03-19/src/HttpRequest.php
+          php -l reconstruction/rb03-19/src/HttpResponse.php
+          php -l reconstruction/rb03-19/src/Bp001HttpController.php
+          php -l reconstruction/rb03-19/tests/http_controller.php
+      - name: Run HTTP boundary assertions
+        run: php reconstruction/rb03-19/tests/http_controller.php
+      - name: Generate SHA-256 evidence
+        run: |
+          mkdir -p dist
+          sha256sum reconstruction/rb03-19/src/HttpRequest.php reconstruction/rb03-19/src/HttpResponse.php reconstruction/rb03-19/src/Bp001HttpController.php reconstruction/rb03-19/tests/http_controller.php > dist/RB03-19-source-sha256.txt
+          php reconstruction/rb03-19/tests/http_controller.php > dist/RB03-19-http-verification.json
+      - name: Upload test evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-19-http-evidence
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
