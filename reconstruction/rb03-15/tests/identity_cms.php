@@ -102,6 +102,7 @@ $result=[
   'rb03_15_identity_cms_delta_sha256'=>hash_file('sha256',__DIR__.'/../migrations/RB03-15-IDENTITY-CMS-DELTA.sql'),
   'username_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Identity/UsernamePolicy.php'),
   'polymorphic_guard_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Reference/PolymorphicReferenceGuard.php'),
+  'cms_navigation_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Content/CmsNavigationTargetPolicy.php'),
   'cms_navigation_policy_sha256'=>hash_file('sha256',__DIR__.'/../src/Domain/Content/CmsNavigationTargetPolicy.php')
  ],
  'limitations'=>[
