@@ -1,0 +1,53 @@
+{
+  "manifest_id": "MAN-RB03-24-003",
+  "work_id": "P65-RB.03-24",
+  "change_request": "GOV-CR-011",
+  "version": "1.2",
+  "date": "2026-12-25",
+  "provenance": "NEWLY_RECONSTRUCTED",
+  "supersedes": [
+    "MAN-RB03-24-001",
+    "MAN-RB03-24-002"
+  ],
+  "notes": "Earlier draft manifest checksums were not independently reproducible and are retained only as superseded records. This manifest uses verified SHA-256 implementation cross-checked against standard test vectors.",
+  "ci": {
+    "run_id": 51671062303,
+    "conclusion": "success",
+    "apache": "2.4.72",
+    "php": "8.4.29",
+    "assertions_passed": 12,
+    "assertions_failed": 0
+  },
+  "files": [
+    {
+      "path": "reconstruction/rb03-19/public/.htaccess",
+      "git_blob_sha": "b4fc772172baf3c460380848e01ca49a90c62ccd",
+      "sha256": "8ffe983e1a843b023f1b491dbbbc19f673f18326257204347b829364e209c8c6",
+      "bytes": 577
+    },
+    {
+      "path": "reconstruction/rb03-24/tests/apache_front_controller.sh",
+      "git_blob_sha": "7452cacee7c755c24d8c52f8bea8bd0b4a1aabc3",
+      "sha256": "47c4fbcd6331ab5808b50a8e8242a0ccf1797a2cc0b3c64be26f95e07e676bc4",
+      "bytes": 1930
+    },
+    {
+      "path": ".github/workflows/rb03-24-apache-public-root.yml",
+      "git_blob_sha": "ead6f1885dfcbae40b7fc854ee28dea7f5fa0d7d",
+      "sha256": "8f533b1b773bf4a7ae4715f031d9e7b96a8e9eaabd9cc12f84057929a9c55c8a",
+      "bytes": 2647
+    },
+    {
+      "path": "docs/stage-9/RB03-24-apache-public-root-hardening.md",
+      "git_blob_sha": "b38a6652da4cb38678b3b3af44433c40c0ad90e0",
+      "sha256": "02a30981c779f89244ba5d10cbadfe884a716760e44862e46db563df48ca0e3a",
+      "bytes": 3878
+    },
+    {
+      "path": "project-governance/change-requests/GOV-CR-011.md",
+      "git_blob_sha": "235cb32ae05725a3eaefaa4077df51706a1a206d",
+      "sha256": "0b29e82bc446c62aaa006e3bcd8658f17da8b4d3733caed6345262326f5770dc",
+      "bytes": 2152
+    }
+  ]
+}
