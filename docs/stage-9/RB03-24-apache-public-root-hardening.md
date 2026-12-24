@@ -8,7 +8,7 @@ Provenance: NEWLY_RECONSTRUCTED
 Status: ACCEPTED / CLOSED — Apache 2.4 public-root and front-controller smoke-test scope only.
 
 ## Final verification result
-GitHub Actions run 51671005916 SUCCESS; Apache 2.4.72; PHP 8.4.29; mod_rewrite loaded; 12/12 HTTP assertions PASS, 0 FAIL. Root/deep routes reached the fail-closed front controller with clean JSON; static asset pass-through, directory-listing denial, direct PHP denial, hidden-file denial and sensitive-extension denial all passed. GitHub/Dropbox artifacts and registers read back. InfinityFree hosting compatibility remains UNVERIFIED; no production hosting or database was changed.
+GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72; PHP 8.4.29; mod_rewrite loaded; 12/12 HTTP assertions PASS, 0 FAIL. Root/deep routes reached the fail-closed front controller with clean JSON; static asset pass-through, directory-listing denial, direct PHP denial, hidden-file denial and sensitive-extension denial all passed. GitHub/Dropbox artifacts and registers read back. InfinityFree hosting compatibility remains UNVERIFIED; no production hosting or database was changed.
 
 ## Objective
 Make the reconstructed PHP application reachable through Apache 2.4 using a single public document root, while denying direct access to source/configuration/database/archive files and disabling directory listings.
