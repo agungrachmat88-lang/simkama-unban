@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use Simkama\Http\AuthHttpController;
 use Simkama\Http\Bp001HttpController;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
