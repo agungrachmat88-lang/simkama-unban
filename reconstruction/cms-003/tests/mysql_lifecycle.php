@@ -35,7 +35,9 @@ try{$service->publish(1,$id);throw new RuntimeException('Author self-published.'
 $service->publish(2,$id);
 $public=$service->publicBySlug('tentang-simkama');if($public['status']!=='PUBLISHED'||$public['title']!==$input['title'])throw new RuntimeException('Published read model mismatch.');
 try{$service->updateDraft(1,$id,$input);throw new RuntimeException('Published page was editable as draft.');}catch(CmsPageConflict $e){}
-$expired=$input;$expired['slug']='expired-page';$expired['title']='Expired Page';$expired['valid_until']='2000-01-01 00:00:00';$expiredId=$service->createDraft(1,$expired);\ntry{$service->publish(2,$expiredId);throw new RuntimeException('Expired page was published.');}catch(CmsPageValidation $e){}\ntry{$service->publicBySlug('expired-page');throw new RuntimeException('Expired draft was publicly visible.');}catch(CmsPageNotFound $e){}\n$revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
+$expired=$input;$expired['slug']='expired-page';$expired['title']='Expired Page';$expired['valid_until']='2000-01-01 00:00:00';$expiredId=$service->createDraft(1,$expired);
+try{$service->publish(2,$expiredId);throw new RuntimeException('Expired page was published.');}catch(CmsPageValidation $e){}
+try{$service->publicBySlug('expired-page');throw new RuntimeException('Expired draft was publicly visible.');}catch(CmsPageNotFound $e){}\n$revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
 $audits=(int)$pdo->query('SELECT COUNT(*) FROM security_audit_log')->fetchColumn();
 if($revisions!==4||$audits!==4)throw new RuntimeException("Unexpected evidence counts revisions={$revisions}, audits={$audits}.");
 echo "CMS-003 MySQL lifecycle integration: 12/12 assertions PASS; revisions=4; audit_events=4\n";
