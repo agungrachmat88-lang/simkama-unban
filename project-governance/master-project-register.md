@@ -320,7 +320,7 @@ GitHub is the version-controlled source for project code and Markdown specificat
 ## 3.1 Supplemental Artifact Register — RB03-27 through RB03-32 and GOV-007
 
 The primary Artifact Register has reached its practical row capacity. The following append-only supplemental register records permanent report locations and Git blob identities:
-- GitHub: docs/stage-9/RB03-27-32-artifact-register-supplement.md (blob 9dbf93b16338f991f479eef2bad7812eb7cab1a3).
+- GitHub: docs/stage-9/RB03-27-32-artifact-register-supplement.md (blob bb20fbcc8d4321af434642092383f20157ae4142).
 - Dropbox Paper: id:bGi8Yah1SZ0AAAAAAAABAg, revision 1.
 - GOV-CR-020: project-governance/change-requests/GOV-CR-020.md (blob 6112a9889ce9f6e1fa355dfaab39dad8be191bc6); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAA_g, revision 1.
 - GOV-007 reconciliation report: docs/governance/GOV-007-MPR-reconciliation-report.md (blob ba6f7d8ab38df8a1d6bbc6e6f21c22533ed22639); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABAA, revision 1.
@@ -444,7 +444,7 @@ CMS-002 is accepted/closed. It specifies public portal and admin workspace UX on
 
 GOV-002 is accepted/closed. It reconciles the missing CMS-002 artifact entries between GitHub and Dropbox Master Project Register copies.
 
-P65-RB.02 is accepted/closed for the WF-001/BP-001 implementation contract only. It does not claim code integration or runtime testing. Pekerjaan 65 remains open pending recovery of the P64/P65 source baseline, Database Master v1.1, and implementation/runtime evidence.
+P65-RB.02 is accepted/closed for the WF-001/BP-001 implementation contract only; it does not claim code integration or runtime testing. Subsequent controlled reconstruction and integration were separately completed under P65-RB.03 using a NEWLY_RECONSTRUCTED RB03-17 candidate. Original P64/P65 source and Database Master v1.1 remain NOT RECOVERED. Pekerjaan 65 remains open for other workstreams.
 
 GOV-003 is accepted/closed. It reconciles P65-RB.02 work, artifact, and acceptance records between the GitHub and Dropbox Master Project Register copies.
 
@@ -453,10 +453,10 @@ P65-RB.01 is accepted/closed for its baseline reconciliation and rebuild feasibi
 ## 10. Final acceptance record
 
 **Internal Product Owner decision:** ACCEPTED  
-**Work status:** CLOSED — GOV-001, CMS-001, CMS-002, GOV-002, P65-RB.01, P65-RB.02, GOV-003, and GOV-004 are recorded as accepted/closed within their stated scopes.  
-**Acceptance basis:** GitHub and Dropbox Master Project Register copies contain the same P65-RB.02 work, artifact, and acceptance records; the underlying P65-RB.02 document was read back. Parent Pekerjaan 65 remains open.  
+**Work status:** GOV-001 through GOV-007, CMS-001/CMS-002, P65-RB.01, P65-RB.02 and P65-RB.03 are ACCEPTED / CLOSED within their stated scopes. Pekerjaan 65 remains OPEN for other workstreams.
+**Acceptance basis:** GOV-007 confirms GitHub and Dropbox MPR work, artifact, acceptance and change records through RB03-32 are synchronized and read back. RB03-32 confirms five parent gates PASS for P65-RB.03 technical reconstruction. No institutional or production approval is implied.
 **P65-RB.03:** ACCEPTED / CLOSED under GOV-CR-019 for controlled technical reconstruction and integrated technical continuity only. Original P64/P65 source and Database Master v1.1 remain NOT RECOVERED; the selected RB03-17 database is NEWLY_RECONSTRUCTED. Pekerjaan 65 remains OPEN for other workstreams; official university authority/master data and production deployment remain outside this technical acceptance.  
-**Restriction:** Do not begin CMS-002 in the same execution cycle as GOV-001. Preserve the one-work-item-at-a-time rule.
+**Restriction:** Preserve one active Work ID at a time. CLOSED work may not be reopened without a demonstrated defect and approved Change Request.
 
 ## 11. Supplemental Work Register — P65-RB.03-23
 
