@@ -41,7 +41,7 @@ spl_autoload_register(static function (string $class) use ($exact, $prefixes): v
             return;
         }
 
-        $file = $directory . str_replace('\\\\', '/', $relative) . '.php';
+        $file = $directory . str_replace('\\', '/', $relative) . '.php';
         if (is_file($file)) {
             require_once $file;
         }
