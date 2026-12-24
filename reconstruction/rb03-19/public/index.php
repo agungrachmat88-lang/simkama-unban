@@ -7,7 +7,7 @@ use Simkama\Http\Bp001HttpController;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
 
-$root=dirname(__DIR__);
+$root=dirname(__DIR__,3);
 require_once $root.'/reconstruction/rb03-16/src/Exceptions.php';
 spl_autoload_register(static function(string $class)use($root):void{
     $maps=[
