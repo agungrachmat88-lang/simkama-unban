@@ -51,6 +51,8 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 7; 13 sections and 100 lines; CMS-002 status and acceptance registers read back |
 | ART-CMS-001-GH | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | GitHub: docs/cms/CMS-001-functional-scope-content-architecture.md | Read back; acceptance and Dropbox archive link present |
 | ART-CMS-001-DB | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | Dropbox Paper | Revision 2; 39 sections and 270 lines; acceptance criteria and final decision present |
+| ART-CMS-002-GH | CMS-002 | CMS-002 Dashboard & Public Portal UX v1.0 | GitHub: docs/cms/CMS-002-admin-dashboard-public-portal-ux.md | Read back; commit `0c1aca16815c5e1238cf3aca5d13aa2694afc4ac`; AC-01–AC-15 present |
+| ART-CMS-002-DB | CMS-002 | CMS-002 Dashboard & Public Portal UX v1.0 | Dropbox Paper | Revision 1; 60 sections and 524 lines; AC-15 and UX-24 present |
 
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
