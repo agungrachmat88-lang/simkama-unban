@@ -1,0 +1,28 @@
+name: CMS-003 Page Management Vertical Slice
+on:
+  pull_request:
+    paths:
+      - 'reconstruction/cms-003/**'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - '.github/workflows/cms-003-page-management.yml'
+  workflow_dispatch:
+jobs:
+  php-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql
+      - name: Lint and HTTP contract tests
+        run: bash reconstruction/cms-003/tests/php_lint.sh
+      - name: Fixed-htdocs package smoke test
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          test -f dist/rb03-29/htdocs/index.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
