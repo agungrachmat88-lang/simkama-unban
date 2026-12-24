@@ -50,3 +50,6 @@ Result: 11/11 acceptance criteria PASS. Internal decision: ACCEPTED / CLOSED wit
 
 ## Explicit limitations
 No InfinityFree account runtime test, production hosting change, SSL/DNS setup, database connection, production credential, real student data, or production migration was performed. InfinityFree compatibility remains UNVERIFIED pending an actual host capability check. Apache requires mod_rewrite and AllowOverride All (or equivalent virtual-host rules). The configured public document root must remain reconstruction/rb03-19/public; the repository root must never be exposed.
+
+## Integrity manifest
+MAN-RB03-24-001 is archived at release-packages/RB03-24/RB03-24-integrity-manifest.json. Manifest SHA-256: 6adfc77551d5911236340566fb1f06ddb754d0dbcf75b3edfd96821bb94e4278. Dropbox Paper copy: id:bGi8Yah1SZ0AAAAAAAAAzg revision 1. The manifest records SHA-256, byte size and Git blob identity for the .htaccess, smoke test, CI workflow, design, report, work register and GOV-CR-011.
