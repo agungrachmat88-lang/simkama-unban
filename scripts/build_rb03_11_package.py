@@ -22,22 +22,22 @@ for rel in INCLUDE:
  files.append({'path':rel,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()})
 sql=(ROOT/'reconstruction/rb03-11/source/DATABASE_KEMAHASISWAAN_UNBAN_v1.0.sql').read_text()
 validation=json.loads((ROOT/'reconstruction/rb03-11/evidence/DATABASE_KEMAHASISWAAN_UNBAN_v1.0_VALIDATION.json').read_text())
-clean=re.sub(r'/\\*[\\s\\S]*?\\*/','',sql)
-clean=re.sub(r'^\\s*--.*$','',clean,flags=re.M)
-tables=list(re.finditer(r'CREATE\\s+TABLE\\s+`([^`]+)`\\s*\\(([\\s\\S]*?)\\)\\s*ENGINE\\s*=',clean,re.I))
+clean=re.sub(r'/\*[\s\S]*?\*/','',sql)
+clean=re.sub(r'^\s*--.*$','',clean,flags=re.M)
+tables=list(re.finditer(r'CREATE\s+TABLE\s+`([^`]+)`\s*\(([\s\S]*?)\)\s*ENGINE\s*=',clean,re.I))
 columns=0; pks=0; inline_fks=0; inline_indexes=0
 names=[]
 for m in tables:
  names.append(m.group(1))
  lines=[x.strip() for x in m.group(2).splitlines() if x.strip()]
- columns+=sum(bool(re.match(r'`[^`]+`\\s+',x)) for x in lines)
- pks+=sum(bool(re.match(r'PRIMARY\\s+KEY',x,re.I)) for x in lines)
- inline_fks+=sum(bool(re.search(r'FOREIGN\\s+KEY',x,re.I)) for x in lines)
- inline_indexes+=sum(bool(re.match(r'(?:KEY|INDEX|UNIQUE KEY|UNIQUE INDEX)\\s+',x,re.I)) for x in lines)
-alter_fks=len(re.findall(r'ALTER\\s+TABLE[\\s\\S]*?ADD\\s+(?:CONSTRAINT\\s+`[^`]+`\\s+)?FOREIGN\\s+KEY',clean,re.I))
-explicit_indexes=len(re.findall(r'CREATE\\s+(?:UNIQUE\\s+)?INDEX\\b',clean,re.I))
-create_db=len(re.findall(r'\\bCREATE\\s+DATABASE\\b',clean,re.I))
-use_stmt=len(re.findall(r'^\\s*USE\\s+',clean,re.I|re.M))
+ columns+=sum(bool(re.match(r'`[^`]+`\s+',x)) for x in lines)
+ pks+=sum(bool(re.match(r'PRIMARY\s+KEY',x,re.I)) for x in lines)
+ inline_fks+=sum(bool(re.search(r'FOREIGN\s+KEY',x,re.I)) for x in lines)
+ inline_indexes+=sum(bool(re.match(r'(?:KEY|INDEX|UNIQUE KEY|UNIQUE INDEX)\s+',x,re.I)) for x in lines)
+alter_fks=len(re.findall(r'ALTER\s+TABLE[\s\S]*?ADD\s+(?:CONSTRAINT\s+`[^`]+`\s+)?FOREIGN\s+KEY',clean,re.I))
+explicit_indexes=len(re.findall(r'CREATE\s+(?:UNIQUE\s+)?INDEX\b',clean,re.I))
+create_db=len(re.findall(r'\bCREATE\s+DATABASE\b',clean,re.I))
+use_stmt=len(re.findall(r'^\s*USE\s+',clean,re.I|re.M))
 actual={'tables':len(tables),'columns':columns,'primary_keys':pks,'foreign_keys':inline_fks+alter_fks,'inline_foreign_keys':inline_fks,'alter_foreign_keys':alter_fks,'explicit_create_indexes':explicit_indexes,'inline_indexes':inline_indexes,'create_database':create_db,'use_statements':use_stmt,'duplicate_table_names':len(names)!=len(set(names))}
 expected={'tables':56,'columns':415,'primary_keys':56,'foreign_keys':53,'inline_foreign_keys':1,'alter_foreign_keys':52,'explicit_create_indexes':86,'inline_indexes':4,'create_database':0,'use_statements':0,'duplicate_table_names':False}
 if actual!=expected: raise SystemExit(f'STATIC SQL STRUCTURE MISMATCH: {actual}')
@@ -55,7 +55,7 @@ manifest={
  'limitations':['No MySQL/MariaDB runtime execution','No PDO MySQL integration','No production import/deployment','No legacy SQL merge','No institutional seed data'],
  'files':files
 }
-mb=(json.dumps(manifest,indent=2,ensure_ascii=False)+'\\n').encode()
+mb=(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n').encode()
 (DIST/'SIMKAMA-UNBAN-RB03-11-manifest.json').write_bytes(mb)
 archive=DIST/'SIMKAMA-UNBAN-RB03-11-candidate-db-baseline.zip'
 with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
@@ -69,7 +69,7 @@ with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=
 checks=[]
 for name in [archive.name,'SIMKAMA-UNBAN-RB03-11-manifest.json']:
  p=DIST/name; checks.append(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {name}')
-(DIST/'SIMKAMA-UNBAN-RB03-11-checksums.txt').write_text('\\n'.join(checks)+'\\n')
+(DIST/'SIMKAMA-UNBAN-RB03-11-checksums.txt').write_text('\n'.join(checks)+'\n')
 with zipfile.ZipFile(archive) as z:
  assert z.testzip() is None
  inside=json.loads(z.read('MANIFEST-SHA256.json'))
