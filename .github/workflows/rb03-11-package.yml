@@ -1,0 +1,35 @@
+name: RB03-11 candidate database baseline package
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'reconstruction/rb03-11/**'
+      - 'docs/stage-9/RB03-04-domain-schema-reconciliation.md'
+      - 'docs/stage-9/RB03-04-verification-report.md'
+      - 'scripts/build_rb03_11_package.py'
+      - '.github/workflows/rb03-11-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Build and statically validate candidate package
+        run: python3 scripts/build_rb03_11_package.py
+      - name: Upload package and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-11-candidate-db-baseline
+          path: |
+            dist/SIMKAMA-UNBAN-RB03-11-candidate-db-baseline.zip
+            dist/SIMKAMA-UNBAN-RB03-11-manifest.json
+            dist/SIMKAMA-UNBAN-RB03-11-checksums.txt
+          if-no-files-found: error
+          retention-days: 90
