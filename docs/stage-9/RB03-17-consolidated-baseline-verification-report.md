@@ -104,7 +104,7 @@ The next technical work item may use this candidate as its verified disposable b
 - GitHub test: https://github.com/agungrachmat88-lang/simkama-unban/blob/main/reconstruction/rb03-17/tests/baseline_verification.php
 - GitHub workflow: https://github.com/agungrachmat88-lang/simkama-unban/blob/main/.github/workflows/rb03-17-consolidated-baseline.yml
 - GitHub manifest: https://github.com/agungrachmat88-lang/simkama-unban/blob/main/release-packages/RB03-17/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0-manifest.json
-- Dropbox design: id:bGi8Yah1SZ0AAAAAAAAAbg, revision 1
+- Dropbox design: id:bGi8Yah1SZ0AAAAAAAAAbg, revision 2
 - Dropbox source snapshot: id:bGi8Yah1SZ0AAAAAAAAAcA, revision 3
 - Dropbox evidence register: id:bGi8Yah1SZ0AAAAAAAAAcg, revision 1
 - Dropbox report: id:bGi8Yah1SZ0AAAAAAAAAeg, revision 1
