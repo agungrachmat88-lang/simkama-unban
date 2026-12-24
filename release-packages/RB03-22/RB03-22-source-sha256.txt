@@ -1,0 +1,3 @@
+6e71f3cfd38b7b7885b1100062fcf283aaaee40891e8f75f81e7309041f34009  reconstruction/rb03-22/src/BindingHttpController.php
+d8a565a5e89e9ad47dd835f65023bcdade051541606a3f753a388db79190e6ce  reconstruction/rb03-22/tests/binding_http.php
+9c10005af352473d3f065dc720ef59955afdb459b59c9e195350d3ac53e8c32e  reconstruction/rb03-19/public/index.php
