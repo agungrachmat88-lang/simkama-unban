@@ -1,0 +1,73 @@
+name: RB03-29 integrated fixed-htdocs application package
+on:
+  push:
+    branches: [feature/rb03-29-integrated-htdocs-package, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-and-apache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: Build fixed-htdocs package from accepted source modules
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          php -l dist/rb03-29/htdocs/index.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-28/bootstrap.php
+      - name: Verify packaged bootstrap and private source placement
+        run: php reconstruction/rb03-29/tests/deployed_bootstrap.php
+      - name: Prepare disposable Apache fixtures
+        run: |
+          mkdir -p dist/rb03-29/htdocs/assets
+          printf 'STATIC_OK' > dist/rb03-29/htdocs/assets/probe.txt
+          printf 'secret' > dist/rb03-29/htdocs/.env
+          printf 'secret' > dist/rb03-29/htdocs/database.sql
+          printf '<?php echo "should-not-run";' > dist/rb03-29/htdocs/probe.php
+      - name: Start Apache 2.4 and PHP 8.4 with fixed htdocs document root
+        run: |
+          docker run -d --name simkama-rb03-29 -p 8080:80 \
+            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
+            php:8.4-apache \
+            bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          for i in $(seq 1 30); do
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/ || true)"
+            if [[ "$code" == "503" ]]; then break; fi
+            sleep 2
+          done
+      - name: Run fixed-htdocs HTTP boundary assertions
+        run: bash reconstruction/rb03-29/tests/htdocs_package_smoke.sh
+        env:
+          BASE_URL: http://127.0.0.1:8080
+      - name: Build SHA-256 manifest and ZIP
+        run: |
+          cd dist/rb03-29
+          find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          zip -qr SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip htdocs PACKAGE-METADATA.txt SHA256SUMS.txt
+          sha256sum SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip > PACKAGE-ZIP-SHA256.txt
+      - name: Upload deterministic package evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package
+          path: |
+            dist/rb03-29/SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip
+            dist/rb03-29/SHA256SUMS.txt
+            dist/rb03-29/PACKAGE-ZIP-SHA256.txt
+          if-no-files-found: error
+          retention-days: 90
+      - name: Capture Apache configuration and cleanup
+        if: always()
+        run: |
+          docker exec simkama-rb03-29 apache2ctl -M | grep rewrite || true
+          docker logs simkama-rb03-29 || true
+          docker rm -f simkama-rb03-29 || true
