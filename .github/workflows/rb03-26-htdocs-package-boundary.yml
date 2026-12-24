@@ -1,0 +1,52 @@
+name: RB03-26 fixed-htdocs package boundary
+on:
+  push:
+    branches: [feature/rb03-26-htdocs-package-boundary]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apache-htdocs-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: PHP syntax
+        run: |
+          php -l reconstruction/rb03-26/package/htdocs/index.php
+          php -l reconstruction/rb03-26/package/htdocs/_simkama_private/bootstrap.php
+      - name: Start disposable Apache PHP 8.4 with htdocs as document root
+        run: |
+          docker run -d --name simkama-rb03-26 -p 8080:80 \
+            -v "$PWD/reconstruction/rb03-26/package/htdocs:/var/www/html" \
+            php:8.4-apache \
+            bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+      - name: Prepare disposable HTTP fixtures
+        run: |
+          for i in $(seq 1 30); do
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/ || true)"
+            if [[ "$code" == "200" ]]; then break; fi
+            sleep 2
+          done
+          mkdir -p reconstruction/rb03-26/package/htdocs/assets
+          printf 'STATIC_OK' > reconstruction/rb03-26/package/htdocs/assets/probe.txt
+          printf 'blocked' > reconstruction/rb03-26/package/htdocs/probe.php
+          printf 'secret' > reconstruction/rb03-26/package/htdocs/.env
+          printf 'secret' > reconstruction/rb03-26/package/htdocs/database.sql
+          docker exec simkama-rb03-26 bash -lc 'mkdir -p /var/www/html/assets; printf "STATIC_OK" > /var/www/html/assets/probe.txt; printf "<?php echo \"should-not-run\";" > /var/www/html/probe.php; printf "secret" > /var/www/html/.env; printf "secret" > /var/www/html/database.sql'
+      - name: Run package-boundary HTTP assertions
+        run: bash reconstruction/rb03-26/tests/htdocs_package_boundary.sh
+        env:
+          BASE_URL: http://127.0.0.1:8080
+      - name: Capture Apache runtime configuration
+        if: always()
+        run: |
+          docker exec simkama-rb03-26 apache2ctl -M | grep rewrite
+          docker exec simkama-rb03-26 apache2ctl -S
+          docker logs simkama-rb03-26
+      - name: Cleanup disposable server
+        if: always()
+        run: docker rm -f simkama-rb03-26 || true
