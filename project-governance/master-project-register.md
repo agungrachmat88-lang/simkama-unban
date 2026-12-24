@@ -200,7 +200,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | ART-RB03-16-README-GH | P65-RB.03-16 | Integration and security contract | GitHub reconstruction/rb03-16/README.md | Blob 3b900484e5a065cf1b661112eed9ab513fe6bd23 |
 | ART-RB03-16-WORKFLOW-GH | P65-RB.03-16 | MySQL/MariaDB verification workflow | GitHub .github/workflows/rb03-16-iam-security.yml | Blob b2f442295735cc00c8698fe8199a6f1971e09972 |
 | ART-RB03-16-MANIFEST-GH | P65-RB.03-16 | Independent integrity manifest | GitHub release-packages/RB03-16/RB03-16-integrity-manifest.json | Commit 91b84137d0bca108b70b11d6561eaf86a8dc7cdd; SHA-256 805b241e30f8aaf1397b924d45525ed89df0b649b6b78ce306b832444ac6dad6 |
-| ART-RB03-16-REPORT-GH | P65-RB.03-16 | Verification and acceptance report | GitHub docs/stage-9/RB03-16-iam-security-verification-report.md | Commit f5cd1f750a7cf161d3f79a8be0a1d7b45fd01d32 |
+| ART-RB03-16-REPORT-GH | P65-RB.03-16 | Verification and acceptance report | GitHub docs/stage-9/RB03-16-iam-security-verification-report.md | Blob 15bf6f6a53fe83fefc607525cf63f1d70f50448f |
 GitHub is the version-controlled source for project code and Markdown specifications. Dropbox is the document/archive and backup location.
 
 ## 4. Acceptance Register
