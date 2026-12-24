@@ -3,7 +3,7 @@
 **Project:** SIMKAMA UNBAN  
 **Work ID:** CMS-003  
 **Version:** 1.0  
-**Status:** IN PROGRESS — implementation and verification  
+**Status:** ACCEPTED / CLOSED — bounded backend vertical slice; full CMS remains in progress  
 **Scope:** First executable CMS page-management vertical slice; not full CMS completion.
 
 ## 1. Objective
