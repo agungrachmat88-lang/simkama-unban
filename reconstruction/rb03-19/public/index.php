@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use Simkama\Http\AuthHttpController;
+use Simkama\Http\BindingHttpController;
 use Simkama\Http\Bp001HttpController;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
@@ -38,7 +39,7 @@ function simkamaControllers():?array
         PDO::ATTR_EMULATE_PREPARES=>false,
         PDO::ATTR_TIMEOUT=>8
     ]);
-    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),Bp001HttpController::fromPdo($pdo)];
+    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo)];
 }
 
 try{
@@ -46,7 +47,8 @@ try{
     if(!$controllers){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
     $request=HttpRequest::fromGlobals();
     if(str_starts_with($request->path,'/api/v1/auth/'))$controllers[0]->handle($request)->send();
-    $controllers[1]->handle($request)->send();
+    if(str_starts_with($request->path,'/api/v1/identity-bindings')||$request->path==='/api/v1/student-data-requests/self')$controllers[1]->handle($request)->send();
+    $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
 }
