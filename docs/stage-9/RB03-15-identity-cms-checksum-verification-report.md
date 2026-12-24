@@ -124,3 +124,13 @@ CI artifact evidence:
 P65-RB.03-15 is ACCEPTED / CLOSED for identity uniqueness policy and implementation, polymorphic-reference guard, CMS persistence candidate, checksum provenance disposition, and disposable MySQL/MariaDB verification.
 
 No production database was changed. The candidate schema remains NOT FROZEN / NOT APPROVED FOR PRODUCTION. Parent P65-RB.03 and Pekerjaan 65 remain IN PROGRESS / OPEN. No subsequent work item is started in this acceptance record.
+
+
+## 11. Archive locations and read-back
+- GitHub source tree: https://github.com/agungrachmat88-lang/simkama-unban/tree/main/reconstruction/rb03-15
+- GitHub report: https://github.com/agungrachmat88-lang/simkama-unban/blob/main/docs/stage-9/RB03-15-identity-cms-checksum-verification-report.md
+- GitHub independent manifest: https://github.com/agungrachmat88-lang/simkama-unban/blob/main/release-packages/RB03-15/RB03-15-integrity-manifest.json
+- Dropbox Paper report: doc_ref id:bGi8Yah1SZ0AAAAAAAAAXA, revision 1.
+- Dropbox Paper source archive: doc_ref id:bGi8Yah1SZ0AAAAAAAAAXg, revision 1; exact snapshots of seven source artifacts.
+- Dropbox integrity manifest: file id id:bGi8Yah1SZ0AAAAAAAAAYA.
+- Dropbox MySQL/MariaDB JSON and CI ZIP evidence: file IDs id:bGi8Yah1SZ0AAAAAAAAAWA, id:bGi8Yah1SZ0AAAAAAAAAWQ, id:bGi8Yah1SZ0AAAAAAAAAWg, id:bGi8Yah1SZ0AAAAAAAAAWw.
