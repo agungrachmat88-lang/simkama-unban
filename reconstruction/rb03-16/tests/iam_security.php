@@ -41,6 +41,7 @@ $ins->execute(['test.admin-16',null,$hash]);$userId=(int)$pdo->lastInsertId();
 $login=$auth->login(' TEST.ADMIN-16 ',$password,$ip);
 $principal=$sessions->authenticate($login['session']['session_token'],$ip);
 $assert($principal!==null && $principal['user_id']===$userId,'Valid session did not authenticate.');
+$assert(!array_key_exists('csrf_token_hash',$principal),'CSRF hash leaked into authentication principal.');
 $sessions->assertCsrf($principal,$login['session']['csrf_token']);
 $rejects(fn()=>$sessions->assertCsrf($principal,str_repeat('0',64)),'Invalid CSRF token accepted.');
 $assert($pdo->query("SELECT COUNT(*) FROM iam_auth_session WHERE user_id={$userId} AND session_token_hash='".hash('sha256',$login['session']['session_token'])."' AND csrf_token_hash='".hash('sha256',$login['session']['csrf_token'])."'")->fetchColumn()==1,'Raw session/CSRF tokens were not stored as hashes only.');
