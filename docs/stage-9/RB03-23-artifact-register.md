@@ -9,3 +9,5 @@
 | ART-RB03-23-CR-GH | Change request | project-governance/change-requests/GOV-CR-010.md | CR Paper id:bGi8Yah1SZ0AAAAAAAAAtg rev1 |
 
 CI: run 51668823048 SUCCESS; PHP 8.4.29; 13/13 regression assertions PASS, 0 FAIL.
+
+Work/acceptance register supplement: Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAwA revision 1 (read-back verified).
