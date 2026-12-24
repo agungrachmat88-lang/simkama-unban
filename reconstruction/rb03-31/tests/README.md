@@ -1,0 +1,1 @@
+RB03-31 E2E test helpers stop at the first failed HTTP assertion and preserve the response body in the uploaded CI evidence bundle. This prevents a downstream missing-record error from obscuring the original API response.
