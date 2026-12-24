@@ -40,7 +40,7 @@ No item may be CLOSED if required artifacts or evidence are missing, if the arch
 | GOV-001 | Master Project Register & SSOT | This register, status model, lifecycle, and anti-duplication control | ACCEPTED / CLOSED | GitHub and Dropbox copies stored and re-read |
 | CMS-001 | Functional Scope & Content Architecture | Public portal, CMS functions, roles, workflow, logical entities, NFRs, acceptance criteria | ACCEPTED / CLOSED | GitHub document and Dropbox Paper document re-read; AC-01–AC-10 PASS |
 | CMS-002 | Administrator Dashboard & Public Portal UX Specification | Public portal screens, admin workspace, navigation, forms, responsive/accessibility/security UX, 24 test scenarios | ACCEPTED / CLOSED | AC-01–AC-15 PASS by document inspection; GitHub and Dropbox archives re-read |
-| GOV-002 | Master Project Register Reconciliation | Repair missing CMS-002 GitHub artifact register entries and synchronize authoritative register records | IN PROGRESS | Reconciliation in progress |
+| GOV-002 | Master Project Register Reconciliation | Repair missing CMS-002 GitHub artifact register entries and synchronize authoritative register records | ACCEPTED / CLOSED | CMS-002 GitHub artifact rows restored and read back; Dropbox master register synchronized and re-read |
 
 This is the initial controlled baseline. Other project stages are not represented as completed unless their Work IDs and evidence are added after recovery and verification.
 
@@ -49,7 +49,7 @@ This is the initial controlled baseline. Other project stages are not represente
 | Artifact ID | Work ID | Artifact | Authoritative location | Verification |
 | --- | --- | --- | --- | --- |
 | ART-GOV-001-GH | GOV-001 | Master Project Register v1.0 | GitHub: project-governance/master-project-register.md | Read back after commit |
-| ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 10; 13 sections; CMS-002 artifact entries and GOV-002 acceptance read back |
+| ART-GOV-001-DB | GOV-001 | Master Project Register v1.0 | Dropbox Paper | Revision 14; 13 sections and 100 lines; CMS-002 artifact rows and GOV-002 closure read back |
 | ART-CMS-001-GH | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | GitHub: docs/cms/CMS-001-functional-scope-content-architecture.md | Read back; acceptance and Dropbox archive link present |
 | ART-CMS-001-DB | CMS-001 | CMS-001 Functional Scope & Content Architecture v1.0 | Dropbox Paper | Revision 2; 39 sections and 270 lines; acceptance criteria and final decision present |
 | ART-CMS-002-GH | CMS-002 | CMS-002 Dashboard & Public Portal UX v1.0 | GitHub: docs/cms/CMS-002-admin-dashboard-public-portal-ux.md | Read back; commit `0c1aca16815c5e1238cf3aca5d13aa2694afc4ac`; AC-01–AC-15 present |
