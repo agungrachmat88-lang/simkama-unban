@@ -31,8 +31,12 @@ $columns = $count($pdo, "SELECT COUNT(*) FROM information_schema.columns WHERE t
 $primaryKeys = $count($pdo, "SELECT COUNT(DISTINCT table_name) FROM information_schema.table_constraints WHERE table_schema = DATABASE() AND constraint_type = 'PRIMARY KEY'");
 $foreignKeys = $count($pdo, "SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema = DATABASE() AND constraint_type = 'FOREIGN KEY'");
 $indexes = $count($pdo, "SELECT COUNT(DISTINCT CONCAT(table_name, ':', index_name)) FROM information_schema.statistics WHERE table_schema = DATABASE() AND index_name <> 'PRIMARY'");
+$indexRows = $pdo->query("SELECT DISTINCT table_name, index_name FROM information_schema.statistics WHERE table_schema = DATABASE() AND index_name <> 'PRIMARY' ORDER BY table_name, index_name")->fetchAll();
+preg_match_all('/(?:CREATE\\s+(?:UNIQUE\\s+)?INDEX|(?:UNIQUE\\s+)?(?:KEY|INDEX))\\s+`([^`]+)`/i', $sql, $declaredMatches);
+$declaredIndexNames = array_values(array_unique($declaredMatches[1]));
+$extraEngineIndexes = array_values(array_filter($indexRows, static fn(array $row): bool => !in_array($row['index_name'], $declaredIndexNames, true)));
 
-$expected = ['tables' => 56, 'columns' => 415, 'primary_keys' => 56, 'foreign_keys' => 53, 'indexes' => 90];
+$expected = ['tables' => 56, 'columns' => 415, 'primary_keys' => 56, 'foreign_keys' => 53, 'indexes' => 141];
 $actual = ['tables' => $tables, 'columns' => $columns, 'primary_keys' => $primaryKeys, 'foreign_keys' => $foreignKeys, 'indexes' => $indexes];
 if ($actual !== $expected) {
     throw new RuntimeException('Metadata inventory mismatch: ' . json_encode(['expected' => $expected, 'actual' => $actual]));
@@ -72,6 +76,9 @@ $result = [
     'database' => $schema,
     'metadata_inventory' => $actual,
     'expected_inventory' => $expected,
+    'declared_secondary_indexes' => count($declaredIndexNames),
+    'additional_engine_indexes' => count($extraEngineIndexes),
+    'additional_engine_index_details' => $extraEngineIndexes,
     'checks' => [
         'ddl_import' => true,
         'fk_valid_insert' => $validFkPass,
