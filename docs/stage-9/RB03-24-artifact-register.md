@@ -11,4 +11,6 @@
 | ART-RB03-24-WORK-REGISTER-GH | Work and acceptance register | docs/stage-9/RB03-24-work-acceptance-register.md; commit 8425dd484465de21a8761ad01e611d00445f10bb | Work Paper id:bGi8Yah1SZ0AAAAAAAAAyg rev2 |
 | ART-RB03-24-CR-GH | Change request | project-governance/change-requests/GOV-CR-011.md; commit 7beb03a99c6ab9532485e000f3ab18e7fd67228b | CR Paper id:bGi8Yah1SZ0AAAAAAAAAwg rev3 |
 
-CI evidence: GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72; PHP 8.4.29; mod_rewrite loaded; 12/12 assertions PASS; 0 FAIL.
+| ART-RB03-24-MANIFEST-GH | P65-RB.03-24 | SHA-256 integrity manifest MAN-RB03-24-001 | GitHub release-packages/RB03-24/RB03-24-integrity-manifest.json; blob 2c5e90b5dbbd41cdf09027f7f2a75a66a2a372f9; commit 519f924da6a9e55c7d4ea59d8e84766d8120f1df; SHA-256 6adfc77551d5911236340566fb1f06ddb754d0dbcf75b3edfd96821bb94e4278 | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAzg rev1; read back |
+
+CI evidence: GitHub Actions run 51671062303 SUCCESS; Apache 2.4.72; PHP 8.4.29; mod_rewrite loaded; 12/12 assertions PASS; 0 FAIL. Manifest SHA-256: 6adfc77551d5911236340566fb1f06ddb754d0dbcf75b3edfd96821bb94e4278.
