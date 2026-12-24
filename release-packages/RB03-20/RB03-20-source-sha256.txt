@@ -1,0 +1,3 @@
+29329a9eb806ad88a0c2ddbd998303217dd31b5f5752d3c31577005f7005c381  reconstruction/rb03-20/src/AuthHttpController.php
+65c6aefe86b33296346e1c373a398c1db85c0e6508970db630607977f78c7b6a  reconstruction/rb03-20/tests/auth_http.php
+a038c3b14d53562ca632d344cb2b927a4c4108838b18c54c34388feeedf0b4df  reconstruction/rb03-19/public/index.php
