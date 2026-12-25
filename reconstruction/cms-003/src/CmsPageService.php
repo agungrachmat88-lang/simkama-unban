@@ -103,8 +103,9 @@ final class CmsPageService
         if($status!==''){$where.=' AND status=:status';$params['status']=$status;}
         if($search!==''){
             $escaped=str_replace(['!','%','_'],['!!','!%','!_'],$search);
-            $where.=" AND (title LIKE :search ESCAPE '!' OR slug LIKE :search ESCAPE '!')";
-            $params['search']='%'.$escaped.'%';
+            $where.=" AND (title LIKE :search_title ESCAPE '!' OR slug LIKE :search_slug ESCAPE '!')";
+            $params['search_title']='%'.$escaped.'%';
+            $params['search_slug']='%'.$escaped.'%';
         }
         $count=$this->pdo->prepare("SELECT COUNT(*) FROM cms_page WHERE {$where}");
         foreach($params as $key=>$value)$count->bindValue(':'.$key,$value,PDO::PARAM_STR);
