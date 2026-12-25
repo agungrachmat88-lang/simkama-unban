@@ -52,7 +52,17 @@ GitHub Actions run [51697364243](https://github.com/agungrachmat88-lang/simkama-
 | CMS-005 Playwright Chromium browser tests | 22/22 PASS |
 | CMS-005 fixed-htdocs package and clean-package assertions | PASS |
 
-### 4.2 Regression evidence in the same PR validation
+#### 4.1.1 Final browser-preservation regression
+
+GitHub Actions run `51698219952` — **SUCCESS**, all four CMS-005 jobs:
+- HTTP contract: 19/19 PASS.
+- MySQL 8.0 integration: 25/25 PASS.
+- Playwright Chromium browser: 24/24 PASS, including recoverable 409 save error retaining the editor's draft input and successful retry.
+- Fixed-htdocs package and clean-package assertions: PASS.
+
+The browser-preservation change is on main at commit `12b74947c286ce4894d7bb07c153a4e97d4070a3`.
+
+## 4.2 Regression evidence in the same PR validation
 
 GitHub Actions run [51697364170](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51697364170) — **SUCCESS**:
 - CMS-004 HTTP/rendering contract: 13/13 PASS.
@@ -93,7 +103,7 @@ The downloaded post-merge artifact was inspected independently:
 - Forbidden disposable fixtures (`.env`, `database.sql`, `probe.php`, `probe.txt`): none found.
 - The inner ZIP, not the outer CI evidence wrapper, is the fixed-htdocs candidate package.
 
-The PR acceptance artifact from run `51697364243` is also retained in GitHub Actions as artifact `17813299545`, size 203,312 bytes, SHA-256 `b9be21cb40b1bf4704fcc99c810e3cf0885e1324d44c09395ce00d0ff51156e6`, expiry 25 March 2027.
+The PR acceptance artifact from run `51697364243` is also retained in GitHub Actions as artifact `17813299545`, size 203,312 bytes, SHA-256 `b9be21cb40b1bf4704fcc99c810e3cf0885e1324d44c09395ce00d0ff51156e6`, expiry 25 March 2027. The digest was reconciled to the GitHub Actions artifact metadata during final acceptance.
 
 ## 5. Security and institutional authority boundary
 
@@ -123,11 +133,13 @@ No review queue, approval/rejection states, comments, scheduling/cron, archive/r
 | AC-07 | Keyboard, labels, responsive layout and recoverable form behavior | PASS | Playwright Chromium 22/22 |
 | AC-08 | CMS-003/CMS-004/homepage/private-boundary/clean-package regression | PASS | CMS-003 HTTP 7/7 + MySQL 18/18; CMS-004 HTTP 13/13 + MySQL 7/7; post-merge RB03-29 PASS |
 | AC-09 | Real browser tests cover login, reload, permissions, list/detail, dashboard, draft, preview, publish and responsive behavior | PASS | Playwright Chromium 22/22 |
-| AC-10 | GitHub/Dropbox source, test, CI, manifest, report and MPR archived/read back | PENDING | Complete after Dropbox source snapshot, report and MPR read-back |
+| AC-10 | GitHub/Dropbox source, test, CI, manifest, report and MPR archived/read back | PASS | GitHub main source and report read back; Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 1 read back; final report `id:bGi8Yah1SZ0AAAAAAAABOQ` read back; Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` revision 215 and GitHub MPR commit `e96967c34b25e622ad20464e2ae7f39401f292ae` read back; package artifact and 61/61 SHA-256 manifest independently verified. |
 
 ## 8. Final disposition
 
-Technical implementation, regression and post-merge package validation are PASS. CMS-005 may return to ACCEPTED / CLOSED after its source snapshot, final report, package manifest and MPR references are archived to Dropbox and read back.
+**Decision:** ACCEPTED / CLOSED — 10/10 acceptance criteria PASS. Technical implementation, regression, final browser-preservation test, post-merge package integrity, GitHub/Dropbox source snapshot, final report, package manifest and MPR reconciliation are complete and read back.
 
-**CMS-005 status:** ACCEPTED / CLOSED only after AC-10 dual-archive and MPR read-back.  
+**Dual-archive evidence:** Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 1; Dropbox final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ`; Dropbox Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` revision 215; GitHub MPR commit `e96967c34b25e622ad20464e2ae7f39401f292ae`. All were read back.
+
+**CMS-005 status:** ACCEPTED / CLOSED.  
 **Production approval:** NO. The GitHub Pages deploy job is disabled on main under GOV-CR-022; no production publication was performed.
