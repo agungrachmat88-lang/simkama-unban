@@ -605,7 +605,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **CMS-004 boundary:** No admin dashboard/editor, media, news/announcements, scheduler, rich text, official content, student data, production migration, hosting certification or deployment.
 
-**Latest project position:** CMS-001 through CMS-006 and GOV-009/GOV-010 are ACCEPTED / CLOSED within their exact scopes. GOV-011 — Post-CMS-006 Agenda and Event Scope/Dependency Review — is IN PROGRESS as the sole active work item. CMS-007 — Agenda and Event Information Publishing Foundation — remains NOT REGISTERED until GOV-011 is accepted and closed. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
+**Latest project position:** CMS-001 through CMS-006 and GOV-009 through GOV-011 are ACCEPTED / CLOSED within their exact scopes. CMS-007 — Agenda and Event Information Publishing Foundation — is REGISTERED / NOT STARTED as the next eligible implementation item under GOV-011. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
 
 ## 20. GOV-009 — CMS Next-Work Scope and Dependency Review
 
@@ -666,11 +666,11 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 | Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
 | --- | --- | --- | --- | --- |
-| GOV-011 | Post-CMS-006 Agenda and Event Scope/Dependency Review | Review CMS-001–CMS-006, event information requirements, event data model, public agenda routes, RBAC, operational registration boundary and package dependencies; define next bounded work | IN PROGRESS — governance review only | Draft decision artifact `docs/governance/GOV-011-post-cms006-agenda-event-scope-review.md` commit `26b637823ea42290c481ce66bf56ff147d482590`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 1; GOV11-01–09 PASS, GOV11-10 archive/MPR final read-back pending. |
-| CMS-007 | Agenda and Event Information Publishing Foundation | Candidate only: informational EVENT content type, structured date/time and location metadata, published-only public agenda; no registration/RSVP/attendance or participant data | NOT REGISTERED — gated by GOV-011 acceptance/closure | No implementation authorized. Candidate scope is documented in GOV-011; register only after GOV-011 acceptance and closure. |
+| GOV-011 | Post-CMS-006 Agenda and Event Scope/Dependency Review | Review CMS-001–CMS-006, event information requirements, event data model, public agenda routes, RBAC, operational registration boundary and package dependencies; define next bounded work | ACCEPTED / CLOSED — governance review only | ACC-GOV-011 10/10 criteria PASS; GitHub `docs/governance/GOV-011-post-cms006-agenda-event-scope-review.md` commit `ca7e61bf7acf2aac08252d5ec07caab9fc1ded53`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 2; GitHub MPR and Dropbox MPR revision 242 read back. |
+| CMS-007 | Agenda and Event Information Publishing Foundation | Informational EVENT content type, structured date/time and location metadata, published-only public agenda; no registration/RSVP/attendance or participant data | REGISTERED / NOT STARTED — bounded implementation only | Next eligible work item under GOV-011; no operational registration, RSVP, attendance, capacity, participant data, production migration or deployment. |
 
-**GOV-011 current decision:** REVIEW — 9/10 criteria PASS; GOV11-10 remains pending final dual-archive and MPR read-back. CMS-007 remains NOT REGISTERED. No application implementation is included in GOV-011.
+**GOV-011 final decision:** ACCEPTED / CLOSED — 10/10 scope/dependency review criteria PASS. CMS-007 — Agenda and Event Information Publishing Foundation — is REGISTERED / NOT STARTED as the next separate work item. No application implementation is included in GOV-011.
 
-**GOV-011 artifact:** GitHub `docs/governance/GOV-011-post-cms006-agenda-event-scope-review.md` commit `26b637823ea42290c481ce66bf56ff147d482590`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 1. Final acceptance report and MPR read-back remain pending.
+**GOV-011 artifact:** GitHub `docs/governance/GOV-011-post-cms006-agenda-event-scope-review.md` commit `ca7e61bf7acf2aac08252d5ec07caab9fc1ded53`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 2. GitHub MPR and Dropbox MPR revision 242 were read back after the closure update.
 
 **CMS-007 boundary candidate:** Informational agenda/event publishing only. No RSVP, registration submission, attendance, capacity, participant records, payments, recurring events, calendar sync, media upload, production role grants, real student/staff data, production migration or deployment. Production approval remains NO.
