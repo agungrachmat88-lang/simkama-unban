@@ -89,19 +89,19 @@ All relevant workflows completed SUCCESS after the CMS-005 merge:
 
 ### 4.4 Final package integrity
 
-Post-merge RB03-29 artifact from run `51697669270`:
+Post-merge RB03-29 artifact from final source run `51698459860`:
 - Artifact: `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package`
-- Artifact ID: `17813173407`
-- Size: 103,506 bytes
-- GitHub artifact SHA-256: `c4dd071a5ee59edddb07214424aeeeca25cc1c0907ecc5ca4462f8c6f41801ba`
-- Inner fixed-htdocs ZIP SHA-256: `bed1117d1f16e406d38e967325835a1964d9518c593b0c5019c912cc087b5bef`
+- Artifact ID: `17814360796`
+- Size: 103,635 bytes
+- GitHub artifact SHA-256: `233813a7c73ee2edc74bc42f031864b573110eab1935a1e149cd9fb811501dd5`
+- Inner fixed-htdocs ZIP SHA-256: `2a1ced1d2b93526d809ee735188e0a984b20e96f841b1f0f09709be89639ce13`
 - Expiry: 25 March 2027
 
-The downloaded post-merge artifact was inspected independently:
+The downloaded final-source post-merge artifact was inspected independently:
 - Inner ZIP includes `htdocs/admin.html`, `htdocs/assets/admin.js`, the CMS-005 module/migration/tests in the private subtree, and both private-boundary `.htaccess` files.
 - SHA-256 manifest: 61/61 entries verified.
 - Forbidden disposable fixtures (`.env`, `database.sql`, `probe.php`, `probe.txt`): none found.
-- The inner ZIP, not the outer CI evidence wrapper, is the fixed-htdocs candidate package.
+- The inner ZIP, not the outer CI evidence wrapper, is the fixed-htdocs candidate package. Dropbox fixed-htdocs package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 2 was read back and matches this artifact and inner ZIP.
 
 The PR acceptance artifact from run `51697364243` is also retained in GitHub Actions as artifact `17813299545`, size 203,312 bytes, SHA-256 `b9be21cb40b1bf4704fcc99c810e3cf0885e1324d44c09395ce00d0ff51156e6`, expiry 25 March 2027. The digest was reconciled to the GitHub Actions artifact metadata during final acceptance.
 
@@ -133,13 +133,13 @@ No review queue, approval/rejection states, comments, scheduling/cron, archive/r
 | AC-07 | Keyboard, labels, responsive layout and recoverable form behavior | PASS | Playwright Chromium 24/24, including recoverable save/retry preservation |
 | AC-08 | CMS-003/CMS-004/homepage/private-boundary/clean-package regression | PASS | CMS-003 HTTP 7/7 + MySQL 18/18; CMS-004 HTTP 13/13 + MySQL 7/7; post-merge RB03-29 PASS |
 | AC-09 | Real browser tests cover login, reload, permissions, list/detail, dashboard, draft, preview, publish and responsive behavior | PASS | Final Playwright Chromium regression 24/24 |
-| AC-10 | GitHub/Dropbox source, test, CI, manifest, report and MPR archived/read back | PASS | GitHub main source and report read back; Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; fixed-htdocs package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 1; canonical final report `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 7; Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` latest revision and GitHub MPR `project-governance/master-project-register.md` read back; both registers record ACC-CMS-005 ACCEPTED / CLOSED; package artifact and 61/61 SHA-256 manifest independently verified. |
+| AC-10 | GitHub/Dropbox source, test, CI, manifest, report and MPR archived/read back | PASS | GitHub main source and report read back; Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; fixed-htdocs package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 1; canonical final report `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 7; Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` latest revision and GitHub MPR `project-governance/master-project-register.md` read back; both registers record ACC-CMS-005 ACCEPTED / CLOSED; package artifact 17814360796 and 61/61 SHA-256 manifest independently verified; Dropbox manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 2 read back. |
 
 ## 8. Final disposition
 
 **Decision:** ACCEPTED / CLOSED — 10/10 acceptance criteria PASS. Technical implementation, regression, final browser-preservation test, post-merge package integrity, GitHub/Dropbox source snapshot, final report, package manifest and MPR reconciliation are complete and read back.
 
-**Dual-archive evidence:** Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; Dropbox fixed-htdocs package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 1; canonical final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 5; Dropbox Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` latest revision; GitHub MPR `project-governance/master-project-register.md`. Both registers were read back and record CMS-005 ACCEPTED / CLOSED.
+**Dual-archive evidence:** Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; Dropbox fixed-htdocs package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 2; canonical final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 5; Dropbox Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` latest revision; GitHub MPR `project-governance/master-project-register.md`. Both registers were read back and record CMS-005 ACCEPTED / CLOSED.
 
 **CMS-005 status:** ACCEPTED / CLOSED.  
 **Production approval:** NO. The GitHub Pages deploy job is disabled on main under GOV-CR-022; no production publication was performed.
