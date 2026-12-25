@@ -14,7 +14,8 @@
 - Public `/sitemap.xml` and `/robots.txt` controller uses only an explicit `PUBLIC_CANONICAL_ORIGIN`; it never reads the request Host header and fails closed when the origin is missing or invalid.
 - Runtime bootstrap registers the SEO module and public endpoints.
 - Fixed-htdocs build includes the CMS-011 module.
-- Canonical-origin contract test covers HTTPS, port, path/query/userinfo rejection and empty origin.
+- Canonical-origin contract test covers HTTPS, port bounds, malformed host labels, path/query/userinfo rejection, CRLF injection and empty origin.
+- CI now provisions a disposable MySQL 8.4 service and runs the additive migration twice, checking that all four SEO columns exist exactly once.
 
 ## Still open — do not accept yet
 - Connect SEO fields to CMS page create/update validation, admin editor, and content revision snapshot writes.
