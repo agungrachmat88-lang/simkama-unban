@@ -41,6 +41,8 @@
         <nav class="side-nav" aria-label="Navigasi admin">
           <button type="button" class="nav-button" data-view="dashboard-view" id="nav-dashboard">Dashboard</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-pages">Halaman</button>
+          <button type="button" class="nav-button" id="nav-news" hidden>Berita</button>
+          <button type="button" class="nav-button" id="nav-announcements" hidden>Pengumuman</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-news" hidden>Berita</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-announcements" hidden>Pengumuman</button>
         </nav>
@@ -93,7 +95,7 @@
           <div class="table-wrap" id="page-table-wrap">
             <table>
               <caption>Daftar halaman CMS yang dapat diakses</caption>
-              <thead><tr><th scope="col">Judul</th><th scope="col">Slug</th><th scope="col">Kategori</th><th scope="col">Status</th><th scope="col">Diperbarui</th><th scope="col">Aksi</th></tr></thead>
+              <thead><tr><th scope="col">Judul</th><th scope="col">Slug</th><th scope="col">Kategori</th><th scope="col">Kategori</th><th scope="col">Status</th><th scope="col">Diperbarui</th><th scope="col">Aksi</th></tr></thead>
               <tbody id="page-rows"><tr><td colspan="6" class="empty-cell">Memuat data…</td></tr></tbody>
             </table>
           </div>
@@ -125,10 +127,14 @@
               <option value="SERVICE">Layanan</option>
               <option value="PROFILE">Profil</option>
               <option value="FAQ">FAQ</option>
+              <option value="NEWS">Berita</option>
+              <option value="ANNOUNCEMENT">Pengumuman</option>
               <option value="NEWS" hidden>Berita</option>
               <option value="ANNOUNCEMENT" hidden>Pengumuman</option>
             </select>
             <label for="page-category">Kategori (opsional)</label>
+            <input id="page-category" name="category" maxlength="80" autocomplete="off">
+            <label for="page-category">Kategori (khusus berita/pengumuman)</label>
             <input id="page-category" name="category" maxlength="80" autocomplete="off">
             <label for="page-valid-until">Berlaku sampai (opsional)</label>
             <input id="page-valid-until" name="valid_until" type="datetime-local">
