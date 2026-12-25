@@ -214,6 +214,8 @@
       title:byId('page-title').value.trim(),
       slug:byId('page-slug').value.trim(),
       summary:byId('page-summary').value.trim(),
+      seo_title:byId('page-seo-title').value.trim() || null,
+      seo_description:byId('page-seo-description').value.trim() || null,
       page_type:byId('page-type').value,
       category:byId('page-category').value.trim() || null,
       valid_until:byId('page-valid-until').value ? byId('page-valid-until').value.replace('T',' ') + ':00' : null,
@@ -267,6 +269,8 @@
       byId('page-title').value = page.title || '';
       byId('page-slug').value = page.slug || '';
       byId('page-summary').value = page.summary || '';
+      byId('page-seo-title').value = page.seo_title || '';
+      byId('page-seo-description').value = page.seo_description || '';
       byId('page-type').value = type;
       byId('page-type').disabled = true;
       byId('page-category').value = page.category || '';
