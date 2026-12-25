@@ -103,8 +103,8 @@ $typeMismatch=false;try{$service->publicByTypeAndSlug('NEWS','pengumuman-beasisw
 $pdo->exec("UPDATE cms_page SET valid_until='2000-01-01 00:00:00' WHERE id=".(int)$newsId);
 if($service->publicListByType('NEWS')['total']!==2)throw new RuntimeException('Expired news remained public.');
 $expiredDetail=false;try{$service->publicByTypeAndSlug('NEWS','berita-digital-unban');}catch(CmsPageNotFound $e){$expiredDetail=true;}if(!$expiredDetail)throw new RuntimeException('Expired news detail remained public.');
-$revisions=$pdo->prepare('SELECT category_snapshot,status_snapshot FROM cms_content_revision WHERE page_id=:id ORDER BY version_no');$revisions->execute(['id'=>$newsId]);$rows=$revisions->fetchAll();
-if(count($rows)!==3||$rows[0]['category_snapshot']!=='Akademik'||$rows[1]['category_snapshot']!=='Kemahasiswaan'||$rows[2]['status_snapshot']!=='PUBLISHED')throw new RuntimeException('Category revision snapshots mismatch.');
+$revisions=$pdo->prepare('SELECT category_snapshot,status_snapshot,seo_title_snapshot,seo_description_snapshot FROM cms_content_revision WHERE page_id=:id ORDER BY version_no');$revisions->execute(['id'=>$newsId]);$rows=$revisions->fetchAll();
+if(count($rows)!==3||$rows[0]['category_snapshot']!=='Akademik'||$rows[1]['category_snapshot']!=='Kemahasiswaan'||$rows[2]['status_snapshot']!=='PUBLISHED'||$rows[0]['seo_title_snapshot']!=='SEO berita awal'||$rows[1]['seo_title_snapshot']!=='SEO berita diperbarui'||$rows[2]['seo_description_snapshot']!=='Deskripsi berita diperbarui')throw new RuntimeException('Category revision snapshots mismatch.');
 $auditNews=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code LIKE 'CMS_NEWS_%'")->fetchColumn();
 $auditAnnouncement=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code LIKE 'CMS_ANNOUNCEMENT_%'")->fetchColumn();
 if($auditNews!==7||$auditAnnouncement!==2)throw new RuntimeException("Editorial audit event counts mismatch: news={$auditNews}, announcement={$auditAnnouncement}.");
