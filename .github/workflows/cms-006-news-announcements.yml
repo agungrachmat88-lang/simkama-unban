@@ -104,7 +104,10 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.52.0-noble
     steps:
       - uses: actions/checkout@v4
-      - name: Install Playwright test dependency
+      - name: Install CMS-005 Playwright test dependency
+        working-directory: reconstruction/cms-005/tests
+        run: npm install --no-save playwright@1.52.0
+      - name: Install CMS-006 Playwright test dependency
         working-directory: reconstruction/cms-006/tests
         run: npm install --no-save playwright@1.52.0
       - name: Real Chromium CMS-005 and CMS-006 workspace tests
