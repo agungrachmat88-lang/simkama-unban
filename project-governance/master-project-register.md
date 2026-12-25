@@ -832,3 +832,11 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **Acceptance evidence:** GitHub PR #23 merged at `abbad5dfd977a85c857cf13a79a1e81d4739b028`; GOV-017 workflow 51733747947 SUCCESS; GOV-016 runtime 51733747903 SUCCESS; CMS-005/008/009 regressions SUCCESS; Railway deployment `bec8d089-ef28-4660-bfa1-b7b6951a4a8e` SUCCESS; Dropbox source snapshot `id:bGi8Yah1SZ0AAAAAAAABqQ` and final acceptance report `id:bGi8Yah1SZ0AAAAAAAABqw` read back.
 **Production approval:** NO.
+
+## 35. GOV-018 — Page, Route, and Role Inventory Audit
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-018 | SIMKAMA Page, Route, and Role Inventory Audit | Reconcile the current public route families, browser-facing page files, login surfaces, accepted role model, and authorization boundary before further visual redesign | ACCEPTED / CLOSED — repository/specification inventory only | 10/10 audit gates PASS; report `docs/governance/GOV-018-page-route-role-inventory-audit.md`; main baseline `f95b215e164c7ce33ee30b1ea3ed0972eab8e1e2`; no application, DB, IAM, Railway or production mutation. Live visual/browser inspection not claimed. |
+
+**GOV-018 final decision:** ACCEPTED / CLOSED — 10/10 audit gates PASS for repository/specification inventory only. The accepted role baseline is Super Admin, Admin Kemahasiswaan, optional Content Reviewer, and Public Visitor; the previously stated seven-role list is unverified and must not be used as an authoritative role catalogue. The current frontend contains a GOV-017 public homepage, a CMS-specific Admin Workspace login/dashboard, and a Supabase authentication test page; it does not prove a universal login or separate operational dashboards for additional institutional roles. Public routes are reconciled with GOV-015. GOV-017 remains closed; CMS-011 remains the sole registered next CMS implementation item. Any new visual redesign or role-dashboard implementation requires separate scope and change control. Production approval remains NO.
