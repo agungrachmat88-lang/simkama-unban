@@ -1,7 +1,7 @@
 # CMS-006 — News and Announcements Publishing Foundation
 
 **Work ID:** CMS-006  
-**Status:** IN PROGRESS — sole active CMS work item  
+**Status:** ACCEPTED / CLOSED — 10/10 acceptance criteria PASS  
 **Governance authority:** GOV-010 ACCEPTED / CLOSED, 10/10  
 **Scope:** News and Announcements only  
 **Production approval:** NO
