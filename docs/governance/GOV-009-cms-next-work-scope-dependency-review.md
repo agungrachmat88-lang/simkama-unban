@@ -132,12 +132,12 @@ Required new backend contracts to be designed and tested in CMS-005:
 | GOV009-AC-07 | Current frontend/test harness distinction recorded | PASS | `index.html` and `auth-test.html` source inspection. |
 | GOV009-AC-08 | CMS-005 bounded scope and exclusions defined | PASS | Sections 4–7 of this decision. |
 | GOV009-AC-09 | CMS-005 dependencies and implementation gates defined | PASS | G1–G8. |
-| GOV009-AC-10 | GitHub/Dropbox/MPR dual archive and read-back complete | PENDING | Must pass before final GOV-009 closure. |
+| GOV009-AC-10 | GitHub/Dropbox/MPR dual archive and read-back complete | PASS | GitHub report read back; Dropbox Paper revision 3 read back; MPR revision 197 read back with GOV-009 and CMS-005 work rows, ACC-GOV-009, artifact pointer and section 20 decision; CMS-005 REGISTERED / NOT STARTED. |
 
 ## 9. Final decision
 
-GOV-009 selects CMS-005 — Admin Workspace and Page Management UI Foundation — as the next eligible CMS implementation work item. CMS-005 is registered but not started until GOV-009 is closed. No CMS-006 or later work is registered by this review.
+GOV-009 selects CMS-005 — Admin Workspace and Page Management UI Foundation — as the next eligible CMS implementation work item. GOV-009 is now ACCEPTED / CLOSED after dual-archive and MPR read-back. CMS-005 is REGISTERED / NOT STARTED. No CMS-006 or later work is registered by this review.
 
-**GOV-009 status:** ACCEPTED / CLOSED only after dual-archive and MPR read-back.  
+**GOV-009 status:** ACCEPTED / CLOSED — 10/10 review criteria PASS.  
 **CMS-005 status:** REGISTERED / NOT STARTED.  
 **Production approval:** NO. No production deployment, schema migration, staff provisioning, official content or student-data processing is authorized.
