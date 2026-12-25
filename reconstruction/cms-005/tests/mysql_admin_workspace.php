@@ -68,6 +68,8 @@ $rotatedAgain=$sessions->rotateCsrf($principal,'127.0.0.1');
 $sessions->assertCsrf($principal,$rotatedAgain);
 $sessions->assertCsrf($principal,$rotated);
 $assert((int)$pdo->query('SELECT COUNT(*) FROM iam_auth_session_csrf_grace')->fetchColumn()===2,'Previous CSRF hashes were not retained in grace window.');
+$storedHash=$pdo->query('SELECT csrf_token_hash FROM iam_auth_session WHERE id='.(int)$principal['session_id'])->fetchColumn();
+$assert(is_string($storedHash)&&hash_equals($storedHash,hash('sha256',$rotatedAgain)),'Raw CSRF token was persisted instead of a one-way hash.');
 
 $controller=AuthHttpController::fromPdo($pdo,'https://simkama.test',str_repeat('k',48));
 $sessionResponse=$controller->handle(new HttpRequest('POST','/api/v1/auth/session',['origin'=>'https://simkama.test'],['__Host-simkama_session'=>$created['session_token']],''));
