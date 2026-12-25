@@ -40,7 +40,7 @@ function simkamaControllers():?array
 
 try{
     $controllers=simkamaControllers();
-    if(!$controllers){error_log('SIMKAMA bootstrap unavailable: required configuration missing.');HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
+    if(!$controllers){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
     $request=HttpRequest::fromGlobals();
     if($request->path==='/news'||$request->path==='/announcements'||str_starts_with($request->path,'/news/')||str_starts_with($request->path,'/announcements/'))$controllers[5]->handle($request)->send();
     if($request->path==='/agenda'||str_starts_with($request->path,'/agenda/'))$controllers[7]->handle($request)->send();
@@ -54,7 +54,5 @@ try{
     if($request->path==='/api/v1/cms/dashboard'||str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/'))$controllers[3]->handle($request)->send();
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
-    error_log('SIMKAMA bootstrap/request exception: '.$e::class.' at '.$e->getFile().':'.$e->getLine());
-    if($e instanceof Error)error_log('SIMKAMA safe error detail: '.$e->getMessage());
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
 }
