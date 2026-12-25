@@ -326,7 +326,7 @@ The primary Artifact Register has reached its practical row capacity. The follow
 - GOV-007 reconciliation report: docs/governance/GOV-007-MPR-reconciliation-report.md (blob ba6f7d8ab38df8a1d6bbc6e6f21c22533ed22639); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABAA, revision 1.
 - RB03-27 through RB03-32 GitHub and Dropbox report references are listed in the linked supplemental artifact register.
 
-## 4. Acceptance Register
+- GOV-009 decision artifact: GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md` (main commit `e47e931d5da5bf8c9d740d0bd9835a2e67a6b4d0`); Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4; report and G1–G8 scope read back.\n\n## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
 | --- | --- | --- | --- | --- |
@@ -581,4 +581,17 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **CMS-004 boundary:** No admin dashboard/editor, media, news/announcements, scheduler, rich text, official content, student data, production migration, hosting certification or deployment.
 
-**Latest project position:** CMS-001, CMS-002 and CMS-003 remain ACCEPTED / CLOSED within their exact scopes. CMS-004 is ACCEPTED / CLOSED within its bounded public-rendering scope. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
+**Latest project position:** CMS-001 through CMS-004 are ACCEPTED / CLOSED within their exact scopes. GOV-009 is ACCEPTED / CLOSED after dual-archive and MPR read-back. CMS-005 — Admin Workspace and Page Management UI Foundation — is IN PROGRESS as the sole active CMS work item and must satisfy G1–G8 in GOV-009. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
+
+## 20. GOV-009 — CMS Next-Work Scope and Dependency Review
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-009 | CMS Next-Work Scope and Dependency Review | Review CMS-001–CMS-004, auth/session/RBAC, current frontend and package dependencies; define and register next bounded CMS work | ACCEPTED / CLOSED — review and scope registration only | ACC-GOV-009 10/10 review criteria PASS; GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md` commit `e47e931d5da5bf8c9d740d0bd9835a2e67a6b4d0`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4; MPR work/acceptance/current-position records read back; CMS-005 registered as next eligible item. |
+| CMS-005 | Admin Workspace and Page Management UI Foundation | Integrated PHP/IAM admin login/session bootstrap; permission-aware shell; page list/detail/dashboard read APIs; draft editor, protected preview and distinct-actor publish UI; synthetic CI only | IN PROGRESS — sole active CMS work item after GOV-009 closure | CMS-005 started under accepted GOV-009 scope; G1–G8 mandatory; synthetic CI only; no review queue, news/media/scheduling, institutional role provisioning or production deployment. |
+
+**GOV-009 decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-005 is the sole active CMS work item under the approved G1–G8 scope. No CMS-006 or later work is registered.
+
+**GOV-009 archive:** GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4. Both were read back. Dropbox MPR revision 210 records GOV-009 and CMS-005 state; this GitHub MPR addendum reconciles the GitHub copy to that current position.
+
+**CMS-005 boundary:** Only CMS Pages admin workspace and lifecycle. No review queue, submission/rejection workflow, news, announcements, media, banners, galleries, FAQ, navigation manager, scheduling, rich text, user/role administration, official content, student data, production migration or deployment. Production approval remains NO.
