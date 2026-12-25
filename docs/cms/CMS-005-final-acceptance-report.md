@@ -93,7 +93,7 @@ The downloaded post-merge artifact was inspected independently:
 - Forbidden disposable fixtures (`.env`, `database.sql`, `probe.php`, `probe.txt`): none found.
 - The inner ZIP, not the outer CI evidence wrapper, is the fixed-htdocs candidate package.
 
-The PR acceptance artifact from run `51697364243` is also retained in GitHub Actions as artifact `17813299545`, size 203,312 bytes, SHA-256 `b9be21e0b94c1a3e5f8c8e6f2b19f2a2a9e4a90c2d8d2d70f2f0d0e7e6e6f9a1`, expiry 25 March 2027.
+The PR acceptance artifact from run `51697364243` is also retained in GitHub Actions as artifact `17813299545`, size 203,312 bytes, SHA-256 `b9be21cb40b1bf4704fcc99c810e3cf0885e1324d44c09395ce00d0ff51156e6`, expiry 25 March 2027.
 
 ## 5. Security and institutional authority boundary
 
