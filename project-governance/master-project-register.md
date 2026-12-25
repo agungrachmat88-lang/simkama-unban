@@ -440,6 +440,8 @@ The primary Artifact Register has reached its practical row capacity. The follow
 
 **Dropbox artifact-table capacity reconciliation:** The Dropbox native Artifact Register table is at capacity. The exact 68 GitHub MPR artifact rows absent from the main table and pre-existing linked supplements are archived in Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABsQ`, revision 2. The GitHub MPR also includes the 44 additional artifact IDs present in Dropbox append-only registers. Together, the native table, linked supplements and new append-only supplement form the reconciled artifact ID set; see the Dropbox MPR section 3 pointer for the complete linked register index. The supplement preserves GitHub-only versus dual-archived status and does not claim unverified binary copies.
 
+| ART-RB03-24-MANIFEST-001-SUPERSEDED-GH | P65-RB.03-24 | Superseded SHA-256 integrity manifest MAN-RB03-24-001 | GitHub release-packages/RB03-24/RB03-24-integrity-manifest.json; blob 2c5e90b5dbbd41cdf09027f7f2a75a66a2a372f9; commit 519f924da6a9e55c7d4ea59d8e84766d8120f1df | Dropbox Paper id:bGi8Yah1SZ0AAAAAAAAAzg rev1; read back; superseded by authoritative MAN-RB03-24-003 v1.2. |
+
 ## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
