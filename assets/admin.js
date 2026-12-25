@@ -359,6 +359,7 @@
   let navigationItems = [];
   function resetNavigationForm() {
     byId('navigation-form').reset();
+    byId('navigation-target-type').dispatchEvent(new Event('change'));
     byId('navigation-item-id').value = '';
     byId('navigation-sort').value = '0';
     byId('navigation-visible').checked = true;
