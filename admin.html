@@ -41,8 +41,6 @@
         <nav class="side-nav" aria-label="Navigasi admin">
           <button type="button" class="nav-button" data-view="dashboard-view" id="nav-dashboard">Dashboard</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-pages">Halaman</button>
-          <button type="button" class="nav-button" id="nav-news" hidden>Berita</button>
-          <button type="button" class="nav-button" id="nav-announcements" hidden>Pengumuman</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-news" hidden>Berita</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-announcements" hidden>Pengumuman</button>
         </nav>
@@ -79,9 +77,6 @@
           <form id="filter-form" class="filter-bar">
             <label class="filter-search" for="page-search">Cari judul atau slug
               <input id="page-search" type="search" maxlength="100" autocomplete="off">
-            </label>
-            <label for="page-category-filter">Kategori
-              <input id="page-category-filter" type="search" maxlength="80" autocomplete="off">
             </label>
             <label for="page-category-filter">Kategori
               <input id="page-category-filter" maxlength="80" autocomplete="off">
@@ -132,12 +127,8 @@
               <option value="FAQ">FAQ</option>
               <option value="NEWS">Berita</option>
               <option value="ANNOUNCEMENT">Pengumuman</option>
-              <option value="NEWS" hidden>Berita</option>
-              <option value="ANNOUNCEMENT" hidden>Pengumuman</option>
             </select>
-            <label for="page-category">Kategori (opsional)</label>
-            <input id="page-category" name="category" maxlength="80" autocomplete="off">
-            <label id="page-category-label" for="page-category">Kategori (khusus berita/pengumuman)</label>
+            <label id="page-category-label" for="page-category">Kategori (opsional)</label>
             <input id="page-category" name="category" maxlength="80" autocomplete="off">
             <label for="page-valid-until">Berlaku sampai (opsional)</label>
             <input id="page-valid-until" name="valid_until" type="datetime-local">
