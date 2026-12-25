@@ -54,5 +54,6 @@ try{
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
     error_log('SIMKAMA bootstrap/request exception: '.$e::class.' at '.$e->getFile().':'.$e->getLine());
+    if($e instanceof Error)error_log('SIMKAMA safe error detail: '.$e->getMessage());
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
 }
