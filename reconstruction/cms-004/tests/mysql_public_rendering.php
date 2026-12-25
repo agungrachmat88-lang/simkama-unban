@@ -12,13 +12,15 @@ $publicId=(int)$pdo->lastInsertId();
 $insert->execute(['draft-page','Draft Rahasia','Jangan tampil','Isi draft','GENERAL','DRAFT',1,null,null,null]);
 $insert->execute(['expired-page','Kedaluwarsa','Jangan tampil','Isi lama','GENERAL','PUBLISHED',1,2,'2026-12-20 10:00:00','2026-12-21 10:00:00']);
 $insert->execute(['future-page','Belum Terbit','Jangan tampil','Isi masa depan','GENERAL','PUBLISHED',1,2,'2099-12-20 10:00:00',null]);
+$insert->execute(['unpublished-page','Belum Dipublikasikan','Jangan tampil','Isi unpublished','GENERAL','ARCHIVED',1,2,date('Y-m-d H:i:s',time()-3600),null]);
+$insert->execute(['http-page','Halaman HTTP','Ringkasan HTTP','Konten <script>alert(1)</script>','GENERAL','PUBLISHED',1,2,date('Y-m-d H:i:s',time()-3600),null]);
 
 $controller=\Simkama\Cms004\CmsPublicPageController::fromPdo($pdo);
 $checks=[];
 $req=static fn(string $slug)=>$controller->handle(new \Simkama\Http\HttpRequest('GET','/pages/'.$slug));
 $ok=$req('public-page');
 $checks['published page resolves via accepted CMS service']=$ok->status===200&&str_contains($ok->body,'Halaman Publik')&&str_contains($ok->body,'Dipublikasikan');
-foreach(['draft-page','expired-page','future-page','missing-page'] as $slug){$response=$req($slug);$checks[$slug.' is not disclosed']=$response->status===404&&!str_contains($response->body,'Jangan tampil')&&!str_contains($response->body,'Isi lama');}
+foreach(['draft-page','expired-page','future-page','unpublished-page','missing-page'] as $slug){$response=$req($slug);$checks[$slug.' is not disclosed']=$response->status===404&&!str_contains($response->body,'Jangan tampil')&&!str_contains($response->body,'Isi lama');}
 $pdo->prepare("UPDATE cms_page SET valid_until='2000-01-01 00:00:00' WHERE id=?")->execute([$publicId]);
 $checks['page that expires is hidden on subsequent request']=$req('public-page')->status===404;
 foreach($checks as $label=>$pass)echo ($pass?'PASS':'FAIL').' | '.$label.PHP_EOL;
