@@ -1,6 +1,6 @@
 # CMS-010 — Public Navigation Management Foundation
 
-**Status:** IMPLEMENTATION CANDIDATE — not accepted until the complete CMS-010 evidence gates pass.  
+**Status:** IMPLEMENTED — all CMS-010 CI gates PASS; final acceptance pending merge and archive read-back.  
 **Production approval:** NO.
 
 ## Runtime contract
