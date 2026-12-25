@@ -103,6 +103,9 @@ async function main() {
     check(await page.getByLabel('SEO meta description').inputValue()==='Deskripsi lama','Existing SEO description was not restored on edit');
     await page.getByLabel('SEO title').fill('SEO terbaru');
     await page.getByLabel('SEO meta description').fill('Deskripsi terbaru');
+    check(await page.locator('#seo-preview-title').textContent()==='SEO terbaru | SIMKAMA UNBAN','SEO snippet title preview did not update');
+    check(await page.locator('#seo-preview-description').textContent()==='Deskripsi terbaru','SEO snippet description preview did not update');
+    check(await page.locator('#seo-preview-url').textContent()==='/pages/panduan-editor','SEO snippet canonical path preview did not update');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Teks yang harus dipertahankan');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     await page.getByText('Halaman berubah atau tidak lagi dapat diedit.').waitFor();
