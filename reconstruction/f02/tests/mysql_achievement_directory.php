@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once dirname(__DIR__,3).'/rb03-28/bootstrap.php';
+require_once dirname(__DIR__,2).'/rb03-28/bootstrap.php';
 use Simkama\F02\AchievementDirectoryService;
 $pdo=new PDO(sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',getenv('DB_HOST'),getenv('DB_PORT')?:'3306',getenv('DB_NAME')),getenv('DB_USER'),getenv('DB_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
 $pdo->exec("INSERT INTO iam_pengguna(id) VALUES (1),(2),(3)");
