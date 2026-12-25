@@ -33,7 +33,7 @@
   };
   const has = (code) => permissions[code] === true;
   const permissionCode = (action, type = currentContentType) => {
-    const prefix = type === 'NEWS' ? 'CMS_NEWS' : type === 'ANNOUNCEMENT' ? 'CMS_ANNOUNCEMENT' : 'CMS_PAGE';
+    const prefix = type === 'NEWS' ? 'CMS_NEWS' : type === 'ANNOUNCEMENT' ? 'CMS_ANNOUNCEMENT' : type === 'EVENT' ? 'CMS_EVENT' : 'CMS_PAGE';
     return prefix + '_' + action;
   };
   const applyPermissions = () => {
@@ -41,17 +41,23 @@
     byId('nav-pages').hidden = !has('CMS_PAGE_READ');
     byId('nav-news').hidden = !has('CMS_NEWS_READ');
     byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
-    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ');
+    byId('nav-events').hidden = !has('CMS_EVENT_READ');
+    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ');
     if (!any) { showView('no-access-view'); return; }
     if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
     if (has('CMS_PAGE_READ')) setContentType('PAGE');
     else if (has('CMS_NEWS_READ')) setContentType('NEWS');
-    else setContentType('ANNOUNCEMENT');
+    else if (has('CMS_ANNOUNCEMENT_READ')) setContentType('ANNOUNCEMENT');
+    else setContentType('EVENT');
+  };
+  const setEventFields = (enabled) => {
+    byId('event-fields').hidden = !enabled;
+    byId('event-fields').querySelectorAll('input').forEach((input) => { input.disabled = !enabled; });
   };
   const showView = (id) => {
     views.forEach((view) => { byId(view).hidden = view !== id; });
     const activeNav = id === 'dashboard-view' ? 'nav-dashboard' :
-      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : 'nav-pages') : '';
+      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : currentContentType === 'EVENT' ? 'nav-events' : 'nav-pages') : '';
     document.querySelectorAll('.nav-button').forEach((button) => {
       if (button.id === activeNav) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
@@ -100,6 +106,11 @@
     const date = new Date(value.replace(' ','T') + (value.endsWith('Z') ? '' : 'Z'));
     return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(date);
   }
+  function formatEventDate(value) {
+    if (!value) return '—';
+    const date = new Date(value.replace(' ','T') + '+07:00');
+    return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'}).format(date);
+  }
   function textCell(row, value) {
     const cell = document.createElement('td');
     cell.textContent = value == null ? '—' : String(value);
@@ -138,9 +149,10 @@
     currentContentType = type;
     currentPage = 1; currentSearch = ''; currentStatus = ''; currentCategory = '';
     byId('page-search').value = ''; byId('page-status').value = ''; byId('page-category-filter').value = '';
-    const title = type === 'NEWS' ? 'Berita' : type === 'ANNOUNCEMENT' ? 'Pengumuman' : 'Halaman';
+    const title = type === 'NEWS' ? 'Berita' : type === 'ANNOUNCEMENT' ? 'Pengumuman' : type === 'EVENT' ? 'Agenda' : 'Halaman';
     byId('pages-title').textContent = title;
-    byId('new-page-button').textContent = type === 'NEWS' ? 'Buat berita' : type === 'ANNOUNCEMENT' ? 'Buat pengumuman' : 'Buat halaman';
+    byId('page-category-heading').textContent = type === 'EVENT' ? 'Waktu kegiatan' : 'Kategori';
+    byId('new-page-button').textContent = type === 'NEWS' ? 'Buat berita' : type === 'ANNOUNCEMENT' ? 'Buat pengumuman' : type === 'EVENT' ? 'Buat kegiatan' : 'Buat halaman';
     byId('new-page-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     showView('pages-view');
     loadPages();
@@ -156,9 +168,10 @@
     if (currentSearch) params.set('search',currentSearch);
     if (currentStatus) params.set('status',currentStatus);
     if (currentCategory) params.set('category',currentCategory);
-    if (currentContentType !== 'PAGE') params.set('page_type',currentContentType);
+    if (currentContentType !== 'PAGE' && currentContentType !== 'EVENT') params.set('page_type',currentContentType);
     try {
-      const data = await api('/api/v1/cms/pages?' + params.toString());
+      const endpoint = currentContentType === 'EVENT' ? '/api/v1/cms/events?' : '/api/v1/cms/pages?';
+      const data = await api(endpoint + params.toString());
       currentPageCount = Math.max(1,Number(data.page_count || 1));
       const body = byId('page-rows'); body.replaceChildren();
       if (!Array.isArray(data.items) || data.items.length === 0) {
@@ -171,7 +184,7 @@
           const title = textCell(row,item.title);
           title.setAttribute('data-page-title',String(item.id));
           textCell(row,item.slug);
-          textCell(row,item.category || '—');
+          textCell(row,currentContentType === 'EVENT' ? (formatEventDate(item.event_start_at) + ' – ' + formatEventDate(item.event_end_at)) : (item.category || '—'));
           textCell(row,item.status === 'DRAFT' ? 'Draft' : 'Terbit');
           textCell(row,formatDate(item.updated_at));
           const actions = document.createElement('td');
@@ -189,7 +202,7 @@
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
   function readForm() {
-    return {
+    const data = {
       title:byId('page-title').value.trim(),
       slug:byId('page-slug').value.trim(),
       summary:byId('page-summary').value.trim(),
@@ -198,37 +211,57 @@
       valid_until:byId('page-valid-until').value ? byId('page-valid-until').value.replace('T',' ') + ':00' : null,
       body:byId('page-body').value
     };
+    if (data.page_type === 'EVENT') {
+      data.event_start_at = byId('event-start').value;
+      data.event_end_at = byId('event-end').value;
+      data.venue = byId('event-venue').value.trim();
+      data.organizer = byId('event-organizer').value.trim();
+      data.registration_url = byId('event-registration-url').value.trim() || null;
+      data.contact_display = byId('event-contact').value.trim() || null;
+    }
+    return data;
   }
   function clearEditor() {
     currentPageId = null; byId('page-form').hidden = false; byId('page-form').reset(); byId('preview-panel').hidden = true;
-    byId('editor-title').textContent = currentContentType === 'NEWS' ? 'Buat berita' : currentContentType === 'ANNOUNCEMENT' ? 'Buat pengumuman' : 'Buat halaman';
+    byId('editor-title').textContent = currentContentType === 'NEWS' ? 'Buat berita' : currentContentType === 'ANNOUNCEMENT' ? 'Buat pengumuman' : currentContentType === 'EVENT' ? 'Buat kegiatan' : 'Buat halaman';
     const type = currentContentType === 'PAGE' ? 'GENERAL' : currentContentType;
     byId('page-type').value = type;
     byId('page-type').disabled = currentContentType !== 'PAGE';
-    byId('page-type').querySelectorAll('option').forEach(option => { if (option.value === 'NEWS' || option.value === 'ANNOUNCEMENT') option.hidden = currentContentType === 'PAGE'; });
+    byId('page-type').querySelectorAll('option').forEach(option => { option.hidden = (['NEWS','ANNOUNCEMENT','EVENT'].includes(option.value) && option.value !== currentContentType) || (!['NEWS','ANNOUNCEMENT','EVENT'].includes(option.value) && currentContentType !== 'PAGE'); });
     byId('page-category').hidden = currentContentType === 'PAGE';
     byId('page-category-label').hidden = currentContentType === 'PAGE';
+    setEventFields(currentContentType === 'EVENT');
     byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
   }
   async function editPage(id) {
     try {
-      const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id));
+      const endpoint = currentContentType === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/';
+      const page = await api(endpoint + encodeURIComponent(id));
       const type = page.page_type || 'GENERAL';
-      if (!has(permissionCode('EDIT',type))) return;
-      currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' ? type : 'PAGE';
+      if (!has(permissionCode('EDIT',type)) || !has(permissionCode('READ',type))) return;
+      currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' || type === 'EVENT' ? type : 'PAGE';
       currentPageId = Number(page.id);
       byId('page-form').hidden = false;
-      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft';
       byId('page-title').value = page.title || '';
       byId('page-slug').value = page.slug || '';
       byId('page-summary').value = page.summary || '';
       byId('page-type').value = type;
       byId('page-type').disabled = true;
       byId('page-category').value = page.category || '';
-      byId('page-category').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT';
-      byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT';
+      byId('page-category').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT';
+      byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT';
+      setEventFields(type === 'EVENT');
+      if (type === 'EVENT') {
+        byId('event-start').value = (page.event_start_at || '').replace(' ','T').slice(0,16);
+        byId('event-end').value = (page.event_end_at || '').replace(' ','T').slice(0,16);
+        byId('event-venue').value = page.venue || '';
+        byId('event-organizer').value = page.organizer || '';
+        byId('event-registration-url').value = page.registration_url || '';
+        byId('event-contact').value = page.contact_display || '';
+      }
       byId('page-valid-until').value = page.valid_until ? page.valid_until.replace(' ','T').slice(0,16) : '';
       byId('page-body').value = page.body || '';
       byId('save-draft-button').hidden = !has(permissionCode('EDIT',type));
@@ -247,12 +280,12 @@
     if (!isEdit && !has(permissionCode('CREATE',type))) return;
     try {
       if (isEdit) {
-        await api('/api/v1/cms/pages/' + encodeURIComponent(currentPageId),{method:'PUT',body:readForm()});
+        await api((type === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/') + encodeURIComponent(currentPageId),{method:'PUT',body:readForm()});
       } else {
-        const result = await api('/api/v1/cms/pages',{method:'POST',body:readForm()});
-        currentPageId = Number(result.page_id);
+        const result = await api(type === 'EVENT' ? '/api/v1/cms/events' : '/api/v1/cms/pages',{method:'POST',body:readForm()});
+        currentPageId = Number(type === 'EVENT' ? result.event_id : result.page_id);
       }
-      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft';
       byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       showMessage(workspaceMessage,'Draft berhasil disimpan.',true);
@@ -264,13 +297,15 @@
     if (!id) { showMessage(workspaceMessage,'Simpan draft sebelum membuat pratinjau.'); return; }
     const previewOnly = id !== currentPageId;
     try {
-      const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/preview');
+      const page = await api((type === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/') + encodeURIComponent(id) + '/preview');
       byId('preview-title').textContent = page.title || '';
       byId('preview-summary').textContent = page.summary || '';
       byId('preview-body').textContent = page.body || '';
+      byId('preview-event-details').hidden = type !== 'EVENT';
+      byId('preview-event-details').textContent = type === 'EVENT' ? ('Waktu: ' + formatEventDate(page.event_start_at) + ' – ' + formatEventDate(page.event_end_at) + ' WIB\nTempat: ' + (page.venue || '') + '\nPenyelenggara: ' + (page.organizer || '') + (page.registration_url ? '\nTautan eksternal: ' + page.registration_url : '') + (page.contact_display ? '\nKontak: ' + page.contact_display : '')) : '';
       byId('preview-panel').hidden = false;
       byId('page-form').hidden = previewOnly;
-      byId('editor-title').textContent = previewOnly ? 'Pratinjau halaman' : 'Edit draft';
+      byId('editor-title').textContent = previewOnly ? (type === 'EVENT' ? 'Pratinjau kegiatan' : 'Pratinjau halaman') : (type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft');
       byId('preview-button').hidden = previewOnly || !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = previewOnly || !has(permissionCode('PUBLISH',type));
       showView('editor-view');
@@ -281,7 +316,7 @@
     if (!has(permissionCode('PUBLISH',type)) || !id) return;
     if (!window.confirm('Terbitkan konten ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
     try {
-      await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
+      await api((type === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/') + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
       showMessage(workspaceMessage,'Konten berhasil diterbitkan.',true);
       await loadPages();
       if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
@@ -300,6 +335,9 @@
       await bootstrapSession(true);
       if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
       else if (has('CMS_PAGE_READ')) await loadPages();
+      else if (has('CMS_NEWS_READ')) await loadPages();
+      else if (has('CMS_ANNOUNCEMENT_READ')) await loadPages();
+      else if (has('CMS_EVENT_READ')) await loadPages();
       showMessage(workspaceMessage,'Berhasil masuk.',true);
     } catch (error) { showMessage(loginMessage,error.status===401?'Nama pengguna atau kata sandi tidak valid.':friendly(error)); }
   });
@@ -316,6 +354,7 @@
   byId('nav-pages').addEventListener('click',() => setContentType('PAGE'));
   byId('nav-news').addEventListener('click',() => setContentType('NEWS'));
   byId('nav-announcements').addEventListener('click',() => setContentType('ANNOUNCEMENT'));
+  byId('nav-events').addEventListener('click',() => setContentType('EVENT'));
   byId('dashboard-refresh').addEventListener('click',loadDashboard);
   byId('new-page-button').addEventListener('click',clearEditor);
   byId('filter-form').addEventListener('submit',async (event) => {
@@ -330,7 +369,7 @@
 
   bootstrapSession(true).then(async () => {
     if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
-    else if (has('CMS_PAGE_READ')) await loadPages();
+    else if (has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ')) await loadPages();
   }).catch((error) => {
     if (error.status === 401) showLogin('');
     else showLogin(friendly(error));

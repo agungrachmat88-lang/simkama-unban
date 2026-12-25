@@ -17,9 +17,14 @@ declare(strict_types=1);
     $exact = [
         'Simkama\\Http\\AuthHttpController' => SIMKAMA_ROOT . '/reconstruction/rb03-20/src/AuthHttpController.php',
         'Simkama\\Http\\BindingHttpController' => SIMKAMA_ROOT . '/reconstruction/rb03-22/src/BindingHttpController.php',
+        'Simkama\\Cms\\CmsPageService' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
+        'Simkama\\Cms\\CmsPageValidation' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
+        'Simkama\\Cms\\CmsPageNotFound' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
+        'Simkama\\Cms\\CmsPageConflict' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
     ];
 
     $prefixes = [
+        'Simkama\\Cms007\\' => SIMKAMA_ROOT . '/reconstruction/cms-007/src/',
         'Simkama\\Cms006\\' => SIMKAMA_ROOT . '/reconstruction/cms-006/src/',
         'Simkama\\Cms004\\' => SIMKAMA_ROOT . '/reconstruction/cms-004/src/',
         'Simkama\\Cms\\' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/',

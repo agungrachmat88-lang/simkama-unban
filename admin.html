@@ -43,6 +43,7 @@
           <button type="button" class="nav-button" data-view="pages-view" id="nav-pages">Halaman</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-news" hidden>Berita</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-announcements" hidden>Pengumuman</button>
+          <button type="button" class="nav-button" data-view="pages-view" id="nav-events" hidden>Agenda</button>
         </nav>
         <p class="sidebar-note">Akses menu mengikuti izin aktif. Server tetap memeriksa izin pada setiap permintaan.</p>
       </aside>
@@ -93,7 +94,7 @@
           <div class="table-wrap" id="page-table-wrap">
             <table>
               <caption>Daftar halaman CMS yang dapat diakses</caption>
-              <thead><tr><th scope="col">Judul</th><th scope="col">Slug</th><th scope="col">Kategori</th><th scope="col">Status</th><th scope="col">Diperbarui</th><th scope="col">Aksi</th></tr></thead>
+              <thead><tr><th scope="col">Judul</th><th scope="col">Slug</th><th id="page-category-heading" scope="col">Kategori</th><th scope="col">Status</th><th scope="col">Diperbarui</th><th scope="col">Aksi</th></tr></thead>
               <tbody id="page-rows"><tr><td colspan="6" class="empty-cell">Memuat data…</td></tr></tbody>
             </table>
           </div>
@@ -127,9 +128,27 @@
               <option value="FAQ">FAQ</option>
               <option value="NEWS">Berita</option>
               <option value="ANNOUNCEMENT">Pengumuman</option>
+              <option value="EVENT">Agenda</option>
             </select>
             <label id="page-category-label" for="page-category">Kategori (opsional)</label>
             <input id="page-category" name="category" maxlength="80" autocomplete="off">
+            <section id="event-fields" class="event-fields" hidden aria-labelledby="event-fields-title">
+              <h2 id="event-fields-title">Informasi kegiatan</h2>
+              <p class="muted small">Waktu diinput dan ditampilkan dalam zona Asia/Jakarta (WIB).</p>
+              <label for="event-start">Tanggal dan waktu mulai</label>
+              <input id="event-start" type="datetime-local" required>
+              <label for="event-end">Tanggal dan waktu selesai</label>
+              <input id="event-end" type="datetime-local" required>
+              <label for="event-venue">Tempat / lokasi kegiatan</label>
+              <input id="event-venue" maxlength="255" required>
+              <label for="event-organizer">Penyelenggara</label>
+              <input id="event-organizer" maxlength="200" required>
+              <label for="event-registration-url">Tautan informasi / pendaftaran eksternal (opsional)</label>
+              <input id="event-registration-url" type="url" maxlength="2048" placeholder="https://...">
+              <label for="event-contact">Kontak publik (opsional)</label>
+              <input id="event-contact" maxlength="200">
+              <p class="muted small">SIMKAMA hanya menampilkan tautan eksternal. Form pendaftaran, data peserta, kapasitas, dan presensi tidak dikelola pada modul ini.</p>
+            </section>
             <label for="page-valid-until">Berlaku sampai (opsional)</label>
             <input id="page-valid-until" name="valid_until" type="datetime-local">
             <label for="page-body">Isi halaman (teks biasa)</label>
@@ -145,6 +164,7 @@
             <div class="preview-banner">Pratinjau — belum dipublikasikan</div>
             <h2 id="preview-title"></h2>
             <p id="preview-summary" class="muted"></p>
+            <div id="preview-event-details" class="preview-event-details" hidden></div>
             <pre id="preview-body" class="preview-body"></pre>
           </section>
         </section>
