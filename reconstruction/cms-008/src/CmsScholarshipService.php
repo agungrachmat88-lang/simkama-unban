@@ -138,9 +138,10 @@ final class CmsScholarshipService
         if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength(trim($category))>80)throw new CmsPageValidation('Invalid scholarship category.');
         $page=$this->positiveInt($page,10000,'page');$pageSize=$this->positiveInt($pageSize,50,'page_size');
         $where="p.page_type='SCHOLARSHIP' AND p.status='PUBLISHED' AND p.published_at<=NOW() AND (p.valid_until IS NULL OR p.valid_until>NOW())";
-        if($period==='closed')$where.=" AND d.closing_date IS NOT NULL AND d.closing_date<CURRENT_DATE()";
-        if($period==='active')$where.=" AND (d.closing_date IS NULL OR d.closing_date>=CURRENT_DATE())";
+        $today=(new DateTimeImmutable('today',new DateTimeZone(self::TZ)))->format('Y-m-d');
         $params=[];
+        if($period==='closed'){$where.=" AND d.closing_date IS NOT NULL AND d.closing_date<:today";$params['today']=$today;}
+        if($period==='active'){$where.=" AND (d.closing_date IS NULL OR d.closing_date>=:today)";$params['today']=$today;}
         if(trim($category)!==''){$where.=' AND p.category=:category';$params['category']=trim($category);}
         if(trim($search)!==''){
             $escaped=str_replace(['!','%','_'],['!!','!%','!_'],trim($search));
