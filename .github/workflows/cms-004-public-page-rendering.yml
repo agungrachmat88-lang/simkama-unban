@@ -3,6 +3,15 @@ on:
   pull_request:
     paths:
       - 'reconstruction/cms-004/**'
+      - 'reconstruction/cms-005/**'
+      - 'reconstruction/cms-003/src/CmsPageService.php'
+      - 'reconstruction/cms-003/src/CmsPageHttpController.php'
+      - 'reconstruction/rb03-16/src/SessionManager.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-19/src/HttpRequest.php'
+      - 'admin.html'
+      - 'assets/admin.css'
+      - 'assets/admin.js'
       - 'reconstruction/rb03-28/bootstrap.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-29/**'
