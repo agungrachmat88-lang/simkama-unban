@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'admin/**'
+      - 'package.json'
       - 'index.html'
       - 'reconstruction/rb03-16/**'
       - 'reconstruction/rb03-20/**'
