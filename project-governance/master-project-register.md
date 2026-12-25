@@ -774,3 +774,14 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **Next-work control:** CMS-010 is CLOSED. No CMS-011 or other CMS implementation item is registered or active. A separate governance scope/dependency review is required before selecting any subsequent CMS work.
 
 **Production boundary:** No production DDL, production role grants, user provisioning, official navigation publication, real student/staff data, production credentials, hosting upload or deployment. Production approval remains NO.
+
+
+## 31. GOV-015 — Post-CMS-010 SEO and Next-Work Scope/Dependency Review
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-015 | Post-CMS-010 SEO and Next-Work Scope/Dependency Review | Reconcile CMS-001–CMS-010, inspect current public rendering, content metadata, route inventory, sitemap/robots and canonical-origin prerequisites; select at most one bounded next CMS work item | IN PROGRESS — sole active work item | Review and acceptance evidence pending. No CMS-011 is registered or active. Production approval NO. |
+
+**Active work boundary:** GOV-015 is governance review only. It must not modify application code, database schema, production settings, roles, content or deployment. Reopen no accepted work. Candidate CMS-011 may be registered only after GOV-015 acceptance and GitHub/Dropbox MPR read-back.
+
+**Production boundary:** Production approval remains NO.
