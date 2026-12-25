@@ -164,7 +164,7 @@ jobs:
       - name: Verify live public HTML, JSON compatibility and homepage
         run: |
           test "$(curl -s -o /tmp/cms-home -w '%{http_code}' http://127.0.0.1/)" = "200"
-          grep -q 'Ruang tumbuh' /tmp/cms-home
+          grep -q 'Ruang untuk bertumbuh' /tmp/cms-home
           test "$(curl -s -o /tmp/cms-html -w '%{http_code}' http://127.0.0.1/pages/http-page)" = "200"
           grep -q 'Halaman HTTP' /tmp/cms-html
           grep -q '&lt;script&gt;alert(1)&lt;/script&gt;' /tmp/cms-html
