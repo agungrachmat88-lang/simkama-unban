@@ -1,7 +1,7 @@
 # CMS-008 — Scholarship Information Publishing Foundation
 
 **Work ID:** CMS-008  
-**Status:** IN PROGRESS — sole active CMS work item  
+**Status:** ACCEPTED / CLOSED — ACC-CMS-008, G1–G10 PASS  
 **Governance:** GOV-012 ACCEPTED / CLOSED, 10/10  
 **Production approval:** NO
 
@@ -94,3 +94,8 @@ Operational scholarship applications, applicant records, document uploads, eligi
 ## 10. Work control
 
 One CMS-008 vertical slice only. No FAQ, organization/UKM, achievement, media, navigation or other CMS work in parallel. No official scholarship records are seeded. If a future authoritative scholarship module becomes available, public CMS must consume a controlled projection with stable source identifiers instead of duplicating transaction records.
+
+
+## 11. Final acceptance status
+
+**ACC-CMS-008: ACCEPTED / CLOSED — 10/10 gates PASS.** See docs/cms/CMS-008-final-acceptance-report.md and docs/cms/CMS-008-verification-record.md for final CI, package-integrity and archive evidence. Production approval remains NO.
