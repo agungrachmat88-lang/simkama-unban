@@ -336,6 +336,13 @@ The primary Artifact Register has reached its practical row capacity. The follow
 
 - GOV-010 post-CMS-005 scope/dependency review: GitHub `docs/governance/GOV-010-post-cms005-next-work-scope-review.md`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABPQ` revision 1; 10/10 criteria PASS; no application code or production resource changed.
 
+| ART-CMS-006-GH | CMS-006 | CMS-006 specification, implementation, tests and final acceptance report | GitHub: `docs/cms/CMS-006-news-announcements-specification.md`, `reconstruction/cms-006/`, `docs/cms/CMS-006-final-acceptance-report.md` | Source commit `17285e1c7cd6986ccffd5c3d116e3325b64267d6`; final report and MPR read back |
+| ART-CMS-006-DB-S1 | CMS-006 | CMS-006 source snapshot part 1 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABQQ` | Revision 1; spec, migration, public controller and tests read back |
+| ART-CMS-006-DB-S2 | CMS-006 | CMS-006 source snapshot part 2 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABQw` | Revision 1; CMS page service/API, session capabilities, bootstrap, front controller and admin markup read back |
+| ART-CMS-006-DB-S3 | CMS-006 | CMS-006 source snapshot part 3 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABRQ` | Revision 1; admin UI, homepage, workflow and package controls read back |
+| ART-CMS-006-DB-AR | CMS-006 | CMS-006 final acceptance report | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABSA` | Revision 1; 10/10 acceptance matrix and final disposition read back |
+| ART-CMS-006-PKG | CMS-006 | Fixed-htdocs integrated candidate package | GitHub Actions artifact `17815539016` | 218,156 bytes; outer SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`; inner ZIP SHA-256 `7743ef4d828207a99944329a7642d1327e71e42a803ebc89f8a3b05abbe28fc9`; 64/64 manifest hashes PASS; CMS-006 test harness directories 0 |
+
 ## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
@@ -388,6 +395,8 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | ACC-CMS-005 | CMS-005 | ACCEPTED / CLOSED — bounded Admin Workspace and Page Management UI Foundation | 10/10 criteria PASS; HTTP 19/19; MySQL 25/25; Playwright Chromium 24/24; package PASS | PR #13 merged; PR #15 merged as commit `12b74947c286ce4894d7bb07c153a4e97d4070a3`; CI 51697364243 and 51698219952 SUCCESS; CMS-003/CMS-004 regression PASS; source snapshot/report and MPR read back; package artifact 61/61 hashes PASS, forbidden fixtures 0; production approval NO |
 
 | ACC-GOV-010 | GOV-010 | ACCEPTED / CLOSED — post-CMS-005 scope/dependency review | 10/10 review criteria PASS; GitHub report and Dropbox Paper report read back; MPR current-position and acceptance records synchronized; CMS-006 registered as next eligible item; CMS-007 not registered |
+
+| ACC-CMS-006 | CMS-006 | ACCEPTED / CLOSED | 10/10 criteria PASS | CMS-006 CI 51702697622 SUCCESS; HTTP 8/8; MySQL migration/RBAC/lifecycle/type/category/publication/audit PASS; Playwright 22 assertions PASS; CMS-003/004/005 regressions SUCCESS; artifact 17815539016 and 64/64 package manifest checksums verified; Dropbox source snapshots 1–3, final report and MPR read back; production approval NO |
 
 ## 5. Change Register
 
