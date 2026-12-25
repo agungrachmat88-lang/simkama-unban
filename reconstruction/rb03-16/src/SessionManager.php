@@ -61,6 +61,29 @@ final class SessionManager
         }
     }
 
+    /** Rotate the one-time CSRF secret for an already authenticated same-origin session. */
+    public function rotateCsrf(array $principal, ?string $ip = null): array
+    {
+        $userId=(int)($principal['user_id']??0);
+        $sessionId=(int)($principal['session_id']??0);
+        if($userId<1||$sessionId<1)throw new CsrfRejected('Session is not valid.');
+
+        $csrf=bin2hex(random_bytes(32));
+        $stmt=$this->pdo->prepare(
+            'UPDATE iam_auth_session SET csrf_token_hash=:csrf,last_seen_at=NOW()
+             WHERE id=:id AND user_id=:user AND revoked_at IS NULL AND expires_at>NOW()'
+        );
+        $stmt->execute(['csrf'=>hash('sha256',$csrf),'id'=>$sessionId,'user'=>$userId]);
+        if($stmt->rowCount()!==1)throw new CsrfRejected('Session is not valid.');
+
+        $this->audit->record($userId,'AUTH_CSRF_ROTATED','iam_auth_session',$sessionId,[], $ip);
+        $expiry=$this->pdo->prepare('SELECT GREATEST(0,TIMESTAMPDIFF(SECOND,NOW(),expires_at)) FROM iam_auth_session WHERE id=:id AND user_id=:user');
+        $expiry->execute(['id'=>$sessionId,'user'=>$userId]);
+        $expires=(int)$expiry->fetchColumn();
+        if($expires<1)throw new CsrfRejected('Session is not valid.');
+        return ['csrf_token'=>$csrf,'expires_in'=>$expires];
+    }
+
     public function revoke(array $principal, ?string $ip = null): void
     {
         $stmt=$this->pdo->prepare('UPDATE iam_auth_session SET revoked_at=NOW(),revoke_reason=:reason WHERE id=:id AND revoked_at IS NULL');
