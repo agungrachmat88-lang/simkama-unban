@@ -16,4 +16,4 @@ for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
     exit 1
   fi
 done
-echo "PASS | clean fixed-htdocs package contains homepage, assets and CMS-004; no disposable test fixtures"
+echo "PASS | clean fixed-htdocs package contains homepage, assets and CMS-003/004/005; no disposable test fixtures"
