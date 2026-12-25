@@ -33,7 +33,7 @@
   };
   const has = (code) => permissions[code] === true;
   const permissionCode = (action, type = currentContentType) => {
-    const prefix = type === 'NEWS' ? 'CMS_NEWS' : type === 'ANNOUNCEMENT' ? 'CMS_ANNOUNCEMENT' : type === 'EVENT' ? 'CMS_EVENT' : 'CMS_PAGE';
+    const prefix = type === 'NEWS' ? 'CMS_NEWS' : type === 'ANNOUNCEMENT' ? 'CMS_ANNOUNCEMENT' : type === 'EVENT' ? 'CMS_EVENT' : type === 'SCHOLARSHIP' ? 'CMS_SCHOLARSHIP' : 'CMS_PAGE';
     return prefix + '_' + action;
   };
   const applyPermissions = () => {
@@ -42,22 +42,28 @@
     byId('nav-news').hidden = !has('CMS_NEWS_READ');
     byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
     byId('nav-events').hidden = !has('CMS_EVENT_READ');
-    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ');
+    byId('nav-scholarships').hidden = !has('CMS_SCHOLARSHIP_READ');
+    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ') || has('CMS_SCHOLARSHIP_READ');
     if (!any) { showView('no-access-view'); return; }
     if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
     if (has('CMS_PAGE_READ')) setContentType('PAGE');
     else if (has('CMS_NEWS_READ')) setContentType('NEWS');
     else if (has('CMS_ANNOUNCEMENT_READ')) setContentType('ANNOUNCEMENT');
-    else setContentType('EVENT');
+    else if (has('CMS_EVENT_READ')) setContentType('EVENT');
+    else setContentType('SCHOLARSHIP');
   };
   const setEventFields = (enabled) => {
     byId('event-fields').hidden = !enabled;
     byId('event-fields').querySelectorAll('input').forEach((input) => { input.disabled = !enabled; });
   };
+  const setScholarshipFields = (enabled) => {
+    byId('scholarship-fields').hidden = !enabled;
+    byId('scholarship-fields').querySelectorAll('input,textarea').forEach((input) => { input.disabled = !enabled; });
+  };
   const showView = (id) => {
     views.forEach((view) => { byId(view).hidden = view !== id; });
     const activeNav = id === 'dashboard-view' ? 'nav-dashboard' :
-      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : currentContentType === 'EVENT' ? 'nav-events' : 'nav-pages') : '';
+      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : currentContentType === 'EVENT' ? 'nav-events' : currentContentType === 'SCHOLARSHIP' ? 'nav-scholarships' : 'nav-pages') : '';
     document.querySelectorAll('.nav-button').forEach((button) => {
       if (button.id === activeNav) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
@@ -149,10 +155,10 @@
     currentContentType = type;
     currentPage = 1; currentSearch = ''; currentStatus = ''; currentCategory = '';
     byId('page-search').value = ''; byId('page-status').value = ''; byId('page-category-filter').value = '';
-    const title = type === 'NEWS' ? 'Berita' : type === 'ANNOUNCEMENT' ? 'Pengumuman' : type === 'EVENT' ? 'Agenda' : 'Halaman';
+    const title = type === 'NEWS' ? 'Berita' : type === 'ANNOUNCEMENT' ? 'Pengumuman' : type === 'EVENT' ? 'Agenda' : type === 'SCHOLARSHIP' ? 'Beasiswa' : 'Halaman';
     byId('pages-title').textContent = title;
-    byId('page-category-heading').textContent = type === 'EVENT' ? 'Waktu kegiatan' : 'Kategori';
-    byId('new-page-button').textContent = type === 'NEWS' ? 'Buat berita' : type === 'ANNOUNCEMENT' ? 'Buat pengumuman' : type === 'EVENT' ? 'Buat kegiatan' : 'Buat halaman';
+    byId('page-category-heading').textContent = type === 'EVENT' ? 'Waktu kegiatan' : type === 'SCHOLARSHIP' ? 'Penyedia' : 'Kategori';
+    byId('new-page-button').textContent = type === 'NEWS' ? 'Buat berita' : type === 'ANNOUNCEMENT' ? 'Buat pengumuman' : type === 'EVENT' ? 'Buat kegiatan' : type === 'SCHOLARSHIP' ? 'Buat beasiswa' : 'Buat halaman';
     byId('new-page-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     showView('pages-view');
     loadPages();
@@ -168,9 +174,9 @@
     if (currentSearch) params.set('search',currentSearch);
     if (currentStatus) params.set('status',currentStatus);
     if (currentCategory) params.set('category',currentCategory);
-    if (currentContentType !== 'PAGE' && currentContentType !== 'EVENT') params.set('page_type',currentContentType);
+    if (currentContentType !== 'PAGE' && currentContentType !== 'EVENT' && currentContentType !== 'SCHOLARSHIP') params.set('page_type',currentContentType);
     try {
-      const endpoint = currentContentType === 'EVENT' ? '/api/v1/cms/events?' : '/api/v1/cms/pages?';
+      const endpoint = currentContentType === 'EVENT' ? '/api/v1/cms/events?' : currentContentType === 'SCHOLARSHIP' ? '/api/v1/cms/scholarships?' : '/api/v1/cms/pages?';
       const data = await api(endpoint + params.toString());
       currentPageCount = Math.max(1,Number(data.page_count || 1));
       const body = byId('page-rows'); body.replaceChildren();
@@ -184,7 +190,7 @@
           const title = textCell(row,item.title);
           title.setAttribute('data-page-title',String(item.id));
           textCell(row,item.slug);
-          textCell(row,currentContentType === 'EVENT' ? (formatEventDate(item.event_start_at) + ' – ' + formatEventDate(item.event_end_at)) : (item.category || '—'));
+          textCell(row,currentContentType === 'EVENT' ? (formatEventDate(item.event_start_at) + ' – ' + formatEventDate(item.event_end_at)) : currentContentType === 'SCHOLARSHIP' ? (item.provider_name + ' · ' + item.scholarship_state) : (item.category || '—'));
           textCell(row,item.status === 'DRAFT' ? 'Draft' : 'Terbit');
           textCell(row,formatDate(item.updated_at));
           const actions = document.createElement('td');
@@ -219,41 +225,53 @@
       data.registration_url = byId('event-registration-url').value.trim() || null;
       data.contact_display = byId('event-contact').value.trim() || null;
     }
+    if (data.page_type === 'SCHOLARSHIP') {
+      data.provider_name = byId('scholarship-provider').value.trim();
+      data.eligibility_summary = byId('scholarship-eligibility').value.trim() || null;
+      data.required_documents_summary = byId('scholarship-documents').value.trim() || null;
+      data.opening_date = byId('scholarship-opening').value || null;
+      data.closing_date = byId('scholarship-closing').value || null;
+      data.official_source_url = byId('scholarship-source-url').value.trim();
+      data.source_verified_at = byId('scholarship-source-verified').value;
+      data.public_contact = byId('scholarship-contact').value.trim() || null;
+    }
     return data;
   }
   function clearEditor() {
     currentPageId = null; byId('page-form').hidden = false; byId('page-form').reset(); byId('preview-panel').hidden = true;
-    byId('editor-title').textContent = currentContentType === 'NEWS' ? 'Buat berita' : currentContentType === 'ANNOUNCEMENT' ? 'Buat pengumuman' : currentContentType === 'EVENT' ? 'Buat kegiatan' : 'Buat halaman';
+    byId('editor-title').textContent = currentContentType === 'NEWS' ? 'Buat berita' : currentContentType === 'ANNOUNCEMENT' ? 'Buat pengumuman' : currentContentType === 'EVENT' ? 'Buat kegiatan' : currentContentType === 'SCHOLARSHIP' ? 'Buat beasiswa' : 'Buat halaman';
     const type = currentContentType === 'PAGE' ? 'GENERAL' : currentContentType;
     byId('page-type').value = type;
     byId('page-type').disabled = currentContentType !== 'PAGE';
-    byId('page-type').querySelectorAll('option').forEach(option => { option.hidden = (['NEWS','ANNOUNCEMENT','EVENT'].includes(option.value) && option.value !== currentContentType) || (!['NEWS','ANNOUNCEMENT','EVENT'].includes(option.value) && currentContentType !== 'PAGE'); });
+    byId('page-type').querySelectorAll('option').forEach(option => { option.hidden = (['NEWS','ANNOUNCEMENT','EVENT','SCHOLARSHIP'].includes(option.value) && option.value !== currentContentType) || (!['NEWS','ANNOUNCEMENT','EVENT','SCHOLARSHIP'].includes(option.value) && currentContentType !== 'PAGE'); });
     byId('page-category').hidden = currentContentType === 'PAGE';
     byId('page-category-label').hidden = currentContentType === 'PAGE';
     setEventFields(currentContentType === 'EVENT');
+    setScholarshipFields(currentContentType === 'SCHOLARSHIP');
     byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
   }
   async function editPage(id) {
     try {
-      const endpoint = currentContentType === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/';
+      const endpoint = currentContentType === 'EVENT' ? '/api/v1/cms/events/' : currentContentType === 'SCHOLARSHIP' ? '/api/v1/cms/scholarships/' : '/api/v1/cms/pages/';
       const page = await api(endpoint + encodeURIComponent(id));
       const type = page.page_type || 'GENERAL';
       if (!has(permissionCode('EDIT',type)) || !has(permissionCode('READ',type))) return;
-      currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' || type === 'EVENT' ? type : 'PAGE';
+      currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' || type === 'EVENT' || type === 'SCHOLARSHIP' ? type : 'PAGE';
       currentPageId = Number(page.id);
       byId('page-form').hidden = false;
-      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : type === 'SCHOLARSHIP' ? 'Edit beasiswa' : 'Edit draft';
       byId('page-title').value = page.title || '';
       byId('page-slug').value = page.slug || '';
       byId('page-summary').value = page.summary || '';
       byId('page-type').value = type;
       byId('page-type').disabled = true;
       byId('page-category').value = page.category || '';
-      byId('page-category').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT';
-      byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT';
+      byId('page-category').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT' && type !== 'SCHOLARSHIP';
+      byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT' && type !== 'SCHOLARSHIP';
       setEventFields(type === 'EVENT');
+      setScholarshipFields(type === 'SCHOLARSHIP');
       if (type === 'EVENT') {
         byId('event-start').value = (page.event_start_at || '').replace(' ','T').slice(0,16);
         byId('event-end').value = (page.event_end_at || '').replace(' ','T').slice(0,16);
@@ -261,6 +279,16 @@
         byId('event-organizer').value = page.organizer || '';
         byId('event-registration-url').value = page.registration_url || '';
         byId('event-contact').value = page.contact_display || '';
+      }
+      if (type === 'SCHOLARSHIP') {
+        byId('scholarship-provider').value = page.provider_name || '';
+        byId('scholarship-eligibility').value = page.eligibility_summary || '';
+        byId('scholarship-documents').value = page.required_documents_summary || '';
+        byId('scholarship-opening').value = page.opening_date || '';
+        byId('scholarship-closing').value = page.closing_date || '';
+        byId('scholarship-source-url').value = page.official_source_url || '';
+        byId('scholarship-source-verified').value = page.source_verified_at || '';
+        byId('scholarship-contact').value = page.public_contact || '';
       }
       byId('page-valid-until').value = page.valid_until ? page.valid_until.replace(' ','T').slice(0,16) : '';
       byId('page-body').value = page.body || '';
@@ -280,12 +308,12 @@
     if (!isEdit && !has(permissionCode('CREATE',type))) return;
     try {
       if (isEdit) {
-        await api((type === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/') + encodeURIComponent(currentPageId),{method:'PUT',body:readForm()});
+        await api((type === 'EVENT' ? '/api/v1/cms/events/' : type === 'SCHOLARSHIP' ? '/api/v1/cms/scholarships/' : '/api/v1/cms/pages/') + encodeURIComponent(currentPageId),{method:'PUT',body:readForm()});
       } else {
-        const result = await api(type === 'EVENT' ? '/api/v1/cms/events' : '/api/v1/cms/pages',{method:'POST',body:readForm()});
-        currentPageId = Number(type === 'EVENT' ? result.event_id : result.page_id);
+        const result = await api(type === 'EVENT' ? '/api/v1/cms/events' : type === 'SCHOLARSHIP' ? '/api/v1/cms/scholarships' : '/api/v1/cms/pages',{method:'POST',body:readForm()});
+        currentPageId = Number(type === 'EVENT' ? result.event_id : type === 'SCHOLARSHIP' ? result.scholarship_id : result.page_id);
       }
-      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : type === 'SCHOLARSHIP' ? 'Edit beasiswa' : 'Edit draft';
       byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       showMessage(workspaceMessage,'Draft berhasil disimpan.',true);
@@ -297,11 +325,12 @@
     if (!id) { showMessage(workspaceMessage,'Simpan draft sebelum membuat pratinjau.'); return; }
     const previewOnly = id !== currentPageId;
     try {
-      const page = await api((type === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/') + encodeURIComponent(id) + '/preview');
+      const page = await api((type === 'EVENT' ? '/api/v1/cms/events/' : type === 'SCHOLARSHIP' ? '/api/v1/cms/scholarships/' : '/api/v1/cms/pages/') + encodeURIComponent(id) + '/preview');
       byId('preview-title').textContent = page.title || '';
       byId('preview-summary').textContent = page.summary || '';
       byId('preview-body').textContent = page.body || '';
       byId('preview-event-details').hidden = type !== 'EVENT';
+      byId('preview-scholarship-details').hidden = type !== 'SCHOLARSHIP';
       byId('preview-event-details').textContent = type === 'EVENT' ? ('Waktu: ' + formatEventDate(page.event_start_at) + ' – ' + formatEventDate(page.event_end_at) + ' WIB\nTempat: ' + (page.venue || '') + '\nPenyelenggara: ' + (page.organizer || '') + (page.registration_url ? '\nTautan eksternal: ' + page.registration_url : '') + (page.contact_display ? '\nKontak: ' + page.contact_display : '')) : '';
       byId('preview-panel').hidden = false;
       byId('page-form').hidden = previewOnly;
@@ -316,7 +345,7 @@
     if (!has(permissionCode('PUBLISH',type)) || !id) return;
     if (!window.confirm('Terbitkan konten ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
     try {
-      await api((type === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/') + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
+      await api((type === 'EVENT' ? '/api/v1/cms/events/' : type === 'SCHOLARSHIP' ? '/api/v1/cms/scholarships/' : '/api/v1/cms/pages/') + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
       showMessage(workspaceMessage,'Konten berhasil diterbitkan.',true);
       await loadPages();
       if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
@@ -355,6 +384,7 @@
   byId('nav-news').addEventListener('click',() => setContentType('NEWS'));
   byId('nav-announcements').addEventListener('click',() => setContentType('ANNOUNCEMENT'));
   byId('nav-events').addEventListener('click',() => setContentType('EVENT'));
+  byId('nav-scholarships').addEventListener('click',() => setContentType('SCHOLARSHIP'));
   byId('dashboard-refresh').addEventListener('click',loadDashboard);
   byId('new-page-button').addEventListener('click',clearEditor);
   byId('filter-form').addEventListener('submit',async (event) => {
@@ -369,7 +399,7 @@
 
   bootstrapSession(true).then(async () => {
     if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
-    else if (has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ')) await loadPages();
+    else if (has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ') || has('CMS_SCHOLARSHIP_READ')) await loadPages();
   }).catch((error) => {
     if (error.status === 401) showLogin('');
     else showLogin(friendly(error));
