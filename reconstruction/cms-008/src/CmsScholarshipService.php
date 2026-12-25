@@ -122,7 +122,7 @@ final class CmsScholarshipService
         $count=$this->pdo->prepare("SELECT COUNT(*) FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where}");
         foreach($params as $k=>$v)$count->bindValue(':'.$k,$v,PDO::PARAM_STR);$count->execute();$total=(int)$count->fetchColumn();
         $offset=($page-1)*$pageSize;
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY COALESCE(d.opening_date,d.closing_date,'9999-12-31') ASC,p.id ASC LIMIT :limit OFFSET :offset");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.seo_title,p.seo_description,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY COALESCE(d.opening_date,d.closing_date,'9999-12-31') ASC,p.id ASC LIMIT :limit OFFSET :offset");
         foreach($params as $k=>$v)$q->bindValue(':'.$k,$v,PDO::PARAM_STR);$q->bindValue(':limit',$pageSize,PDO::PARAM_INT);$q->bindValue(':offset',$offset,PDO::PARAM_INT);$q->execute();
         $items=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$items[]=$this->normalize($row);
         return ['items'=>$items,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
@@ -151,7 +151,7 @@ final class CmsScholarshipService
         foreach($params as $k=>$v)$count->bindValue(':'.$k,$v,PDO::PARAM_STR);$count->execute();$total=(int)$count->fetchColumn();
         $offset=($page-1)*$pageSize;
         $order=$period==='closed'?'d.closing_date DESC,p.id DESC':"COALESCE(d.opening_date,d.closing_date,'9999-12-31') ASC,p.id ASC";
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY {$order} LIMIT :limit OFFSET :offset");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.seo_title,p.seo_description,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY {$order} LIMIT :limit OFFSET :offset");
         foreach($params as $k=>$v)$q->bindValue(':'.$k,$v,PDO::PARAM_STR);$q->bindValue(':limit',$pageSize,PDO::PARAM_INT);$q->bindValue(':offset',$offset,PDO::PARAM_INT);$q->execute();
         $items=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$items[]=$this->normalize($row);
         return ['items'=>$items,'period'=>$period,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
@@ -160,7 +160,7 @@ final class CmsScholarshipService
     public function publicBySlug(string $slug):array
     {
         if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug)||strlen($slug)>220)throw new CmsPageNotFound();
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.body,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE p.slug=:slug AND p.page_type='SCHOLARSHIP' AND p.status='PUBLISHED' AND p.published_at<=NOW() AND (p.valid_until IS NULL OR p.valid_until>NOW()) LIMIT 1");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.seo_title,p.seo_description,p.summary,p.body,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE p.slug=:slug AND p.page_type='SCHOLARSHIP' AND p.status='PUBLISHED' AND p.published_at<=NOW() AND (p.valid_until IS NULL OR p.valid_until>NOW()) LIMIT 1");
         $q->execute(['slug'=>$slug]);$p=$q->fetch(PDO::FETCH_ASSOC);
         if(!$p)throw new CmsPageNotFound();
         return $this->normalize($p);
