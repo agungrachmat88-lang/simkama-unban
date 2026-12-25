@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Simkama\\Cms009;
+namespace Simkama\Cms009;
 
 use Closure;
-use Simkama\\Cms\\CmsPageValidation;
-use Simkama\\Http\\HttpRequest;
-use Simkama\\Http\\HttpResponse;
+use Simkama\Cms\CmsPageValidation;
+use Simkama\Http\HttpRequest;
+use Simkama\Http\HttpResponse;
 use Throwable;
 
 final class CmsFaqPublicController
