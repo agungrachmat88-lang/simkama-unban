@@ -88,6 +88,7 @@ async function main() {
     await page.getByLabel('Kata sandi').fill('correct-password');
     await page.getByRole('button',{name:'Masuk'}).click();
     await page.getByRole('heading',{name:'Dashboard'}).waitFor();
+    await page.waitForFunction(() => document.querySelector('#count-draft')?.textContent === '2');
     check(await page.locator('#count-draft').textContent() === '2','Dashboard draft count not rendered');
     check(await page.locator('#count-published').textContent() === '3','Dashboard published count not rendered');
     check(await page.locator('#count-expiring').textContent() === '1','Dashboard expiring count not rendered');
