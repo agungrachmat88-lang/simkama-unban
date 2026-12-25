@@ -11,6 +11,7 @@ use Simkama\Security\AuthorizationDenied;
 use Simkama\Security\SessionManager;
 use Simkama\Security\AuditLogger;
 use Simkama\Security\CsrfRejected;
+use Simkama\Security\AuthorizationService;
 
 $ddl=[
 "CREATE TABLE iam_pengguna(id BIGINT UNSIGNED PRIMARY KEY,username VARCHAR(100) NOT NULL,email VARCHAR(254),password_hash VARCHAR(255) NOT NULL,status_akun VARCHAR(40) NOT NULL,last_login_at DATETIME NULL,mahasiswa_id BIGINT UNSIGNED NULL) ENGINE=InnoDB",
