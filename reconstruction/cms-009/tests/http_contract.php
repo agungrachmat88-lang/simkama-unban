@@ -11,7 +11,7 @@ use Simkama\\Cms009\\CmsFaqPublicController;
 use Simkama\\Http\\HttpRequest;
 
 $sample=['items'=>[
- ['slug'=>'faq-pengajuan-surat','title'=>'Bagaimana mengajukan surat?','summary'=>'Ajukan melalui portal.','category'=>'Administrasi','published_at'=>'2026-12-25 08:00:00'],
+ ['slug'=>'faq-pengajuan-surat','title'=>'Bagaimana mengajukan surat?','summary'=>'&lt;script&gt;alert(1)&lt;/script&gt;','category'=>'Administrasi','published_at'=>'2026-12-25 08:00:00'],
  ['slug'=>'faq-beasiswa','title'=>'Kapan beasiswa dibuka?','summary'=>'Lihat informasi resmi.','category'=>'Beasiswa','published_at'=>'2026-12-24 08:00:00']
 ],'page'=>1,'page_size'=>10,'total'=>2,'page_count'=>1];
 $queries=[];
@@ -27,7 +27,7 @@ $html=$controller->handle($request('GET','/faq'));
 $checks['public FAQ directory returns 200']=$html->status===200;
 $checks['FAQ directory lists questions and canonical page links']=str_contains($html->body,'Bagaimana mengajukan surat?')&&str_contains($html->body,'/pages/faq-pengajuan-surat');
 $checks['FAQ category and summary are rendered']=str_contains($html->body,'Administrasi')&&str_contains($html->body,'Ajukan melalui portal.');
-$checks['FAQ output escapes untrusted content']=!str_contains($html->body,'<script>')&&str_contains($html->body,'&lt;script&gt;')===false;
+$checks['FAQ output escapes untrusted content']=!str_contains($html->body,'<script>')&&str_contains($html->body,'&amp;lt;script&amp;gt;');
 $api=$controller->handle($request('GET','/api/v1/public/faq',['category'=>'Administrasi']));
 $payload=json_decode($api->body,true);
 $checks['public FAQ JSON endpoint returns safe list and metadata']=$api->status===200&&is_array($payload)&&$payload['total']===2&&$payload['items'][0]['slug']==='faq-pengajuan-surat';
