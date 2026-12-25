@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>Admin Workspace — SIMKAMA UNBAN</title>
+  <link rel="stylesheet" href="/assets/admin.css">
+  <script src="/assets/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="topbar">
+    <a class="brand" href="/">SIMKAMA UNBAN</a>
+    <span class="topbar-label">Admin Workspace</span>
+    <button id="logout-button" class="button button-quiet" type="button" hidden>Keluar</button>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section id="login-view" class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">Pengelolaan konten</p>
+      <h1 id="login-title">Masuk ke CMS</h1>
+      <p class="muted">Gunakan akun yang telah diberi penugasan dan izin CMS.</p>
+      <form id="login-form" novalidate>
+        <label for="login-username">Nama pengguna</label>
+        <input id="login-username" name="username" autocomplete="username" required maxlength="254">
+        <label for="login-password">Kata sandi</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="1024">
+        <button class="button button-primary button-wide" type="submit">Masuk</button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="workspace-view" class="workspace" hidden aria-label="Ruang kerja CMS">
+      <aside class="sidebar">
+        <div class="principal">
+          <span class="eyebrow">Akun aktif</span>
+          <strong id="principal-name">—</strong>
+        </div>
+        <nav class="side-nav" aria-label="Navigasi admin">
+          <button type="button" class="nav-button" data-view="dashboard-view" id="nav-dashboard">Dashboard</button>
+          <button type="button" class="nav-button" data-view="pages-view" id="nav-pages">Halaman</button>
+        </nav>
+        <p class="sidebar-note">Akses menu mengikuti izin aktif. Server tetap memeriksa izin pada setiap permintaan.</p>
+      </aside>
+
+      <div class="workspace-main">
+        <p id="workspace-message" class="message" role="status" aria-live="polite"></p>
+
+        <section id="dashboard-view" class="content-view" aria-labelledby="dashboard-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Ringkasan aktual</p>
+              <h1 id="dashboard-title">Dashboard</h1>
+            </div>
+            <button id="dashboard-refresh" class="button button-secondary" type="button">Muat ulang</button>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><span>Draft</span><strong id="count-draft">—</strong></article>
+            <article class="stat-card"><span>Terbit</span><strong id="count-published">—</strong></article>
+            <article class="stat-card"><span>Segera kedaluwarsa</span><strong id="count-expiring">—</strong></article>
+          </div>
+          <p class="muted small">Angka dihitung dari halaman DRAFT dan PUBLISHED yang tersimpan. Tidak ada metrik review atau penjadwalan pada tahap ini.</p>
+        </section>
+
+        <section id="pages-view" class="content-view" aria-labelledby="pages-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Konten</p>
+              <h1 id="pages-title">Halaman</h1>
+            </div>
+            <button id="new-page-button" class="button button-primary" type="button" hidden>Buat halaman</button>
+          </div>
+          <form id="filter-form" class="filter-bar">
+            <label class="filter-search" for="page-search">Cari judul atau slug
+              <input id="page-search" type="search" maxlength="100" autocomplete="off">
+            </label>
+            <label for="page-status">Status
+              <select id="page-status">
+                <option value="">Semua status</option>
+                <option value="DRAFT">Draft</option>
+                <option value="PUBLISHED">Terbit</option>
+              </select>
+            </label>
+            <button class="button button-secondary" type="submit">Terapkan</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <caption>Daftar halaman CMS yang dapat diakses</caption>
+              <thead><tr><th scope="col">Judul</th><th scope="col">Slug</th><th scope="col">Status</th><th scope="col">Diperbarui</th><th scope="col">Aksi</th></tr></thead>
+              <tbody id="page-rows"><tr><td colspan="5" class="empty-cell">Memuat data…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button id="page-previous" class="button button-secondary" type="button">Sebelumnya</button>
+            <span id="page-indicator" class="muted" aria-live="polite">Halaman 1</span>
+            <button id="page-next" class="button button-secondary" type="button">Berikutnya</button>
+          </div>
+        </section>
+
+        <section id="editor-view" class="content-view" aria-labelledby="editor-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Editor teks biasa</p>
+              <h1 id="editor-title">Buat halaman</h1>
+            </div>
+            <button id="back-to-pages" class="button button-secondary" type="button">Kembali ke daftar</button>
+          </div>
+          <form id="page-form" class="editor-form">
+            <label for="page-title">Judul</label>
+            <input id="page-title" name="title" required maxlength="200">
+            <label for="page-slug">Slug</label>
+            <input id="page-slug" name="slug" required maxlength="220" pattern="[a-z0-9]+(-[a-z0-9]+)*">
+            <label for="page-summary">Ringkasan</label>
+            <textarea id="page-summary" name="summary" rows="2" maxlength="500"></textarea>
+            <label for="page-type">Jenis halaman</label>
+            <select id="page-type" name="page_type">
+              <option value="GENERAL">Umum</option>
+              <option value="ABOUT">Tentang</option>
+              <option value="SERVICE">Layanan</option>
+              <option value="POLICY">Kebijakan</option>
+            </select>
+            <label for="page-valid-until">Berlaku sampai (opsional)</label>
+            <input id="page-valid-until" name="valid_until" type="datetime-local">
+            <label for="page-body">Isi halaman (teks biasa)</label>
+            <textarea id="page-body" name="body" rows="12" required maxlength="100000"></textarea>
+            <p class="muted small">HTML, Markdown, media, dan rich-text tidak didukung. Isi akan ditampilkan sebagai teks aman.</p>
+            <div class="form-actions">
+              <button id="save-draft-button" class="button button-primary" type="submit">Simpan draft</button>
+              <button id="preview-button" class="button button-secondary" type="button" hidden>Pratinjau</button>
+              <button id="publish-button" class="button button-danger" type="button" hidden>Terbitkan</button>
+            </div>
+          </form>
+          <section id="preview-panel" class="preview-panel" aria-labelledby="preview-title" hidden>
+            <div class="preview-banner">Pratinjau — belum dipublikasikan</div>
+            <h2 id="preview-title"></h2>
+            <p id="preview-summary" class="muted"></p>
+            <pre id="preview-body" class="preview-body"></pre>
+          </section>
+        </section>
+
+        <section id="no-access-view" class="content-view" hidden>
+          <h1>Akses belum tersedia</h1>
+          <p class="muted">Akun ini belum memiliki izin CMS yang diperlukan. Hubungi pengelola yang berwenang.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">SIMKAMA UNBAN · Admin Workspace · Internal access only</footer>
+</body>
+</html>
