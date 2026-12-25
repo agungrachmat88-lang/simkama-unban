@@ -13,10 +13,14 @@ cp "$ROOT/index.html" "$OUT/index.html"
 cp "$ROOT/admin.html" "$OUT/admin.html"
 cp -a "$ROOT/assets" "$OUT/assets"
 cp "$PACKAGE/_simkama_private/.htaccess" "$OUT/_simkama_private/.htaccess"
-for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cms-004 cms-005 cms-006; do
+for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cms-004 cms-005; do
   test -d "$SOURCE/$module"
   cp -a "$SOURCE/$module" "$PRIVATE/$module"
 done
+mkdir -p "$PRIVATE/cms-006/src" "$PRIVATE/cms-006/migrations"
+cp -a "$SOURCE/cms-006/src/." "$PRIVATE/cms-006/src/"
+cp -a "$SOURCE/cms-006/migrations/." "$PRIVATE/cms-006/migrations/"
+cp "$SOURCE/cms-006/README.md" "$PRIVATE/cms-006/README.md"
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
 Work: CMS-006 News and Announcements Publishing Foundation / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
