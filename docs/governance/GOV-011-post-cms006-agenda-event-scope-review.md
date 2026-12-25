@@ -4,7 +4,7 @@
 **Work ID:** GOV-011  
 **Acceptance ID:** ACC-GOV-011  
 **Date:** 25 December 2026  
-**Status:** REVIEW — governance scope/dependency review only  
+**Status:** ACCEPTED / CLOSED — governance scope/dependency review only  
 **Authority:** Internal delegated AI Product Owner decision; not formal university approval  
 **Production approval:** NO
 
@@ -127,13 +127,13 @@ Operational event registration, RSVP, attendance, check-in, capacity/quota, part
 | GOV11-07 | Informational agenda separated from operational registration/attendance | PASS | CMS-001 future operational-module boundary and GOV-010 deferral |
 | GOV11-08 | Security, privacy, accessibility and package gates defined | PASS | G1–G10 and explicit exclusions |
 | GOV11-09 | CMS-007 scope bounded and prior accepted work not reopened | PASS | Section 4/5; regression-only reuse of prior modules |
-| GOV11-10 | GitHub/Dropbox governance artifacts and MPR records archived/read back | PENDING | Complete after report/archive and MPR read-back |
+| GOV11-10 | GitHub/Dropbox governance artifacts and MPR records archived/read back | PASS | GitHub GOV-011 artifact read back; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 1 read back; GitHub MPR commit `a1d02a28330f017fe86fb2e037860d85d5dfb130` and Dropbox MPR revision 241 read back. |
 
 ## 8. Final decision
 
-**GOV-011:** REVIEW — 9/10 criteria PASS; archive and MPR reconciliation pending.  
-**Recommended next eligible work:** CMS-007 — Agenda and Event Information Publishing Foundation, to be registered only after GOV-011 acceptance/closure.  
-**CMS-007:** NOT STARTED; no implementation in GOV-011.  
+**GOV-011:** ACCEPTED / CLOSED — 10/10 review criteria PASS.  
+**Next eligible work:** CMS-007 — Agenda and Event Information Publishing Foundation, REGISTERED / NOT STARTED after GOV-011 acceptance/closure.  
+**CMS-007:** REGISTERED / NOT STARTED; implementation is the next separate work item and is not part of GOV-011.  
 **Production approval:** NO. GOV-CR-022 remains in force and GitHub Pages automatic deployment remains disabled.
 
 This governance review changes no application code and does not constitute formal university approval.
