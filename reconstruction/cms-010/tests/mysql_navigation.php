@@ -57,7 +57,7 @@ $rejects(fn()=>$service->saveItem(101,['label'=>'Private','target_type'=>'ROUTE'
 $rejects(fn()=>$service->saveItem(101,['label'=>'Unknown','target_type'=>'ROUTE','target_value'=>'/unknown','is_visible'=>true]),'Unknown route was accepted.');
 $rejects(fn()=>$service->saveItem(101,['label'=>'Draft','target_type'=>'PAGE','page_id'=>$draft,'is_visible'=>true]),'Draft page target was accepted.');
 $rejects(fn()=>$service->saveItem(101,['label'=>'Expired','target_type'=>'PAGE','page_id'=>$expired,'is_visible'=>true]),'Expired page target was accepted.');
-$rejects(fn()=>$service->saveItem(101,['label'=>'Duplicate','target_type'=>'ROUTE','target_value'=>'/news','is_visible'=>true]),'Duplicate root label was accepted after case folding.');
+$rejects(fn()=>$service->saveItem(101,['label'=>'beranda','target_type'=>'ROUTE','target_value'=>'/news','is_visible'=>true]),'Case-insensitive duplicate root label was accepted.');
 $rejects(fn()=>$service->saveItem(101,['label'=>'Beranda','target_type'=>'ROUTE','target_value'=>'/news','is_visible'=>true]),'Duplicate root label was accepted.');
 $rejects(fn()=>$service->saveItem(101,['label'=>'Cycle','target_type'=>'ROUTE','target_value'=>'/news','parent_item_id'=>$child,'is_visible'=>true]),'Third hierarchy level was accepted.');
 $rejects(fn()=>$service->saveItem(101,['id'=>$root,'label'=>'Cycle','target_type'=>'ROUTE','target_value'=>'/news','parent_item_id'=>$child,'is_visible'=>true]),'Parent-child cycle was accepted.');
