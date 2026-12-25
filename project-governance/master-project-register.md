@@ -399,6 +399,7 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 
 | ACC-CMS-006 | CMS-006 | ACCEPTED / CLOSED | 10/10 criteria PASS | CMS-006 CI 51702697622 SUCCESS; HTTP 8/8; MySQL migration/RBAC/lifecycle/type/category/publication/audit PASS; Playwright 22 assertions PASS; CMS-003/004/005 regressions SUCCESS; artifact 17815539016 and 64/64 package manifest checksums verified; Dropbox source snapshots 1–3, final report and MPR read back; production approval NO |
 | ACC-CMS-007 | CMS-007 | ACCEPTED / CLOSED | 10/10 gates PASS | PR #18 merged commit `64a2cdabe925023425c4bf38e1474748ad2965b0`; integrated CI 51709486476 SUCCESS; HTTP 14/14, MySQL event migration/lifecycle/RBAC/revision/expiry/public agenda PASS, Chromium 21/21; CMS-003/004/005/006 regressions PASS; PR candidate artifact 17818641131; post-merge artifact 17818866885 (125,194 bytes; outer SHA-256 `ddb0cf89fd9eb3c45bae2c3117a3cef572efb5d09e828143080f334a3feb5097`); inner fixed-htdocs ZIP 143,306 bytes, SHA-256 `7c1b2f6c39b788ad85187c7235d7bdb008990683007c0d3ded655e54be8dfe3`; 69/69 manifest checksums verified; Dropbox final acceptance report `id:bGi8Yah1SZ0AAAAAAAABVg`; Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw`; both read back; production approval NO |
+| ACC-GOV-012 | GOV-012 | ACCEPTED / CLOSED | 10/10 review criteria PASS | GitHub `docs/governance/GOV-012-post-cms007-next-work-scope-review.md` commit `c84818c741472f161bddb244206e7abafa0adc4d`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABWQ`; MPR GitHub/Dropbox read-back; CMS-008 registered as sole next work item, NOT STARTED; production approval NO |
 
 ## 5. Change Register
 
@@ -606,7 +607,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **CMS-004 boundary:** No admin dashboard/editor, media, news/announcements, scheduler, rich text, official content, student data, production migration, hosting certification or deployment.
 
-**Latest project position:** CMS-001 through CMS-007 and GOV-009 through GOV-011 are ACCEPTED / CLOSED within their exact scopes. CMS-007 is closed as informational agenda/event publishing only. The next CMS work requires a separate scope/dependency review before registration. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
+**Latest project position:** CMS-001 through CMS-007 and GOV-009 through GOV-012 are ACCEPTED / CLOSED within their exact scopes. CMS-007 is closed as informational agenda/event publishing only. CMS-008 — Scholarship Information Publishing Foundation — is registered NOT STARTED as the sole next CMS work item under GOV-012. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
 
 ## 20. GOV-009 — CMS Next-Work Scope and Dependency Review
 
@@ -672,8 +673,20 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **GOV-011 final decision:** ACCEPTED / CLOSED — 10/10 scope/dependency review criteria PASS. CMS-007 — Agenda and Event Information Publishing Foundation — is ACCEPTED / CLOSED under the approved informational-only scope. No application implementation is included in GOV-011.
 
-**CMS-007 final decision:** ACCEPTED / CLOSED — ACC-CMS-007 10/10 gates PASS. PR #18 merged, CI and regression evidence verified, package integrity verified, and final report archived in GitHub and Dropbox. No CMS-008 or later work is registered; conduct a separate scope/dependency review before selecting the next CMS item.
+**CMS-007 final decision:** ACCEPTED / CLOSED — ACC-CMS-007 10/10 gates PASS. PR #18 merged, CI and regression evidence verified, package integrity verified, and final report archived in GitHub and Dropbox. GOV-012 subsequently completed the required next-work review; CMS-008 is now registered NOT STARTED as the sole next CMS item.
 
 **GOV-011 artifact:** GitHub `docs/governance/GOV-011-post-cms006-agenda-event-scope-review.md` commit `ca7e61bf7acf2aac08252d5ec07caab9fc1ded53`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 2. GitHub MPR and Dropbox MPR revision 242 were read back after the closure update.
 
 **CMS-007 boundary candidate:** Informational agenda/event publishing only. No RSVP, registration submission, attendance, capacity, participant records, payments, recurring events, calendar sync, media upload, production role grants, real student/staff data, production migration or deployment. Production approval remains NO.
+
+
+## 25. GOV-012 — Post-CMS-007 Next-Work Scope and Dependency Review
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-012 | Post-CMS-007 Next-Work Scope and Dependency Review | Review CMS-001–CMS-007 and determine the next bounded CMS work item; assess scholarship, FAQ/contact, organization/UKM, achievement, media/gallery and navigation/SEO dependencies | ACCEPTED / CLOSED — governance review only | ACC-GOV-012 10/10 criteria PASS; GitHub `docs/governance/GOV-012-post-cms007-next-work-scope-review.md` commit `c84818c741472f161bddb244206e7abafa0adc4d`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABWQ`; repository search and baseline review recorded; MPR dual read-back. |
+| CMS-008 | Scholarship Information Publishing Foundation | Informational scholarship list/detail, provider and eligibility summaries, required-documents summary, published dates, verified official source URL and last-verified date; no application/selection workflow or applicant data | NOT STARTED — sole next CMS work item | Registered only after GOV-012 closure. Requires fresh DDL/RBAC inspection and official source/content-owner verification before real content. No CMS-008 implementation started. |
+
+**GOV-012 final decision:** ACCEPTED / CLOSED — 10/10 scope/dependency review criteria PASS. CMS-008 is registered as the sole next CMS work item, NOT STARTED.
+
+**CMS-008 boundary:** Public scholarship information only. No application form, applicant account, document upload, eligibility screening, ranking, selection, recipient list, disbursement, monitoring, personal applicant data, production migration, role grants, hosting upload or deployment. Official provider/source data must be verified by an authorized content owner before publication. Production approval remains NO.
