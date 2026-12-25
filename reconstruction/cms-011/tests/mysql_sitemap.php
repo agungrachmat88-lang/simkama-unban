@@ -30,9 +30,6 @@ $rows=[
 ];
 foreach($rows as $r)$insert->execute([$r[0],$r[1],$r[2],$r[3],$r[4],$r[5],$r[6],$r[7],$r[8],$r[9]]);
 require_once __DIR__.'/../../../reconstruction/rb03-28/bootstrap.php';
-use Simkama\Cms011\CmsSeoService;
-use Simkama\Cms011\CmsSeoHttpController;
-use Simkama\Http\HttpRequest;
 $service=new CmsSeoService($pdo);
 $entries=$service->publicEntries();
 $paths=array_column($entries,'path');
