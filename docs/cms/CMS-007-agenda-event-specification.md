@@ -1,7 +1,7 @@
 # CMS-007 — Agenda and Event Information Publishing Foundation
 
 **Work ID:** CMS-007  
-**Status:** IN PROGRESS — sole active implementation item  
+**Status:** ACCEPTED / CLOSED — informational event publishing scope implemented and validated  
 **Governance:** GOV-011 ACCEPTED / CLOSED, 10/10  
 **Production approval:** NO
 
