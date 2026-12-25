@@ -25,7 +25,7 @@ $checks['authenticated event list read']=$controller->handle($request('GET','/ap
 $checks['authenticated event detail read']=$controller->handle($request('GET','/api/v1/cms/events/81',[],['__Host-simkama_session'=>'valid']))->status===200;
 $checks['authenticated protected event preview']=$controller->handle($request('GET','/api/v1/cms/events/81/preview',[],['__Host-simkama_session'=>'valid']))->status===200;
 $checks['missing Origin rejected']=$controller->handle($request('POST','/api/v1/cms/events',['content-type'=>'application/json'],['__Host-simkama_session'=>'valid'],'{}'))->status===403;
-$checks['invalid CSRF rejected']=$controller->handle($request('POST','/api/v1/cms/events',$headers,['__Host-simkama_session'=>'valid'],'{}'))->status===201;
+$checks['valid Origin and CSRF allow event draft create']=$controller->handle($request('POST','/api/v1/cms/events',$headers,['__Host-simkama_session'=>'valid'],'{}'))->status===201;
 $badHeaders=$headers;$badHeaders['x-csrf-token']='bad';
 $checks['bad CSRF rejected']=$controller->handle($request('POST','/api/v1/cms/events',$badHeaders,['__Host-simkama_session'=>'valid'],'{}'))->status===403;
 $create=$controller->handle($request('POST','/api/v1/cms/events',$headers,['__Host-simkama_session'=>'valid'],'{"title":"Event"}'));
