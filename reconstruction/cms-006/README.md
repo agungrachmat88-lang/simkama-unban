@@ -1,6 +1,6 @@
 # CMS-006 — News and Announcements Publishing Foundation
 
-Status: IN PROGRESS  
+Status: ACCEPTED / CLOSED — 10/10 acceptance criteria PASS  
 Work ID: CMS-006  
 Governance: GOV-010 ACCEPTED / CLOSED  
 Branch: cms-006-news-announcements-foundation
