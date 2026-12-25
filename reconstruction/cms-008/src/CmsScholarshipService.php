@@ -54,7 +54,6 @@ final class CmsScholarshipService
             if($p['status']!=='DRAFT')throw new CmsPageConflict();
             $u=$this->pdo->prepare("UPDATE cms_page SET slug=:slug,title=:title,summary=:summary,body=:body,category=:category,valid_until=:until,updated_at=NOW() WHERE id=:id AND page_type='SCHOLARSHIP' AND status='DRAFT'");
             $u->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'until'=>$d['valid_until'],'id'=>$pageId]);
-            if($u->rowCount()!==1)throw new CmsPageConflict();
             $this->writeDetail($pageId,$d);
             $this->snapshot($pageId,$d,'DRAFT',$actorId,'Scholarship information draft updated');
             $this->audit->record($actorId,'CMS_SCHOLARSHIP_DRAFT_UPDATED','cms_page',$pageId,[],$ip);
