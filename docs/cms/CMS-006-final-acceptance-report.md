@@ -28,7 +28,7 @@ The existing CMS-005 session, CSRF, strict Origin, exact-scope RBAC, audit and d
 | AC-07 | Escaping, plain-text content and generic errors | PASS | MySQL verifies escaped summary/body, no executable script, generic invalid-filter and not-found behavior. |
 | AC-08 | Responsive and keyboard-operable browser UI | PASS | Playwright Chromium CMS-006 browser suite: 22 assertions PASS, including type-specific menus, editor controls, mobile viewport and keyboard behavior. |
 | AC-09 | CMS-003/004/005, homepage and package regressions | PASS | CMS-003 run 51702697599 SUCCESS (HTTP 7/7, MySQL 18/18); CMS-004 run 51702697624 SUCCESS (HTTP 13/13, MySQL 7/7); CMS-005 run 51702697609 SUCCESS (HTTP 19/19, MySQL 25/25, browser 24/24, package PASS). |
-| AC-10 | GitHub/Dropbox archive, package manifest, report and MPR read-back | PASS | GitHub PR #17 source; Dropbox source snapshot parts 1–3 read back; final report and both MPR copies read back; package artifact 17815539016 verified with 64/64 SHA-256 manifest entries and zero CMS-006 test-harness directories in runtime package. |
+| AC-10 | GitHub/Dropbox archive, package manifest, report and MPR read-back | PASS | GitHub PR #17 source; Dropbox source snapshot parts 1–3 read back; final report and both MPR copies read back; post-merge package artifact 17814454881 verified with 64/64 SHA-256 manifest entries and zero CMS-006 test-harness directories in runtime package. |
 
 ## 3. CI evidence
 
@@ -62,7 +62,7 @@ Package includes CMS-006 README, candidate migration and public controller under
 - Each source snapshot document was read back; source code, test and manifest sections were present.
 - Dropbox final acceptance report `id:bGi8Yah1SZ0AAAAAAAABSA` was read back.
 - Dropbox post-merge package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABUA` revision 1 was read back; 64/64 entries were independently verified.
-- GitHub MPR `project-governance/master-project-register.md` and Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` was read back with CMS-006 ACCEPTED / CLOSED.
+- GitHub MPR `project-governance/master-project-register.md` and Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` were read back with CMS-006 ACCEPTED / CLOSED.
 - Package artifact and 64-entry checksum manifest were independently downloaded and verified.
 
 ## 6. Security and production boundary
