@@ -45,6 +45,7 @@
           <button type="button" class="nav-button" data-view="pages-view" id="nav-announcements" hidden>Pengumuman</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-events" hidden>Agenda</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-scholarships" hidden>Beasiswa</button>
+          <button type="button" class="nav-button" data-view="pages-view" id="nav-scholarships" hidden>Beasiswa</button>
         </nav>
         <p class="sidebar-note">Akses menu mengikuti izin aktif. Server tetap memeriksa izin pada setiap permintaan.</p>
       </aside>
@@ -131,9 +132,30 @@
               <option value="ANNOUNCEMENT">Pengumuman</option>
               <option value="EVENT">Agenda</option>
               <option value="SCHOLARSHIP">Beasiswa</option>
+              <option value="SCHOLARSHIP">Beasiswa</option>
             </select>
             <label id="page-category-label" for="page-category">Kategori (opsional)</label>
             <input id="page-category" name="category" maxlength="80" autocomplete="off">
+            <section id="scholarship-fields" class="event-fields" hidden aria-labelledby="scholarship-fields-title">
+              <h2 id="scholarship-fields-title">Informasi beasiswa</h2>
+              <p class="muted small">Isi hanya berdasarkan sumber resmi penyedia. Tanggal verifikasi wajib dicatat. Modul ini tidak menerima pendaftaran atau dokumen pemohon.</p>
+              <label for="scholarship-provider">Nama penyedia</label>
+              <input id="scholarship-provider" maxlength="200" required disabled>
+              <label for="scholarship-eligibility">Ringkasan persyaratan (opsional)</label>
+              <textarea id="scholarship-eligibility" rows="3" maxlength="3000" disabled></textarea>
+              <label for="scholarship-documents">Ringkasan dokumen (opsional)</label>
+              <textarea id="scholarship-documents" rows="3" maxlength="3000" disabled></textarea>
+              <label for="scholarship-opening">Tanggal mulai (opsional)</label>
+              <input id="scholarship-opening" type="date" disabled>
+              <label for="scholarship-closing">Tanggal berakhir (opsional)</label>
+              <input id="scholarship-closing" type="date" disabled>
+              <label for="scholarship-source">URL sumber resmi HTTPS</label>
+              <input id="scholarship-source" type="url" maxlength="2048" placeholder="https://..." required disabled>
+              <label for="scholarship-contact">Kontak publik (opsional)</label>
+              <input id="scholarship-contact" maxlength="200" disabled>
+              <label for="scholarship-verified">Tanggal terakhir diverifikasi</label>
+              <input id="scholarship-verified" type="date" required disabled>
+            </section>
             <section id="event-fields" class="event-fields" hidden aria-labelledby="event-fields-title">
               <h2 id="event-fields-title">Informasi kegiatan</h2>
               <p class="muted small">Waktu diinput dan ditampilkan dalam zona Asia/Jakarta (WIB).</p>
@@ -188,6 +210,7 @@
             <h2 id="preview-title"></h2>
             <p id="preview-summary" class="muted"></p>
             <div id="preview-event-details" class="preview-event-details" hidden></div>
+            <div id="preview-scholarship-details" class="preview-event-details" hidden></div>
             <div id="preview-scholarship-details" class="preview-event-details" hidden></div>
             <pre id="preview-body" class="preview-body"></pre>
           </section>
