@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 use Simkama\Http\AuthHttpController;
-use Simkama\Http\CmsPageHttpController;
+use Simkama\Cms\CmsPageHttpController;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
 use Simkama\Security\AuthorizationDenied;
