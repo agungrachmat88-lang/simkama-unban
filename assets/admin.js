@@ -193,33 +193,41 @@
       slug:byId('page-slug').value.trim(),
       summary:byId('page-summary').value.trim(),
       page_type:byId('page-type').value,
+      category:byId('page-category').value.trim() || null,
       valid_until:byId('page-valid-until').value ? byId('page-valid-until').value.replace('T',' ') + ':00' : null,
       body:byId('page-body').value
     };
   }
   function clearEditor() {
     currentPageId = null; byId('page-form').hidden = false; byId('page-form').reset(); byId('preview-panel').hidden = true;
-    byId('editor-title').textContent = 'Buat halaman';
-    byId('save-draft-button').hidden = !has('CMS_PAGE_CREATE');
+    byId('editor-title').textContent = currentContentType === 'NEWS' ? 'Buat berita' : currentContentType === 'ANNOUNCEMENT' ? 'Buat pengumuman' : 'Buat halaman';
+    const type = currentContentType === 'PAGE' ? 'GENERAL' : currentContentType;
+    byId('page-type').value = type;
+    byId('page-type').disabled = currentContentType !== 'PAGE';
+    byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
   }
   async function editPage(id) {
-    if (!has('CMS_PAGE_EDIT')) return;
     try {
       const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id));
+      const type = page.page_type || 'GENERAL';
+      if (!has(permissionCode('EDIT',type))) return;
+      currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' ? type : 'PAGE';
       currentPageId = Number(page.id);
       byId('page-form').hidden = false;
-      byId('editor-title').textContent = 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : 'Edit draft';
       byId('page-title').value = page.title || '';
       byId('page-slug').value = page.slug || '';
       byId('page-summary').value = page.summary || '';
-      byId('page-type').value = page.page_type || 'GENERAL';
+      byId('page-type').value = type;
+      byId('page-type').disabled = true;
+      byId('page-category').value = page.category || '';
       byId('page-valid-until').value = page.valid_until ? page.valid_until.replace(' ','T').slice(0,16) : '';
       byId('page-body').value = page.body || '';
-      byId('save-draft-button').hidden = false;
-      byId('preview-button').hidden = !has('CMS_PAGE_PREVIEW');
-      byId('publish-button').hidden = !has('CMS_PAGE_PUBLISH');
+      byId('save-draft-button').hidden = !has(permissionCode('EDIT',type));
+      byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
+      byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       byId('preview-panel').hidden = true;
       showView('editor-view');
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
@@ -228,8 +236,9 @@
     event.preventDefault();
     if (!byId('page-form').reportValidity()) return;
     const isEdit = currentPageId !== null;
-    if (isEdit && !has('CMS_PAGE_EDIT')) return;
-    if (!isEdit && !has('CMS_PAGE_CREATE')) return;
+    const type = byId('page-type').value;
+    if (isEdit && !has(permissionCode('EDIT',type))) return;
+    if (!isEdit && !has(permissionCode('CREATE',type))) return;
     try {
       if (isEdit) {
         await api('/api/v1/cms/pages/' + encodeURIComponent(currentPageId),{method:'PUT',body:readForm()});
@@ -238,13 +247,14 @@
         currentPageId = Number(result.page_id);
       }
       byId('editor-title').textContent = 'Edit draft';
-      byId('preview-button').hidden = !has('CMS_PAGE_PREVIEW');
-      byId('publish-button').hidden = !has('CMS_PAGE_PUBLISH');
+      byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
+      byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       showMessage(workspaceMessage,'Draft berhasil disimpan.',true);
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
   async function previewPage(id = currentPageId) {
-    if (!has('CMS_PAGE_PREVIEW')) return;
+    const type = currentContentType === 'PAGE' ? byId('page-type').value : currentContentType;
+    if (!has(permissionCode('PREVIEW',type))) return;
     if (!id) { showMessage(workspaceMessage,'Simpan draft sebelum membuat pratinjau.'); return; }
     const previewOnly = id !== currentPageId;
     try {
@@ -255,13 +265,14 @@
       byId('preview-panel').hidden = false;
       byId('page-form').hidden = previewOnly;
       byId('editor-title').textContent = previewOnly ? 'Pratinjau halaman' : 'Edit draft';
-      byId('preview-button').hidden = previewOnly || !has('CMS_PAGE_PREVIEW');
-      byId('publish-button').hidden = previewOnly || !has('CMS_PAGE_PUBLISH');
+      byId('preview-button').hidden = previewOnly || !has(permissionCode('PREVIEW',type));
+      byId('publish-button').hidden = previewOnly || !has(permissionCode('PUBLISH',type));
       showView('editor-view');
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
   async function publishPage(id = currentPageId) {
-    if (!has('CMS_PAGE_PUBLISH') || !id) return;
+    const type = currentContentType === 'PAGE' ? byId('page-type').value : currentContentType;
+    if (!has(permissionCode('PUBLISH',type)) || !id) return;
     if (!window.confirm('Terbitkan halaman ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
     try {
       await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
