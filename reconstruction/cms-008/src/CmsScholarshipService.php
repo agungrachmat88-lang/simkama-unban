@@ -235,7 +235,7 @@ final class CmsScholarshipService
     private function text(mixed $value,int $max,bool $allowNewlines,string $field):?string
     {
         if($value===null||$value===''){
-            if($nullable)return null;
+            if($allowNewlines)return null;
             throw new CmsPageValidation('Invalid '.$field.'.');
         }
         if(!is_string($value)||preg_match('//u',$value)!==1||$this->charLength($value)>$max)throw new CmsPageValidation('Invalid '.$field.'.');
