@@ -340,3 +340,62 @@ The isolated PHP preview uses synthetic records only and runs inside the GitHub 
 **Limitations:** official profile content must still be supplied/verified by the institution before publication; no real profile record was seeded. This is a content governance/release prerequisite, not an implementation defect. The PR remains draft/open/unmerged and F-01 remains OPEN / NOT ACCEPTED.
 
 **Final status: F02-P01 = FULL PASS / CLOSED (technical implementation scope only). Do not reopen absent a defect or approved change. F02-P02 remains the next unaccepted item; do not start it until separately instructed.**
+
+
+## 16. Final acceptance record — F02-P02 Layanan Mahasiswa
+
+**Decision:** FULL PASS / CLOSED — technical implementation acceptance only.  
+**Validated PR head:** `f8942a9ffb8f181d5514ca12d7998fb6fdb18492`.  
+**PR:** [#36](https://github.com/agungrachmat88-lang/simkama-unban/pull/36), remains DRAFT / OPEN / UNMERGED.
+
+### Scope and implementation
+- Public directory route: `GET /layanan`, backed only by existing `cms_page.page_type='SERVICE'`.
+- Detail links reuse the existing published-only `GET /pages/{slug}` renderer.
+- No new table, migration, role, permission grant, CMS lifecycle, or transactional application workflow was introduced.
+- The page presents service information, requirements and procedures only when content is authored, verified by the responsible service owner, and published through the existing CMS workflow. No service channel, SLA, eligibility, official contact or transaction capability is invented.
+- Shared read model retains the published-only predicate and validity window; search and pagination are bounded; query values are parameterized and LIKE wildcard characters escaped.
+- HTTP controller is GET-only, escapes output, provides empty/no-result and generic error states, and sets restrictive response security headers.
+
+### Dedicated browser evidence
+F-02 workflow [51829087119](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087119):
+- Dedicated isolated service browser: PASS.
+- General public directory browser regression: PASS.
+- PHP contract: PASS.
+- Disposable MySQL published-only/type isolation integration: PASS.
+- Fixed-htdocs package boundary: PASS.
+- The service browser uses synthetic fixtures in the isolated CI router only; it does not seed application or production content.
+- Playwright checks desktop 1440×900, tablet 768×1024 and mobile 390×844; listing, CMS detail link, search, no-result state and no horizontal overflow. Desktop/tablet/mobile screenshots are archived in `f02-p02-service-browser-evidence` for 90 days.
+
+### Latest-head regression evidence
+All workflows below completed SUCCESS against the same validated head `f8942a9ffb8f181d5514ca12d7998fb6fdb18492`:
+- F-02: [51829087119](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087119) — all six jobs PASS.
+- CMS-003: [51829087202](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087202) — PHP and MySQL lifecycle PASS.
+- CMS-004: [51829087132](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087132) — published-only MySQL and PHP/package PASS.
+- CMS-009: [51829087129](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087129) — PHP, MySQL and package PASS.
+- CMS-008: [51829087128](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087128) — browser, MySQL, PHP and package PASS.
+- CMS-010: [51829087126](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087126) — browser, PHP, MySQL and package PASS.
+- CMS-005: [51829087112](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087112) — PHP, browser, package and MySQL PASS.
+- GOV-017: [51829087118](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087118) — homepage contract PASS.
+- GOV-016: [51829087107](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087107) — package/image PASS.
+
+### Acceptance gate disposition
+| Gate | Result | Evidence |
+|---|---|---|
+| G1 Scope traceability | PASS | SERVICE allowlist; existing CMS source and responsible-owner publication boundary |
+| G2 Route correctness | PASS | `/layanan` and `/pages/{slug}` route/package contracts |
+| G3 Publication integrity | PASS | Disposable MySQL tests; published-only, type isolation, future and expired records excluded |
+| G4 Privacy/security | PASS | Public field allowlist, parameterized queries, escaped output, generic errors and restrictive headers |
+| G5 UX states | PASS | Populated, search, no-result, invalid/not-found and service-unavailable contracts |
+| G6 Responsive/accessibility | PASS | Playwright desktop/tablet/mobile and overflow checks; semantic search controls |
+| G7 CMS reuse | PASS | Existing CMS-003/004; no duplicate schema or IAM |
+| G8 Regression | PASS | CMS-003/004/005/008/009/010 and GOV-016/017 all green |
+| G9 Evidence/archive | PASS | Source, CI run links and screenshot artifact read-back |
+| G10 Release/cost boundary | PASS | Isolated CI preview only; no Railway use, merge, production migration or deployment |
+
+### Defect disposition and limitations
+- No application or test defect remained in the dedicated service-browser run or latest-head regression suite.
+- The browser fixture is synthetic and is not a claim that real university services have been populated or verified.
+- Actual service descriptions, eligibility, requirements, responsible unit, official contact and procedures must be supplied and approved by their owners before public publication. No service transactions are included.
+- No production migration, merge, production deployment or paid resource usage was performed.
+
+**Final status: F02-P02 = FULL PASS / CLOSED (technical implementation scope only). Do not repeat or reopen absent a defect or formally approved change. F02-P01 and P03 remain CLOSED. F-02 overall remains IN PROGRESS / NOT ACCEPTED because P04–P09 and overall F-02 acceptance remain open. F-01 remains OPEN / NOT ACCEPTED.**
