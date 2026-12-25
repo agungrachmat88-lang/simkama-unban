@@ -113,3 +113,8 @@ GitHub Actions artifacts are temporary. The permanent reproducible archive path 
 All 10 CMS-004 acceptance criteria are PASS within the approved bounded scope. Source integration, security tests, disposable MySQL behavior, live Apache/MySQL route, JSON compatibility, static homepage preservation, fixed-htdocs packaging, post-merge regression and dual-archive records have been verified.
 
 **CMS-004 is ACCEPTED / CLOSED** as an internal technical work item. This is not formal university approval and does not authorize production deployment or official content publication.
+
+
+## 9. Controlled package fixture hygiene correction — 25 December 2026
+
+A post-acceptance binary inspection identified disposable Apache smoke-test fixtures in the candidate fixed-htdocs package. The renderer and public API were unchanged. CMS-004 was temporarily reopened only for this bounded artifact-hygiene correction. PR #9 was merged to `main` at `f646c1497e158251e2eef31150ebebac7bc3e0e9`. GitHub Actions run `51693590434` completed SUCCESS: `php-contract-package` and `mysql-published-only` both passed, including clean-package assertions, ZIP-level forbidden-path checks, and live Apache/MySQL public HTML + JSON + homepage verification. The corrected artifact `simkama-unban-cms-004-fixed-htdocs-candidate` (ID `17812127959`, 80,044 bytes) has SHA-256 `dbe4ba75cbb9826b8581d3250767793024b911ef5aa43c9841e08fe084e64656` and expires 25 March 2027. Detailed correction report: `docs/cms/CMS-004-package-fixture-hygiene-closure.md`. Dropbox archive and MPR read-back are required before the correction is finally closed.
