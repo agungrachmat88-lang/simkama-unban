@@ -68,7 +68,7 @@ $r=$public->handle(new HttpRequest('GET','/announcements'));
 $assert($r->status===404,'Wrong-type listing is not exposed by the news-only fixture');
 $assert(str_contains($public->handle(new HttpRequest('GET','/news'))->headers['Content-Security-Policy'],"form-action 'self'"),'Public search form has same-origin CSP');
 $front=file_get_contents(__DIR__.'/../../../reconstruction/rb03-19/public/index.php');
-$assert(is_string($front)&&str_contains($front,"$request->path==='/news'")&&str_contains($front,"/api/v1/public/announcements"),'Front controller dispatches editorial public routes');
+$assert(is_string($front)&&str_contains($front,"\$request->path==='/news'")&&str_contains($front,"/api/v1/public/announcements"),'Front controller dispatches editorial public routes');
 
 $passed=count(array_filter($checks));$failed=count($checks)-$passed;
 foreach($checks as $name=>$pass)echo ($pass?'PASS':'FAIL').' | '.$name.PHP_EOL;
