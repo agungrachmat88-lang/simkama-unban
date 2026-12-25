@@ -50,6 +50,10 @@
     else if (has('CMS_ANNOUNCEMENT_READ')) setContentType('ANNOUNCEMENT');
     else setContentType('EVENT');
   };
+  const setEventFields = (enabled) => {
+    byId('event-fields').hidden = !enabled;
+    byId('event-fields').querySelectorAll('input').forEach((input) => { input.disabled = !enabled; });
+  };
   const showView = (id) => {
     views.forEach((view) => { byId(view).hidden = view !== id; });
     const activeNav = id === 'dashboard-view' ? 'nav-dashboard' :
