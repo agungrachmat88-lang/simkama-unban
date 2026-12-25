@@ -75,3 +75,13 @@ CMS-003 does not deliver the browser-based admin editor/dashboard, media managem
 ## 7. Final decision
 
 **ACC-CMS-003 — ACCEPTED / CLOSED.** All 13 acceptance criteria passed with objective evidence. The implementation is merged to `main`, package candidate archived in GitHub Actions, and the specification and acceptance report are archived in Dropbox Paper. No production release is authorized by this acceptance.
+
+
+## 8. Master Project Register synchronization
+
+- GitHub Master Project Register: commit `8b2b17c63bc8583b5be1a0e41908f85a883c8658`; read-back confirms CMS-003, ACC-CMS-003, artifact records, acceptance evidence, and production boundary.
+- Dropbox Master Project Register: Paper revision 157; section 18 CMS-003 read back; current project position and final acceptance record updated.
+- Dropbox CMS-003 specification: Paper revision 4; final acceptance path and evidence corrected and read back.
+- Dropbox CMS-003 final acceptance report: Paper revision 1; report content read back.
+
+**Dual-archive result:** PASS. CMS-003 source and evidence references are recorded in GitHub and Dropbox MPR copies.
