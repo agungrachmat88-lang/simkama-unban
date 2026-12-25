@@ -549,7 +549,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 | --- | --- | --- | --- | --- |
 | CMS-003 | CMS Page Management Vertical Slice | Draft create/update, protected preview, separate-actor publish, transactional revisions, audit trail, published-only public JSON read, integrated fixed-htdocs package | ACCEPTED / CLOSED — bounded backend vertical slice only | ACC-CMS-003; 13/13 acceptance criteria PASS; HTTP contract 7/7 PASS; disposable MySQL lifecycle 18/18 PASS; PHP 8.4 lint, package smoke test and artifact upload PASS; PR #7 merged to main commit 1154a335557cbe63d86572058d22cfbc42399ce3. |
 
-**Acceptance ID:** ACC-CMS-003 — ACCEPTED / CLOSED. Final acceptance report: docs/cms/CMS-003-final-acceptance-report.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABBg revision 1.
+**Acceptance ID:** ACC-CMS-003 — ACCEPTED / CLOSED. Canonical final acceptance report: docs/cms/CMS-003-final-acceptance-report.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABBg (current revision, read back).
 
 **Artifact records**
 - reconstruction/cms-003/src/CmsPageService.php
@@ -565,3 +565,6 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **GitHub package artifact:** cms-003-fixed-htdocs-candidate; artifact ID 17810628108; workflow run 51690120245; 68,556 bytes; SHA-256 30da4cd50b723bd14534a314f94c6dfb1e402be34d81d93d800534c3edce9e5f; expires 23 January 2027.
 
 **Production boundary:** CMS permissions and SYSTEM / SYSTEM / 1 are synthetic test fixtures only. The RB03-17 database remains a reconstructed candidate, not a production schema. Admin browser UI, news/announcements, media, banners, galleries, FAQ, navigation manager, scheduler and rich text remain outside CMS-003. Production migration, hosting certification, deployment and student-data processing remain NOT APPROVED.
+
+
+**Dropbox archive records:** CMS-003 specification `id:bGi8Yah1SZ0AAAAAAAABBA`; canonical final acceptance report `id:bGi8Yah1SZ0AAAAAAAABBg`; supplementary verification evidence `id:bGi8Yah1SZ0AAAAAAAABCA`; work/artifact/acceptance register supplement `id:bGi8Yah1SZ0AAAAAAAABCg`. All four Paper records and the Dropbox MPR work/artifact/acceptance entries were read back. The GitHub repository remains the authoritative version-controlled source for executable code; the Actions ZIP is temporary and expires 23 January 2027.
