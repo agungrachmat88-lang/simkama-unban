@@ -463,3 +463,44 @@ All workflows below ran against the validated head and completed SUCCESS:
 No unresolved F02-P02 implementation defect was identified in the validated code, browser checks, MySQL integration, package boundary or regression workflows. The isolated browser fixtures intentionally contain synthetic records and are not published content. Actual service names, requirements, responsible units, channels and procedures must be verified by their institutional owners before publication. This is a content approval/release prerequisite, not an open technical defect.
 
 **Final status: F02-P02 = FULL PASS / CLOSED (technical implementation scope only).** Do not repeat or reopen absent a defect or formally approved change. F02-P01 and F02-P03 remain closed. F-02 overall remains IN PROGRESS / NOT ACCEPTED because other page families remain unaccepted. F-01 remains OPEN / NOT ACCEPTED. PR #36 remains draft/open/unmerged; no production release is authorized.
+
+
+## 12. Acceptance record — F02-P04 Prestasi Mahasiswa
+
+**Status:** FULL PASS / CLOSED — technical implementation scope only.  
+**Accepted implementation head:** `e4ccd6b461d63a8b6218e3d32a839092e63a4502`.  
+**Workflow evidence:** F-02 run [51834722075](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51834722075).
+
+### Scope and privacy controls
+- Canonical achievement master remains `mahasiswa_prestasi`; the additive one-to-one publication metadata is not a duplicate achievement master.
+- Public routes are `GET /prestasi` and `GET /prestasi/{public_slug}`; detail uses an opaque public slug.
+- Public projection is restricted to achievement title, level, organizer, date and optional approved non-identifying summary.
+- Student identity/NIM/contact/photo, evidence files or URLs, internal notes, verifier/approver identifiers and evidence document identifiers are excluded.
+- Visibility fails closed unless source verification, independent evidence review, distinct disclosure-consent approval, publication status/time, validity window and non-withdrawal gates all pass.
+- Read-only public routes; no new role, IAM grant, production migration execution, merge, deployment or paid resource use.
+
+### Validation evidence on accepted head
+| Check | Workflow/job | Result |
+|---|---|---|
+| Disposable MySQL migration and eligibility/privacy integration | F-02 run 51834722075 / mysql-integration | SUCCESS |
+| Achievement listing/detail, search, empty/invalid states and responsive browser checks | F-02 run 51834722075 / achievement-browser | SUCCESS |
+| Desktop/tablet/mobile screenshot archive | F-02 run 51834722075 / achievement-browser | SUCCESS; artifact archived |
+| Public service directory browser regression | F-02 run 51834722075 / service-browser | SUCCESS |
+| Public profile browser regression | F-02 run 51834722075 / profile-browser | SUCCESS |
+| Public directory browser regression | F-02 run 51834722075 / browser | SUCCESS |
+| PHP/HTTP contract | F-02 run 51834722075 / php-contract | SUCCESS |
+| Fixed-htdocs package boundary | F-02 run 51834722075 / fixed-htdocs-package | SUCCESS |
+| CMS-003 lifecycle | run 51834721961 | SUCCESS |
+| CMS-004 published-only rendering | run 51834721900 | SUCCESS |
+| CMS-005 admin workspace | run 51834722025 | SUCCESS |
+| CMS-008 content regression | run 51834721916 | SUCCESS |
+| CMS-009 FAQ directory | run 51834721936 | SUCCESS |
+| CMS-010 navigation | run 51834721920 | SUCCESS |
+| GOV-016 package/image boundary | run 51834722015 | SUCCESS |
+| GOV-017 homepage contract | run 51834722002 | SUCCESS |
+
+### Defect correction and retest
+The browser test exposed an incorrect detail-slug extraction that caused a 404. The controller extraction was corrected and slug format validation added in commit `e4ccd6b461d63a8b6218e3d32a839092e63a4502`. The complete F-02 workflow and the listed regression workflows then passed on that exact head.
+
+### Acceptance decision and release boundary
+All P04 technical acceptance checks and cross-module regressions listed above passed on the accepted implementation head. **F02-P04: FULL PASS / CLOSED.** This is an internal technical acceptance only; it is not institutional approval or production release authorization. PR #36 remains DRAFT / OPEN / UNMERGED. No production migration or deployment is authorized. F-02 overall remains IN PROGRESS / NOT ACCEPTED because P05–P09 and overall F-02 acceptance remain outstanding. Do not infer approval for those work items from this P04 closure.
