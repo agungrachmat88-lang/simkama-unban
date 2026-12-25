@@ -70,7 +70,7 @@ const server = http.createServer((req,res) => {
     if (await readerPage.getByRole('button',{name:'Item baru'}).isVisible()) throw new Error('Read-only user can see create control');
     if (await readerPage.getByRole('button',{name:'Ubah'}).count() !== 0) throw new Error('Read-only user can see edit control');
     await readOnly.close();
-    console.log('CMS-010 Playwright navigation admin: 10 assertions PASS; manager can create ROUTE/PAGE items, reader is read-only');
+    console.log('CMS-010 Playwright navigation admin: 11 assertions PASS; manager can create ROUTE/PAGE items, reader is read-only');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
