@@ -10,6 +10,7 @@ on:
       - 'reconstruction/cms-007/src/CmsEventPublicController.php'
       - 'reconstruction/cms-008/src/CmsScholarshipService.php'
       - 'reconstruction/cms-008/src/CmsScholarshipPublicController.php'
+      - 'reconstruction/cms-009/src/CmsFaqPublicController.php'
       - 'admin.html'
       - 'assets/admin.js'
       - 'reconstruction/rb03-19/public/index.php'
@@ -69,6 +70,7 @@ jobs:
           php -l reconstruction/cms-007/src/CmsEventPublicController.php
           php -l reconstruction/cms-008/src/CmsScholarshipService.php
           php -l reconstruction/cms-008/src/CmsScholarshipPublicController.php
+          php -l reconstruction/cms-009/src/CmsFaqPublicController.php
           node --check assets/admin.js
           php -l reconstruction/rb03-19/public/index.php
           php -l reconstruction/rb03-28/bootstrap.php
