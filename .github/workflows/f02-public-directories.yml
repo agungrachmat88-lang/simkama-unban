@@ -11,6 +11,8 @@ on:
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-28/bootstrap.php'
       - 'reconstruction/rb03-29/build_package.sh'
+      - 'reconstruction/f02/tests/browser.spec.js'
+      - 'reconstruction/f02/tests/browser_router.php'
       - '.github/workflows/f02-public-directories.yml'
   workflow_dispatch:
 jobs:
@@ -103,3 +105,29 @@ jobs:
           grep -q "path==='/profil'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/layanan'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q 'href="/organisasi"' index.html
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run isolated public directory browser checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/browser.spec.js
+      - name: Archive desktop and mobile screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p03-browser-evidence
+          path: artifacts/f02-p03-*.png
+          if-no-files-found: error
+          retention-days: 90
