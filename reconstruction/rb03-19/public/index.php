@@ -7,6 +7,8 @@ use Simkama\Http\Bp001HttpController;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
 use Simkama\F02\CmsPublicDirectoryController;
+use Simkama\F02\OrmawaDirectoryController;
+use Simkama\F02\OrmawaDirectoryService;
 use Simkama\Cms\CmsPageHttpController;
 use Simkama\Cms004\CmsPublicPageController;
 use Simkama\Cms006\CmsEditorialPublicController;
