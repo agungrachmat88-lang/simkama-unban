@@ -33,7 +33,7 @@ if($permissionCount!==10||$roleGrantCount!==0)throw new RuntimeException("Migrat
 
 $pdo->exec("INSERT INTO iam_pengguna(id,username,password_hash,status_akun) VALUES(1,'news-author','x','ACTIVE'),(2,'news-publisher','x','ACTIVE'),(3,'unassigned','x','ACTIVE'),(4,'news-only','x','ACTIVE')");
 $pdo->exec("INSERT INTO iam_peran(id,kode_peran,nama_peran,status_aktif) VALUES(1,'CMS_EDITORIAL_ALL','Editorial all',1),(2,'CMS_NEWS_ONLY','News only',1)");
-$allCodes=$pdo->query("SELECT id,kode_permission FROM iam_permission WHERE kode_permission LIKE 'CMS_NEWS_%' OR kode_permission LIKE 'CMS_ANNOUNCEMENT_%'")->fetchAll(PDO::FETCH_KEY_PAIR);
+$allCodes=$pdo->query("SELECT kode_permission,id FROM iam_permission WHERE kode_permission LIKE 'CMS_NEWS_%' OR kode_permission LIKE 'CMS_ANNOUNCEMENT_%'")->fetchAll(PDO::FETCH_KEY_PAIR);
 foreach([1,2] as $uid){
  $q=$pdo->prepare("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES(?,1,NOW(),'ACTIVE',1)");$q->execute([$uid]);$aid=(int)$pdo->lastInsertId();
  $q=$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'SYSTEM','SYSTEM',1,NOW())");$q->execute([$aid]);
