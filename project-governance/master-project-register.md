@@ -595,7 +595,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **CMS-004 boundary:** No admin dashboard/editor, media, news/announcements, scheduler, rich text, official content, student data, production migration, hosting certification or deployment.
 
-**Latest project position:** CMS-001 through CMS-005, GOV-009 and GOV-010 are ACCEPTED / CLOSED within their exact scopes. CMS-006 — News and Announcements Publishing Foundation — is REGISTERED / NOT STARTED as the next eligible implementation item. Agenda/Event Management is deferred; CMS-007 is NOT REGISTERED. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
+**Latest project position:** CMS-001 through CMS-005, GOV-009 and GOV-010 are ACCEPTED / CLOSED within their exact scopes. CMS-006 — News and Announcements Publishing Foundation — is IN PROGRESS as the sole active CMS work item under GOV-010. Agenda/Event Management is deferred; CMS-007 is NOT REGISTERED. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
 
 ## 20. GOV-009 — CMS Next-Work Scope and Dependency Review
 
@@ -629,8 +629,8 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 | Work ID | Work item | Status | Acceptance / evidence |
 | --- | --- | --- | --- |
 | GOV-010 | Post-CMS-005 Next-Work Scope and Dependency Review | ACCEPTED / CLOSED — governance review only | ACC-GOV-010 10/10 criteria PASS; GitHub `docs/governance/GOV-010-post-cms005-next-work-scope-review.md`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABPQ` revision 1; MPR work/acceptance/current-position records read back. |
-| CMS-006 | News and Announcements Publishing Foundation | REGISTERED / NOT STARTED — next eligible implementation item | Bounded by GOV-010: NEWS/ANNOUNCEMENT only; existing CMS-005 auth/CSRF/RBAC and DRAFT/PUBLISHED lifecycle; public published-only list/detail; no agenda/events, media, scheduling or review queue. Start only as a new single active work item after GOV-010 closure. |
+| CMS-006 | News and Announcements Publishing Foundation | IN PROGRESS — sole active CMS work item | Bounded by GOV-010: NEWS/ANNOUNCEMENT only; existing CMS-005 auth/CSRF/RBAC and DRAFT/PUBLISHED lifecycle; public published-only list/detail; no agenda/events, media, scheduling or review queue. |
 
-**GOV-010 decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-006 is registered as the next eligible implementation item, not yet implemented. Agenda/Event Management is deferred to a later separate review; CMS-007 is NOT REGISTERED.
+**GOV-010 decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-006 is now IN PROGRESS as the sole active CMS work item under GOV-010. Agenda/Event Management is deferred to a later separate review; CMS-007 is NOT REGISTERED.
 
 **CMS-006 boundary:** News and announcements only. Reuse CMS-005 admin workspace, PHP/IAM session, CSRF and RBAC controls; extend the CMS Page model only after schema verification; provide safe public listing/detail with published-only, expiry, category, pagination and stable ordering. No production role grants, user provisioning, real student/staff data, production migration, hosting upload or deployment.
