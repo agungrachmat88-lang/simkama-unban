@@ -3,6 +3,13 @@ on:
   pull_request:
     paths:
       - 'reconstruction/cms-003/**'
+      - 'reconstruction/cms-005/**'
+      - 'reconstruction/rb03-16/src/SessionManager.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-19/src/HttpRequest.php'
+      - 'admin.html'
+      - 'assets/admin.css'
+      - 'assets/admin.js'
       - 'reconstruction/rb03-28/bootstrap.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-29/build_package.sh'
@@ -24,6 +31,10 @@ jobs:
         run: |
           bash reconstruction/rb03-29/build_package.sh
           test -f dist/rb03-29/htdocs/index.php
+          test -f dist/rb03-29/htdocs/admin.html
+          test -f dist/rb03-29/htdocs/assets/admin.css
+          test -f dist/rb03-29/htdocs/assets/admin.js
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-005/migrations/CMS-005-CSRF-GRACE-DELTA.sql
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
           php -l dist/rb03-29/htdocs/index.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
