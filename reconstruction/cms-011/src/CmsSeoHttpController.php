@@ -39,7 +39,7 @@ final class CmsSeoHttpController
                 $url=$this->origin.$entry['path'];
                 $xml.='<url><loc>'.htmlspecialchars($url,ENT_XML1|ENT_QUOTES,'UTF-8').'</loc>';
                 if (!empty($entry['lastmod'])) {
-                    try { $lastmod=(new \\DateTimeImmutable((string)$entry['lastmod']))->format('Y-m-d\\TH:i:sP'); $xml.='<lastmod>'.htmlspecialchars($lastmod,ENT_XML1|ENT_QUOTES,'UTF-8').'</lastmod>'; } catch (\\Throwable $ignored) {}
+                    try { $lastmod=(new \DateTimeImmutable((string)$entry['lastmod']))->format('Y-m-d\TH:i:sP'); $xml.='<lastmod>'.htmlspecialchars($lastmod,ENT_XML1|ENT_QUOTES,'UTF-8').'</lastmod>'; } catch (\Throwable $ignored) {}
                 }
                 $xml.='</url>';
             }
