@@ -37,7 +37,7 @@ $assert($data['permissions']['CMS_PAGE_READ']===true&&$data['permissions']['CMS_
 $assert(!array_key_exists('session_token',$data)&&!str_contains($r->body,$token),'Bearer token leaked from session bootstrap.');
 $r=$auth->handle(new HttpRequest('POST','/api/v1/auth/session',$origin,['__Host-simkama_session'=>$token],'{}'));$assert($r->status===422,'Session bootstrap accepted an unexpected body.');
 $r=$auth->handle(new HttpRequest('GET','/api/v1/auth/session',$origin,['__Host-simkama_session'=>$token],''));$assert($r->status===404,'Session bootstrap accepted a non-POST method.');
-$r=$auth->handle(new HttpRequest('POST','/api/v1/auth/logout',$origin,['__Host-simkama_session'=>$token],'{}',['x-csrf-token'=>str_repeat('0',64)]));$assert($r->status===403,'Logout accepted invalid CSRF.');
+$r=$auth->handle(new HttpRequest('POST','/api/v1/auth/logout',['origin'=>'https://simkama.test','x-csrf-token'=>str_repeat('0',64)],['__Host-simkama_session'=>$token],'{}'));$assert($r->status===403,'Logout accepted invalid CSRF.');
 $r=$auth->handle(new HttpRequest('POST','/api/v1/auth/logout',['origin'=>'https://simkama.test','x-csrf-token'=>$csrf],['__Host-simkama_session'=>$token],'{}'));$assert($r->status===200&&$cleared,'Valid logout did not clear cookie.');
 
 $cms=new CmsPageHttpController(
@@ -63,4 +63,4 @@ $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages/0',$origin,['__Host-sim
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages',$origin,[],'',['page'=>'1']));$assert($r->status===401,'Unauthenticated page list was accepted.');
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages/23/preview',$origin,['__Host-simkama_session'=>$token],''));$assert($r->status===200,'CMS-003 preview route regressed.');
 
-echo "CMS-005 HTTP contract: {$checks}/15 assertions PASS\n";
+echo "CMS-005 HTTP contract: {$checks}/16 assertions PASS\n";
