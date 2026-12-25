@@ -88,7 +88,7 @@ final class CmsPageService
     public function publicBySlug(string $slug):array
     {
         if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))throw new CmsPageNotFound();
-        $q=$this->pdo->prepare("SELECT id,slug,title,summary,body,page_type,category,status FROM cms_page WHERE slug=:slug AND page_type IN ('GENERAL','SERVICE','PROFILE','FAQ') AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
+        $q=$this->pdo->prepare("SELECT id,slug,title,summary,body,page_type,category,status,published_at,valid_until,created_at,updated_at FROM cms_page WHERE slug=:slug AND page_type IN ('GENERAL','SERVICE','PROFILE','FAQ') AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
         $q->execute(['slug'=>$slug]); $p=$q->fetch(PDO::FETCH_ASSOC); if(!$p)throw new CmsPageNotFound(); return $this->normalize($p);
     }
 
@@ -235,7 +235,7 @@ final class CmsPageService
     public function publicByTypeAndSlug(string $type,string $slug):array
     {
         if(!in_array($type,self::EDITORIAL_TYPES,true)||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))throw new CmsPageNotFound();
-        $q=$this->pdo->prepare("SELECT id,slug,title,summary,body,page_type,category,status FROM cms_page WHERE page_type=:type AND slug=:slug AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
+        $q=$this->pdo->prepare("SELECT id,slug,title,summary,body,page_type,category,status,author_user_id,published_at,valid_until,created_at,updated_at FROM cms_page WHERE page_type=:type AND slug=:slug AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
         $q->execute(['type'=>$type,'slug'=>$slug]);$p=$q->fetch(PDO::FETCH_ASSOC);
         if(!$p)throw new CmsPageNotFound();
         return $this->normalize($p);
