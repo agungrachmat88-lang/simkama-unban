@@ -9,6 +9,9 @@ use Simkama\Http\HttpResponse;
 use Simkama\Cms\CmsPageHttpController;
 use Simkama\Cms004\CmsPublicPageController;
 use Simkama\Cms006\CmsEditorialPublicController;
+use Simkama\Cms007\CmsEventHttpController;
+use Simkama\Cms007\CmsEventPublicController;
+use Simkama\Cms007\CmsEventService;
 use Simkama\Cms\CmsPageService;
 
 $root=dirname(__DIR__,3);
