@@ -21,6 +21,11 @@ $checks['missing origin rejected']=$controller->handle(new HttpRequest('POST','/
 $checks['foreign origin rejected']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','origin'=>'https://evil.test','x-csrf-token'=>'csrf-ok'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Text"}'))->status===403;
 $checks['invalid csrf rejected']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','origin'=>'https://simkama.test','x-csrf-token'=>'bad'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Text"}'))->status===403;
 $checks['public published read']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/about'))->status===200;
+$checks['unauthenticated page list rejected']=$controller->handle(new HttpRequest('GET','/api/v1/cms/pages'))->status===401;
+$checks['authenticated page list read without CSRF']=$controller->handle(new HttpRequest('GET','/api/v1/cms/pages',[],['__Host-simkama_session'=>'valid']))->status===200;
+$checks['authenticated page detail read']=$controller->handle(new HttpRequest('GET','/api/v1/cms/pages/41',[],['__Host-simkama_session'=>'valid']))->status===200;
+$checks['authenticated dashboard read']=$controller->handle(new HttpRequest('GET','/api/v1/cms/dashboard',[],['__Host-simkama_session'=>'valid']))->status===200;
+$checks['unsupported CMS method rejected']=$controller->handle(new HttpRequest('DELETE','/api/v1/cms/pages'))->status===404;
 $checks['malformed public route rejected']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/%2e%2e'))->status===404;
 $checks['authenticated draft creation']=$controller->handle(new HttpRequest('POST','/api/v1/cms/pages',['content-type'=>'application/json','x-csrf-token'=>'csrf-ok','origin'=>'https://simkama.test'],['__Host-simkama_session'=>'valid'], '{"slug":"about","title":"About","body":"Plain text"}'))->status===201;
 $failed=array_keys(array_filter($checks,static fn(bool $ok):bool=>!$ok));
