@@ -109,6 +109,32 @@ test('draft editor previews inert text, calls protected preview and confirms pub
   await expect.poll(() => published).toBe(true);
 });
 
+
+test('login form establishes PHP session and restores capability-aware workspace', async ({ page }) => {
+  let sessionCalls = 0;
+  await page.route('**/api/v1/auth/session', route => {
+    sessionCalls += 1;
+    if (sessionCalls === 1) return route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"authentication_required"}' });
+    return route.fulfill(json({
+      authenticated: true,
+      user: { id: 7, username: 'synthetic.operator' },
+      csrf_token: 'd'.repeat(64),
+      expires_in: 3600,
+      capabilities: fullCaps
+    }));
+  });
+  await page.route('**/api/v1/auth/login', route => route.fulfill(json({ authenticated: true })));
+  await page.route('**/api/v1/cms/dashboard', route => route.fulfill(json({ draft_count: 0, published_count: 0, expiring_soon_count: 0 })));
+  await page.route('**/api/v1/cms/pages**', route => route.fulfill(json({ items: [], page: 1, per_page: 20, total: 0, pages: 0 })));
+  await page.goto('/admin/');
+  await expect(page.getByRole('heading', { name: /Admin Workspace/ })).toBeVisible();
+  await page.getByLabel('Username / email').fill('synthetic.operator');
+  await page.getByLabel('Password').fill('synthetic-password');
+  await page.getByRole('button', { name: /Masuk ke dashboard/ }).click();
+  await expect(page.getByRole('heading', { name: 'Ringkasan' })).toBeVisible();
+  expect(sessionCalls).toBe(2);
+});
+
 test('mobile layout has no horizontal overflow and preserves navigation', async ({ page }) => {
   await mockWorkspace(page);
   await page.setViewportSize({ width: 390, height: 844 });
