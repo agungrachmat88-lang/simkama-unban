@@ -9,6 +9,11 @@ check() {
  else printf 'FAIL %s expected=%s actual=%s body=%s\n' "$name" "$expected" "$actual" "$(cat /tmp/rb03-29-body)"; FAIL=$((FAIL+1)); fi
 }
 check "static homepage is served without database configuration" 200 /
+check "admin workspace shell is served" 200 /admin.html
+check "admin workspace stylesheet is served" 200 /assets/admin.css
+check "admin workspace script is served" 200 /assets/admin.js
+admin_headers="$(curl --silent --head "$BASE_URL/admin.html")"
+if grep -qi 'X-Robots-Tag: noindex, nofollow' <<< "$admin_headers"; then printf 'PASS admin workspace is not indexable\\n'; PASS=$((PASS+1)); else printf 'FAIL admin workspace missing noindex header\\n'; FAIL=$((FAIL+1)); fi
 check "private bootstrap blocked" 403 /_simkama_private/reconstruction/rb03-28/bootstrap.php
 check "private application source blocked" 403 /_simkama_private/reconstruction/rb03-20/src/AuthHttpController.php
 check "private directory listing blocked" 403 /_simkama_private/
