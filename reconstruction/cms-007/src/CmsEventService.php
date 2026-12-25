@@ -221,7 +221,7 @@ final class CmsEventService
         $start=(new DateTimeImmutable((string)$p['event_start_at_utc'],new DateTimeZone('UTC')))->setTimezone($zone);
         $end=(new DateTimeImmutable((string)$p['event_end_at_utc'],new DateTimeZone('UTC')))->setTimezone($zone);
         $now=new DateTimeImmutable('now',new DateTimeZone('UTC'));
-        $state=$now<$start?'UPCOMING':($now<$end?'ONGOING':'PAST');
+        $state=$now>$end?'PAST':($now<$start?'UPCOMING':'ONGOING');
         return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)($p['body']??''),'page_type'=>'EVENT','category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],'updated_at'=>(string)($p['updated_at']??''),'event_start_at'=>$start->format('Y-m-d H:i:s'),'event_end_at'=>$end->format('Y-m-d H:i:s'),'timezone'=>self::TZ,'event_state'=>$state,'venue'=>(string)$p['venue'],'organizer'=>(string)$p['organizer'],'registration_url'=>$p['registration_url']===null?null:(string)$p['registration_url'],'contact_display'=>$p['contact_display']===null?null:(string)$p['contact_display']];
     }
 
