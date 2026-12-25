@@ -134,3 +134,14 @@ All 10 CMS-004 acceptance criteria and all 8 controlled package hygiene correcti
 A post-acceptance binary inspection identified disposable Apache smoke-test fixtures in the candidate fixed-htdocs package. The renderer and public API were unchanged. CMS-004 was temporarily reopened only for this bounded artifact-hygiene correction. PR #9 was merged to `main` at `f646c1497e158251e2eef31150ebebac7bc3e0e9`. GitHub Actions run `51693590434` completed SUCCESS: `php-contract-package` and `mysql-published-only` both passed, including clean-package assertions, ZIP-level forbidden-path checks, and live Apache/MySQL public HTML + JSON + homepage verification. The corrected artifact `simkama-unban-cms-004-fixed-htdocs-candidate` (ID `17812127959`, 80,044 bytes) has SHA-256 `dbe4ba75cbb9826b8581d3250767793024b911ef5aa43c9841e08fe084e64656` and expires 25 March 2027. Detailed correction report: `docs/cms/CMS-004-package-fixture-hygiene-closure.md`. Dropbox source snapshot, correction addendum, final report, register supplement and MPR were read back. Correction criterion R1-08 is PASS; no open findings remain.
 
 Post-merge integrated package verification: GitHub Actions run `51693935526` SUCCESS on merged main; `package-and-apache` completed clean-package verification, manifest/ZIP build and upload. Artifact `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package` ID `17811951854`, size 80,109 bytes, SHA-256 `5865bdce3459f58a179ddf05d061912a91a45e232cfde8af3f566ed435fd707e`; inner package SHA-256 `ffe3db897ead5089c90fd0995f1f41a39e4bec0abd8c624c1fd2201e0f0e3172`.
+
+
+## 7. Dropbox archive read-back — final reconciliation
+
+- CMS-004 final acceptance report: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABEg`, revision 6.
+- CMS-004 work/artifact/acceptance supplement: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABFA`, revision 14.
+- CMS-004 package fixture hygiene correction addendum: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABIw`, revision 3.
+- Master Project Register: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 188; CMS-004 work status, acceptance record, artifact references, change request GOV-CR-021 and current project position read back.
+- GitHub `docs/cms/CMS-004-final-acceptance-report.md` and `docs/cms/CMS-004-package-fixture-hygiene-closure.md` are stored on main and read back.
+
+**Dual-archive result:** PASS. CMS-004 and ACC-CMS-004-R1 are ACCEPTED / CLOSED. Production approval remains NO.
