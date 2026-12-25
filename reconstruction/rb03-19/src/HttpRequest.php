@@ -23,7 +23,7 @@ final class HttpRequest
         if(!is_string($path)||$path===''||strlen($path)>2048)$path='/';
         $path='/'.trim($path,'/');
         if($path!=='/')$path=rtrim($path,'/');
-        return new self(strtoupper((string)($_SERVER['REQUEST_METHOD']??'GET')),$path,$normalized,$_COOKIE??[],(string)file_get_contents('php://input',false,null,0,16385),$_GET??[]);
+        return new self(strtoupper((string)($_SERVER['REQUEST_METHOD']??'GET')),$path,$normalized,$_COOKIE??[],(string)file_get_contents('php://input',false,null,0,110001),$_GET??[]);
     }
 
     public function header(string $name):?string
