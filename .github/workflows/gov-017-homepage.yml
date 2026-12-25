@@ -1,0 +1,29 @@
+name: GOV-017 homepage visual contract
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'tests/gov-017-homepage-check.py'
+      - '.github/workflows/gov-017-homepage.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'tests/gov-017-homepage-check.py'
+      - '.github/workflows/gov-017-homepage.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  homepage-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify homepage JavaScript syntax
+        run: node --check assets/app.js
+      - name: Verify homepage content, links, accessibility and responsive contract
+        run: python3 tests/gov-017-homepage-check.py
