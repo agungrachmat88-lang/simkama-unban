@@ -441,6 +441,7 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | GOV-CR-018 | P65-RB.03-31 | Authorize integrated BP-001 identity-binding HTTP/database E2E on disposable MySQL/MariaDB with synthetic identities/data | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — run 51686872503 SUCCESS; 23/23 assertions PASS on each engine; final ON_HOLD due unverified authority; no official profile mutation |
 | GOV-CR-019 | P65-RB.03-32 | Authorize final completeness audit and bounded internal acceptance of P65-RB.03 technical reconstruction | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — five mandatory parent gates PASS; P65-RB.03 technical reconstruction ACCEPTED/CLOSED; no production schema freeze, institutional approval or deployment |
 | GOV-CR-020 | GOV-007 | Reconcile stale and incomplete GitHub/Dropbox MPR records through RB03-32 without reopening accepted work | Internal delegated PO authority | EXECUTED; ACCEPTED / CLOSED — 10/10 MPR reconciliation criteria PASS; both MPR copies and referenced reports read back; no application/production change |
+| GOV-CR-023 | GOV-017 | Authorize a bounded visual refresh of the existing static public homepage using approved Modern University Portal Concept B; improve hero, university-statistic presentation, photo-led service cards, responsive layout and homepage navigation clarity; preserve non-homepage routes and accepted backend/CMS behavior | Explicit user direction and internal delegated Product Owner authority | APPROVED FOR TESTING IMPLEMENTATION ONLY: homepage HTML/CSS/JS and supporting visual assets; no database/backend/auth/CMS changes, no real student data, no production publication or deployment. Statistics remain unavailable placeholders until a separately authorized student-data import/API integration is completed | GOV-017 implementation branch `gov-017-homepage-refresh`; specification `docs/governance/GOV-017-homepage-visual-refresh-specification.md`; validation evidence pending. |
 
 ## 6. Anti-duplication and recovery controls
 
@@ -751,6 +752,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 | --- | --- | --- | --- | --- |
 | GOV-014 | Post-CMS-009 Scope and Dependency Review | Review CMS-001–CMS-009, public routes, reconstructed navigation persistence, target policy, IAM/RBAC, package boundary and deferred candidates | ACCEPTED / CLOSED — governance review only | ACC-GOV-014 10/10 PASS; GitHub report commit `19e0ca6524d7439302cd165e515678cb7f70a200`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABhw` revision 2; CMS-010 scope and specification archived/read back; MPR synchronized; production approval NO. |
 | CMS-010 | Public Navigation Management Foundation | Manage one primary public navigation using reconstructed tables; strict route/PAGE/HTTPS target policy; hierarchy integrity; permission-aware admin and read-only public navigation; preserve static fallback | ACCEPTED / CLOSED — 10/10 gates PASS | PR #21 merged `4ba0606bddfaac48136a255596cb8f6f27338112`; post-merge CI `51726150230` SUCCESS; MySQL/HTTP 30/30; Playwright 11/11; CMS-003–CMS-009 HTTP regression contracts PASS; fixed-htdocs artifact `17825133864`; GitHub/Dropbox spec, source snapshot and final report archived/read back; production approval NO. |
+| GOV-017 | Homepage Visual Refresh and Responsive UX | Implement approved Modern University Portal Concept B on the existing public homepage: bright blue/white visual system, hero photography, three university-statistic cards, image-led service cards, clearer public navigation and responsive desktop/mobile layout; preserve non-homepage routes and existing backend/CMS behavior | IN PROGRESS — GOV-CR-023 approved for testing implementation only | Testing-only; frontend homepage assets only; statistics remain unavailable placeholders until an independently authorized student-data import/API integration; no real student data, database/backend/auth/CMS change or production deployment. |
 
 **GOV-014 final decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. Navigation management was selected because reconstructed navigation tables exist and the current public route inventory is identifiable. The legacy target helper was replaced/reconciled in the CMS-010 runtime and is not reused unchanged.
 
@@ -813,3 +815,14 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **Preview URL:** https://simkama-web-preview-testing.up.railway.app/
 
 **Current work control:** GOV-016 is CLOSED. CMS-011 remains REGISTERED / NOT STARTED as the sole next CMS implementation item. No other CMS work is active or registered. Production approval remains NO.
+
+
+## 34. GOV-017 — Homepage Visual Refresh and Responsive UX
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-017 | Homepage Visual Refresh and Responsive UX | Implement approved Modern University Portal Concept B on the existing public homepage: bright blue/white visual system, hero photography, three university-statistic cards, image-led service cards, clearer public navigation and responsive desktop/mobile layout; preserve non-homepage routes and existing backend/CMS behavior | IN PROGRESS — GOV-CR-023 approved for testing implementation only | GOV-CR-023; branch `gov-017-homepage-refresh`; specification `docs/governance/GOV-017-homepage-visual-refresh-specification.md`; implementation and validation in progress. |
+
+**Work boundary:** GOV-017 is a frontend-only public homepage refresh. It does not start or modify CMS-011, which remains REGISTERED / NOT STARTED as the sole next CMS implementation item. No database/API/backend/auth/CMS changes, new service pages, real student data, admin media controls, production credentials, hosting upload or production deployment are included. Statistics must remain neutral placeholders until an independently authorized student-data import/API integration is completed.
+
+**Production approval:** NO.
