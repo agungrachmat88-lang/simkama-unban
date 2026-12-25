@@ -1,0 +1,136 @@
+name: CMS-010 Public Navigation Management
+run-name: CMS-010 navigation security, browser, regression and package validation
+on:
+  pull_request:
+    paths:
+      - 'docs/cms/CMS-010-public-navigation-management-specification.md'
+      - 'reconstruction/cms-010/**'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
+      - 'admin.html'
+      - 'assets/admin.js'
+      - '.github/workflows/cms-010-public-navigation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/cms/CMS-010-public-navigation-management-specification.md'
+      - 'reconstruction/cms-010/**'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
+      - 'admin.html'
+      - 'assets/admin.js'
+      - '.github/workflows/cms-010-public-navigation.yml'
+  workflow_dispatch:
+jobs:
+  php-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring,pdo_mysql
+      - name: Syntax and CMS regression contracts
+        run: |
+          php -l reconstruction/cms-010/src/CmsNavigationService.php
+          php -l reconstruction/cms-010/src/CmsNavigationHttpController.php
+          php -l reconstruction/cms-010/tests/mysql_navigation.php
+          php -l reconstruction/rb03-19/public/index.php
+          php -l reconstruction/rb03-20/src/AuthHttpController.php
+          php -l reconstruction/rb03-28/bootstrap.php
+          php reconstruction/cms-003/tests/http_contract.php
+          php reconstruction/cms-004/tests/http_contract.php
+          php reconstruction/cms-005/tests/http_contract.php
+          php reconstruction/cms-006/tests/http_contract.php
+          php reconstruction/cms-007/tests/http_contract.php
+          php reconstruction/cms-008/tests/http_contract.php
+          php reconstruction/cms-009/tests/http_contract.php
+  mysql-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring,pdo_mysql
+      - name: Create disposable baseline and navigation schemas
+        run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_rb03_17_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms010_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: Verify exact reconstructed RB03-17 schema provenance
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_rb03_17_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/rb03-17/tests/baseline_verification.php
+      - name: Validate navigation lifecycle, HTTP and authorization
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms010_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-010/tests/mysql_navigation.php
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Validate admin navigation permissions and editing
+        run: |
+          node reconstruction/cms-005/tests/admin-ui.spec.js
+          node reconstruction/cms-010/tests/admin-ui.spec.js
+  fixed-htdocs-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring,pdo_mysql
+      - name: Build and verify clean fixed-htdocs package
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          bash reconstruction/rb03-29/tests/verify_clean_package.sh
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-010/src/CmsNavigationService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-010/src/CmsNavigationHttpController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "CmsNavigationHttpController" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          test ! -e dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-010/tests
+          (cd dist/rb03-29 && find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          (cd dist/rb03-29 && zip -qr SIMKAMA-UNBAN-CMS-010-fixed-htdocs.zip htdocs)
+          sha256sum dist/rb03-29/SIMKAMA-UNBAN-CMS-010-fixed-htdocs.zip
+      - name: Archive fixed-htdocs CMS-010 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: simkama-unban-cms-010-fixed-htdocs-candidate
+          path: dist/rb03-29/
+          if-no-files-found: error
+          retention-days: 90

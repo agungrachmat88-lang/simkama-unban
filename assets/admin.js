@@ -16,7 +16,7 @@
   const workspaceView = byId('workspace-view');
   const loginMessage = byId('login-message');
   const workspaceMessage = byId('workspace-message');
-  const views = ['dashboard-view','pages-view','editor-view','no-access-view'];
+  const views = ['dashboard-view','pages-view','navigation-view','editor-view','no-access-view'];
   const showMessage = (node, text, success = false) => {
     node.textContent = text || '';
     node.classList.toggle('success', Boolean(success));
@@ -43,14 +43,16 @@
     byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
     byId('nav-events').hidden = !has('CMS_EVENT_READ');
     byId('nav-scholarships').hidden = !has('CMS_SCHOLARSHIP_READ');
-    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ') || has('CMS_SCHOLARSHIP_READ');
+    byId('nav-navigation').hidden = !has('CMS_NAVIGATION_READ');
+    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ') || has('CMS_SCHOLARSHIP_READ') || has('CMS_NAVIGATION_READ');
     if (!any) { showView('no-access-view'); return; }
     if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
     if (has('CMS_PAGE_READ')) setContentType('PAGE');
     else if (has('CMS_NEWS_READ')) setContentType('NEWS');
     else if (has('CMS_ANNOUNCEMENT_READ')) setContentType('ANNOUNCEMENT');
     else if (has('CMS_EVENT_READ')) setContentType('EVENT');
-    else setContentType('SCHOLARSHIP');
+    else if (has('CMS_SCHOLARSHIP_READ')) setContentType('SCHOLARSHIP');
+    else { showView('navigation-view'); loadNavigation(); }
   };
   const setEventFields = (enabled) => {
     byId('event-fields').hidden = !enabled;
@@ -63,7 +65,7 @@
   const showView = (id) => {
     views.forEach((view) => { byId(view).hidden = view !== id; });
     const activeNav = id === 'dashboard-view' ? 'nav-dashboard' :
-      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : currentContentType === 'EVENT' ? 'nav-events' : currentContentType === 'SCHOLARSHIP' ? 'nav-scholarships' : 'nav-pages') : '';
+      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : currentContentType === 'EVENT' ? 'nav-events' : currentContentType === 'SCHOLARSHIP' ? 'nav-scholarships' : 'nav-pages') : id === 'navigation-view' ? 'nav-navigation' : '';
     document.querySelectorAll('.nav-button').forEach((button) => {
       if (button.id === activeNav) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
@@ -354,6 +356,104 @@
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
 
+  let navigationItems = [];
+  function resetNavigationForm() {
+    byId('navigation-form').reset();
+    byId('navigation-target-type').dispatchEvent(new Event('change'));
+    byId('navigation-item-id').value = '';
+    byId('navigation-sort').value = '0';
+    byId('navigation-visible').checked = true;
+    byId('navigation-form').hidden = !has('CMS_NAVIGATION_MANAGE');
+    byId('navigation-label').focus();
+  }
+  function editNavigationItem(id) {
+    const item = navigationItems.find(row => String(row.id) === String(id));
+    if (!item || !has('CMS_NAVIGATION_MANAGE')) return;
+    byId('navigation-item-id').value = String(item.id);
+    byId('navigation-label').value = item.label;
+    byId('navigation-target-type').value = item.target_type;
+    byId('navigation-target-type').dispatchEvent(new Event('change'));
+    byId('navigation-target-value').value = item.target_value || '';
+    byId('navigation-page-id').value = item.page_id || '';
+    byId('navigation-parent').value = item.parent_item_id || '';
+    byId('navigation-sort').value = String(item.sort_order);
+    byId('navigation-visible').checked = Boolean(item.is_visible);
+    byId('navigation-form').hidden = false;
+    byId('navigation-label').focus();
+  }
+  async function loadNavigation() {
+    if (!has('CMS_NAVIGATION_READ')) return;
+    try {
+      const data = await api('/api/v1/cms/navigation');
+      navigationItems = Array.isArray(data.items) ? data.items : [];
+      const parent = byId('navigation-parent');
+      parent.replaceChildren(new Option('Menu utama (tanpa induk)',''));
+      navigationItems.filter(item => item.parent_item_id === null).forEach(item => {
+        parent.add(new Option(item.label,String(item.id)));
+      });
+      const body = byId('navigation-rows');
+      body.replaceChildren();
+      if (!navigationItems.length) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 6; cell.className = 'empty-cell';
+        cell.textContent = 'Navigasi utama belum memiliki item. Tambahkan item pertama jika memiliki izin pengelolaan.';
+        row.appendChild(cell); body.appendChild(row);
+      } else {
+        const ordered = [...navigationItems.filter(item => item.parent_item_id === null),
+          ...navigationItems.filter(item => item.parent_item_id !== null)];
+        ordered.forEach(item => {
+          const row = document.createElement('tr');
+          textCell(row,(item.parent_item_id === null ? '' : '↳ ') + item.label);
+          textCell(row,item.target_type === 'PAGE' ? ('Halaman #' + item.page_id) : (item.target_value || '—'));
+          textCell(row,String(item.sort_order));
+          textCell(row,item.is_visible ? 'Tampil' : 'Disembunyikan');
+          textCell(row,item.target_valid ? 'Valid' : 'Tidak valid');
+          const actions = document.createElement('td');
+          if (has('CMS_NAVIGATION_MANAGE')) actions.appendChild(actionButton('Ubah',editNavigationItem,item.id));
+          row.appendChild(actions); body.appendChild(row);
+        });
+      }
+      byId('navigation-reset').hidden = !has('CMS_NAVIGATION_MANAGE');
+      showMessage(byId('navigation-message'),data.navigation ? 'Navigasi utama berhasil dimuat.' : 'Navigasi utama belum dibuat. Item pertama akan membuat wadah navigasi utama.',true);
+    } catch (error) { showMessage(byId('navigation-message'),friendly(error)); }
+  }
+  async function saveNavigationItem(event) {
+    event.preventDefault();
+    if (!has('CMS_NAVIGATION_MANAGE') || !byId('navigation-form').reportValidity()) return;
+    const id = byId('navigation-item-id').value;
+    const type = byId('navigation-target-type').value;
+    const pageId = byId('navigation-page-id').value.trim();
+    const data = {
+      label:byId('navigation-label').value.trim(),
+      target_type:type,
+      target_value:type === 'PAGE' ? null : byId('navigation-target-value').value.trim(),
+      page_id:type === 'PAGE' && pageId ? pageId : null,
+      parent_item_id:byId('navigation-parent').value || null,
+      sort_order:Number(byId('navigation-sort').value),
+      is_visible:byId('navigation-visible').checked
+    };
+    if (id) data.id = id;
+    try {
+      await api(id ? '/api/v1/cms/navigation/items/' + encodeURIComponent(id) : '/api/v1/cms/navigation/items',{method:id?'PUT':'POST',body:data});
+      byId('navigation-form').hidden = true;
+      byId('navigation-form').reset();
+      byId('navigation-target-type').dispatchEvent(new Event('change'));
+      await loadNavigation();
+      showMessage(byId('navigation-message'),'Item navigasi berhasil disimpan.',true);
+    } catch (error) { showMessage(byId('navigation-message'),friendly(error)); }
+  }
+  byId('navigation-reset').addEventListener('click',resetNavigationForm);
+  byId('navigation-cancel').addEventListener('click',() => { byId('navigation-form').hidden = true; });
+  byId('navigation-form').addEventListener('submit',saveNavigationItem);
+  byId('navigation-target-type').addEventListener('change',() => {
+    const page = byId('navigation-target-type').value === 'PAGE';
+    byId('navigation-page-id').disabled = !page;
+    byId('navigation-target-value').disabled = page;
+    byId('navigation-target-value').placeholder = page ? 'Tidak digunakan untuk PAGE' : 'Rute atau URL HTTPS';
+  });
+  byId('navigation-target-type').dispatchEvent(new Event('change'));
+
   byId('login-form').addEventListener('submit',async (event) => {
     event.preventDefault();
     const username=byId('login-username').value.trim();
@@ -369,6 +469,7 @@
       else if (has('CMS_ANNOUNCEMENT_READ')) await loadPages();
       else if (has('CMS_EVENT_READ')) await loadPages();
       else if (has('CMS_SCHOLARSHIP_READ')) await loadPages();
+      else if (has('CMS_NAVIGATION_READ')) await loadNavigation();
       showMessage(workspaceMessage,'Berhasil masuk.',true);
     } catch (error) { showMessage(loginMessage,error.status===401?'Nama pengguna atau kata sandi tidak valid.':friendly(error)); }
   });
@@ -387,6 +488,7 @@
   byId('nav-announcements').addEventListener('click',() => setContentType('ANNOUNCEMENT'));
   byId('nav-events').addEventListener('click',() => setContentType('EVENT'));
   byId('nav-scholarships').addEventListener('click',() => setContentType('SCHOLARSHIP'));
+  byId('nav-navigation').addEventListener('click',async () => { showView('navigation-view'); await loadNavigation(); });
   byId('dashboard-refresh').addEventListener('click',loadDashboard);
   byId('new-page-button').addEventListener('click',clearEditor);
   byId('filter-form').addEventListener('submit',async (event) => {
@@ -402,6 +504,7 @@
   bootstrapSession(true).then(async () => {
     if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
     else if (has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ') || has('CMS_SCHOLARSHIP_READ')) await loadPages();
+    else if (has('CMS_NAVIGATION_READ')) await loadNavigation();
   }).catch((error) => {
     if (error.status === 401) showLogin('');
     else showLogin(friendly(error));
