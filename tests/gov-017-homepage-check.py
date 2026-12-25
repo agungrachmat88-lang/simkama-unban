@@ -35,6 +35,16 @@ check("Missing optional #info listener defect removed", "getElementById('info')"
 check("Image failure fallback is implemented", 'data-fallback' in html and "has-image-fallback" in js and ".has-image-fallback" in css)
 check("No real or fabricated student totals", all(value.strip() == "—" for _, value in stats) and "data-stat" in html)
 
+
+check("Approved public navigation sections are represented", all(f'href="#{anchor}"' in html for anchor in ["profil", "informasi", "pengembangan", "layanan", "kontak"]))
+check("Organization and UKM directory has an explicit safe empty state", 'id="organisasi"' in html and "Profil organisasi akan ditampilkan" in html)
+check("Achievement showcase is verification-gated", 'id="prestasi"' in html and "setelah diverifikasi" in html)
+check("Gallery preview has a publication-gated empty state", 'id="galeri"' in html and "setelah diunggah, diperiksa, dan dipublikasikan" in html)
+check("Scholarship information remains linked to existing public route", 'id="beasiswa"' in html and 'href="/beasiswa"' in html)
+check("Contact information is not fabricated", 'id="kontak"' in html and "belum dipublikasikan" in html)
+check("Service cards target verified routes or actual homepage anchors", all(href in html for href in ['href="/news"', 'href="/announcements"', 'href="/agenda"', 'href="/beasiswa"', 'href="#organisasi"', 'href="#prestasi"']))
+check("No unsupported online transaction claims", "Portal hanya menampilkan transaksi daring jika modul layanannya telah tersedia." in html)
+
 failed = [name for name, passed in checks if not passed]
 for name, passed in checks:
     print(("PASS" if passed else "FAIL") + " | " + name)
