@@ -44,7 +44,7 @@ $expectConstraintFailure=static function(callable $operation,string $message):vo
 };
 $pdo->exec("INSERT INTO ormawa_organisasi(id,kode_organisasi,nama,jenis,status_organisasi) VALUES(13,'ORG-CI-CHECK','Fixture Constraint Check','Organisasi','AKTIF')");
 $expectConstraintFailure(static function()use($pdo,$now):void{
-    $q=$pdo->prepare("INSERT INTO ormawa_public_profile(organisasi_id,ukm_id,verification_status,disclosure_approved,publication_status,created_at,updated_at) VALUES(13,NULL,'PENDING',0,'DRAFT',?,?)");
+    $q=$pdo->prepare("INSERT INTO ormawa_public_profile(organisasi_id,ukm_id,verification_status,disclosure_approved,publication_status,created_at,updated_at) VALUES(NULL,NULL,'PENDING',0,'DRAFT',?,?)");
     $q->execute([$now,$now]);
 },'Public profile must reference exactly one canonical subject.');
 $expectConstraintFailure(static function()use($pdo,$now):void{
