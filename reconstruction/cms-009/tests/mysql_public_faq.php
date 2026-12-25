@@ -17,10 +17,10 @@ $rows=[
 foreach($rows as $row)$insert->execute([$row[0],$row[1],$row[2],$row[3],$row[4],$row[5],$row[6],1,$row[7],$row[8]]);
 
 require_once __DIR__.'/../../../reconstruction/rb03-28/bootstrap.php';
-use Simkama\\Cms\\CmsPageService;
-use Simkama\\Cms\\CmsPageValidation;
-use Simkama\\Cms009\\CmsFaqPublicController;
-use Simkama\\Http\\HttpRequest;
+use Simkama\Cms\CmsPageService;
+use Simkama\Cms\CmsPageValidation;
+use Simkama\Cms009\CmsFaqPublicController;
+use Simkama\Http\HttpRequest;
 
 $service=CmsPageService::fromPdo($pdo);
 $all=$service->publicFaqList();
