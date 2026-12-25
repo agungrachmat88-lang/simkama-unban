@@ -9,6 +9,7 @@ use Simkama\Security\AuthorizationDenied;
 use Simkama\Security\CsrfRejected;
 
 require_once __DIR__.'/../../../reconstruction/rb03-28/bootstrap.php';
+require_once __DIR__.'/../../../reconstruction/cms-003/src/CmsPageHttpController.php';
 
 $checks=0;
 $assert=static function(bool $ok,string $message)use(&$checks):void{if(!$ok)throw new RuntimeException($message);$checks++;};
