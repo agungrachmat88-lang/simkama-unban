@@ -648,7 +648,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 | Work ID | Work item | Status | Acceptance / evidence |
 | --- | --- | --- | --- |
-| CMS-006 | News and Announcements Publishing Foundation | ACCEPTED / CLOSED — bounded NEWS and ANNOUNCEMENT foundation | ACC-CMS-006 10/10 criteria PASS; PR #17 merged from source commit `17285e1c7cd6986ccffd5c3d116e3325b64267d6`; CMS-006 run 51702697622 SUCCESS; HTTP 8/8; MySQL migration idempotence/RBAC/lifecycle/type isolation/category snapshots/public filtering/audit PASS; Playwright 22 assertions PASS; CMS-003/004/005 regression workflows SUCCESS; package artifact 17815539016, outer SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`, inner ZIP SHA-256 `7743ef4d828207a99944329a7642d1327e71e42a803ebc89f8a3b05abbe28fc9`, 64/64 manifest checksums PASS, CMS-006 test harness directories 0. |
+| CMS-006 | News and Announcements Publishing Foundation | ACCEPTED / CLOSED — bounded NEWS and ANNOUNCEMENT foundation | ACC-CMS-006 10/10 criteria PASS; PR #17 merged at `3c41f7a49eedca4d1bb8d404ded872cd2897c3d0` from source commit `17285e1c7cd6986ccffd5c3d116e3325b64267d6`; CMS-006 run 51702697622 SUCCESS; HTTP 8/8; MySQL migration idempotence/RBAC/lifecycle/type isolation/category snapshots/public filtering/audit PASS; Playwright 22 assertions PASS; CMS-003/004/005 regression workflows SUCCESS; PR artifact 17815539016 and post-merge RB03-29 artifact 17814454881 verified; post-merge outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`, inner ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`, 64/64 manifest checksums PASS, CMS-006 test harness directories 0. |
 
 **GitHub artifacts:** `docs/cms/CMS-006-news-announcements-specification.md`; `reconstruction/cms-006/`; `docs/cms/CMS-006-final-acceptance-report.md`; PR #17.
 
@@ -656,6 +656,6 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **Dropbox final acceptance report:** `id:bGi8Yah1SZ0AAAAAAAABSA` revision 1; report and acceptance matrix read back.
 
-**Package integrity:** GitHub Actions artifact `17815539016`, 218,156 bytes, SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`; inner ZIP SHA-256 `7743ef4d828207a99944329a7642d1327e71e42a803ebc89f8a3b05abbe28fc9`; 64/64 checksums verified; no CMS-006 tests included in runtime package.
+**Package integrity:** PR candidate artifact `17815539016` (218,156 bytes; SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`) and post-merge integrated package artifact `17814454881` (110,971 bytes; outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`; inner ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`); post-merge 64/64 checksums verified; no CMS-006 tests included in runtime package.
 
 **Production boundary:** no production migration, role grants, user provisioning, official content, student/staff data, hosting upload or deployment. CMS-007 is NOT REGISTERED; GOV-011 review is required before subsequent implementation.
