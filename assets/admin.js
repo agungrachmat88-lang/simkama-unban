@@ -307,11 +307,13 @@
     }
   });
   byId('nav-dashboard').addEventListener('click',async () => { showView('dashboard-view'); await loadDashboard(); });
-  byId('nav-pages').addEventListener('click',async () => { currentPage=1; showView('pages-view'); await loadPages(); });
+  byId('nav-pages').addEventListener('click',() => setContentType('PAGE'));
+  byId('nav-news').addEventListener('click',() => setContentType('NEWS'));
+  byId('nav-announcements').addEventListener('click',() => setContentType('ANNOUNCEMENT'));
   byId('dashboard-refresh').addEventListener('click',loadDashboard);
   byId('new-page-button').addEventListener('click',clearEditor);
   byId('filter-form').addEventListener('submit',async (event) => {
-    event.preventDefault(); currentSearch=byId('page-search').value.trim(); currentStatus=byId('page-status').value; currentPage=1; await loadPages();
+    event.preventDefault(); currentSearch=byId('page-search').value.trim(); currentStatus=byId('page-status').value; currentCategory=byId('page-category-filter').value.trim(); currentPage=1; await loadPages();
   });
   byId('page-previous').addEventListener('click',async () => { if(currentPage>1){currentPage--;await loadPages();} });
   byId('page-next').addEventListener('click',async () => { if(currentPage<currentPageCount){currentPage++;await loadPages();} });
