@@ -30,6 +30,7 @@ async function main() {
     let csrf = 'csrf-test-memory-only';
     let createPayload = null;
     let updatePayload = null;
+    let failNextUpdate = true;
     let publishCalled = false;
     let sessionCalls = 0;
     await page.route('**/api/v1/**', async route => {
@@ -69,6 +70,7 @@ async function main() {
       if (url.pathname === '/api/v1/cms/pages/1' && method === 'PUT') {
         updatePayload = body;
         check(req.headers()['x-csrf-token'] === csrf,'Update request omitted CSRF token');
+        if (failNextUpdate) { failNextUpdate = false; return json(route,409,{error:'conflict'}); }
         return json(route,200,{ok:true});
       }
       if (url.pathname === '/api/v1/cms/pages/1/preview' && method === 'GET') return json(route,200,{id:1,title:'Panduan Editor',summary:'Ringkasan',body:'<script>alert(1)</script>\nTeks aman',status:'DRAFT'});
@@ -96,9 +98,13 @@ async function main() {
     await page.getByRole('button',{name:'Halaman'}).click();
     await page.getByText('Panduan Editor').waitFor();
     await page.getByRole('button',{name:'Edit'}).click();
+    await page.getByLabel('Isi halaman (teks biasa)').fill('Teks yang harus dipertahankan');
+    await page.getByRole('button',{name:'Simpan draft'}).click();
+    await page.getByText('Halaman berubah atau tidak lagi dapat diedit.').waitFor();
+    check(await page.getByLabel('Isi halaman (teks biasa)').inputValue()==='Teks yang harus dipertahankan','Recoverable save error cleared the draft form.');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Isi diperbarui');
     await page.getByRole('button',{name:'Simpan draft'}).click();
-    check(updatePayload && updatePayload.body==='Isi diperbarui','Draft edit was not submitted');
+    check(updatePayload && updatePayload.body==='Isi diperbarui','Draft edit was not submitted after retry.');
     await page.getByRole('button',{name:'Pratinjau'}).click();
     await page.getByText('Pratinjau — belum dipublikasikan').waitFor();
     check(await page.locator('#preview-body').textContent().then(t=>t.includes('<script>alert(1)</script>')),'Preview text payload missing');
@@ -141,7 +147,7 @@ async function main() {
     check(await restricted.locator('.skip-link').evaluate(el => document.activeElement === el),'Skip link is not keyboard reachable');
     await restrictedContext.close();
     await context.close();
-    console.log(`CMS-005 Playwright browser tests: ${assertions}/22 assertions PASS`);
+    console.log(`CMS-005 Playwright browser tests: ${assertions}/23 assertions PASS`);
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
