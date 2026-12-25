@@ -95,7 +95,7 @@ GitHub Actions artifacts are temporary. The permanent reproducible archive path 
 ## 6. Security and production boundaries
 
 - No production database migration, schema freeze or production DB execution was performed.
-- No hosting upload, DNS/SSL configuration, provider certification or deployment was performed.
+- No hosting upload, DNS/SSL configuration, provider certification or deployment was performed. The repository GitHub Pages workflow triggered by the main-branch merge failed at `Configure GitHub Pages`; its `Upload static website` and `Deploy website` steps were skipped, so no deployment occurred.
 - No official university content, institutional branding claim, operator account, permission assignment or student data was added.
 - No rich text, HTML, Markdown, media, news, announcements, admin dashboard/editor, scheduler or sitemap was implemented.
 - The page content contract remains plain text. Arbitrary HTML remains inert escaped text.
