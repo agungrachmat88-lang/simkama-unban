@@ -22,13 +22,6 @@ use Simkama\Cms010\CmsNavigationHttpController;
 $root=dirname(__DIR__,3);
 require_once $root.'/reconstruction/rb03-28/bootstrap.php';
 
-$simkamaRequestPath=parse_url((string)($_SERVER['REQUEST_URI']??'/'),PHP_URL_PATH);
-if($simkamaRequestPath==='/_ops/testing-schema-bootstrap'){
-    require_once $root.'/reconstruction/rb03-30/testing_schema_bootstrap.php';
-    simkamaTestingSchemaBootstrap();
-    exit;
-}
-
 function simkamaControllers():?array
 {
     $host=getenv('DB_HOST');$name=getenv('DB_NAME');$user=getenv('DB_USER');
