@@ -111,7 +111,7 @@ async function main() {
     await restricted.keyboard.press('Tab');
     check(await restricted.locator('.skip-link').evaluate(el=>document.activeElement===el),'Skip link is not keyboard reachable');
     await restrictedContext.close();
-    console.log('CMS-006 Playwright browser tests: '+assertions+'/16 assertions PASS');
+    console.log('CMS-006 Playwright browser tests: '+assertions+' assertions PASS');
   } finally {
     await browser.close();
     await new Promise(resolve=>server.close(resolve));
