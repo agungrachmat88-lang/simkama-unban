@@ -24,6 +24,16 @@ jobs:
         with:
           php-version: '8.4'
           extensions: pdo_mysql
+      - name: Node.js setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test runner
+        run: |
+          npm install --no-save --no-package-lock @playwright/test@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real Chromium admin UX tests
+        run: npm run test:admin
       - name: Lint and HTTP contract tests
         run: bash reconstruction/cms-003/tests/php_lint.sh
       - name: Authentication HTTP contract
@@ -40,10 +50,10 @@ jobs:
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-20/src/AuthHttpController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageHttpController.php
-      - name: Archive fixed-htdocs CMS-003 candidate
+      - name: Archive fixed-htdocs CMS-005 candidate
         uses: actions/upload-artifact@v4
         with:
-          name: cms-003-fixed-htdocs-candidate
+          name: cms-005-admin-fixed-htdocs-candidate
           path: dist/rb03-29/
           if-no-files-found: error
           retention-days: 30
