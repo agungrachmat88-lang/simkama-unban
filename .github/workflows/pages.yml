@@ -15,7 +15,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Disabled until a separately approved production release; merging CMS work is not deployment authorization.
   deploy:
+    if: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
