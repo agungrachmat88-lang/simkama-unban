@@ -27,7 +27,7 @@ final class CmsSeoHttpController
         if ($request->method!=='GET') return $this->notFound();
         if (!self::validOrigin($this->origin)) return new HttpResponse(503, ['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'no-store'], 'SEO origin is not configured.');
         if ($request->path==='/robots.txt') {
-            $body="User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /preview\nSitemap: ".$this->origin."/sitemap.xml\n";
+            $body="User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /preview\nDisallow: /_simkama_private/\nSitemap: ".$this->origin."/sitemap.xml\n";
             return new HttpResponse(200,['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'public, max-age=300','X-Content-Type-Options'=>'nosniff'],$body);
         }
         if ($request->path!=='/sitemap.xml') return $this->notFound();
