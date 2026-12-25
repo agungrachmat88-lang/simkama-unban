@@ -16,6 +16,11 @@ final class CmsSeoService
                 FROM cms_page
                 WHERE status='PUBLISHED' AND published_at IS NOT NULL AND published_at<=NOW()
                   AND (valid_until IS NULL OR valid_until>NOW())
+                  AND (
+                    page_type IN ('GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT')
+                    OR (page_type='EVENT' AND EXISTS (SELECT 1 FROM cms_event_detail e WHERE e.page_id=cms_page.id))
+                    OR (page_type='SCHOLARSHIP' AND EXISTS (SELECT 1 FROM cms_scholarship_detail s WHERE s.page_id=cms_page.id))
+                  )
                 ORDER BY published_at DESC, id DESC";
         $rows = $this->pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         $entries = [];
