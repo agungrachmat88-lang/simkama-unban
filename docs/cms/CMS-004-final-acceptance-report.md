@@ -139,9 +139,9 @@ Post-merge integrated package verification: GitHub Actions run `51693935526` SUC
 ## 7. Dropbox archive read-back — final reconciliation
 
 - CMS-004 final acceptance report: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABEg`, revision 6.
-- CMS-004 work/artifact/acceptance supplement: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABFA`, revision 14.
-- CMS-004 package fixture hygiene correction addendum: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABIw`, revision 3.
-- Master Project Register: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 188; CMS-004 work status, acceptance record, artifact references, change request GOV-CR-021 and current project position read back.
+- CMS-004 work/artifact/acceptance supplement: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABFA`, current revision.
+- CMS-004 package fixture hygiene correction addendum: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABJQ`, revision 3.
+- Master Project Register: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAAABw`, current revision; CMS-004 work status, acceptance record, artifact references, change request GOV-CR-021 and current project position read back.
 - GitHub `docs/cms/CMS-004-final-acceptance-report.md` and `docs/cms/CMS-004-package-fixture-hygiene-closure.md` are stored on main and read back.
 
 **Dual-archive result:** PASS. CMS-004 and ACC-CMS-004-R1 are ACCEPTED / CLOSED. Production approval remains NO.
