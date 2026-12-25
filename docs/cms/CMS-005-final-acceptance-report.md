@@ -133,13 +133,13 @@ No review queue, approval/rejection states, comments, scheduling/cron, archive/r
 | AC-07 | Keyboard, labels, responsive layout and recoverable form behavior | PASS | Playwright Chromium 24/24, including recoverable save/retry preservation |
 | AC-08 | CMS-003/CMS-004/homepage/private-boundary/clean-package regression | PASS | CMS-003 HTTP 7/7 + MySQL 18/18; CMS-004 HTTP 13/13 + MySQL 7/7; post-merge RB03-29 PASS |
 | AC-09 | Real browser tests cover login, reload, permissions, list/detail, dashboard, draft, preview, publish and responsive behavior | PASS | Final Playwright Chromium regression 24/24 |
-| AC-10 | GitHub/Dropbox source, test, CI, manifest, report and MPR archived/read back | PASS | GitHub main source and report read back; Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4 read back; final report `id:bGi8Yah1SZ0AAAAAAAABOQ` read back; Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` and GitHub MPR `project-governance/master-project-register.md` read back; both record ACC-CMS-005 ACCEPTED / CLOSED and no CMS-006 registration; package artifact and 61/61 SHA-256 manifest independently verified. |
+| AC-10 | GitHub/Dropbox source, test, CI, manifest, report and MPR archived/read back | PASS | GitHub main source and report read back; Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; fixed-htdocs package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 1; canonical final report `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 5; Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` latest revision and GitHub MPR `project-governance/master-project-register.md` read back; both registers record ACC-CMS-005 ACCEPTED / CLOSED; package artifact and 61/61 SHA-256 manifest independently verified. |
 
 ## 8. Final disposition
 
 **Decision:** ACCEPTED / CLOSED — 10/10 acceptance criteria PASS. Technical implementation, regression, final browser-preservation test, post-merge package integrity, GitHub/Dropbox source snapshot, final report, package manifest and MPR reconciliation are complete and read back.
 
-**Dual-archive evidence:** Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; Dropbox final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ`; Dropbox Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw`; GitHub MPR `project-governance/master-project-register.md`. Both were read back and record CMS-005 ACCEPTED / CLOSED.
+**Dual-archive evidence:** Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; Dropbox fixed-htdocs package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 1; canonical final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 5; Dropbox Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` latest revision; GitHub MPR `project-governance/master-project-register.md`. Both registers were read back and record CMS-005 ACCEPTED / CLOSED.
 
 **CMS-005 status:** ACCEPTED / CLOSED.  
 **Production approval:** NO. The GitHub Pages deploy job is disabled on main under GOV-CR-022; no production publication was performed.
