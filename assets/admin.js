@@ -226,7 +226,7 @@
     byId('page-type').querySelectorAll('option').forEach(option => { option.hidden = (['NEWS','ANNOUNCEMENT','EVENT'].includes(option.value) && option.value !== currentContentType) || (!['NEWS','ANNOUNCEMENT','EVENT'].includes(option.value) && currentContentType !== 'PAGE'); });
     byId('page-category').hidden = currentContentType === 'PAGE';
     byId('page-category-label').hidden = currentContentType === 'PAGE';
-    byId('event-fields').hidden = currentContentType !== 'EVENT';
+    setEventFields(currentContentType === 'EVENT');
     byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
@@ -249,7 +249,7 @@
       byId('page-category').value = page.category || '';
       byId('page-category').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT';
       byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT';
-      byId('event-fields').hidden = type !== 'EVENT';
+      setEventFields(type === 'EVENT');
       if (type === 'EVENT') {
         byId('event-start').value = (page.event_start_at || '').replace(' ','T').slice(0,16);
         byId('event-end').value = (page.event_end_at || '').replace(' ','T').slice(0,16);
@@ -297,6 +297,8 @@
       byId('preview-title').textContent = page.title || '';
       byId('preview-summary').textContent = page.summary || '';
       byId('preview-body').textContent = page.body || '';
+      byId('preview-event-details').hidden = type !== 'EVENT';
+      byId('preview-event-details').textContent = type === 'EVENT' ? ('Waktu: ' + formatEventDate(page.event_start_at) + ' – ' + formatEventDate(page.event_end_at) + ' WIB\\nTempat: ' + (page.venue || '') + '\\nPenyelenggara: ' + (page.organizer || '') + (page.registration_url ? '\\nTautan eksternal: ' + page.registration_url : '') + (page.contact_display ? '\\nKontak: ' + page.contact_display : '')) : '';
       byId('preview-panel').hidden = false;
       byId('page-form').hidden = previewOnly;
       byId('editor-title').textContent = previewOnly ? 'Pratinjau halaman' : 'Edit draft';
