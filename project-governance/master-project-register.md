@@ -326,7 +326,9 @@ The primary Artifact Register has reached its practical row capacity. The follow
 - GOV-007 reconciliation report: docs/governance/GOV-007-MPR-reconciliation-report.md (blob ba6f7d8ab38df8a1d6bbc6e6f21c22533ed22639); Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABAA, revision 1.
 - RB03-27 through RB03-32 GitHub and Dropbox report references are listed in the linked supplemental artifact register.
 
-- GOV-009 decision artifact: GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md` (main commit `e47e931d5da5bf8c9d740d0bd9835a2e67a6b4d0`); Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4; report and G1–G8 scope read back.\n\n## 4. Acceptance Register
+- GOV-009 decision artifact: GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md` (main commit `e47e931d5da5bf8c9d740d0bd9835a2e67a6b4d0`); Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4; report and G1–G8 scope read back.
+
+## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
 | --- | --- | --- | --- | --- |
