@@ -206,8 +206,8 @@ final class CmsEventService
         $q=$this->pdo->prepare('INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(:id,:version,:slug,:title,:category,:body,:status,:actor,:note,NOW())');
         $q->execute(['id'=>$pageId,'version'=>$version,'slug'=>$d['slug'],'title'=>$d['title'],'category'=>$d['category'],'body'=>$d['body'],'status'=>$status,'actor'=>$actor,'note'=>$note]);
         $revisionId=(int)$this->pdo->lastInsertId();
-        $r=$this->pdo->prepare('INSERT INTO cms_event_revision(page_id,content_revision_id,event_start_at_utc,event_end_at_utc,timezone,venue,organizer,registration_url,contact_display,created_at) VALUES(:page,:revision,:start,:end,:timezone,:venue,:organizer,:url,:contact,NOW())');
-        $r->execute(['page'=>$pageId,'revision'=>$revisionId,'start'=>$d['event_start_at_utc'],'end'=>$d['event_end_at_utc'],'timezone'=>$d['timezone'],'venue'=>$d['venue'],'organizer'=>$d['organizer'],'url'=>$d['registration_url'],'contact'=>$d['contact_display']]);
+        $r=$this->pdo->prepare('INSERT INTO cms_event_revision(content_revision_id,event_start_at_utc,event_end_at_utc,timezone,venue,organizer,registration_url,contact_display,created_at) VALUES(:revision,:start,:end,:timezone,:venue,:organizer,:url,:contact,NOW())');
+        $r->execute(['revision'=>$revisionId,'start'=>$d['event_start_at_utc'],'end'=>$d['event_end_at_utc'],'timezone'=>$d['timezone'],'venue'=>$d['venue'],'organizer'=>$d['organizer'],'url'=>$d['registration_url'],'contact'=>$d['contact_display']]);
     }
 
     private function rowToInput(array $p):array
