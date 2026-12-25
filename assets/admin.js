@@ -169,7 +169,7 @@
     };
   }
   function clearEditor() {
-    currentPageId = null; byId('page-form').reset(); byId('preview-panel').hidden = true;
+    currentPageId = null; byId('page-form').hidden = false; byId('page-form').reset(); byId('preview-panel').hidden = true;
     byId('editor-title').textContent = 'Buat halaman';
     byId('save-draft-button').hidden = !has('CMS_PAGE_CREATE');
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
@@ -180,6 +180,7 @@
     try {
       const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id));
       currentPageId = Number(page.id);
+      byId('page-form').hidden = false;
       byId('editor-title').textContent = 'Edit draft';
       byId('page-title').value = page.title || '';
       byId('page-slug').value = page.slug || '';
@@ -216,12 +217,17 @@
   async function previewPage(id = currentPageId) {
     if (!has('CMS_PAGE_PREVIEW')) return;
     if (!id) { showMessage(workspaceMessage,'Simpan draft sebelum membuat pratinjau.'); return; }
+    const previewOnly = currentPageId === null;
     try {
       const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/preview');
       byId('preview-title').textContent = page.title || '';
       byId('preview-summary').textContent = page.summary || '';
       byId('preview-body').textContent = page.body || '';
       byId('preview-panel').hidden = false;
+      byId('page-form').hidden = previewOnly;
+      byId('editor-title').textContent = previewOnly ? 'Pratinjau halaman' : 'Edit draft';
+      byId('preview-button').hidden = previewOnly || !has('CMS_PAGE_PREVIEW');
+      byId('publish-button').hidden = previewOnly || !has('CMS_PAGE_PUBLISH');
       showView('editor-view');
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
@@ -266,7 +272,7 @@
   byId('page-form').addEventListener('submit',saveDraft);
   byId('preview-button').addEventListener('click',() => previewPage());
   byId('publish-button').addEventListener('click',() => publishPage());
-  byId('back-to-pages').addEventListener('click',async () => { showView('pages-view'); await loadPages(); });
+  byId('back-to-pages').addEventListener('click',async () => { byId('page-form').hidden = false; byId('preview-panel').hidden = true; showView('pages-view'); await loadPages(); });
 
   bootstrapSession(true).then(async () => {
     if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
