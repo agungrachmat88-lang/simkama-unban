@@ -66,7 +66,7 @@ final class CmsEventService
         if($pageId<1)throw new CmsPageValidation('Invalid event identifier.');
         $this->pdo->beginTransaction();
         try{
-            $q=$this->pdo->prepare("SELECT p.*,e.event_start_at_utc,e.event_end_at_utc,e.timezone,e.venue,e.organizer,e.registration_url,e.contact_display FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE p.id=:id AND p.page_type='EVENT' FOR UPDATE");
+            $q=$this->pdo->prepare("SELECT p.*,CASE WHEN p.valid_until IS NOT NULL AND p.valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired,e.event_start_at_utc,e.event_end_at_utc,e.timezone,e.venue,e.organizer,e.registration_url,e.contact_display FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE p.id=:id AND p.page_type='EVENT' FOR UPDATE");
             $q->execute(['id'=>$pageId]);$p=$q->fetch(PDO::FETCH_ASSOC);
             if(!$p)throw new CmsPageNotFound();
             $this->authorization->require($actorId,'CMS_EVENT_PUBLISH',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
