@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/governance/F-02-public-pages-completeness-scope.md'
       - 'reconstruction/f02/**'
+      - 'reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql'
       - 'reconstruction/cms-003/src/CmsPageService.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-28/bootstrap.php'
@@ -25,11 +26,16 @@ jobs:
         run: |
           php -l reconstruction/cms-003/src/CmsPageService.php
           php -l reconstruction/f02/src/CmsPublicDirectoryController.php
+          php -l reconstruction/f02/src/OrmawaDirectoryService.php
+          php -l reconstruction/f02/src/OrmawaDirectoryController.php
+          php -l reconstruction/f02/tests/ormawa_http_contract.php
+          php -l reconstruction/f02/tests/mysql_ormawa_directory.php
           php -l reconstruction/f02/tests/http_contract.php
           php -l reconstruction/f02/tests/mysql_public_directory.php
           php -l reconstruction/rb03-19/public/index.php
           php -l reconstruction/rb03-28/bootstrap.php
           php reconstruction/f02/tests/http_contract.php
+          php reconstruction/f02/tests/ormawa_http_contract.php
           php reconstruction/cms-003/tests/http_contract.php
           php reconstruction/cms-004/tests/http_contract.php
           php reconstruction/cms-009/tests/http_contract.php
@@ -56,6 +62,10 @@ jobs:
           extensions: pdo_mysql
       - name: Create disposable F-02 schema
         run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_f02_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: Prepare disposable ORMAWA schema and apply additive migration
+        run: |
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_test < reconstruction/f02/tests/fixtures/f02_p03_base_schema.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_test < reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql
       - name: Verify public directories
         env:
           DB_HOST: 127.0.0.1
@@ -63,7 +73,9 @@ jobs:
           DB_USER: root
           DB_PASSWORD: root
           DB_PORT: 3306
-        run: php reconstruction/f02/tests/mysql_public_directory.php
+        run: |
+          php reconstruction/f02/tests/mysql_public_directory.php
+          php reconstruction/f02/tests/mysql_ormawa_directory.php
   fixed-htdocs-package:
     runs-on: ubuntu-latest
     steps:
