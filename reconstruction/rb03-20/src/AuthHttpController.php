@@ -22,6 +22,7 @@ final class AuthHttpController
         private readonly mixed $login,
         private readonly mixed $authenticate,
         private readonly mixed $assertCsrf,
+        private readonly mixed $rotateCsrf,
         private readonly mixed $revoke,
         private readonly mixed $issueCookie,
         private readonly mixed $clearCookie,
@@ -38,6 +39,7 @@ final class AuthHttpController
             static fn(string $username,string $password,string $ip):array=>$auth->login($username,$password,$ip),
             static fn(?string $token):?array=>$sessions->authenticate($token),
             static function(array $principal,?string $csrf)use($sessions):void{$sessions->assertCsrf($principal,$csrf);},
+            static fn(array $principal,string $ip):array=>$sessions->rotateCsrf($principal,$ip),
             static function(array $principal)use($sessions):void{$sessions->revoke($principal);},
             static function(string $token,int $expires):void{SecureCookie::issue($token,$expires);},
             static function():void{SecureCookie::clear();},
@@ -50,6 +52,7 @@ final class AuthHttpController
         if($request->method!=='POST')return HttpResponse::json(404,['error'=>'not_found']);
         if(!$this->validOrigin($request->header('origin')))return HttpResponse::json(403,['error'=>'origin_rejected']);
         if($request->path==='/api/v1/auth/login')return $this->loginRequest($request);
+        if($request->path==='/api/v1/auth/session')return $this->sessionRequest($request);
         if($request->path==='/api/v1/auth/logout')return $this->logoutRequest($request);
         return HttpResponse::json(404,['error'=>'not_found']);
     }
@@ -68,6 +71,24 @@ final class AuthHttpController
             return HttpResponse::json(200,['authenticated'=>true,'csrf_token'=>$session['csrf_token'],'expires_in'=>$session['expires_in']]);
         }catch(AuthenticationDenied $e){return HttpResponse::json(401,['error'=>'invalid_credentials_or_temporarily_unavailable']);}
         catch(\InvalidArgumentException|\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
+        catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
+    }
+
+    private function sessionRequest(HttpRequest $request):HttpResponse
+    {
+        try{
+            $token=$request->cookies[self::COOKIE]??null;
+            $principal=($this->authenticate)(is_string($token)?$token:null);
+            if(!is_array($principal)||!isset($principal['user_id'],$principal['session_id'])||!is_string($principal['username']??null))return HttpResponse::json(401,['error'=>'authentication_required']);
+            $rotated=($this->rotateCsrf)($principal,$this->clientIp());
+            if(!is_array($rotated)||!is_string($rotated['csrf_token']??null)||!preg_match('/^[a-f0-9]{64}$/D',$rotated['csrf_token'])||!is_int($rotated['expires_in']??null)||$rotated['expires_in']<1)return HttpResponse::json(503,['error'=>'service_unavailable']);
+            return HttpResponse::json(200,[
+                'authenticated'=>true,
+                'user'=>['id'=>(int)$principal['user_id'],'username'=>$principal['username']],
+                'csrf_token'=>$rotated['csrf_token'],
+                'expires_in'=>$rotated['expires_in']
+            ]);
+        }catch(CsrfRejected $e){return HttpResponse::json(401,['error'=>'authentication_required']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
 
