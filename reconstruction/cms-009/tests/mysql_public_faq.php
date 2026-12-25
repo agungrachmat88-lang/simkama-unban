@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+use Simkama\Cms\CmsPageService;
+use Simkama\Cms\CmsPageValidation;
+use Simkama\Cms009\CmsFaqPublicController;
+use Simkama\Http\HttpRequest;
+
 $host=getenv('DB_HOST')?:'127.0.0.1';$name=getenv('DB_NAME')?:'simkama_cms009_test';$user=getenv('DB_USER')?:'root';$pass=getenv('DB_PASSWORD')?:'root';$port=getenv('DB_PORT')?:'3306';
 $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);
 $pdo->exec('DROP TABLE IF EXISTS cms_page');
@@ -17,10 +22,6 @@ $rows=[
 foreach($rows as $row)$insert->execute([$row[0],$row[1],$row[2],$row[3],$row[4],$row[5],$row[6],1,$row[7],$row[8]]);
 
 require_once __DIR__.'/../../../reconstruction/rb03-28/bootstrap.php';
-use Simkama\Cms\CmsPageService;
-use Simkama\Cms\CmsPageValidation;
-use Simkama\Cms009\CmsFaqPublicController;
-use Simkama\Http\HttpRequest;
 
 $service=CmsPageService::fromPdo($pdo);
 $all=$service->publicFaqList();
