@@ -28,7 +28,7 @@ function simkamaControllers():?array
         PDO::ATTR_EMULATE_PREPARES=>false,
         PDO::ATTR_TIMEOUT=>8
     ]);
-    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo),CmsPageHttpController::fromPdo($pdo),CmsPublicPageController::fromPdo($pdo),new CmsEditorialPublicController(CmsPageService::fromPdo($pdo))];
+    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo),CmsPageHttpController::fromPdo($pdo),CmsPublicPageController::fromPdo($pdo),new CmsEditorialPublicController(CmsPageService::fromPdo($pdo)),CmsEventHttpController::fromPdo($pdo),new CmsEventPublicController(CmsEventService::fromPdo($pdo))];
 }
 
 try{
@@ -36,9 +36,11 @@ try{
     if(!$controllers){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
     $request=HttpRequest::fromGlobals();
     if($request->path==='/news'||$request->path==='/announcements'||str_starts_with($request->path,'/news/')||str_starts_with($request->path,'/announcements/'))$controllers[5]->handle($request)->send();
+    if($request->path==='/agenda'||str_starts_with($request->path,'/agenda/'))$controllers[7]->handle($request)->send();
     if(str_starts_with($request->path,'/pages/'))$controllers[4]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/auth/'))$controllers[0]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/identity-bindings')||$request->path==='/api/v1/student-data-requests/self')$controllers[1]->handle($request)->send();
+    if(str_starts_with($request->path,'/api/v1/cms/events')||str_starts_with($request->path,'/api/v1/public/agenda'))$controllers[6]->handle($request)->send();
     if($request->path==='/api/v1/cms/dashboard'||str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/'))$controllers[3]->handle($request)->send();
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
