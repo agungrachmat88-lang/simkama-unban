@@ -15,7 +15,7 @@ const assert = require('node:assert/strict');
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const response = await page.goto('http://127.0.0.1:8088/profil', { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200);
-    await page.getByRole('heading', { name: 'Profil Kemahasiswaan' }).waitFor();
+    await page.locator('h1').filter({ hasText: 'Profil Kemahasiswaan' }).waitFor();
     assert.equal(await page.locator('.item').count(), 2);
     assert.equal(await page.getByRole('link', { name: 'Profil Kemahasiswaan' }).getAttribute('href'), '/pages/profil-kemahasiswaan');
     assert.equal(await page.locator('html').evaluate(el => el.scrollWidth <= window.innerWidth), true);
