@@ -758,3 +758,18 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **CMS-010 boundary:** Public navigation management only. SEO metadata, sitemap.xml, robots.txt, general site settings, contact directory, organization/UKM, achievement, media/gallery, production migration, role grants, hosting upload and deployment are excluded. Existing static public navigation remains the fallback until an approved dataset exists.
 
 **Production approval:** NO.
+
+
+## 30. CMS-010 — Public Navigation Management Foundation
+
+| Work ID | Work item | Status | Acceptance / evidence |
+| --- | --- | --- | --- |
+| CMS-010 | Public Navigation Management Foundation | ACCEPTED / CLOSED — ACC-CMS-010, 10/10 gates PASS | PR #21 merged to main as `4ba0606bddfaac48136a255596cb8f6f27338112`; post-merge CI `51726150230` SUCCESS (all four jobs); schema provenance 24/24; MySQL/HTTP 30/30; CMS-010 Playwright 11/11; CMS-005 Playwright 24/24; CMS-003–CMS-009 HTTP regressions PASS; fixed-htdocs artifact `17825133864`, 303,494 bytes, outer SHA-256 `6c30093e8671a167fcde4fcef337d0c714fc469e994b3719fabb6e37d460a14e`, inner ZIP SHA-256 `b9198a439ed909adfb69bd9b0110abb7cada48a79ffe3eee9c18348659d27f5e`; Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABiw` revision 2; supplementary exact-source snapshots `id:bGi8Yah1SZ0AAAAAAAABkQ` rev 2, `id:bGi8Yah1SZ0AAAAAAAABkw` rev 2, `id:bGi8Yah1SZ0AAAAAAAABlw` rev 1; Dropbox final acceptance report `id:bGi8Yah1SZ0AAAAAAAABlQ` revision 1; GitHub verification `docs/cms/CMS-010-verification-record.md`; final report `docs/cms/CMS-010-final-acceptance-report.md`; production approval NO. |
+
+**ACC-CMS-010 final decision:** ACCEPTED / CLOSED — 10/10 gates PASS. CMS-010 implements one primary navigation using reconstructed navigation tables; dedicated read/manage permissions with exact SYSTEM scope; session, CSRF, strict Origin and audit; allowlisted ROUTE/PAGE/HTTPS destinations; bounded hierarchy; permission-aware admin; read-only public API; static homepage fallback. No official menu dataset was seeded or published.
+
+**CMS-010 archive and evidence:** GitHub merge commit `4ba0606bddfaac48136a255596cb8f6f27338112`; post-merge Actions run `51726150230`; artifact `17825133864`. Dropbox merged source snapshot `id:bGi8Yah1SZ0AAAAAAAABiw` revision 2 and three supplementary source parts `id:bGi8Yah1SZ0AAAAAAAABkQ`, `id:bGi8Yah1SZ0AAAAAAAABkw`, `id:bGi8Yah1SZ0AAAAAAAABlw`; final acceptance report `id:bGi8Yah1SZ0AAAAAAAABlQ` revision 1. All four source/report documents were read back. GitHub main contains the specification, implementation, verification record and final acceptance report.
+
+**Next-work control:** CMS-010 is CLOSED. No CMS-011 or other CMS implementation item is registered or active. A separate governance scope/dependency review is required before selecting any subsequent CMS work.
+
+**Production boundary:** No production DDL, production role grants, user provisioning, official navigation publication, real student/staff data, production credentials, hosting upload or deployment. Production approval remains NO.
