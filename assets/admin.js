@@ -39,9 +39,9 @@
   const applyPermissions = () => {
     byId('nav-dashboard').hidden = !has('CMS_DASHBOARD_VIEW');
     byId('nav-pages').hidden = !(has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE'));
-    byId('nav-news').hidden = !has('CMS_NEWS_READ');
-    byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
-    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ');
+    byId('nav-news').hidden = !(has('CMS_NEWS_READ') || has('CMS_NEWS_CREATE'));
+    byId('nav-announcements').hidden = !(has('CMS_ANNOUNCEMENT_READ') || has('CMS_ANNOUNCEMENT_CREATE'));
+    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE') || has('CMS_NEWS_READ') || has('CMS_NEWS_CREATE') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_ANNOUNCEMENT_CREATE');
     if (!any) { showView('no-access-view'); return; }
     if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
     if (has('CMS_PAGE_READ')) setContentType('PAGE');
@@ -140,6 +140,7 @@
     byId('page-search').value = ''; byId('page-status').value = ''; byId('page-category-filter').value = '';
     const title = type === 'NEWS' ? 'Berita' : type === 'ANNOUNCEMENT' ? 'Pengumuman' : 'Halaman';
     byId('pages-title').textContent = title;
+    byId('new-page-button').textContent = type === 'NEWS' ? 'Buat berita' : type === 'ANNOUNCEMENT' ? 'Buat pengumuman' : 'Buat halaman';
     byId('new-page-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     showView('pages-view');
     loadPages();
@@ -204,6 +205,9 @@
     const type = currentContentType === 'PAGE' ? 'GENERAL' : currentContentType;
     byId('page-type').value = type;
     byId('page-type').disabled = currentContentType !== 'PAGE';
+    byId('page-type').querySelectorAll('option').forEach(option => { if (option.value === 'NEWS' || option.value === 'ANNOUNCEMENT') option.hidden = currentContentType === 'PAGE'; });
+    byId('page-category').hidden = currentContentType === 'PAGE';
+    byId('page-category-label').hidden = currentContentType === 'PAGE';
     byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
@@ -223,6 +227,8 @@
       byId('page-type').value = type;
       byId('page-type').disabled = true;
       byId('page-category').value = page.category || '';
+      byId('page-category').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT';
+      byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT';
       byId('page-valid-until').value = page.valid_until ? page.valid_until.replace(' ','T').slice(0,16) : '';
       byId('page-body').value = page.body || '';
       byId('save-draft-button').hidden = !has(permissionCode('EDIT',type));
@@ -246,7 +252,7 @@
         const result = await api('/api/v1/cms/pages',{method:'POST',body:readForm()});
         currentPageId = Number(result.page_id);
       }
-      byId('editor-title').textContent = 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : 'Edit draft';
       byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       showMessage(workspaceMessage,'Draft berhasil disimpan.',true);
