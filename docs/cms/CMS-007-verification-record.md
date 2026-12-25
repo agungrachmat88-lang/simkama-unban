@@ -1,7 +1,7 @@
 # CMS-007 — Verification Record
 
 **Work ID:** CMS-007  
-**Status:** IMPLEMENTED CANDIDATE — automated validation pending  
+**Status:** IMPLEMENTATION AND AUTOMATED REGRESSION PASS — final integration/merge and reconciliation pending  
 **PR:** #18  
 **Branch:** cms-007-agenda-event-foundation  
 **Production approval:** NO
@@ -19,7 +19,11 @@
 
 - GitHub PR #18 created.
 - CMS-007 implementation and tests are committed to branch cms-007-agenda-event-foundation.
-- CI workflow definitions are present. No CI run or passing result has yet been confirmed in this record.
+- CMS-007 workflow run `51709038297` — SUCCESS: PHP contract, disposable MySQL integration, Chromium browser (CMS-005/006/007), and fixed-htdocs package all passed.
+- Validated head: `1e45d0688803797fa3716b664baa663a1cf19a60`.
+- CMS-003 cross-workflow run `51709038333` — SUCCESS; CMS-005 cross-workflow run `51709038310` — SUCCESS.
+- Candidate package artifact `17817884544`, `simkama-unban-cms-007-agenda-event-candidate`, 246,765 bytes, SHA-256 `8a674d97d103c9c365762d8ce47abb2f63351336a5cbf1e23ef0bccbbfc224d0`, expires 25 March 2027.
+- Dropbox Paper verification record `id:bGi8Yah1SZ0AAAAAAAABVA`, revision 1, created and read back. CMS-004 cross-workflow run `51709038331` was still in progress at this update.
 - No production migration, role grant, user provisioning or hosting deployment has been performed.
 
 ## Acceptance
