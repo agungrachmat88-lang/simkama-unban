@@ -79,7 +79,7 @@ final class CmsPageService
 
     public function preview(int $actorId,int $pageId):array
     {
-        $q=$this->pdo->prepare('SELECT id,slug,title,summary,body,page_type,category,status FROM cms_page WHERE id=:id'); $q->execute(['id'=>$pageId]); $p=$q->fetch(PDO::FETCH_ASSOC);
+        $q=$this->pdo->prepare('SELECT id,slug,title,seo_title,seo_description,summary,body,page_type,category,status FROM cms_page WHERE id=:id'); $q->execute(['id'=>$pageId]); $p=$q->fetch(PDO::FETCH_ASSOC);
         if(!$p)throw new CmsPageNotFound();
         $this->authorization->require($actorId,$this->permissionCode((string)$p['page_type'],'PREVIEW'),self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
         return $this->normalize($p);
