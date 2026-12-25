@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
     await page.goto('http://127.0.0.1:8087/organisasi', { waitUntil: 'networkidle' });
     assert.equal(await page.locator('html').evaluate(el => el.scrollWidth <= window.innerWidth), true, 'mobile must not overflow horizontally');
     assert.equal(await page.locator('.items').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), 1, 'mobile cards must use one column');
-    await page.getByRole('searchbox', { name: 'Cari organisasi atau UKM' }).fill('Fixture UKM');
+    await page.getByRole('searchbox', { name: 'Cari organisasi atau UKM' }).fill('Fixture Unit');
     await page.getByRole('button', { name: 'Cari' }).click();
     assert.equal(await page.locator('.item').count(), 1);
     assert.equal(await page.getByRole('heading', { name: 'Fixture Unit Kegiatan Mahasiswa' }).count(), 1);
