@@ -331,10 +331,11 @@
       byId('preview-body').textContent = page.body || '';
       byId('preview-event-details').hidden = type !== 'EVENT';
       byId('preview-scholarship-details').hidden = type !== 'SCHOLARSHIP';
+      byId('preview-scholarship-details').textContent = type === 'SCHOLARSHIP' ? ('Penyedia: ' + page.provider_name + '\\nStatus: ' + page.scholarship_state + '\\nTanggal dibuka: ' + (page.opening_date || 'Belum diumumkan') + '\\nBatas akhir: ' + (page.closing_date || 'Belum diumumkan') + '\\nSumber resmi: ' + page.official_source_url + '\\nTerakhir diverifikasi: ' + page.source_verified_at) : '';
       byId('preview-event-details').textContent = type === 'EVENT' ? ('Waktu: ' + formatEventDate(page.event_start_at) + ' – ' + formatEventDate(page.event_end_at) + ' WIB\nTempat: ' + (page.venue || '') + '\nPenyelenggara: ' + (page.organizer || '') + (page.registration_url ? '\nTautan eksternal: ' + page.registration_url : '') + (page.contact_display ? '\nKontak: ' + page.contact_display : '')) : '';
       byId('preview-panel').hidden = false;
       byId('page-form').hidden = previewOnly;
-      byId('editor-title').textContent = previewOnly ? (type === 'EVENT' ? 'Pratinjau kegiatan' : 'Pratinjau halaman') : (type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft');
+      byId('editor-title').textContent = previewOnly ? (type === 'EVENT' ? 'Pratinjau kegiatan' : type === 'SCHOLARSHIP' ? 'Pratinjau beasiswa' : 'Pratinjau halaman') : (type === 'EVENT' ? 'Edit kegiatan' : type === 'SCHOLARSHIP' ? 'Edit beasiswa' : 'Edit draft');
       byId('preview-button').hidden = previewOnly || !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = previewOnly || !has(permissionCode('PUBLISH',type));
       showView('editor-view');
@@ -367,6 +368,7 @@
       else if (has('CMS_NEWS_READ')) await loadPages();
       else if (has('CMS_ANNOUNCEMENT_READ')) await loadPages();
       else if (has('CMS_EVENT_READ')) await loadPages();
+      else if (has('CMS_SCHOLARSHIP_READ')) await loadPages();
       showMessage(workspaceMessage,'Berhasil masuk.',true);
     } catch (error) { showMessage(loginMessage,error.status===401?'Nama pengguna atau kata sandi tidak valid.':friendly(error)); }
   });
