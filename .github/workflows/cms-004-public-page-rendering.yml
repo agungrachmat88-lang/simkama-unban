@@ -61,12 +61,22 @@ jobs:
           grep -q 'service_unavailable' /tmp/page
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php)" = "403"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.env)" = "403"
+      - name: Remove disposable fixtures and verify clean package
+        run: |
+          rm -f dist/rb03-29/htdocs/.env dist/rb03-29/htdocs/database.sql dist/rb03-29/htdocs/probe.php dist/rb03-29/htdocs/assets/probe.txt
+          bash reconstruction/rb03-29/tests/verify_clean_package.sh
       - name: Build and archive fixed-htdocs candidate
         run: |
           cd dist/rb03-29
           find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
           zip -qr SIMKAMA-UNBAN-CMS-004-fixed-htdocs.zip htdocs PACKAGE-METADATA.txt SHA256SUMS.txt
           sha256sum SIMKAMA-UNBAN-CMS-004-fixed-htdocs.zip > PACKAGE-ZIP-SHA256.txt
+          for fixture in htdocs/.env htdocs/database.sql htdocs/probe.php htdocs/assets/probe.txt; do
+            if unzip -Z1 SIMKAMA-UNBAN-CMS-004-fixed-htdocs.zip | grep -Fxq "$fixture"; then
+              echo "Disposable fixture leaked into candidate ZIP: $fixture" >&2
+              exit 1
+            fi
+          done
       - name: Upload CMS-004 fixed-htdocs candidate
         uses: actions/upload-artifact@v4
         with:
@@ -118,14 +128,7 @@ jobs:
           test -f dist/rb03-29/htdocs/index.html
       - name: Start Apache with disposable MySQL connection
         run: |
-          docker run -d --name simkama-cms004-e2e --network host \
-            -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_cms_test \
-            -e DB_USER=root -e DB_PASSWORD=root \
-            -e APP_ORIGIN=https://simkama.example.test \
-            -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
-            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
-            php:8.4-apache \
-            bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          docker run -d --name simkama-cms004-e2e --network host -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_cms_test -e DB_USER=root -e DB_PASSWORD=root -e APP_ORIGIN=https://simkama.example.test -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -v "$PWD/dist/rb03-29/htdocs:/var/www/html" php:8.4-apache bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
           for i in $(seq 1 45); do
             code="$(curl --silent --output /tmp/cms-page --write-out '%{http_code}' http://127.0.0.1/pages/http-page || true)"
             if [[ "$code" == "200" ]]; then break; fi

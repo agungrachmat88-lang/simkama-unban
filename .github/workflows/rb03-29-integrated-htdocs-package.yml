@@ -51,6 +51,10 @@ jobs:
         run: bash reconstruction/rb03-29/tests/htdocs_package_smoke.sh
         env:
           BASE_URL: http://127.0.0.1:8080
+      - name: Remove disposable fixtures and verify clean package
+        run: |
+          rm -f dist/rb03-29/htdocs/.env dist/rb03-29/htdocs/database.sql dist/rb03-29/htdocs/probe.php dist/rb03-29/htdocs/assets/probe.txt
+          bash reconstruction/rb03-29/tests/verify_clean_package.sh
       - name: Build SHA-256 manifest and ZIP
         run: |
           cd dist/rb03-29
