@@ -62,6 +62,14 @@ try{
         $directory=new CmsPublicDirectoryController(static fn(string $type,array $filters):array=>CmsPageService::fromPdo($controllers[12])->publicDirectoryList($type,$filters));
         $directory->handle($request)->send();
     }
+    if($request->path==='/organisasi'){
+        $directoryService=new OrmawaDirectoryService($controllers[12]);
+        $directory=new OrmawaDirectoryController(
+            static fn(array $filters):array=>$directoryService->publicList($filters),
+            static fn(string $type,string $code):?array=>$directoryService->publicDetail($type,$code)
+        );
+        $directory->handle($request)->send();
+    }
     if($request->path==='/news'||$request->path==='/announcements'||str_starts_with($request->path,'/news/')||str_starts_with($request->path,'/announcements/'))$controllers[5]->handle($request)->send();
     if($request->path==='/agenda'||str_starts_with($request->path,'/agenda/'))$controllers[7]->handle($request)->send();
     if($request->path==='/beasiswa'||str_starts_with($request->path,'/beasiswa/'))$controllers[9]->handle($request)->send();
