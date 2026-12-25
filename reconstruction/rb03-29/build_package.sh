@@ -19,10 +19,10 @@ for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cm
 done
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
-Work: CMS-005 admin workspace and page management UI / CMS-004 public page rendering / P65-RB.03-29 package candidate
-Provenance: NEWLY_RECONSTRUCTED from accepted RB03-16/18/19/20/21/22/28 modules plus CMS-003 page management and CMS-004 public HTML rendering.
+Work: CMS-006 News and Announcements Publishing Foundation / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
+Provenance: NEWLY_RECONSTRUCTED from accepted RB03-16/18/19/20/21/22/28 modules plus CMS-003 page lifecycle, CMS-004 public HTML rendering and CMS-005 admin workspace.
 Production approval: NO.
-Database migration: NOT INCLUDED OR EXECUTED.
+Database migration: Candidate CMS-006 migration included under private reconstruction only; NOT EXECUTED and NOT APPROVED for production.
 Credentials and institutional seed data: NOT INCLUDED.
 META
 printf 'Package built: %s\n' "$OUT"
