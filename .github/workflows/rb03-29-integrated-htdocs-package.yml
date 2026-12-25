@@ -23,6 +23,9 @@ jobs:
         run: |
           bash reconstruction/rb03-29/build_package.sh
           test -f dist/rb03-29/htdocs/index.html
+          test -f dist/rb03-29/htdocs/admin.html
+          test -f dist/rb03-29/htdocs/assets/admin.css
+          test -f dist/rb03-29/htdocs/assets/admin.js
           test -f dist/rb03-29/htdocs/assets/style.css
           php -l dist/rb03-29/htdocs/index.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
@@ -41,7 +44,7 @@ jobs:
           docker run -d --name simkama-rb03-29 -p 8080:80 \
             -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
             php:8.4-apache \
-            bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+            bash -lc "a2enmod rewrite headers >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
           for i in $(seq 1 30); do
             code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/ || true)"
             if [[ "$code" == "200" ]]; then break; fi

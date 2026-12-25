@@ -84,6 +84,100 @@ final class CmsPageService
         $q->execute(['slug'=>$slug]); $p=$q->fetch(PDO::FETCH_ASSOC); if(!$p)throw new CmsPageNotFound(); return $this->normalize($p);
     }
 
+    /** Protected, bounded page read model for the CMS-005 workspace. */
+    public function listForAdmin(int $actorId,array $filters=[]):array
+    {
+        $this->authorization->require($actorId,'CMS_PAGE_READ',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        $search=$filters['search']??'';
+        $status=$filters['status']??'';
+        $page=$filters['page']??1;
+        $pageSize=$filters['page_size']??20;
+        if(!is_string($search)||strlen($search)>100||preg_match('//u',$search)!==1)throw new CmsPageValidation('Invalid search.');
+        $search=trim($search);
+        if(!is_string($status)||!in_array($status,['','DRAFT','PUBLISHED'],true))throw new CmsPageValidation('Invalid status filter.');
+        if(is_string($page)&&preg_match('/^[1-9][0-9]{0,4}$/D',$page))$page=(int)$page;
+        if(is_string($pageSize)&&preg_match('/^[1-9][0-9]{0,2}$/D',$pageSize))$pageSize=(int)$pageSize;
+        if(!is_int($page)||$page<1||$page>10000||!is_int($pageSize)||$pageSize<1||$pageSize>50)throw new CmsPageValidation('Invalid pagination.');
+        $where="status IN ('DRAFT','PUBLISHED')";
+        $params=[];
+        if($status!==''){$where.=' AND status=:status';$params['status']=$status;}
+        if($search!==''){
+            $escaped=str_replace(['!','%','_'],['!!','!%','!_'],$search);
+            $where.=" AND (title LIKE :search_title ESCAPE '!' OR slug LIKE :search_slug ESCAPE '!')";
+            $params['search_title']='%'.$escaped.'%';
+            $params['search_slug']='%'.$escaped.'%';
+        }
+        $count=$this->pdo->prepare("SELECT COUNT(*) FROM cms_page WHERE {$where}");
+        foreach($params as $key=>$value)$count->bindValue(':'.$key,$value,PDO::PARAM_STR);
+        $count->execute();
+        $total=(int)$count->fetchColumn();
+        $offset=($page-1)*$pageSize;
+        $query=$this->pdo->prepare(
+            "SELECT id,slug,title,summary,page_type,status,published_at,valid_until,updated_at
+             FROM cms_page WHERE {$where}
+             ORDER BY updated_at DESC,id DESC LIMIT :limit OFFSET :offset"
+        );
+        foreach($params as $key=>$value)$query->bindValue(':'.$key,$value,PDO::PARAM_STR);
+        $query->bindValue(':limit',$pageSize,PDO::PARAM_INT);
+        $query->bindValue(':offset',$offset,PDO::PARAM_INT);
+        $query->execute();
+        $items=[];
+        foreach($query->fetchAll(PDO::FETCH_ASSOC) as $row){
+            $items[]=[
+                'id'=>(int)$row['id'],'slug'=>(string)$row['slug'],'title'=>(string)$row['title'],
+                'summary'=>$row['summary']===null?null:(string)$row['summary'],
+                'page_type'=>(string)$row['page_type'],'status'=>(string)$row['status'],
+                'published_at'=>$row['published_at']===null?null:(string)$row['published_at'],
+                'valid_until'=>$row['valid_until']===null?null:(string)$row['valid_until'],
+                'updated_at'=>(string)$row['updated_at']
+            ];
+        }
+        return ['items'=>$items,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
+    }
+
+    /** Protected page detail; actor IDs and internal authorization rows are never returned. */
+    public function detailForAdmin(int $actorId,int $pageId):array
+    {
+        $this->authorization->require($actorId,'CMS_PAGE_READ',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        if($pageId<1)throw new CmsPageValidation('Invalid page identifier.');
+        $q=$this->pdo->prepare(
+            'SELECT id,slug,title,summary,body,page_type,status,published_at,valid_until,created_at,updated_at
+             FROM cms_page WHERE id=:id LIMIT 1'
+        );
+        $q->execute(['id'=>$pageId]);
+        $p=$q->fetch(PDO::FETCH_ASSOC);
+        if(!$p)throw new CmsPageNotFound();
+        return [
+            'id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],
+            'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)$p['body'],
+            'page_type'=>(string)$p['page_type'],'status'=>(string)$p['status'],
+            'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],
+            'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],
+            'created_at'=>(string)$p['created_at'],'updated_at'=>(string)$p['updated_at']
+        ];
+    }
+
+    /** Counts are calculated from persisted DRAFT/PUBLISHED rows only. */
+    public function dashboardSummary(int $actorId):array
+    {
+        $this->authorization->require($actorId,'CMS_DASHBOARD_VIEW',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        $q=$this->pdo->query(
+            "SELECT
+               SUM(CASE WHEN status='DRAFT' THEN 1 ELSE 0 END) AS draft_count,
+               SUM(CASE WHEN status='PUBLISHED' AND (valid_until IS NULL OR valid_until>NOW()) THEN 1 ELSE 0 END) AS published_count,
+               SUM(CASE WHEN status='PUBLISHED' AND valid_until IS NOT NULL
+                         AND valid_until>NOW() AND valid_until<=DATE_ADD(NOW(),INTERVAL 7 DAY)
+                        THEN 1 ELSE 0 END) AS expiring_soon_count
+             FROM cms_page WHERE status IN ('DRAFT','PUBLISHED')"
+        );
+        $row=$q->fetch(PDO::FETCH_ASSOC)?:[];
+        return [
+            'draft_count'=>(int)($row['draft_count']??0),
+            'published_count'=>(int)($row['published_count']??0),
+            'expiring_soon_count'=>(int)($row['expiring_soon_count']??0)
+        ];
+    }
+
     private function snapshot(int $id,array $d,string $status,int $actor,string $note):void
     {
         $q=$this->pdo->prepare('SELECT COALESCE(MAX(version_no),0)+1 FROM cms_content_revision WHERE page_id=:id'); $q->execute(['id'=>$id]); $v=(int)$q->fetchColumn();

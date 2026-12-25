@@ -3,6 +3,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 HTDOCS="$ROOT/dist/rb03-29/htdocs"
 test -f "$HTDOCS/index.html"
+test -f "$HTDOCS/admin.html"
+test -f "$HTDOCS/assets/admin.css"
+test -f "$HTDOCS/assets/admin.js"
+test -d "$HTDOCS/_simkama_private/reconstruction/cms-005"
 test -f "$HTDOCS/assets/style.css"
 test -f "$HTDOCS/index.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php"
@@ -12,4 +16,4 @@ for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
     exit 1
   fi
 done
-echo "PASS | clean fixed-htdocs package contains homepage, assets and CMS-004; no disposable test fixtures"
+echo "PASS | clean fixed-htdocs package contains homepage, assets and CMS-003/004/005; no disposable test fixtures"

@@ -14,3 +14,14 @@ DirectoryIndex index.html index.php
 <FilesMatch "(?i)\.(?:env|ini|log|sql|sqlite|db|bak|old|orig|dist|md|zip|phar)$">
     Require all denied
 </FilesMatch>
+
+# CMS-005 private admin workspace: never index or cache the shell; scripts/styles are same-origin only.
+<IfModule mod_headers.c>
+  <Files "admin.html">
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set Cache-Control "no-store, private"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "same-origin"
+  </Files>
+</IfModule>

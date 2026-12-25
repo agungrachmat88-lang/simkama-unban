@@ -3,6 +3,15 @@ on:
   pull_request:
     paths:
       - 'reconstruction/cms-004/**'
+      - 'reconstruction/cms-005/**'
+      - 'reconstruction/cms-003/src/CmsPageService.php'
+      - 'reconstruction/cms-003/src/CmsPageHttpController.php'
+      - 'reconstruction/rb03-16/src/SessionManager.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-19/src/HttpRequest.php'
+      - 'admin.html'
+      - 'assets/admin.css'
+      - 'assets/admin.js'
       - 'reconstruction/rb03-28/bootstrap.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-29/**'
@@ -37,6 +46,9 @@ jobs:
         run: |
           bash reconstruction/rb03-29/build_package.sh
           test -f dist/rb03-29/htdocs/index.html
+          test -f dist/rb03-29/htdocs/admin.html
+          test -f dist/rb03-29/htdocs/assets/admin.css
+          test -f dist/rb03-29/htdocs/assets/admin.js
           test -f dist/rb03-29/htdocs/assets/style.css
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php
@@ -45,7 +57,7 @@ jobs:
         run: |
           mkdir -p dist/rb03-29/htdocs/assets
           printf 'secret' > dist/rb03-29/htdocs/.env
-          docker run -d --name simkama-cms004 -p 8080:80 -v "$PWD/dist/rb03-29/htdocs:/var/www/html" php:8.4-apache bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          docker run -d --name simkama-cms004 -p 8080:80 -v "$PWD/dist/rb03-29/htdocs:/var/www/html" php:8.4-apache bash -lc "a2enmod rewrite headers >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
           for i in $(seq 1 30); do
             code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/ || true)"
             if [[ "$code" == "200" ]]; then break; fi
@@ -57,6 +69,11 @@ jobs:
           test "$(curl -s -o /tmp/home -w '%{http_code}' http://127.0.0.1:8080/)" = "200"
           grep -q 'Ruang tumbuh' /tmp/home
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/assets/style.css)" = "200"
+          test "$(curl -s -o /tmp/admin -w '%{http_code}' http://127.0.0.1:8080/admin.html)" = "200"
+          grep -q 'noindex,nofollow' /tmp/admin
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/assets/admin.css)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/assets/admin.js)" = "200"
+          curl -sI http://127.0.0.1:8080/admin.html | grep -qi 'X-Robots-Tag: noindex, nofollow'
           test "$(curl -s -o /tmp/page -w '%{http_code}' http://127.0.0.1:8080/pages/synthetic-page)" = "503"
           grep -q 'service_unavailable' /tmp/page
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php)" = "403"
@@ -128,7 +145,7 @@ jobs:
           test -f dist/rb03-29/htdocs/index.html
       - name: Start Apache with disposable MySQL connection
         run: |
-          docker run -d --name simkama-cms004-e2e --network host -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_cms_test -e DB_USER=root -e DB_PASSWORD=root -e APP_ORIGIN=https://simkama.example.test -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -v "$PWD/dist/rb03-29/htdocs:/var/www/html" php:8.4-apache bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          docker run -d --name simkama-cms004-e2e --network host -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_cms_test -e DB_USER=root -e DB_PASSWORD=root -e APP_ORIGIN=https://simkama.example.test -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef -v "$PWD/dist/rb03-29/htdocs:/var/www/html" php:8.4-apache bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite headers >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
           for i in $(seq 1 45); do
             code="$(curl --silent --output /tmp/cms-page --write-out '%{http_code}' http://127.0.0.1/pages/http-page || true)"
             if [[ "$code" == "200" ]]; then break; fi
