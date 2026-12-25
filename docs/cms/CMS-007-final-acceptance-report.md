@@ -96,6 +96,7 @@ The migration is not executed against production. No role grants or institutiona
 - GitHub specification: docs/cms/CMS-007-agenda-event-specification.md
 - GitHub verification record: docs/cms/CMS-007-verification-record.md
 - GitHub final acceptance report: docs/cms/CMS-007-final-acceptance-report.md
+- Dropbox Paper verification record: id:bGi8Yah1SZ0AAAAAAAABVA.
 - Dropbox Paper final acceptance report: id:bGi8Yah1SZ0AAAAAAAABVg
 - GitHub Master Project Register: project-governance/master-project-register.md
 - Dropbox Master Project Register: id:bGi8Yah1SZ0AAAAAAAAABw
