@@ -32,9 +32,9 @@
   const has = (code) => permissions[code] === true;
   const applyPermissions = () => {
     byId('nav-dashboard').hidden = !has('CMS_DASHBOARD_VIEW');
-    byId('nav-pages').hidden = !has('CMS_PAGE_READ');
+    byId('nav-pages').hidden = !(has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE'));
     byId('new-page-button').hidden = !has('CMS_PAGE_CREATE');
-    if (!has('CMS_DASHBOARD_VIEW') && !has('CMS_PAGE_READ')) showView('no-access-view');
+    if (!has('CMS_DASHBOARD_VIEW') && !has('CMS_PAGE_READ') && !has('CMS_PAGE_CREATE')) showView('no-access-view');
     else if (!has('CMS_DASHBOARD_VIEW')) showView('pages-view');
     else showView('dashboard-view');
   };
@@ -125,7 +125,11 @@
     return messages[error.code] || 'Permintaan tidak dapat diproses.';
   }
   async function loadPages() {
-    if (!has('CMS_PAGE_READ')) { showView('no-access-view'); return; }
+    if (!has('CMS_PAGE_READ')) {
+      byId('filter-form').hidden = true; byId('page-table-wrap').hidden = true; byId('page-pagination').hidden = true;
+      byId('page-rows').replaceChildren(); showMessage(workspaceMessage,'Akun dapat membuat halaman, tetapi tidak memiliki izin membaca daftar halaman.'); return;
+    }
+    byId('filter-form').hidden = false; byId('page-table-wrap').hidden = false; byId('page-pagination').hidden = false;
     const params = new URLSearchParams({ page:String(currentPage), page_size:'20' });
     if (currentSearch) params.set('search',currentSearch);
     if (currentStatus) params.set('status',currentStatus);
