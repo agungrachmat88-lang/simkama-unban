@@ -5,6 +5,11 @@
 
 ## Implemented on the isolated branch
 - Additive, rerunnable SQL migration adds per-page SEO title/description and matching revision snapshot columns.
+- CMS-003 page create/update validation, persistence, admin detail normalization and revision snapshots now carry SEO title/description.
+- CMS-007 event and CMS-008 scholarship create/update validation, persistence, publication snapshots and public detail queries now carry the same SEO metadata.
+- Admin editor exposes optional SEO title (200 chars) and meta description (320 chars), sends them through existing CMS endpoints, and restores saved values on edit; no roles or permissions were added.
+- CMS-004, CMS-006, CMS-007 and CMS-008 public detail renderers emit escaped SEO title/description and a canonical link only when `PUBLIC_CANONICAL_ORIGIN` passes strict HTTPS host/port validation.
+- Sitemap detail entries include a `lastmod` derived from the stored publication timestamp; robots excludes `/admin`, `/admin.html`, `/api/`, and `/preview`.
 - SEO service enumerates only published pages within their publication/expiry window and maps supported CMS page types to public detail routes.
 - Public `/sitemap.xml` and `/robots.txt` controller uses only an explicit `PUBLIC_CANONICAL_ORIGIN`; it never reads the request Host header and fails closed when the origin is missing or invalid.
 - Runtime bootstrap registers the SEO module and public endpoints.
@@ -15,7 +20,7 @@
 - Connect SEO fields to CMS page create/update validation, admin editor, and content revision snapshot writes.
 - Render per-page SEO title, description, and canonical link on every supported public detail page; verify HTML escaping.
 - Confirm exact public route allowlist and add publication-aware integration tests for news, announcements, events, scholarships, FAQ and CMS pages.
-- Add MySQL disposable migration/lifecycle tests, sitemap and robots HTTP tests, browser tests, all CMS regressions, and clean fixed-htdocs package validation.
+- Add/complete MySQL disposable migration/lifecycle tests, sitemap and robots HTTP tests, browser tests, all CMS regressions, and clean fixed-htdocs package validation.
 - Confirm robots policy and canonical origin in Railway testing configuration; never use production credentials or data.
 - Archive final source, reports and hashes in Dropbox, read back both archives, reconcile MPR, and obtain all ten GOV-015 gates.
 
