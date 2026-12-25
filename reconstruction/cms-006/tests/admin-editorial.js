@@ -102,7 +102,6 @@ async function main() {
     await page.getByRole('button',{name:'Terbitkan'}).click();
     check(publishCalls.length===1,'News publish action was not submitted');
 
-    await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     await page.getByRole('button',{name:'Pengumuman'}).click();
     await page.getByText('Pengumuman Uji').waitFor();
     check(listQueries.at(-1).page_type==='ANNOUNCEMENT','Announcement navigation did not isolate ANNOUNCEMENT records');
