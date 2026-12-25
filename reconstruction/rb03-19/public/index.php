@@ -8,6 +8,8 @@ use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
 use Simkama\Cms\CmsPageHttpController;
 use Simkama\Cms004\CmsPublicPageController;
+use Simkama\Cms006\CmsEditorialPublicController;
+use Simkama\Cms\CmsPageService;
 
 $root=dirname(__DIR__,3);
 require_once $root.'/reconstruction/rb03-28/bootstrap.php';
