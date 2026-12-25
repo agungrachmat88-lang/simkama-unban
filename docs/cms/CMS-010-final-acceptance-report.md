@@ -90,10 +90,10 @@ Post-merge artifact:
 - GitHub specification: docs/cms/CMS-010-public-navigation-management-specification.md.
 - GitHub implementation: reconstruction/cms-010/.
 - GitHub final acceptance report: docs/cms/CMS-010-final-acceptance-report.md.
-- Dropbox CMS-010 specification: id:bGi8Yah1SZ0AAAAAAAABiQ.
-- Dropbox merged source snapshot: id:bGi8Yah1SZ0AAAAAAAABiw revision 1.
-- Dropbox final acceptance report: to be recorded in the MPR after document creation and read-back.
-- Master Project Register: GitHub and Dropbox copies must record ACC-CMS-010, artifact checksum, source snapshot, final report and CLOSED status.
+- Dropbox CMS-010 specification: id:bGi8Yah1SZ0AAAAAAAABiQ (acceptance state mirrored and read back).
+- Dropbox merged source snapshot: id:bGi8Yah1SZ0AAAAAAAABiw (full runtime, admin, test, package and workflow source snapshot).
+- Dropbox final acceptance report: id:bGi8Yah1SZ0AAAAAAAABlQ.
+- Master Project Register: GitHub and Dropbox copies record ACC-CMS-010, artifact checksums, source snapshot, final report and CLOSED status; both copies are read back.
 
 ## 6. Acceptance matrix
 
