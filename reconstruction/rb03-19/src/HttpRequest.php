@@ -9,7 +9,8 @@ final class HttpRequest
         public readonly string $path,
         public readonly array $headers=[],
         public readonly array $cookies=[],
-        public readonly string $body=''
+        public readonly string $body='',
+        public readonly array $query=[]
     ) {}
 
     public static function fromGlobals(): self
@@ -22,7 +23,8 @@ final class HttpRequest
         if(!is_string($path)||$path===''||strlen($path)>2048)$path='/';
         $path='/'.trim($path,'/');
         if($path!=='/')$path=rtrim($path,'/');
-        return new self(strtoupper((string)($_SERVER['REQUEST_METHOD']??'GET')),$path,$normalized,$_COOKIE??[],(string)file_get_contents('php://input',false,null,0,16385));
+        $queryString=parse_url($uri,PHP_URL_QUERY);$query=[];if(is_string($queryString))parse_str($queryString,$query);
+        return new self(strtoupper((string)($_SERVER['REQUEST_METHOD']??'GET')),$path,$normalized,$_COOKIE??[],(string)file_get_contents('php://input',false,null,0,16385),$query);
     }
 
     public function header(string $name):?string
