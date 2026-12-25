@@ -58,7 +58,7 @@ function simkamaSplitSqlStatements(string $sql): array
     return $statements;
 }
 
-function simkamaTestingSchemaBootstrap(): never
+function simkamaTestingSchemaBootstrap(): void
 {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, private');
