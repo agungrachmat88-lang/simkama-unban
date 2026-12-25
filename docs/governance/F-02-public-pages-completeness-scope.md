@@ -118,3 +118,58 @@ The order may change only when a documented dependency or evidence requires it. 
 The F-02 branch is stacked on the current F-01 draft branch so the testing integration can include both workstreams without merging F-01 or changing production. F-01 remains OPEN / NOT ACCEPTED; this F-02 instruction changes the active work priority but does not alter F-01's acceptance status.
 
 The current branch commit contains this scope/dependency specification only. No application routes, database schema, CMS behavior, production resources or official content have been changed.
+
+
+## 10. Implementation progress — F02-P01 and F02-P02
+
+**Implementation status:** CODED / CI VALIDATED — live preview verification still OPEN.
+
+### F02-P01 — Profil Kemahasiswaan
+- Public directory route: `GET /profil`.
+- Content type: existing `cms_page.page_type='PROFILE'`.
+- Detail route: existing `GET /pages/{slug}`.
+- Public read model returns only slug, title, summary, category and publication timestamp.
+- No official profile text or organizational claims were fabricated.
+
+### F02-P02 — Layanan Mahasiswa
+- Public directory route: `GET /layanan`.
+- Content type: existing `cms_page.page_type='SERVICE'`.
+- Detail route: existing `GET /pages/{slug}`.
+- Search and pagination are bounded; output is escaped.
+- No transaction/application capability is implied and no service facts were invented.
+
+### Technical integration
+- Added `CmsPageService::publicDirectoryList()`, allowlisted strictly to PROFILE and SERVICE and reusing the existing published/publication-window predicate.
+- Added `CmsPublicDirectoryController` with Indonesian directory pages, empty state, safe 400/404/503 responses, and restrictive response headers.
+- Integrated `/profil` and `/layanan` into the public front controller and private fixed-htdocs package.
+- No schema/table/migration, role, permission, authoring lifecycle or production resource added.
+
+### CI evidence
+
+F-02 workflow run: [51802604531](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51802604531)
+
+| Job | Result |
+|---|---|
+| PHP syntax and HTTP contract | SUCCESS |
+| Disposable MySQL published-only/type isolation | SUCCESS |
+| Fixed-htdocs package build and boundary | SUCCESS |
+
+Related regression workflows triggered by the same PR:
+- CMS-003 lifecycle: run 51802604386 — SUCCESS.
+- CMS-004 public rendering: run 51802604404 — SUCCESS.
+- CMS-005 admin workspace: run 51802604435 — SUCCESS.
+- CMS-008 regression: run 51802604438 — SUCCESS.
+- CMS-009 FAQ directory: run 51802604399 — SUCCESS.
+- CMS-010 navigation: run 51802604419 — PHP, MySQL and package jobs SUCCESS; browser job was still running at last read.
+- GOV-016 package/image: run 51802604472 — SUCCESS.
+
+### Remaining acceptance evidence
+1. Complete CMS-010 browser regression and confirm final run status.
+2. Deploy the F-02 branch only to the isolated testing preview, after a fresh cost check confirms no charge risk.
+3. Verify `/profil`, `/layanan`, published detail links, empty state, invalid query handling and mobile/tablet/desktop rendering on the preview.
+4. Verify existing public routes and CMS/admin regressions against that preview.
+5. Read back package/source and close F02-P01/P02 only when all evidence is available.
+
+**F02-P01/P02 status:** IMPLEMENTED / CI PASS / PREVIEW NOT YET VERIFIED.  
+**F-02 overall status:** IN PROGRESS / NOT ACCEPTED.  
+**F-01 status:** unchanged; OPEN / NOT ACCEPTED.  
