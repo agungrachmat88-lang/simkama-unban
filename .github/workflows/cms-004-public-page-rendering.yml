@@ -151,7 +151,16 @@ jobs:
             if [[ "$code" == "200" ]]; then break; fi
             sleep 2
           done
-          test "$code" = "200"
+          if [[ "$code" != "200" ]]; then
+            echo "Apache/MySQL E2E readiness failed with HTTP status: $code"
+            echo "Container state:"
+            docker inspect simkama-cms004-e2e --format '{{.State.Status}} {{.State.ExitCode}} {{.State.Error}}' || true
+            echo "Apache/PHP container logs:"
+            docker logs simkama-cms004-e2e || true
+            echo "HTTP response body:"
+            cat /tmp/cms-page || true
+            exit 1
+          fi
       - name: Verify live public HTML, JSON compatibility and homepage
         run: |
           test "$(curl -s -o /tmp/cms-home -w '%{http_code}' http://127.0.0.1/)" = "200"
