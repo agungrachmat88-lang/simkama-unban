@@ -28,7 +28,7 @@ final class AchievementDirectoryController
     return new HttpResponse(200,$this->headers(),$html);
    }
    if(str_starts_with($r->path,'/prestasi/')){
-    $slug=substr($r->path,9);$i=($this->detail)($slug);if(!is_array($i))return $this->error(404,'Prestasi tidak tersedia','Informasi prestasi tidak tersedia untuk publik.');
+    $slug=substr($r->path,10);if($slug===''||strlen($slug)>160||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))return $this->error(404,'Prestasi tidak tersedia','Informasi prestasi tidak tersedia untuk publik.');$i=($this->detail)($slug);if(!is_array($i))return $this->error(404,'Prestasi tidak tersedia','Informasi prestasi tidak tersedia untuk publik.');
     $html=$this->shell('<a href="/prestasi">← Daftar Prestasi</a><h1>'.$this->e((string)$i['nama_prestasi']).'</h1><p>'.$this->e((string)$i['level_prestasi']).' · '.$this->e((string)$i['penyelenggara']).'</p><time>'.$this->e((string)$i['tanggal_prestasi']).'</time>'.(trim((string)($i['public_summary']??''))!==''?'<p class="summary">'.$this->e((string)$i['public_summary']).'</p>':'') ,'Detail Prestasi');
     return new HttpResponse(200,$this->headers(),$html);
    }
