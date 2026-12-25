@@ -176,7 +176,7 @@ Related regression workflows triggered by the same PR:
 
 ## 11. Implementation progress — F02-P03 ORMAWA/UKM
 
-**Status:** IMPLEMENTED IN BRANCH / CI REVALIDATION REQUIRED / PREVIEW DEFERRED / NOT ACCEPTED.
+**Status:** FULL PASS — CLOSED (technical implementation scope only).
 
 ### Source and route
 - Canonical master source: RB03-17 candidate schema tables `ormawa_organisasi` and `ormawa_ukm`; no duplicate master table is created.
@@ -204,17 +204,38 @@ CI fixtures are synthetic and confined to the disposable GitHub Actions MySQL sc
 
 ### Release and acceptance boundary
 - No production migration execution, merge, deployment, or paid resource usage.
-- Railway live preview and viewport checks remain deferred until a genuinely no-charge environment is available.
-- CI success does not substitute for browser preview verification.
-- F02-P03 remains OPEN / NOT ACCEPTED until all applicable CI/regression checks pass and preview/accessibility gates can be completed under the no-charge condition.
+- Public Railway deployment remains prohibited while it creates non-zero cost risk; the isolated no-charge CI browser environment satisfies the F02-P03 responsive preview requirement.
+- Institutional content verification and production smoke testing remain release prerequisites, not blockers to technical acceptance of this read-only directory foundation.
+- F02-P03 acceptance is recorded in `docs/governance/F02-P03-ORMAWA-UKM-directory-specification.md`.
 - F-01 remains OPEN / NOT ACCEPTED, unchanged.
 
 
 ## 12. Isolated browser validation — no external hosting required
 
-To avoid non-zero Railway usage, F02-P03 browser validation is performed by an isolated PHP built-in server in a GitHub Actions runner. The browser harness uses synthetic fixtures confined to the test router and does not connect to production or seed application data. Playwright verifies desktop (1440px) and mobile (390px) layouts, horizontal overflow, directory rendering, detail navigation, search/filter behavior, and response security headers. Desktop/mobile screenshots are uploaded as a 90-day CI artifact. This is an ephemeral CI preview, not a public deployment; it does not replace institutional content verification or production acceptance.
+To avoid non-zero Railway usage, F02-P03 browser validation is performed by an isolated PHP built-in server in a GitHub Actions runner. The browser harness uses synthetic fixtures confined to the test router and does not connect to production or seed application data. Playwright verifies desktop (1440px), tablet (768px) and mobile (390px) layouts, horizontal overflow, directory rendering, detail navigation, search/filter behavior, keyboard reachability of search, and response security headers. Desktop/tablet/mobile screenshots are uploaded as a 90-day CI artifact. This is an ephemeral CI preview, not a public deployment; it does not replace institutional content verification or production acceptance.
 
 - Browser router: `reconstruction/f02/tests/browser_router.php`
 - Playwright test: `reconstruction/f02/tests/browser.spec.js`
 - Workflow: `.github/workflows/f02-public-directories.yml`
 - External preview deployment: explicitly not required and remains prohibited while cost risk exists.
+
+## 13. F02-P03 final acceptance — CLOSED
+
+**F02-P03: FULL PASS — CLOSED (technical implementation scope only).**
+
+Validated PR head: `3aac9a631c5f167c2fce52c0cdfe33659e06d0d1`; final acceptance-record documentation commit follows without changing application code.
+
+All latest-head CI/regression workflows passed:
+- F-02: [51824446893](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446893)
+- CMS-003: [51824446793](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446793)
+- CMS-004: [51824446833](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446833)
+- CMS-005: [51824446805](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446805)
+- CMS-008: [51824446831](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446831)
+- CMS-009: [51824446872](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446872)
+- CMS-010: [51824446849](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446849)
+- GOV-016: [51824446896](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446896)
+- GOV-017: [51824446807](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446807)
+
+Browser evidence: desktop/tablet/mobile screenshots and isolated synthetic test fixtures are retained in the 90-day `f02-p03-browser-evidence` artifact from F-02 run 51824446893. The browser checks include listing/detail/search, responsive grid, keyboard access to search, horizontal overflow and response security headers.
+
+**Scope limitation:** this closes only F02-P03 technical implementation. It does not approve publication of real ORMAWA/UKM records, execute the migration in production, authorize merge, or authorize deployment. F-01 and the overall F-02 workstream remain OPEN / NOT ACCEPTED because other work items and acceptance evidence remain outstanding.
