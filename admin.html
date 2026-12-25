@@ -156,6 +156,11 @@
             <input id="page-slug" name="slug" required maxlength="220" pattern="[a-z0-9]+(-[a-z0-9]+)*">
             <label for="page-summary">Ringkasan</label>
             <textarea id="page-summary" name="summary" rows="2" maxlength="500"></textarea>
+            <fieldset class="seo-fields"><legend>Metadata SEO (opsional)</legend>
+              <label for="page-seo-title">SEO title</label><input id="page-seo-title" name="seo_title" maxlength="200" autocomplete="off">
+              <label for="page-seo-description">SEO meta description</label><textarea id="page-seo-description" name="seo_description" rows="2" maxlength="320"></textarea>
+              <p class="muted small">Jika kosong, sistem menggunakan judul dan ringkasan konten. Maksimal 200 karakter untuk title dan 320 karakter untuk description.</p>
+            </fieldset>
             <label for="page-type">Jenis konten</label>
             <select id="page-type" name="page_type">
               <option value="GENERAL">Umum</option>
