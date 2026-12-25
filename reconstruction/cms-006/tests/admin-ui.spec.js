@@ -77,6 +77,7 @@ async function main() {
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     await page.getByRole('button',{name:'Pengumuman',exact:true}).click();
     await page.getByRole('heading',{name:'Pengumuman',exact:true}).waitFor();
+    await page.getByText('Pengumuman Beasiswa').waitFor();
     check(await page.getByText('Pengumuman Beasiswa').count()===1,'Announcement list did not load the ANNOUNCEMENT type');
     await page.getByRole('button',{name:'Buat pengumuman'}).click();
     check(await page.locator('#page-type').inputValue()==='ANNOUNCEMENT','Announcement editor did not lock ANNOUNCEMENT type');
