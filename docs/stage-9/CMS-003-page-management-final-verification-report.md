@@ -1,4 +1,6 @@
-# CMS-003 — Final Verification and Acceptance Report
+# CMS-003 — Supplementary Verification Evidence
+
+> Supplemental technical verification notes only. The canonical acceptance decision is recorded in `docs/cms/CMS-003-final-acceptance-report.md` and Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABBg`.
 
 **Work ID:** CMS-003  
 **Decision:** ACCEPTED / CLOSED — bounded backend page-management vertical slice  
