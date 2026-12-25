@@ -367,7 +367,7 @@
     byId('navigation-label').focus();
   }
   function editNavigationItem(id) {
-    const item = navigationItems.find(row => Number(row.id) === Number(id));
+    const item = navigationItems.find(row => String(row.id) === String(id));
     if (!item || !has('CMS_NAVIGATION_MANAGE')) return;
     byId('navigation-item-id').value = String(item.id);
     byId('navigation-label').value = item.label;
@@ -428,12 +428,12 @@
       label:byId('navigation-label').value.trim(),
       target_type:type,
       target_value:type === 'PAGE' ? null : byId('navigation-target-value').value.trim(),
-      page_id:type === 'PAGE' && pageId ? Number(pageId) : null,
-      parent_item_id:byId('navigation-parent').value ? Number(byId('navigation-parent').value) : null,
+      page_id:type === 'PAGE' && pageId ? pageId : null,
+      parent_item_id:byId('navigation-parent').value || null,
       sort_order:Number(byId('navigation-sort').value),
       is_visible:byId('navigation-visible').checked
     };
-    if (id) data.id = Number(id);
+    if (id) data.id = id;
     try {
       await api(id ? '/api/v1/cms/navigation/items/' + encodeURIComponent(id) : '/api/v1/cms/navigation/items',{method:id?'PUT':'POST',body:data});
       byId('navigation-form').hidden = true;
