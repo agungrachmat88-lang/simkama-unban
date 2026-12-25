@@ -13,6 +13,7 @@ $cases = [
     'userinfo rejected' => !CmsSeoHttpController::validOrigin('https://user@simkama.unban.ac.id'),
     'valid fully-qualified host accepted' => CmsSeoHttpController::validOrigin('https://canonical.example.edu'),
     'empty hostname label rejected' => !CmsSeoHttpController::validOrigin('https://canonical..example.edu'),
+    'single-label host rejected' => !CmsSeoHttpController::validOrigin('https://localhost'),
     'invalid hostname label rejected' => !CmsSeoHttpController::validOrigin('https://-bad.example.edu'),
     'port overflow rejected' => !CmsSeoHttpController::validOrigin('https://canonical.example.edu:65536'),
     'header newline injection rejected' => !CmsSeoHttpController::validOrigin("https://simkama.unban.ac.id\r\nX-Injected: yes"),
