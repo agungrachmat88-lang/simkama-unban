@@ -21,7 +21,6 @@ CREATE TABLE IF NOT EXISTS cms_event_detail (
 
 CREATE TABLE IF NOT EXISTS cms_event_revision (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  page_id BIGINT UNSIGNED NOT NULL,
   content_revision_id BIGINT UNSIGNED NOT NULL,
   event_start_at_utc DATETIME NOT NULL,
   event_end_at_utc DATETIME NOT NULL,
@@ -33,8 +32,6 @@ CREATE TABLE IF NOT EXISTS cms_event_revision (
   created_at DATETIME NOT NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_cms_event_revision_content (content_revision_id),
-  KEY ix_cms_event_revision_page (page_id, content_revision_id),
-  CONSTRAINT fk_cms_event_revision_page FOREIGN KEY (page_id) REFERENCES cms_page(id) ON DELETE RESTRICT,
   CONSTRAINT fk_cms_event_revision_content FOREIGN KEY (content_revision_id) REFERENCES cms_content_revision(id) ON DELETE RESTRICT,
   CONSTRAINT chk_cms_event_revision_chronology CHECK (event_end_at_utc > event_start_at_utc)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
