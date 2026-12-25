@@ -35,13 +35,16 @@ jobs:
           php -l reconstruction/cms-004/src/CmsPublicPageController.php
           php -l reconstruction/cms-006/src/CmsEditorialPublicController.php
           php -l reconstruction/cms-006/tests/mysql_editorial.php
+          php -l reconstruction/cms-006/tests/http_contract.php
           php -l reconstruction/cms-003/tests/mysql_lifecycle.php
           php -l reconstruction/cms-004/tests/mysql_public_rendering.php
           php -l reconstruction/cms-005/tests/mysql_admin_workspace.php
           php -l reconstruction/rb03-19/public/index.php
           php -l reconstruction/rb03-28/bootstrap.php
           php reconstruction/cms-003/tests/http_contract.php
+          php reconstruction/cms-004/tests/http_contract.php
           php reconstruction/cms-005/tests/http_contract.php
+          php reconstruction/cms-006/tests/http_contract.php
   mysql-integration:
     runs-on: ubuntu-latest
     services:
