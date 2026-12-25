@@ -103,8 +103,16 @@ async function main() {
     await page.getByText('Pratinjau — belum dipublikasikan').waitFor();
     check(await page.locator('#preview-body').textContent().then(t=>t.includes('<script>alert(1)</script>')),'Preview text payload missing');
     check(await page.locator('#preview-body script').count()===0,'Preview executed or parsed script markup');
+    await page.getByRole('button',{name:'Kembali ke daftar'}).click();
+    await page.getByRole('button',{name:'Buat halaman'}).click();
+    await page.getByLabel('Judul').fill('Halaman Baru');
+    await page.getByLabel('Slug').fill('halaman-baru');
+    await page.getByLabel('Isi halaman (teks biasa)').fill('Konten baru');
+    await page.getByRole('button',{name:'Simpan draft'}).click();
+    check(createPayload && createPayload.slug==='halaman-baru','Draft creation was not submitted');
+    await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     page.on('dialog', dialog => dialog.accept());
-    await page.getByRole('button',{name:'Terbitkan'}).click();
+    await page.locator('#page-rows').getByRole('button',{name:'Terbitkan'}).first().click();
     check(publishCalled,'Publish action was not submitted');
     await page.reload();
     await page.getByRole('heading',{name:'Dashboard'}).waitFor();
