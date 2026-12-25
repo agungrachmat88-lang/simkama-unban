@@ -7,7 +7,7 @@ $pdo->exec("CREATE TABLE cms_page(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 $pdo->exec("CREATE TABLE cms_content_revision(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,page_id BIGINT UNSIGNED NOT NULL,version_no INT UNSIGNED NOT NULL,slug_snapshot VARCHAR(220) NOT NULL,title_snapshot VARCHAR(200) NOT NULL,category_snapshot VARCHAR(80) NULL,body_snapshot LONGTEXT NOT NULL,status_snapshot VARCHAR(30) NOT NULL,changed_by_user_id BIGINT UNSIGNED NOT NULL,change_note VARCHAR(500),created_at DATETIME NOT NULL) ENGINE=InnoDB");
 $migration=file_get_contents(__DIR__.'/../migrations/20261225_cms011_seo_metadata.sql');
 if(!is_string($migration))throw new RuntimeException('CMS-011 migration missing.');
-$statements=preg_split('/;\s*(?:\r?\n|$)/',$migration)?:[];
+$statements=preg_split('/;\s*/',$migration)?:[];
 foreach($statements as $statement)if(trim($statement)!=='')$pdo->exec(trim($statement));
 foreach($statements as $statement)if(trim($statement)!=='')$pdo->exec(trim($statement));
 $insert=$pdo->prepare("INSERT INTO cms_page(slug,title,seo_title,seo_description,summary,body,page_type,status,author_user_id,published_at,valid_until,created_at,updated_at) VALUES(?,?,?,?,?,?,? ,?,1,?,?,NOW(),NOW())");
