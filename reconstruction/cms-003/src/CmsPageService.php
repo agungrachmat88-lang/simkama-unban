@@ -107,7 +107,6 @@ final class CmsPageService
         $search=trim($search);
         if(!is_string($status)||!in_array($status,['','DRAFT','PUBLISHED'],true))throw new CmsPageValidation('Invalid status filter.');
         if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength(trim($category))>80)throw new CmsPageValidation('Invalid category filter.');
-        if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength($category)>80)throw new CmsPageValidation('Invalid category filter.');
         if(is_string($page)&&preg_match('/^[1-9][0-9]{0,4}$/D',$page))$page=(int)$page;
         if(is_string($pageSize)&&preg_match('/^[1-9][0-9]{0,2}$/D',$pageSize))$pageSize=(int)$pageSize;
         if(!is_int($page)||$page<1||$page>10000||!is_int($pageSize)||$pageSize<1||$pageSize>50)throw new CmsPageValidation('Invalid pagination.');
@@ -290,7 +289,7 @@ final class CmsPageService
     }
     private function normalize(array $p):array
     {
-        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)$p['body'],'page_type'=>(string)$p['page_type'],'category'=>isset($p['category'])&&$p['category']!==null?(string)$p['category']:null,'status'=>(string)$p['status']];
+        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)$p['body'],'page_type'=>(string)$p['page_type'],'category'=>isset($p['category'])&&$p['category']!==null?(string)$p['category']:null,'status'=>(string)$p['status'],'published_at'=>isset($p['published_at'])&&$p['published_at']!==null?(string)$p['published_at']:null,'valid_until'=>isset($p['valid_until'])&&$p['valid_until']!==null?(string)$p['valid_until']:null];
     }
 }
 class CmsPageValidation extends RuntimeException {}
