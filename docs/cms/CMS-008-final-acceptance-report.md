@@ -84,6 +84,7 @@ No production schema migration, role grant, account provisioning, real student/a
 - GitHub final acceptance report: docs/cms/CMS-008-final-acceptance-report.md
 - Dropbox final acceptance report: id:bGi8Yah1SZ0AAAAAAAABbg
 - Dropbox verification record: id:bGi8Yah1SZ0AAAAAAAABcA
+- Dropbox merged-main source snapshot: id:bGi8Yah1SZ0AAAAAAAABdA (revision 1).
 - GitHub Master Project Register: project-governance/master-project-register.md
 - Dropbox Master Project Register: id:bGi8Yah1SZ0AAAAAAAAABw
 
