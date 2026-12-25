@@ -62,8 +62,8 @@ async function main() {
     await page.getByLabel('Kata sandi').fill('correct-password');
     await page.getByRole('button',{name:'Masuk'}).click();
     await page.getByRole('heading',{name:'Berita',exact:true}).waitFor();
-    check(await page.getByRole('button',{name:'Berita'}).isVisible(),'News navigation is not visible for NEWS_READ');
-    check(await page.getByRole('button',{name:'Pengumuman'}).isVisible(),'Announcement navigation is not visible for ANNOUNCEMENT_READ');
+    check(await page.getByRole('button',{name:'Berita',exact:true}).isVisible(),'News navigation is not visible for NEWS_READ');
+    check(await page.getByRole('button',{name:'Pengumuman',exact:true}).isVisible(),'Announcement navigation is not visible for ANNOUNCEMENT_READ');
     check(await page.getByText('Berita Digital UNBAN').count()===1,'News list did not load the NEWS type');
     await page.getByRole('button',{name:'Buat berita'}).click();
     check(await page.locator('#page-type').inputValue()==='NEWS','News editor did not lock NEWS type');
@@ -75,7 +75,7 @@ async function main() {
     await page.getByRole('button',{name:'Simpan draft'}).click();
     check(createPayloads.length===1&&createPayloads[0].page_type==='NEWS'&&createPayloads[0].category==='Akademik','News draft type/category payload mismatch');
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
-    await page.getByRole('button',{name:'Pengumuman'}).click();
+    await page.getByRole('button',{name:'Pengumuman',exact:true}).click();
     await page.getByRole('heading',{name:'Pengumuman',exact:true}).waitFor();
     check(await page.getByText('Pengumuman Beasiswa').count()===1,'Announcement list did not load the ANNOUNCEMENT type');
     await page.getByRole('button',{name:'Buat pengumuman'}).click();
@@ -101,8 +101,8 @@ async function main() {
     });
     await restricted.goto('http://127.0.0.1:4174/admin.html');
     await restricted.getByRole('heading',{name:'Berita',exact:true}).waitFor();
-    check(await restricted.getByRole('button',{name:'Berita'}).isVisible(),'NEWS-only user cannot see News navigation');
-    check(await restricted.getByRole('button',{name:'Pengumuman'}).isHidden(),'NEWS-only user can see Announcements navigation');
+    check(await restricted.getByRole('button',{name:'Berita',exact:true}).isVisible(),'NEWS-only user cannot see News navigation');
+    check(await restricted.getByRole('button',{name:'Pengumuman',exact:true}).isHidden(),'NEWS-only user can see Announcements navigation');
     check(await restricted.locator('#new-page-button').isHidden(),'Create action visible without NEWS_CREATE');
     check(await restricted.getByRole('button',{name:'Edit'}).count()===0,'Edit action visible without NEWS_EDIT');
     check(await restricted.getByRole('button',{name:'Pratinjau'}).count()===0,'Preview action visible without NEWS_PREVIEW');
