@@ -131,15 +131,15 @@ Existing CMS_PAGE_PUBLISH remains separately enforced. No permission is granted 
 
 | ID | Review criterion | Result | Evidence |
 | --- | --- | --- | --- |
-| GOV010-AC-01 | Current GitHub/Dropbox MPR and CMS-005 final closure state verified | PENDING | MPR read-back and CMS-005 acceptance/report/package evidence. |
-| GOV010-AC-02 | CMS-001 lifecycle requirements reviewed | PENDING | CMS-001 functional scope, reviewer role and configurable direct-publication model. |
-| GOV010-AC-03 | CMS-002 ADM-07 and UX-09/10 review requirements reviewed | PENDING | CMS-002 admin UX specification and 24 scenario definitions. |
-| GOV010-AC-04 | CMS-003 current state transitions and backend limitations inspected | PENDING | CmsPageService/CmsPageHttpController source read-back. |
-| GOV010-AC-05 | CMS-004 public-only rendering and package boundaries verified | PENDING | CMS-004 spec/final acceptance report and current public route contract. |
-| GOV010-AC-06 | CMS-005 delivered scope and explicit review-workflow exclusions verified | PENDING | CMS-005 specification, module README and final acceptance report. |
-| GOV010-AC-07 | RBAC, SoD, revision, audit and candidate DB dependencies assessed | PENDING | AuthorizationService, page service/revision/audit behavior and candidate schema boundary. |
-| GOV010-AC-08 | Next work item is bounded with exclusions and implementation gates | PENDING | CMS-006 proposed scope, G1–G8 and risk controls in this review. |
-| GOV010-AC-09 | Duplicate/open CMS-006 work and PR search completed | PENDING | GitHub PR/issue search and MPR registration check. |
+| GOV010-AC-01 | Current GitHub/Dropbox MPR and CMS-005 final closure state verified | PASS | GitHub MPR SHA `dfcf749cc39dc0dca04e9663a3655d5f1f974b31`; Dropbox MPR revision 233; CMS-005 final report and spec/README read-back; 10/10, HTTP 19/19, MySQL 25/25, Chromium 24/24, package 61/61. |
+| GOV010-AC-02 | CMS-001 lifecycle requirements reviewed | PASS | CMS-001 sections 2–3 and CMS modules: draft/review/schedule/publish/archive/restore; optional configurable reviewer role and configurable direct publication. |
+| GOV010-AC-03 | CMS-002 ADM-07 and UX-09/10 review requirements reviewed | PASS | CMS-002 `docs/cms/CMS-002-admin-dashboard-public-portal-ux.md`, sections 7.7 and 12; review queue, review detail, approve/return/reject, comments and 24 scenarios. |
+| GOV010-AC-04 | CMS-003 current state transitions and backend limitations inspected | PASS | Current `CmsPageService.php` and `CmsPageHttpController.php` read-back: DRAFT create/update, protected preview, direct publish with author/publisher SoD; no submission/review states. |
+| GOV010-AC-05 | CMS-004 public-only rendering and package boundaries verified | PASS | CMS-004 spec and final report read-back; public route resolves through `publicBySlug()` and serves PUBLISHED only; clean-package/private-source boundary retained. |
+| GOV010-AC-06 | CMS-005 delivered scope and explicit review-workflow exclusions verified | PASS | CMS-005 specification, `reconstruction/cms-005/README.md` and final acceptance report read-back; review queue/approval states/comments explicitly excluded; 10/10 acceptance. |
+| GOV010-AC-07 | RBAC, SoD, revision, audit and candidate DB dependencies assessed | PASS | `AuthorizationService.php`, CMS page service/revision/audit behavior and CMS-005 disposable MySQL fixtures inspected; exact assignment/permission/scope, synthetic identities and reconstructed DB boundary preserved. |
+| GOV010-AC-08 | Next work item is bounded with exclusions and implementation gates | PASS | CMS-006 page-only review workflow bounded in sections 4–7; G1–G8, risks, explicit exclusions and public-only invariant defined. |
+| GOV010-AC-09 | Duplicate/open CMS-006 work and PR search completed | PASS | GitHub PR search and issue search for GOV-010/CMS-006 returned no matches; current MPR had no CMS-006 registration before this review. |
 | GOV010-AC-10 | GitHub/Dropbox artifacts and MPR synchronized/read back | PENDING | Final report, archive pointers and MPR read-back. |
 
 ## 9. Final decision
