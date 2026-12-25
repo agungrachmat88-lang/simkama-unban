@@ -47,6 +47,7 @@ $cms=new CmsPageHttpController(
  static function(string $action,array $args)use($token):mixed{
   if($action==='list'){if($args['actor_id']!==7)throw new AuthorizationDenied('denied');return ['items'=>[],'page'=>$args['filters']['page']??'1','page_size'=>20,'total'=>0,'page_count'=>0];}
   if($action==='dashboard')return ['draft_count'=>2,'published_count'=>3,'expiring_soon_count'=>1];
+  if($action==='create')return 45;
   if($action==='detail')return ['id'=>$args['id'],'title'=>'Detail'];
   if($action==='preview')return ['id'=>$args['id'],'title'=>'Preview','body'=>'<script>inert</script>','status'=>'DRAFT'];
   if($action==='public')return ['slug'=>$args['slug'],'status'=>'PUBLISHED'];
@@ -60,6 +61,11 @@ $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/dashboard',$origin,['__Host-s
 $assert($r->status===200&&$data['published_count']===3,'Dashboard route failed.');
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages/23',$origin,['__Host-simkama_session'=>$token],''));$data=json_decode($r->body,true);
 $assert($r->status===200&&$data['id']===23,'Page detail route failed.');
+$largeBody=json_encode(['title'=>'Large body','slug'=>'large-body','body'=>str_repeat('x',20000),'page_type'=>'GENERAL'],JSON_THROW_ON_ERROR);
+$r=$cms->handle(new HttpRequest('POST','/api/v1/cms/pages',['origin'=>'https://simkama.test','content-type'=>'application/json','x-csrf-token'=>$csrf],['__Host-simkama_session'=>$token],$largeBody));$data=json_decode($r->body,true);
+$assert($r->status===201&&$data['page_id']===45,'CMS editor request body above 16 KiB was rejected or truncated.');
+$frontController=file_get_contents(__DIR__.'/../../../reconstruction/rb03-19/public/index.php');
+$assert(is_string($frontController)&&str_contains($frontController,"\$request->path==='/api/v1/cms/dashboard'"),'Front controller does not dispatch dashboard endpoint to CMS controller.');
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages/0',$origin,['__Host-simkama_session'=>$token],''));$assert($r->status===404,'Invalid page identifier route was accepted.');
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages',$origin,[],'',['page'=>'1']));$assert($r->status===401,'Unauthenticated page list was accepted.');
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages/23/preview',$origin,['__Host-simkama_session'=>$token],''));$assert($r->status===200,'CMS-003 preview route regressed.');
