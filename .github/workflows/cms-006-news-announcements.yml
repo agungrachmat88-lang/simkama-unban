@@ -25,7 +25,6 @@ on:
       - 'assets/style.css'
       - 'index.html'
       - '.github/workflows/cms-006-news-announcements.yml'
-      - '.github/workflows/cms-008-scholarship-information.yml'
   workflow_dispatch:
 jobs:
   php-contract:
