@@ -142,7 +142,7 @@ This register includes the initial controlled baseline and its subsequently reco
 | ART-GOV-005-GH | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | GitHub: project-governance/artifact-continuity-recovery-standard.md | Commit `d9683f858f4beb4c9179af7108abb2cfc9b3440c`; blob `062bad13b034dad75883ebf4a8b5a3a198a57624`; content read back |
 | ART-GOV-005-DB | GOV-005 | Artifact Continuity and Recovery Control Standard v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIQ` | Revision 1; full body read back |
 | ART-GOV-005-REPORT-GH | GOV-005 | Verification and Internal Acceptance Report v1.0 | GitHub: project-governance/GOV-005-verification-acceptance-report.md | Commit 63619d63e2a071681df7e190f8247675159609e9; report read back |
-| ART-GOV-005-REPORT-DB | GOV-005 | Verification and Internal Acceptance Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIw` | Revision 1; read-back pending |
+| ART-GOV-005-REPORT-DB | GOV-005 | Verification and Internal Acceptance Report v1.0 | Dropbox Paper doc_ref `id:bGi8Yah1SZ0AAAAAAAAAIw` | Revision 1; full body read back and verified. |
 | ART-RB03-07-PACKAGE-DB | P65-RB.03-07 | Reconstructed Baseline ZIP v1.0 | Dropbox: /SIMKAMA-UNBAN-RB03-07-baseline.zip | File ID id:bGi8Yah1SZ0AAAAAAAAAKA; 20,415 bytes; SHA-256 e59b21e057d1d0a9c76ed5808a62f8901484fdc82211e2a2f4f6d418a33abc44 |
 | ART-RB03-07-MANIFEST-GH | P65-RB.03-07 | 21-file SHA-256 Manifest v1.0 | GitHub: release-packages/RB03-07/SIMKAMA-UNBAN-RB03-07-manifest.json | Commit fa77ecaf04e679c628ed1a3c4d395010a6e881fc; blob 640feb0f52a8095cf795326c9fc6d7791d8d052f; read back |
 | ART-RB03-07-MANIFEST-DB | P65-RB.03-07 | 21-file SHA-256 Manifest v1.0 | Dropbox: /SIMKAMA-UNBAN-RB03-07-manifest.json | File ID id:bGi8Yah1SZ0AAAAAAAAAKQ; 6,240 bytes; SHA-256 d75074c81745ebdc6eda8f97b4e1f3c5ad45cd65175eddd62fc08b1dc626a662 |
@@ -437,6 +437,9 @@ The primary Artifact Register has reached its practical row capacity. The follow
 | ART-GOV-007-CR-GH | GOV-007 | GOV-CR-020 | project-governance/change-requests/GOV-CR-020.md — 6112a9889ce9f6e1fa355dfaab39dad8be191bc6 | id:bGi8Yah1SZ0AAAAAAAAA_g revision 1 |
 | ART-GOV-007-REPORT-GH | GOV-007 | MPR reconciliation report | docs/governance/GOV-007-MPR-reconciliation-report.md — ba6f7d8ab38df8a1d6bbc6e6f21c22533ed22639 | id:bGi8Yah1SZ0AAAAAAAABAA revision 2 |
 
+
+**Dropbox artifact-table capacity reconciliation:** The Dropbox native Artifact Register table is at capacity. The exact 68 GitHub MPR artifact rows absent from the main table and pre-existing linked supplements are archived in Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABsQ`, revision 2. The GitHub MPR also includes the 44 additional artifact IDs present in Dropbox append-only registers. Together, the native table, linked supplements and new append-only supplement form the reconciled artifact ID set; see the Dropbox MPR section 3 pointer for the complete linked register index. The supplement preserves GitHub-only versus dual-archived status and does not claim unverified binary copies.
+
 ## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
@@ -596,7 +599,7 @@ CMS-003 is ACCEPTED / CLOSED under ACC-CMS-003 for the bounded backend page-mana
 GOV-019 is ACCEPTED / CLOSED for the bounded Railway testing runtime and canonical database compatibility repair. Final deployment `58c5f6e0-3571-45c5-911b-40e99cc33823` is SUCCESS; 8/8 public routes/API checks PASS; the new testing schema contains 75 tables; the existing `simkama_test` schema and MySQL volume were preserved. The Admin login backend reaches IAM/throttle/audit dependencies and returns the expected HTTP 401 for a nonexistent test identity; no valid institutional account login or real content import is claimed. CMS-011 remains REGISTERED / NOT STARTED as the sole next CMS implementation item. Production approval remains NO.
 
 
-**Current project position — reconciled 25 December 2026:** GOV-020 is ACCEPTED / CLOSED for the bounded Railway testing UI navigation and official emblem scope. IAM-001 is ACCEPTED / CLOSED as the owner-approved seven-role product authorization specification only; it does not authorize production IAM provisioning. The seven primary roles are Super Admin, Admin Kemahasiswaan, Pimpinan, Admin Prodi, Operator ORMAWA, Mahasiswa and Alumni; Content Reviewer is optional and Public Visitor is unauthenticated. CMS-011 remains REGISTERED / NOT STARTED as the sole next CMS implementation item. GitHub MPR main now reconciles the corresponding Dropbox Master Project Register revision 338 work, artifact, acceptance and change records. Production approval remains NO.
+**Current project position — reconciled 25 December 2026:** GOV-020 is ACCEPTED / CLOSED for the bounded Railway testing UI navigation and official emblem scope. IAM-001 is ACCEPTED / CLOSED as the owner-approved seven-role product authorization specification only; it does not authorize production IAM provisioning. The seven primary roles are Super Admin, Admin Kemahasiswaan, Pimpinan, Admin Prodi, Operator ORMAWA, Mahasiswa and Alumni; Content Reviewer is optional and Public Visitor is unauthenticated. CMS-011 remains REGISTERED / NOT STARTED as the sole next CMS implementation item. GitHub MPR main now reconciles the corresponding Dropbox Master Project Register revision 345 work, artifact, acceptance and change records. Production approval remains NO.
 
 ## 10. Final acceptance record
 
