@@ -336,6 +336,13 @@ The primary Artifact Register has reached its practical row capacity. The follow
 
 - GOV-010 post-CMS-005 scope/dependency review: GitHub `docs/governance/GOV-010-post-cms005-next-work-scope-review.md`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABPQ` revision 1; 10/10 criteria PASS; no application code or production resource changed.
 
+| ART-CMS-006-GH | CMS-006 | CMS-006 specification, implementation, tests and final acceptance report | GitHub: `docs/cms/CMS-006-news-announcements-specification.md`, `reconstruction/cms-006/`, `docs/cms/CMS-006-final-acceptance-report.md` | Source commit `17285e1c7cd6986ccffd5c3d116e3325b64267d6`; final report and MPR read back |
+| ART-CMS-006-DB-S1 | CMS-006 | CMS-006 source snapshot part 1 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABQQ` | Revision 1; spec, migration, public controller and tests read back |
+| ART-CMS-006-DB-S2 | CMS-006 | CMS-006 source snapshot part 2 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABQw` | Revision 1; CMS page service/API, session capabilities, bootstrap, front controller and admin markup read back |
+| ART-CMS-006-DB-S3 | CMS-006 | CMS-006 source snapshot part 3 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABRQ` | Revision 1; admin UI, homepage, workflow and package controls read back |
+| ART-CMS-006-DB-AR | CMS-006 | CMS-006 final acceptance report | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABSA` | Revision 1; 10/10 acceptance matrix and final disposition read back |
+| ART-CMS-006-PKG | CMS-006 | Fixed-htdocs integrated candidate package | GitHub Actions artifact `17815539016` | 218,156 bytes; outer SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`; inner ZIP SHA-256 `7743ef4d828207a99944329a7642d1327e71e42a803ebc89f8a3b05abbe28fc9`; 64/64 manifest hashes PASS; CMS-006 test harness directories 0 |
+
 ## 4. Acceptance Register
 
 | Acceptance ID | Work ID | Decision | Criteria | Evidence |
@@ -388,6 +395,8 @@ Acceptance is limited to the scope explicitly named in each work item. Acceptanc
 | ACC-CMS-005 | CMS-005 | ACCEPTED / CLOSED — bounded Admin Workspace and Page Management UI Foundation | 10/10 criteria PASS; HTTP 19/19; MySQL 25/25; Playwright Chromium 24/24; package PASS | PR #13 merged; PR #15 merged as commit `12b74947c286ce4894d7bb07c153a4e97d4070a3`; CI 51697364243 and 51698219952 SUCCESS; CMS-003/CMS-004 regression PASS; source snapshot/report and MPR read back; package artifact 61/61 hashes PASS, forbidden fixtures 0; production approval NO |
 
 | ACC-GOV-010 | GOV-010 | ACCEPTED / CLOSED — post-CMS-005 scope/dependency review | 10/10 review criteria PASS; GitHub report and Dropbox Paper report read back; MPR current-position and acceptance records synchronized; CMS-006 registered as next eligible item; CMS-007 not registered |
+
+| ACC-CMS-006 | CMS-006 | ACCEPTED / CLOSED | 10/10 criteria PASS | CMS-006 CI 51702697622 SUCCESS; HTTP 8/8; MySQL migration/RBAC/lifecycle/type/category/publication/audit PASS; Playwright 22 assertions PASS; CMS-003/004/005 regressions SUCCESS; artifact 17815539016 and 64/64 package manifest checksums verified; Dropbox source snapshots 1–3, final report and MPR read back; production approval NO |
 
 ## 5. Change Register
 
@@ -595,16 +604,16 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **CMS-004 boundary:** No admin dashboard/editor, media, news/announcements, scheduler, rich text, official content, student data, production migration, hosting certification or deployment.
 
-**Latest project position:** CMS-001 through CMS-005, GOV-009 and GOV-010 are ACCEPTED / CLOSED within their exact scopes. CMS-006 — News and Announcements Publishing Foundation — is IN PROGRESS as the sole active CMS work item under GOV-010. Agenda/Event Management is deferred; CMS-007 is NOT REGISTERED. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
+**Latest project position:** CMS-001 through CMS-006, GOV-009 and GOV-010 are ACCEPTED / CLOSED within their exact scopes. CMS-006 — News and Announcements Publishing Foundation — is ACCEPTED / CLOSED under ACC-CMS-006 after 10/10 criteria PASS, full regression CI, source/package archive and MPR read-back. Agenda/Event Management is deferred; CMS-007 is NOT REGISTERED and requires a separate GOV-011 scope/dependency review before implementation. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
 
 ## 20. GOV-009 — CMS Next-Work Scope and Dependency Review
 
 | Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
 | --- | --- | --- | --- | --- |
 | GOV-009 | CMS Next-Work Scope and Dependency Review | Review CMS-001–CMS-004, auth/session/RBAC, current frontend and package dependencies; define and register next bounded CMS work | ACCEPTED / CLOSED — review and scope registration only | ACC-GOV-009 10/10 review criteria PASS; GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md` commit `e47e931d5da5bf8c9d740d0bd9835a2e67a6b4d0`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4; MPR work/acceptance/current-position records read back; CMS-005 registered as next eligible item. |
-| CMS-005 | Admin Workspace and Page Management UI Foundation | Integrated PHP/IAM admin login/session bootstrap; permission-aware shell; page list/detail/dashboard read APIs; draft editor, protected preview and distinct-actor publish UI; synthetic CI only | IN PROGRESS — sole active CMS work item after GOV-009 closure | CMS-005 started under accepted GOV-009 scope; G1–G8 mandatory; synthetic CI only; no review queue, news/media/scheduling, institutional role provisioning or production deployment. |
+| CMS-005 | Admin Workspace and Page Management UI Foundation | Integrated PHP/IAM admin login/session bootstrap; permission-aware shell; page list/detail/dashboard read APIs; draft editor, protected preview and distinct-actor publish UI; synthetic CI only | ACCEPTED / CLOSED — bounded CMS Pages workspace | ACC-CMS-005 10/10 PASS; PR #13/#15 merged; HTTP 19/19, MySQL 25/25, Chromium 24/24; package and CMS-003/004 regressions PASS; Dropbox/GitHub source, report, package manifest and MPR read back. |
 
-**GOV-009 decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-005 is the sole active CMS work item under the approved G1–G8 scope. No CMS-006 or later work is registered.
+**GOV-009 decision (historical at closure):** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-005 was registered as the next eligible item under the approved G1–G8 scope. CMS-005 was subsequently accepted and closed under ACC-CMS-005; GOV-010 then registered CMS-006. No CMS-006 work was active at the time GOV-009 closed.
 
 **GOV-009 archive:** GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4. Both were read back. Dropbox MPR revision 210 records GOV-009 and CMS-005 state; this GitHub MPR addendum reconciles the GitHub copy to that current position.
 
@@ -629,8 +638,24 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 | Work ID | Work item | Status | Acceptance / evidence |
 | --- | --- | --- | --- |
 | GOV-010 | Post-CMS-005 Next-Work Scope and Dependency Review | ACCEPTED / CLOSED — governance review only | ACC-GOV-010 10/10 criteria PASS; GitHub `docs/governance/GOV-010-post-cms005-next-work-scope-review.md`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABPQ` revision 1; MPR work/acceptance/current-position records read back. |
-| CMS-006 | News and Announcements Publishing Foundation | IN PROGRESS — sole active CMS work item | Bounded by GOV-010: NEWS/ANNOUNCEMENT only; existing CMS-005 auth/CSRF/RBAC and DRAFT/PUBLISHED lifecycle; public published-only list/detail; no agenda/events, media, scheduling or review queue. |
+| CMS-006 | News and Announcements Publishing Foundation | ACCEPTED / CLOSED — bounded NEWS/ANNOUNCEMENT foundation | ACC-CMS-006 10/10 PASS; PR #17 merged; CMS-006 run 51702697622 SUCCESS; HTTP 8/8, MySQL migration/RBAC/lifecycle/category/publication PASS, Chromium 22 assertions PASS; CMS-003/004/005 regression workflows SUCCESS; artifact 17815539016 verified, outer SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`, inner ZIP SHA-256 `7743ef4d828207a99944329a7642d1327e71e42a803ebc89f8a3b05abbe28fc9`, 64/64 manifest hashes PASS, CMS-006 test harness directories 0; Dropbox source snapshot parts 1–3 and final report read back. |
 
-**GOV-010 decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-006 is now IN PROGRESS as the sole active CMS work item under GOV-010. Agenda/Event Management is deferred to a later separate review; CMS-007 is NOT REGISTERED.
+**GOV-010 decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-006 was registered as the sole next CMS work item and has now been ACCEPTED / CLOSED under ACC-CMS-006. Agenda/Event Management is deferred; CMS-007 is NOT REGISTERED.
 
 **CMS-006 boundary:** News and announcements only. Reuse CMS-005 admin workspace, PHP/IAM session, CSRF and RBAC controls; extend the CMS Page model only after schema verification; provide safe public listing/detail with published-only, expiry, category, pagination and stable ordering. No production role grants, user provisioning, real student/staff data, production migration, hosting upload or deployment.
+
+## 23. CMS-006 — News and Announcements Publishing Foundation
+
+| Work ID | Work item | Status | Acceptance / evidence |
+| --- | --- | --- | --- |
+| CMS-006 | News and Announcements Publishing Foundation | ACCEPTED / CLOSED — bounded NEWS and ANNOUNCEMENT foundation | ACC-CMS-006 10/10 criteria PASS; PR #17 merged at `3c41f7a49eedca4d1bb8d404ded872cd2897c3d0` from source commit `17285e1c7cd6986ccffd5c3d116e3325b64267d6`; CMS-006 run 51702697622 SUCCESS; HTTP 8/8; MySQL migration idempotence/RBAC/lifecycle/type isolation/category snapshots/public filtering/audit PASS; Playwright 22 assertions PASS; CMS-003/004/005 regression workflows SUCCESS; PR artifact 17815539016 and post-merge RB03-29 artifact 17814454881 verified; post-merge outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`, inner ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`, 64/64 manifest checksums PASS, CMS-006 test harness directories 0. |
+
+**GitHub artifacts:** `docs/cms/CMS-006-news-announcements-specification.md`; `reconstruction/cms-006/`; `docs/cms/CMS-006-final-acceptance-report.md`; PR #17.
+
+**Dropbox source snapshot:** Part 1 `id:bGi8Yah1SZ0AAAAAAAABQQ` revision 1; Part 2 `id:bGi8Yah1SZ0AAAAAAAABQw` revision 1; Part 3 `id:bGi8Yah1SZ0AAAAAAAABRQ` revision 1. All three source snapshots were read back.
+
+**Dropbox final acceptance report:** `id:bGi8Yah1SZ0AAAAAAAABSA` revision 1; report and acceptance matrix read back.
+
+**Package integrity:** PR candidate artifact `17815539016` (218,156 bytes; SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`) and post-merge integrated package artifact `17814454881` (110,971 bytes; outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`; inner ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`); post-merge 64/64 checksums verified; no CMS-006 tests included in runtime package.
+
+**Production boundary:** no production migration, role grants, user provisioning, official content, student/staff data, hosting upload or deployment. CMS-007 is NOT REGISTERED; GOV-011 review is required before subsequent implementation.
