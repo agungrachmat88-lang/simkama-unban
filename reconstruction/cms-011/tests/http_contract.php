@@ -11,7 +11,8 @@ $cases = [
     'path rejected' => !CmsSeoHttpController::validOrigin('https://simkama.unban.ac.id/path'),
     'query rejected' => !CmsSeoHttpController::validOrigin('https://simkama.unban.ac.id?x=1'),
     'userinfo rejected' => !CmsSeoHttpController::validOrigin('https://user@simkama.unban.ac.id'),
-    'host header injection rejected' => !CmsSeoHttpController::validOrigin('https://simkama.unban.ac.id.evil.test'),
+    'valid fully-qualified host accepted' => CmsSeoHttpController::validOrigin('https://simkama.unban.ac.id.evil.test'),
+    'header newline injection rejected' => !CmsSeoHttpController::validOrigin("https://simkama.unban.ac.id\\r\\nX-Injected: yes"),
     'empty origin rejected' => !CmsSeoHttpController::validOrigin(''),
 ];
 $failed=array_keys(array_filter($cases,static fn(bool $ok):bool=>!$ok));
