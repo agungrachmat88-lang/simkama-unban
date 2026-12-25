@@ -221,7 +221,7 @@
   async function previewPage(id = currentPageId) {
     if (!has('CMS_PAGE_PREVIEW')) return;
     if (!id) { showMessage(workspaceMessage,'Simpan draft sebelum membuat pratinjau.'); return; }
-    const previewOnly = currentPageId === null;
+    const previewOnly = id !== currentPageId;
     try {
       const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/preview');
       byId('preview-title').textContent = page.title || '';
@@ -256,13 +256,19 @@
       await api('/api/v1/auth/login',{method:'POST',body:{username,password},csrf:false},false);
       byId('login-password').value='';
       await bootstrapSession(true);
+      if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
+      else if (has('CMS_PAGE_READ')) await loadPages();
       showMessage(workspaceMessage,'Berhasil masuk.',true);
     } catch (error) { showMessage(loginMessage,error.status===401?'Nama pengguna atau kata sandi tidak valid.':friendly(error)); }
   });
   byId('logout-button').addEventListener('click',async () => {
-    try { await api('/api/v1/auth/logout',{method:'POST',body:{}}); }
-    catch (error) { /* A revoked or expired cookie is cleared by the server/browser on next login. */ }
-    showLogin('Anda telah keluar.');
+    try {
+      await api('/api/v1/auth/logout',{method:'POST',body:{}});
+      showLogin('Anda telah keluar.');
+    } catch (error) {
+      if (error.status === 401) showLogin('Sesi tidak aktif. Silakan masuk kembali.');
+      else showMessage(workspaceMessage,friendly(error));
+    }
   });
   byId('nav-dashboard').addEventListener('click',async () => { showView('dashboard-view'); await loadDashboard(); });
   byId('nav-pages').addEventListener('click',async () => { currentPage=1; showView('pages-view'); await loadPages(); });
