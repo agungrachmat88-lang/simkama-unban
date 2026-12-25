@@ -36,11 +36,11 @@ The change was committed as:
 | GOVCR022-02 | Previously queued Pages run is cancelled before deployment | PASS | Workflow run `51697669303` status CANCELLED; job remained queued and no steps executed. |
 | GOVCR022-03 | CMS source and application runtime remain unchanged by this control | PASS | Change touches only the Pages workflow file. |
 | GOVCR022-04 | Production approval remains explicitly denied | PASS | Workflow disabled; no deploy or production change performed. |
-| GOVCR022-05 | GitHub/Dropbox archive and MPR read-back complete | PENDING | Complete before final change-record closure. |
+| GOVCR022-05 | GitHub/Dropbox archive and MPR read-back complete | PASS | GitHub report read back; Dropbox Paper revision 2; MPR GOV-CR-022 and artifact references synchronized and read back. |
 
 ## 5. Final disposition
 
 The automatic GitHub Pages deployment path is blocked until a separately approved release process explicitly changes the workflow control. This governance change does not authorize production publication.
 
-**GOV-CR-022:** ACCEPTED / CLOSED only after GitHub and Dropbox archive/read-back and MPR synchronization.  
+**GOV-CR-022:** ACCEPTED / CLOSED after GitHub and Dropbox archive/read-back and MPR synchronization.  
 **Production deployment:** NOT APPROVED.
