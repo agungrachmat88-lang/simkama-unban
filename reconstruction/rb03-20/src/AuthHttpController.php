@@ -90,7 +90,7 @@ final class AuthHttpController
             if(!is_array($principal)||!isset($principal['user_id'],$principal['session_id'])||!is_string($principal['username']??null))return HttpResponse::json(401,['error'=>'authentication_required']);
             $rotated=($this->rotateCsrf)($principal,$this->clientIp());
             $capabilities=($this->capabilities)($principal);
-            if(!is_array($capabilities))return HttpResponse::json(503,['error'=>'service_unavailable']);\n            $capabilities=($this->capabilities)($principal);\n            if(!is_array($capabilities))return HttpResponse::json(503,['error'=>'service_unavailable']);
+            if(!is_array($capabilities))return HttpResponse::json(503,['error'=>'service_unavailable']);
             if(!is_array($rotated)||!is_string($rotated['csrf_token']??null)||!preg_match('/^[a-f0-9]{64}$/D',$rotated['csrf_token'])||!is_int($rotated['expires_in']??null)||$rotated['expires_in']<1)return HttpResponse::json(503,['error'=>'service_unavailable']);
             return HttpResponse::json(200,[
                 'authenticated'=>true,
