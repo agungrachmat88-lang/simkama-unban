@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "name": "simkama-cms-admin-tests",
+  "version": "1.0.0",
+  "description": "Browser-level CMS-005 admin workspace verification",
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  },
+  "scripts": {
+    "test:admin": "playwright test --config admin/playwright.config.js"
+  }
+}
