@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+bash "$ROOT/admin/tests/static_contract.sh"
 php -l "$ROOT/reconstruction/rb03-16/src/SessionManager.php"
 php -l "$ROOT/reconstruction/rb03-20/src/AuthHttpController.php"
 php -l "$ROOT/reconstruction/rb03-19/src/HttpRequest.php"
