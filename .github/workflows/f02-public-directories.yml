@@ -38,7 +38,9 @@ jobs:
           php -l reconstruction/f02/src/AchievementDirectoryService.php
           php -l reconstruction/f02/src/AchievementDirectoryController.php
           php -l reconstruction/f02/tests/achievement_http_contract.php
+          node --check reconstruction/f02/tests/achievement_browser.spec.js
           php -l reconstruction/f02/tests/mysql_achievement_directory.php
+          php -l reconstruction/f02/tests/achievement_browser_router.php
           php -l reconstruction/f02/tests/ormawa_http_contract.php
           php -l reconstruction/f02/tests/mysql_ormawa_directory.php
           php -l reconstruction/f02/tests/http_contract.php
@@ -203,5 +205,32 @@ jobs:
         with:
           name: f02-p02-service-browser-evidence
           path: artifacts/f02-p02-service-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  achievement-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run isolated achievement browser checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/achievement_browser.spec.js
+      - name: Archive achievement desktop, tablet and mobile evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p04-achievement-browser-evidence
+          path: artifacts/f02-p04-achievement-*.png
           if-no-files-found: error
           retention-days: 90
