@@ -31,6 +31,8 @@ jobs:
           php -l reconstruction/rb03-28/bootstrap.php
           php -l reconstruction/rb03-19/public/index.php
           php reconstruction/cms-004/tests/http_contract.php
+          bash reconstruction/cms-003/tests/php_lint.sh
+          php reconstruction/cms-003/tests/http_contract.php
       - name: Build and inspect fixed-htdocs package
         run: |
           bash reconstruction/rb03-29/build_package.sh
@@ -110,3 +112,37 @@ jobs:
           DB_PASSWORD: root
           DB_PORT: 3306
         run: php reconstruction/cms-004/tests/mysql_public_rendering.php
+      - name: Build package for real Apache and MySQL HTTP integration
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          test -f dist/rb03-29/htdocs/index.html
+      - name: Start Apache with disposable MySQL connection
+        run: |
+          docker run -d --name simkama-cms004-e2e --network host \
+            -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_cms_test \
+            -e DB_USER=root -e DB_PASSWORD=root \
+            -e APP_ORIGIN=https://simkama.example.test \
+            -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
+            php:8.4-apache \
+            bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          for i in $(seq 1 45); do
+            code="$(curl --silent --output /tmp/cms-page --write-out '%{http_code}' http://127.0.0.1/pages/http-page || true)"
+            if [[ "$code" == "200" ]]; then break; fi
+            sleep 2
+          done
+          test "$code" = "200"
+      - name: Verify live public HTML, JSON compatibility and homepage
+        run: |
+          test "$(curl -s -o /tmp/cms-home -w '%{http_code}' http://127.0.0.1/)" = "200"
+          grep -q 'Ruang tumbuh' /tmp/cms-home
+          test "$(curl -s -o /tmp/cms-html -w '%{http_code}' http://127.0.0.1/pages/http-page)" = "200"
+          grep -q 'Halaman HTTP' /tmp/cms-html
+          grep -q '&lt;script&gt;alert(1)&lt;/script&gt;' /tmp/cms-html
+          ! grep -q '<script>alert(1)</script>' /tmp/cms-html
+          test "$(curl -s -o /tmp/cms-json -w '%{http_code}' http://127.0.0.1/api/v1/public/pages/http-page)" = "200"
+          grep -q '"status":"PUBLISHED"' /tmp/cms-json
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php)" = "403"
+      - name: Stop Apache integration server
+        if: always()
+        run: docker rm -f simkama-cms004-e2e || true
