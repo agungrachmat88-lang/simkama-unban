@@ -89,7 +89,7 @@ final class CmsPageService
         if(!is_string($search)||strlen($search)>200||preg_match('//u',$search)!==1)throw new CmsPageValidation('Invalid search filter.');
         $where=[];$params=[];
         if($status!==''){$where[]='status=:status';$params['status']=$status;}
-        if(trim($search)!==''){$where[]='(title LIKE :search OR slug LIKE :search OR summary LIKE :search)';$params['search']='%'.trim($search).'%';}
+        if(trim($search)!==''){$where[]='(title LIKE :search_title OR slug LIKE :search_slug OR summary LIKE :search_summary)';$needle='%'.trim($search).'%';$params['search_title']=$needle;$params['search_slug']=$needle;$params['search_summary']=$needle;}
         $clause=$where?' WHERE '.implode(' AND ',$where):'';
         $count=$this->pdo->prepare('SELECT COUNT(*) FROM cms_page'.$clause);$count->execute($params);$total=(int)$count->fetchColumn();
         $offset=($page-1)*$perPage;
