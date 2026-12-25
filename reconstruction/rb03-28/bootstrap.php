@@ -18,12 +18,14 @@ declare(strict_types=1);
         'Simkama\\Http\\AuthHttpController' => SIMKAMA_ROOT . '/reconstruction/rb03-20/src/AuthHttpController.php',
         'Simkama\\Http\\BindingHttpController' => SIMKAMA_ROOT . '/reconstruction/rb03-22/src/BindingHttpController.php',
         'Simkama\\Cms\\CmsPageService' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
+        'Simkama\\Cms009\\CmsFaqPublicController' => SIMKAMA_ROOT . '/reconstruction/cms-009/src/CmsFaqPublicController.php',
         'Simkama\\Cms\\CmsPageValidation' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
         'Simkama\\Cms\\CmsPageNotFound' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
         'Simkama\\Cms\\CmsPageConflict' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/CmsPageService.php',
     ];
 
     $prefixes = [
+        'Simkama\\Cms009\\' => SIMKAMA_ROOT . '/reconstruction/cms-009/src/',
         'Simkama\\Cms008\\' => SIMKAMA_ROOT . '/reconstruction/cms-008/src/',
         'Simkama\\Cms007\\' => SIMKAMA_ROOT . '/reconstruction/cms-007/src/',
         'Simkama\\Cms006\\' => SIMKAMA_ROOT . '/reconstruction/cms-006/src/',
