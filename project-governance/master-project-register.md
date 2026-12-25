@@ -482,7 +482,7 @@ CMS-003 is ACCEPTED / CLOSED under ACC-CMS-003 for the bounded backend page-mana
 ## 10. Final acceptance record
 
 **Internal Product Owner decision:** ACCEPTED  
-**Work status:** GOV-001 through GOV-007, CMS-001/CMS-002/CMS-003, P65-RB.01, P65-RB.02 and P65-RB.03 are ACCEPTED / CLOSED within their stated scopes. Pekerjaan 65 remains OPEN for other workstreams.
+**Work status:** GOV-001 through GOV-012, CMS-001 through CMS-008, and the accepted P65-RB technical work are ACCEPTED / CLOSED within their explicitly bounded scopes. No CMS work item is active; Pekerjaan 65 remains OPEN for other workstreams.
 **Acceptance basis:** GOV-007 confirms GitHub and Dropbox MPR work, artifact, acceptance and change records through RB03-32 are synchronized and read back. RB03-32 confirms five parent gates PASS for P65-RB.03 technical reconstruction. ACC-CMS-003 confirms 13/13 criteria PASS, HTTP 7/7 PASS, disposable MySQL lifecycle 18/18 PASS, PHP 8.4 lint, fixed-htdocs package smoke test and GitHub artifact upload PASS. No institutional or production approval is implied.
 **P65-RB.03:** ACCEPTED / CLOSED under GOV-CR-019 for controlled technical reconstruction and integrated technical continuity only. Original P64/P65 source and Database Master v1.1 remain NOT RECOVERED; the selected RB03-17 database is NEWLY_RECONSTRUCTED. Pekerjaan 65 remains OPEN for other workstreams; official university authority/master data and production deployment remain outside this technical acceptance.  
 **Restriction:** Preserve one active Work ID at a time. For any subsequent Work ID, complete a separate scope and dependency review before execution. CLOSED work may not be reopened without a demonstrated defect and approved Change Request.
