@@ -1,5 +1,5 @@
-name: CMS-006 News and Announcements Publishing Foundation
-run-name: CMS-006 full regression validation
+name: CMS-007 Agenda and Event plus accepted CMS regression
+run-name: CMS-007 full regression validation
 on:
   pull_request:
     paths:
