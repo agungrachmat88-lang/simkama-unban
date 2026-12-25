@@ -25,7 +25,7 @@ $checks['canonical published route returns HTML']=$r->status===200&&str_contains
 $checks['title is escaped']=$r->status===200&&str_contains($r->body,'&lt;script&gt;alert(1)&lt;/script&gt;')&&!str_contains($r->body,'<script>');
 $checks['summary is escaped']=$r->status===200&&str_contains($r->body,'&lt;img src=x onerror=alert(1)&gt;')&&!str_contains($r->body,'<img');
 $checks['body is inert escaped text']=$r->status===200&&str_contains($r->body,'&lt;script&gt;alert(&apos;xss&apos;)&lt;/script&gt;')&&!str_contains($r->body,"<script>alert");
-$checks['multiline plain text keeps line breaks']=$r->status===200&&str_contains($r->body,"Baris satu<br>\\n")&&str_contains($r->body,"<br>\\n&lt;script&gt;");
+$checks['multiline plain text keeps line breaks']=$r->status===200&&str_contains($r->body,"Baris satu<br>\n")&&str_contains($r->body,"<br>\n&lt;script&gt;");
 $checks['publication metadata is present']=$r->status===200&&str_contains($r->body,'25-12-2026')&&str_contains($r->body,'datetime="2026-12-25 10:30:00"');
 $checks['restrictive browser security headers present']=$r->headers['X-Content-Type-Options']==='nosniff'&&str_contains($r->headers['Content-Security-Policy'],"default-src 'none'")&&$r->headers['X-Frame-Options']==='DENY';
 $missing=new CmsPublicPageController(static function(string $slug):array{throw new CmsPageNotFound();});
