@@ -63,10 +63,12 @@ GitHub Actions artifact:
 
 Nested fixed-htdocs deployment candidate:
 - File: SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip
-- SHA-256: 0db666b864aa3cd1403ecd21c04209b225cdb6b3f7476143cc307cb24bf8915e
+- SHA-256: 7c1b2f6c39b788ad85187c7235d7bdb008990683007c0d3ded655e54be8dfe3 (143,306 bytes; independently recomputed from the downloaded post-merge artifact)
 - Manifest: 69/69 file hashes PASS.
 - Public and private .htaccess files present.
 - CMS-007 test harness excluded from runtime package.
+- Post-merge outer GitHub artifact: ID 17818866885, 125,194 bytes, SHA-256 ddb0cf89fd9eb3c45bae2c3117a3cef572efb5d09e828143080f334a3feb5097.
+- Inner manifest: 69/69 file hashes independently verified; CMS-007 runtime and migration are present; CMS-007 test harness is absent.
 - Package is a candidate only and is not authorized for production upload.
 
 ## 6. Governance and safety boundaries
@@ -82,7 +84,9 @@ The migration is not executed against production. No role grants or institutiona
 - GitHub specification: docs/cms/CMS-007-agenda-event-specification.md
 - GitHub verification record: docs/cms/CMS-007-verification-record.md
 - GitHub final acceptance report: docs/cms/CMS-007-final-acceptance-report.md
-- Dropbox Paper final acceptance report: id:bGi8Yah1SZ0AAAAAAAABVg
+- Dropbox Paper final acceptance report: id:bGi8Yah1SZ0AAAAAAAABVg, revision 2.
+- GitHub Master Project Register: project-governance/master-project-register.md, commit 1fd7d71f31bb3617634e82b162023d58b220d0a1.
+- Dropbox Master Project Register: id:bGi8Yah1SZ0AAAAAAAAABw, revision 247; final acceptance and package evidence read back.
 
 ## 8. Final acceptance
 
