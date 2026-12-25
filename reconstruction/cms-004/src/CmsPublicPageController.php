@@ -69,6 +69,9 @@ final class CmsPublicPageController
     {
         $title = $this->escape((string)($page['title'] ?? ''));
         $summary = trim((string)($page['summary'] ?? ''));
+        $seoTitle=trim((string)($page['seo_title']??''));if($seoTitle==='')$seoTitle=(string)($page['title']??'');
+        $seoDescription=trim((string)($page['seo_description']??''));if($seoDescription==='')$seoDescription=$summary!==''?$summary:(string)($page['title']??'');
+        $origin=(string)(getenv('PUBLIC_CANONICAL_ORIGIN')?:'');$canonical=\Simkama\Cms011\CmsSeoHttpController::validOrigin($origin)?$origin.'/pages/'.rawurlencode((string)$page['slug']):'';
         $body = $this->escape((string)($page['body'] ?? ''));
         $body = nl2br($body, false);
         $type = $this->pageTypeLabel((string)($page['page_type'] ?? 'GENERAL'));
@@ -85,8 +88,8 @@ final class CmsPublicPageController
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243d">
 <meta name="robots" content="index,follow">
-<meta name="description" content="'.$this->escape($summary !== '' ? $summary : (string)($page['title'] ?? '')).'">
-<title>'.$title.' | SIMKAMA UNBAN</title>
+<meta name="description" content="'.$this->escape($seoDescription).'">
+<title>'.$this->escape($seoTitle).' | SIMKAMA UNBAN</title>'.($canonical!==''?'<link rel="canonical" href="'.$this->escape($canonical).'">':'').'
 <style>
 :root{color-scheme:light;--navy:#10243d;--gold:#b89357;--ink:#172b40;--muted:#687583;--paper:#f5f4f0}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
