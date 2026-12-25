@@ -3,7 +3,7 @@
 **Project:** SIMKAMA UNBAN  
 **Work ID:** CMS-010  
 **Governance:** GOV-014 — ACCEPTED / CLOSED  
-**Status:** REGISTERED / NOT STARTED — sole next CMS implementation item  
+**Status:** ACCEPTED / CLOSED — implementation and validation complete  
 **Authority:** Internal technical scope only; not formal university approval  
 **Production approval:** NO
 
@@ -19,7 +19,7 @@ This specification does not authorize implementation against production or publi
 - The current front controller exposes public route families `/`, `/news`, `/announcements`, `/agenda`, `/beasiswa`, `/faq` and canonical `/pages/{slug}`.
 - `cms_navigation` and `cms_navigation_item` exist in the reconstructed RB03-15/RB03-17 candidate DDL, not as a claim of production schema.
 - The legacy `CmsNavigationTargetPolicy` refers to `halaman_cms` and an outdated route allowlist. It is not wired into current runtime and must not be reused unchanged.
-- Current IAM session, CSRF, Origin, exact-scope RBAC and audit foundations can be reused. Navigation-specific permissions and runtime integration are not yet present.
+- Current IAM session, CSRF, Origin, exact-scope RBAC and audit foundations are reused. CMS_NAVIGATION_READ and CMS_NAVIGATION_MANAGE are exposed by session bootstrap and enforced server-side.
 
 ## 3. Functional scope
 
@@ -46,7 +46,7 @@ Homepage fragment links are not standalone route records and are outside the fir
 
 ### 3.3 Public read model
 
-- Provide a read-only public navigation contract for the primary navigation.
+- Provide a read-only public navigation contract at GET /api/v1/public/navigation for the primary navigation.
 - Return only visible, validated menu items with public-safe label and resolved destination fields.
 - Never return internal database IDs, actor IDs, audit metadata or permission details.
 - Fail closed on invalid active menu or target data; retain the static fallback rather than render unsafe destinations.
@@ -106,8 +106,21 @@ Homepage fragment links are not standalone route records and are outside the fir
 
 ## 8. Work control and production boundary
 
-CMS-010 is the sole next CMS item and remains REGISTERED / NOT STARTED until GOV-014 is closed and MPR reconciliation is complete. No parallel CMS item is authorized.
+CMS-010 was implemented in PR #21 and merged to main as 4ba0606bddfaac48136a255596cb8f6f27338112. Its implementation and acceptance evidence are recorded in docs/cms/CMS-010-final-acceptance-report.md. No CMS-011 or parallel CMS item is registered.
 
-The implementation must remain an isolated technical candidate. No official navigation dataset, production role grants, production migration, production credentials, real student/staff data, hosting upload or deployment is authorized.
+The implementation remains an isolated technical candidate. No official navigation dataset, production role grants, production migration, production credentials, real student/staff data, hosting upload or deployment is authorized.
 
 **Production approval: NO.**
+
+## 9. Final implementation and acceptance evidence
+
+- PR #21 merged to main: 4ba0606bddfaac48136a255596cb8f6f27338112.
+- Post-merge workflow run 51726150230: SUCCESS; PHP contracts, disposable MySQL, Playwright browser and fixed-htdocs package jobs all PASS.
+- Exact RB03-17 candidate schema import verified on disposable MySQL 8.0.46: 65 tables, 492 columns, 73 foreign keys and 169 secondary indexes; baseline verification PASS.
+- CMS-010 MySQL/HTTP integration: 30/30 assertions PASS.
+- CMS-010 Playwright admin: 11 assertions PASS; CMS-005 browser regression: 24/24 PASS.
+- CMS-003–CMS-009 HTTP regression contracts: 7/7, 13/13, 19/19, 8/8, 14/14, 14/14 and 12/12 PASS respectively.
+- Fixed-htdocs artifact 17825133864, 303,494 bytes, outer SHA-256 6c30093e8671a167fcde4fcef337d0c714fc469e994b3719fabb6e37d460a14e; inner package SHA-256 b9198a439ed909adfb69bd9b0110abb7cada48a79ffe3eee9c18348659d27f5e. Runtime source included; CMS-010 tests and disposable fixtures excluded.
+- Dropbox merged source snapshot: id:bGi8Yah1SZ0AAAAAAAABiw revision 1.
+
+**Final decision:** ACC-CMS-010 ACCEPTED / CLOSED — 10/10 acceptance gates PASS. Internal technical acceptance only; no institutional or production approval is implied.
