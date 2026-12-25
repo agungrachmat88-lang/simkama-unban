@@ -42,7 +42,7 @@ check("Achievement showcase is verification-gated", 'id="prestasi"' in html and 
 check("Gallery preview has a publication-gated empty state", 'id="galeri"' in html and "setelah diunggah, diperiksa, dan dipublikasikan" in html)
 check("Scholarship information remains linked to existing public route", 'id="beasiswa"' in html and 'href="/beasiswa"' in html)
 check("Contact information is not fabricated", 'id="kontak"' in html and "belum dipublikasikan" in html)
-check("Service cards target verified routes or actual homepage anchors", all(href in html for href in ['href="/news"', 'href="/announcements"', 'href="/agenda"', 'href="/beasiswa"', 'href="#organisasi"', 'href="#prestasi"']))
+check("Service cards target verified routes or actual homepage anchors", all(href in html for href in ['href="/news"', 'href="/announcements"', 'href="/agenda"', 'href="/beasiswa"', 'href="/organisasi"', 'href="#prestasi"']))
 check("No unsupported online transaction claims", "Portal hanya menampilkan transaksi daring jika modul layanannya telah tersedia." in html)
 
 failed = [name for name, passed in checks if not passed]
