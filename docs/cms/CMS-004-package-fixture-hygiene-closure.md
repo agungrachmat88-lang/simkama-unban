@@ -47,7 +47,7 @@ GitHub Actions run [51693590434](https://github.com/agungrachmat88-lang/simkama-
 
 The package hygiene defect is corrected and GitHub CI evidence is PASS. The corrected candidate artifact supersedes the prior CMS-004 fixed-htdocs candidate for future technical review. The accepted public rendering implementation is unchanged.
 
-**Technical correction result:** 8/8 correction acceptance criteria PASS; dual-archive read-back completed in Dropbox source snapshot `id:bGi8Yah1SZ0AAAAAAAABIQ` revision 3, correction addendum `id:bGi8Yah1SZ0AAAAAAAABJQ` revision 2, final report `id:bGi8Yah1SZ0AAAAAAAABEg`, register supplement `id:bGi8Yah1SZ0AAAAAAAABFA` revision 9, and Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` revision 191.  
+**Technical correction result:** 8/8 correction acceptance criteria PASS; dual-archive read-back completed in Dropbox source snapshot `id:bGi8Yah1SZ0AAAAAAAABIQ` revision 3, correction addendum `id:bGi8Yah1SZ0AAAAAAAABJQ` revision 2, final report `id:bGi8Yah1SZ0AAAAAAAABEg`, register supplement `id:bGi8Yah1SZ0AAAAAAAABFA` revision 9, and Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` current revision.  
 **CMS-004 work status:** ACCEPTED / CLOSED after correction and dual-archive/MPR read-back.  
 **Production boundary:** no production migration, hosting upload, deployment, official content, operator provisioning or student-data processing is authorized.
 ## 6. Post-merge integrated package verification
