@@ -71,7 +71,7 @@ final class CmsPageService
             if((int)$p['is_expired']===1)throw new CmsPageValidation('Expiry must be in the future.');
             $u=$this->pdo->prepare("UPDATE cms_page SET status='PUBLISHED',reviewer_user_id=:actor,published_at=NOW(),updated_at=NOW() WHERE id=:id AND status='DRAFT'");
             $u->execute(['actor'=>$actorId,'id'=>$pageId]); if($u->rowCount()!==1)throw new CmsPageConflict();
-            $this->snapshot($pageId,['slug'=>$p['slug'],'title'=>$p['title'],'body'=>$p['body'],'summary'=>$p['summary'],'page_type'=>$p['page_type'],'category'=>$p['category'],'valid_until'=>$p['valid_until']],'PUBLISHED',$actorId,'Published');
+            $this->snapshot($pageId,['slug'=>$p['slug'],'title'=>$p['title'],'seo_title'=>$p['seo_title']??null,'seo_description'=>$p['seo_description']??null,'body'=>$p['body'],'summary'=>$p['summary'],'page_type'=>$p['page_type'],'category'=>$p['category'],'valid_until'=>$p['valid_until']],'PUBLISHED',$actorId,'Published');
             $this->audit->record($actorId,$this->eventCode((string)$p['page_type'],'PUBLISHED'),'cms_page',$pageId,[],$ip);
             $this->pdo->commit();
         } catch(Throwable $e) { if($this->pdo->inTransaction())$this->pdo->rollBack(); throw $e; }
@@ -155,7 +155,7 @@ final class CmsPageService
     {
         if($pageId<1)throw new CmsPageValidation('Invalid page identifier.');
         $q=$this->pdo->prepare(
-            'SELECT id,slug,title,summary,body,page_type,category,status,published_at,valid_until,created_at,updated_at
+            'SELECT id,slug,title,seo_title,seo_description,summary,body,page_type,category,status,published_at,valid_until,created_at,updated_at
              FROM cms_page WHERE id=:id LIMIT 1'
         );
         $q->execute(['id'=>$pageId]);
@@ -164,6 +164,7 @@ final class CmsPageService
         $this->authorization->require($actorId,$this->permissionCode((string)$p['page_type'],'READ'),self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
         return [
             'id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],
+            'seo_title'=>$p['seo_title']===null?null:(string)$p['seo_title'],'seo_description'=>$p['seo_description']===null?null:(string)$p['seo_description'],
             'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)$p['body'],
             'page_type'=>(string)$p['page_type'],'category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],
             'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],
@@ -283,7 +284,7 @@ final class CmsPageService
     public function publicByTypeAndSlug(string $type,string $slug):array
     {
         if(!in_array($type,self::EDITORIAL_TYPES,true)||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))throw new CmsPageNotFound();
-        $q=$this->pdo->prepare("SELECT id,slug,title,summary,body,page_type,category,status,author_user_id,published_at,valid_until,created_at,updated_at FROM cms_page WHERE page_type=:type AND slug=:slug AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
+        $q=$this->pdo->prepare("SELECT id,slug,title,seo_title,seo_description,summary,body,page_type,category,status,author_user_id,published_at,valid_until,created_at,updated_at FROM cms_page WHERE page_type=:type AND slug=:slug AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
         $q->execute(['type'=>$type,'slug'=>$slug]);$p=$q->fetch(PDO::FETCH_ASSOC);
         if(!$p)throw new CmsPageNotFound();
         return $this->normalize($p);
