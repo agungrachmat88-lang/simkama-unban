@@ -69,7 +69,8 @@ The repository tree contains no `robots.txt` or `sitemap.xml` implementation. Th
 
 **Work ID:** CMS-010  
 **Title:** Public Navigation Management Foundation  
-**Status after GOV-014 closure:** REGISTERED / NOT STARTED — sole next CMS implementation item.
+**Status after GOV-014 closure:** REGISTERED / NOT STARTED — sole next CMS implementation item.  
+**Specification:** `docs/cms/CMS-010-public-navigation-management-specification.md`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABiQ` revision 1.
 
 ### Included
 
