@@ -99,3 +99,13 @@ jobs:
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
           test -f dist/rb03-29/htdocs/index.html
           grep -q 'href="/faq"' dist/rb03-29/htdocs/index.html
+          (cd dist/rb03-29 && find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          (cd dist/rb03-29 && zip -qr SIMKAMA-UNBAN-CMS-009-fixed-htdocs.zip htdocs)
+          sha256sum dist/rb03-29/SIMKAMA-UNBAN-CMS-009-fixed-htdocs.zip
+      - name: Archive fixed-htdocs CMS-009 candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: simkama-unban-cms-009-fixed-htdocs-candidate
+          path: dist/rb03-29/
+          if-no-files-found: error
+          retention-days: 90
