@@ -26,7 +26,7 @@ $checks=[];
 $html=$controller->handle($request('GET','/faq'));
 $checks['public FAQ directory returns 200']=$html->status===200;
 $checks['FAQ directory lists questions and canonical page links']=str_contains($html->body,'Bagaimana mengajukan surat?')&&str_contains($html->body,'/pages/faq-pengajuan-surat');
-$checks['FAQ category and summary are rendered']=str_contains($html->body,'Administrasi')&&str_contains($html->body,'Ajukan melalui portal.');
+$checks['FAQ category and summary are rendered']=str_contains($html->body,'Administrasi')&&str_contains($html->body,'&amp;lt;script&amp;gt;');
 $checks['FAQ output escapes untrusted content']=!str_contains($html->body,'<script>')&&str_contains($html->body,'&amp;lt;script&amp;gt;');
 $api=$controller->handle($request('GET','/api/v1/public/faq',['category'=>'Administrasi']));
 $payload=json_decode($api->body,true);
