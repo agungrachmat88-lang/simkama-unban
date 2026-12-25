@@ -45,9 +45,9 @@ final class CmsNavigationService
         $items = [];
         foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $items[] = [
-                'id'=>(int)$row['id'],
-                'parent_item_id'=>$row['parent_item_id']===null?null:(int)$row['parent_item_id'],
-                'page_id'=>$row['page_id']===null?null:(int)$row['page_id'],
+                'id'=>(string)$row['id'],
+                'parent_item_id'=>$row['parent_item_id']===null?null:(string)$row['parent_item_id'],
+                'page_id'=>$row['page_id']===null?null:(string)$row['page_id'],
                 'label'=>(string)$row['label'],
                 'target_type'=>(string)$row['target_type'],
                 'target_value'=>$row['target_value']===null?null:(string)$row['target_value'],
