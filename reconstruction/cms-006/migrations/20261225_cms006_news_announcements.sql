@@ -7,7 +7,7 @@ SET @cms006_sql = IF(
   (SELECT COUNT(*) FROM information_schema.columns
    WHERE table_schema=@cms006_schema AND table_name='cms_page' AND column_name='category')=0,
   'ALTER TABLE cms_page ADD COLUMN category VARCHAR(80) NULL AFTER page_type',
-  'SELECT 1'
+  'DO 0'
 );
 PREPARE cms006_stmt FROM @cms006_sql;
 EXECUTE cms006_stmt;
@@ -17,7 +17,7 @@ SET @cms006_sql = IF(
   (SELECT COUNT(*) FROM information_schema.columns
    WHERE table_schema=@cms006_schema AND table_name='cms_content_revision' AND column_name='category_snapshot')=0,
   'ALTER TABLE cms_content_revision ADD COLUMN category_snapshot VARCHAR(80) NULL AFTER title_snapshot',
-  'SELECT 1'
+  'DO 0'
 );
 PREPARE cms006_stmt FROM @cms006_sql;
 EXECUTE cms006_stmt;
