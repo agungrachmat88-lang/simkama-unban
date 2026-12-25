@@ -2,7 +2,7 @@
 
 **Project:** SIMKAMA UNBAN  
 **Work ID:** F-02  
-**Status:** IN PROGRESS — F02-P01/P02 preview acceptance remains OPEN; F02-P03 technically ACCEPTED (FULL PASS) on evidence recorded below  
+**Status:** IN PROGRESS — F02-P01 technically ACCEPTED (FULL PASS); F02-P02 and remaining page families remain OPEN; F02-P03 technically ACCEPTED (FULL PASS)  
 **Branch:** `f02-public-pages-foundation`  
 **Base:** `f01-homepage-approved-features` at `a76ab55b7ffbb131ce1b7bdb24ca972efda788b2`  
 **Authority:** Internal delegated AI Product Owner decision; not formal university approval  
@@ -170,8 +170,10 @@ Related regression workflows triggered by the same PR:
 4. Continue with repository/CI verification only; do not treat CI as a substitute for deployed browser evidence.
 5. Read back package/source and close F02-P01/P02 only when all evidence is available.
 
-**F02-P01/P02 status:** IMPLEMENTED / CI PASS / LIVE PREVIEW BLOCKED BY NON-ZERO COST RISK.  
-**F-02 overall status:** IN PROGRESS / NOT ACCEPTED. F02-P03 is individually closed; F02-P01/P02 and remaining page families remain open.  
+**Historical status note:** the initial P01/P02 CI-only and Railway-preview limitation above is superseded for F02-P01 by the isolated no-charge Playwright browser harness and final evidence in Section 14. F02-P02 remains OPEN pending its own dedicated browser/acceptance reconciliation.  
+**F02-P01 status:** FULL PASS / CLOSED — technical implementation scope only (see Section 14).  
+**F02-P02 status:** OPEN / NOT ACCEPTED.  
+**F-02 overall status:** IN PROGRESS / NOT ACCEPTED; remaining page families are not accepted.  
 **F-01 status:** unchanged; OPEN / NOT ACCEPTED.
 
 ## 11. Implementation progress — F02-P03 ORMAWA/UKM
@@ -240,7 +242,7 @@ Browser evidence: desktop/tablet/mobile screenshots and isolated synthetic test 
 
 **Scope limitation:** this closes only F02-P03 technical implementation. It does not approve publication of real ORMAWA/UKM records, execute the migration in production, authorize merge, or authorize deployment. F-01 and the overall F-02 workstream remain OPEN / NOT ACCEPTED because other work items and acceptance evidence remain outstanding.
 
-## 13. Final acceptance record — F02-P03
+## 14. Final acceptance record — F02-P03
 
 **Decision:** FULL PASS / CLOSED — technical implementation acceptance only.  
 **Final PR head:** `3aac9a631c5f167c2fce52c0cdfe33659e06d0d1` (documentation-only reconciliation after tested implementation commit `231304c9368b1bf00583144d1093de947f1e6b3b`).  
@@ -271,3 +273,70 @@ Browser evidence: desktop/tablet/mobile screenshots and isolated synthetic test 
 **Limitations retained:** no real ORMAWA/UKM records were seeded; no admin authoring workflow is included; no production migration or live public deployment was authorized. These are explicit boundaries, not unclosed defects in this read-only public directory work item.
 
 **Final status:** F02-P03 = FULL PASS / CLOSED. Do not reopen or repeat this work item absent a defect or formally approved change. The next F-02 work item must not start until separately instructed.
+
+
+## 15. Final acceptance record — F02-P01 Profil Kemahasiswaan
+
+**Decision:** FULL PASS / CLOSED — technical implementation acceptance only.  
+**Validated PR head:** `d0c74229047a421a0ba135e1a2ac0f7682ed896e`.  
+**PR:** [#36](https://github.com/agungrachmat88-lang/simkama-unban/pull/36), DRAFT / OPEN / UNMERGED.
+
+### Scope and implementation
+- Public listing: `GET /profil`, strictly backed by existing `cms_page.page_type='PROFILE'`.
+- Detail links reuse the existing published-only `GET /pages/{slug}` CMS renderer.
+- No duplicate table, migration, role, permission grant, authoring lifecycle, production data, or fabricated institutional profile content was introduced.
+- The shared read model selects only slug, title, summary, category and publication timestamp; the predicate requires `PUBLISHED`, `published_at <= NOW()`, and a non-expired validity window.
+- Search is bounded to 100 characters, pagination is bounded to 10,000 pages and 50 records per page, SQL values are parameterized and LIKE wildcard characters are escaped.
+- The HTTP controller is GET-only, returns generic 400/404/503 responses, escapes rendered values, and sets no-store, nosniff, frame denial, no-referrer and restrictive CSP headers.
+
+### Validation evidence at the exact tested head
+F-02 workflow [51825534603](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534603):
+- PHP HTTP contract: PASS.
+- Disposable MySQL published-only/type-isolation integration: PASS.
+- Playwright public-directory regression: PASS.
+- Dedicated F02-P01 profile browser checks: PASS.
+- Fixed-htdocs package boundary: PASS.
+
+Related same-head regressions:
+- CMS-003 lifecycle: [51825534520](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534520) — PHP and MySQL PASS.
+- CMS-004 public rendering: [51825534498](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534498) — PHP/package and MySQL PASS.
+- CMS-005 admin workspace: [51825534533](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534533) — PHP, MySQL, package and browser PASS.
+- CMS-008 regression: [51825534526](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534526) — PHP, MySQL, package and browser PASS.
+- CMS-009 FAQ: [51825534530](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534530) — PHP, MySQL and package PASS.
+- CMS-010 navigation: [51825534582](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534582) — PHP, MySQL, package and browser PASS.
+- GOV-016 runtime/package: [51825534559](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534559) — PASS.
+- GOV-017 homepage contract: [51825534882](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51825534882) — PASS.
+
+### Dedicated browser checks
+The isolated PHP preview uses synthetic records only and runs inside the GitHub Actions runner; it is not a public deployment and does not access production. Playwright validates:
+- Desktop 1440×900, tablet 768×1024 and mobile 390×844.
+- HTTP 200 and correct main page heading.
+- Two synthetic profile cards and canonical detail link `/pages/profil-kemahasiswaan`.
+- Search for “Tata Kelola” returns one matching record.
+- Empty search result state is rendered.
+- No horizontal overflow at all three viewport widths.
+- Desktop/tablet/mobile screenshots are uploaded as artifact `f02-p01-profile-browser-evidence` for 90-day retention by the F-02 run.
+
+### Acceptance gate disposition
+| Gate | Result | Evidence |
+|---|---|---|
+| G1 Scope traceability | PASS | PROFILE allowlist and reuse of CMS page source |
+| G2 Route correctness | PASS | `/profil` route, `/pages/{slug}` detail, front-controller/package checks |
+| G3 Publication integrity | PASS | Disposable MySQL tests for published-only, type isolation, future and expired exclusion |
+| G4 Privacy/security | PASS | Public-field allowlist, parameterized queries, escaped output, generic errors and security headers |
+| G5 UX states | PASS | Populated, search, no-result, invalid request, not-found and service-unavailable contracts |
+| G6 Responsive/accessibility | PASS | Playwright desktop/tablet/mobile, semantic search controls and overflow checks |
+| G7 CMS reuse | PASS | Existing CMS-003/004 lifecycle and renderer; no duplicate schema or IAM |
+| G8 Regression | PASS | CMS-003/004/005/008/009/010 and GOV-016/017 all green at the validated head |
+| G9 Evidence/archive | PASS | Source read-back, run links, browser screenshot artifact |
+| G10 Release/cost boundary | PASS | CI-only isolated preview; no Railway use, merge, production migration or deployment |
+
+### Defect and correction record
+- First browser attempt failed because the test selected a non-unique page heading; this was a test-selector defect, not an application defect.
+- Corrected the selector to target the main `h1` in commit `d0c74229047a421a0ba135e1a2ac0f7682ed896e`.
+- Re-ran F-02 and all listed same-head regressions; every required job completed successfully.
+- No unresolved P01 implementation defect was found in the reviewed source, test contracts, route dispatch, package boundary or latest CI results.
+
+**Limitations:** official profile content must still be supplied/verified by the institution before publication; no real profile record was seeded. This is a content governance/release prerequisite, not an implementation defect. The PR remains draft/open/unmerged and F-01 remains OPEN / NOT ACCEPTED.
+
+**Final status: F02-P01 = FULL PASS / CLOSED (technical implementation scope only). Do not reopen absent a defect or approved change. F02-P02 remains the next unaccepted item; do not start it until separately instructed.**
