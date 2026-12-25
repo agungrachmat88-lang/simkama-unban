@@ -76,7 +76,7 @@ $scopeDenied=false;try{$service->detailForAdmin(5,$id);}catch(AuthorizationDenie
 $selfPublishDenied=false;try{$service->publish(1,$id);}catch(AuthorizationDenied $e){$selfPublishDenied=true;}if(!$selfPublishDenied)throw new RuntimeException('Event author self-published.');
 $service->publish(2,$id);
 $public=$service->publicList(['period'=>'upcoming']);
-if($public['total']!==1||$public['items'][0]['slug']!=='seminar-informatika')throw new RuntimeException('Upcoming public agenda list failed.');
+if($public['total']!==1||$public['items'][0]['slug']!=='seminar-informatika'||$public['items'][0]['status']!=='PUBLISHED')throw new RuntimeException('Upcoming public agenda list failed.');
 $publicDetail=$service->publicBySlug('seminar-informatika');
 if($publicDetail['status']!=='PUBLISHED'||$publicDetail['event_state']!=='UPCOMING'||$publicDetail['venue']!=='Aula Utama')throw new RuntimeException('Public event detail failed.');
 
@@ -84,7 +84,7 @@ $pastStart=(new DateTimeImmutable('now',$zone))->modify('-3 days')->setTime(10,0
 $past=$event;$past['slug']='seminar-lampau';$past['title']='Seminar Lampau';$past['event_start_at']=$pastStart->format('Y-m-d\TH:i');$past['event_end_at']=$pastEnd->format('Y-m-d\TH:i');$past['registration_url']=null;
 $pastId=$service->createDraft(1,$past);$service->publish(2,$pastId);
 $archive=$service->publicList(['period'=>'past']);
-if($archive['total']!==1||$archive['items'][0]['slug']!=='seminar-lampau'||$archive['items'][0]['event_state']!=='PAST')throw new RuntimeException('Past event archive failed.');
+if($archive['total']!==1||$archive['items'][0]['slug']!=='seminar-lampau'||$archive['items'][0]['event_state']!=='PAST'||$archive['items'][0]['status']!=='PUBLISHED')throw new RuntimeException('Past event archive failed.');
 $crossDenied=false;try{$service->detailForAdmin(3,$id);}catch(AuthorizationDenied $e){$crossDenied=true;}if(!$crossDenied)throw new RuntimeException('Unassigned actor read event detail.');
 $revisions=$pdo->prepare('SELECT r.version_no,r.status_snapshot,er.venue,er.event_start_at_utc FROM cms_content_revision r JOIN cms_event_revision er ON er.content_revision_id=r.id WHERE r.page_id=:id ORDER BY r.version_no');$revisions->execute(['id'=>$id]);$history=$revisions->fetchAll();
 if(count($history)!==3||$history[0]['venue']!=='Auditorium Universitas Bandung'||$history[1]['venue']!=='Aula Utama'||$history[2]['status_snapshot']!=='PUBLISHED')throw new RuntimeException('Event metadata revision snapshots are inconsistent.');
