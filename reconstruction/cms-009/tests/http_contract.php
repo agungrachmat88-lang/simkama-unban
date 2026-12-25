@@ -6,9 +6,9 @@ require_once __DIR__.'/../../../reconstruction/rb03-19/src/HttpResponse.php';
 require_once __DIR__.'/../../../reconstruction/rb03-16/src/Exceptions.php';
 require_once __DIR__.'/../src/CmsFaqPublicController.php';
 
-use Simkama\\Cms\\CmsPageValidation;
-use Simkama\\Cms009\\CmsFaqPublicController;
-use Simkama\\Http\\HttpRequest;
+use Simkama\Cms\CmsPageValidation;
+use Simkama\Cms009\CmsFaqPublicController;
+use Simkama\Http\HttpRequest;
 
 $sample=['items'=>[
  ['slug'=>'faq-pengajuan-surat','title'=>'Bagaimana mengajukan surat?','summary'=>'&lt;script&gt;alert(1)&lt;/script&gt;','category'=>'Administrasi','published_at'=>'2026-12-25 08:00:00'],
