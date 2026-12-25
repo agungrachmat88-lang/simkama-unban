@@ -22,6 +22,7 @@ $controller=new AuthHttpController(
  },
  static function(?string $token)use(&$authCalls,&$logoutMode):?array{$authCalls++;if($logoutMode==='invalid'||$token!=='synthetic-session')return null;return ['user_id'=>41,'username'=>'synthetic.actor','session_id'=>9001];},
  static function(array $principal,?string $csrf)use(&$csrfCalls,&$logoutMode):void{$csrfCalls++;if($logoutMode==='badcsrf'||$csrf!=='csrf-valid')throw new CsrfRejected('internal csrf detail');},
+ static function(array $principal,string $ip):array{return ['csrf_token'=>'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc','expires_in'=>3600];},
  static function(array $principal)use(&$revoked):void{$revoked[]=$principal['session_id'];},
  static function(string $token,int $expires)use(&$issued):void{$issued[]=['token'=>$token,'expires'=>$expires];},
  static function()use(&$cleared):void{$cleared++;},
@@ -59,6 +60,12 @@ $assert($payload['csrf_token']==='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 $assert(count($issued)===1&&$issued[0]['token']==='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'&&$issued[0]['expires']===28800,'Session bearer sent only to secure-cookie issuer');
 $assert(!str_contains($res->body,'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')&&!str_contains($res->body,'session_token'),'Bearer token never returned in JSON');
 $logoutHeaders=['origin'=>$headers['origin'],'content-type'=>'application/json','x-csrf-token'=>'csrf-valid'];
+$res=$controller->handle($req('POST','/api/v1/auth/session',['__Host-simkama_session'=>'synthetic-session'], $headers,'{}'));
+$sessionPayload=json_decode($res->body,true);
+$assert($res->status===200&&$sessionPayload['authenticated']===true&&$sessionPayload['user']['username']==='synthetic.actor','Session bootstrap rehydrates principal and returns rotated CSRF');
+$assert($sessionPayload['csrf_token']==='cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'&&!str_contains($res->body,'synthetic-session'),'Session bootstrap never exposes bearer token');
+$res=$controller->handle($req('POST','/api/v1/auth/session',[], $headers,'{}'));
+$assert($res->status===401,'Session bootstrap without cookie rejected');
 $res=$controller->handle($req('POST','/api/v1/auth/logout',[], $logoutHeaders,'{}'));
 $assert($res->status===401,'Logout without session cookie rejected');
 $logoutMode='invalid';$res=$controller->handle($req('POST','/api/v1/auth/logout',['__Host-simkama_session'=>'bad'], $logoutHeaders,'{}'));
@@ -73,7 +80,7 @@ $assert($res->status===503&&!str_contains($res->body,'SECRET DATABASE PASSWORD')
 $assert(($res->headers['Cache-Control']??'')==='no-store, private'&&($res->headers['X-Content-Type-Options']??'')==='nosniff','Auth responses are no-store and nosniff');
 $httpsBefore=$_SERVER['HTTPS']??null;unset($_SERVER['HTTPS']);$httpsDenied=false;try{Simkama\Security\SecureCookie::issue('synthetic-token',60);}catch(RuntimeException $e){$httpsDenied=true;}if($httpsBefore!==null)$_SERVER['HTTPS']=$httpsBefore;
 $assert($httpsDenied,'SecureCookie refuses to issue authentication cookies without HTTPS');
-$assert($csrfCalls===2&&$authCalls===4,'Logout always authenticates session and validates CSRF before revoke');
+$assert($csrfCalls===2&&$authCalls===6,'Logout always authenticates session and validates CSRF before revoke; session bootstrap authenticates cookie');
 $failed=array_filter($checks,static fn($x)=>$x['result']!=='PASS');
 $out=['work_id'=>'P65-RB.03-20','assertions'=>$checks,'passed'=>count($checks)-count($failed),'failed'=>count($failed),'synthetic_only'=>true,'production_approved'=>false];
 echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL;
