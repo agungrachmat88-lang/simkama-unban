@@ -121,6 +121,6 @@ The implementation remains an isolated technical candidate. No official navigati
 - CMS-010 Playwright admin: 11 assertions PASS; CMS-005 browser regression: 24/24 PASS.
 - CMS-003–CMS-009 HTTP regression contracts: 7/7, 13/13, 19/19, 8/8, 14/14, 14/14 and 12/12 PASS respectively.
 - Fixed-htdocs artifact 17825133864, 303,494 bytes, outer SHA-256 6c30093e8671a167fcde4fcef337d0c714fc469e994b3719fabb6e37d460a14e; inner package SHA-256 b9198a439ed909adfb69bd9b0110abb7cada48a79ffe3eee9c18348659d27f5e. Runtime source included; CMS-010 tests and disposable fixtures excluded.
-- Dropbox merged source snapshot: id:bGi8Yah1SZ0AAAAAAAABiw revision 1.
+- Dropbox merged source snapshot: id:bGi8Yah1SZ0AAAAAAAABiw revision 2.
 
 **Final decision:** ACC-CMS-010 ACCEPTED / CLOSED — 10/10 acceptance gates PASS. Internal technical acceptance only; no institutional or production approval is implied.
