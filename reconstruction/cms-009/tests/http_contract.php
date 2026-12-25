@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../../../reconstruction/rb03-19/src/HttpRequest.php';
 require_once __DIR__.'/../../../reconstruction/rb03-19/src/HttpResponse.php';
 require_once __DIR__.'/../../../reconstruction/rb03-16/src/Exceptions.php';
+require_once __DIR__.'/../../cms-003/src/CmsPageService.php';
 require_once __DIR__.'/../src/CmsFaqPublicController.php';
 
 use Simkama\Cms\CmsPageValidation;
