@@ -236,7 +236,7 @@
       const endpoint = currentContentType === 'EVENT' ? '/api/v1/cms/events/' : '/api/v1/cms/pages/';
       const page = await api(endpoint + encodeURIComponent(id));
       const type = page.page_type || 'GENERAL';
-      if (!has(permissionCode('EDIT',type))) return;
+      if (!has(permissionCode('EDIT',type)) || !has(permissionCode('READ',type))) return;
       currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' || type === 'EVENT' ? type : 'PAGE';
       currentPageId = Number(page.id);
       byId('page-form').hidden = false;
@@ -281,7 +281,7 @@
         const result = await api(type === 'EVENT' ? '/api/v1/cms/events' : '/api/v1/cms/pages',{method:'POST',body:readForm()});
         currentPageId = Number(type === 'EVENT' ? result.event_id : result.page_id);
       }
-      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft';
       byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       showMessage(workspaceMessage,'Draft berhasil disimpan.',true);
@@ -298,10 +298,10 @@
       byId('preview-summary').textContent = page.summary || '';
       byId('preview-body').textContent = page.body || '';
       byId('preview-event-details').hidden = type !== 'EVENT';
-      byId('preview-event-details').textContent = type === 'EVENT' ? ('Waktu: ' + formatEventDate(page.event_start_at) + ' – ' + formatEventDate(page.event_end_at) + ' WIB\\nTempat: ' + (page.venue || '') + '\\nPenyelenggara: ' + (page.organizer || '') + (page.registration_url ? '\\nTautan eksternal: ' + page.registration_url : '') + (page.contact_display ? '\\nKontak: ' + page.contact_display : '')) : '';
+      byId('preview-event-details').textContent = type === 'EVENT' ? ('Waktu: ' + formatEventDate(page.event_start_at) + ' – ' + formatEventDate(page.event_end_at) + ' WIB\nTempat: ' + (page.venue || '') + '\nPenyelenggara: ' + (page.organizer || '') + (page.registration_url ? '\nTautan eksternal: ' + page.registration_url : '') + (page.contact_display ? '\nKontak: ' + page.contact_display : '')) : '';
       byId('preview-panel').hidden = false;
       byId('page-form').hidden = previewOnly;
-      byId('editor-title').textContent = previewOnly ? 'Pratinjau halaman' : 'Edit draft';
+      byId('editor-title').textContent = previewOnly ? (type === 'EVENT' ? 'Pratinjau kegiatan' : 'Pratinjau halaman') : (type === 'EVENT' ? 'Edit kegiatan' : 'Edit draft');
       byId('preview-button').hidden = previewOnly || !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = previewOnly || !has(permissionCode('PUBLISH',type));
       showView('editor-view');
@@ -365,7 +365,7 @@
 
   bootstrapSession(true).then(async () => {
     if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
-    else if (has('CMS_PAGE_READ')) await loadPages();
+    else if (has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ')) await loadPages();
   }).catch((error) => {
     if (error.status === 401) showLogin('');
     else showLogin(friendly(error));
