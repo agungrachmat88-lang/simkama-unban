@@ -1,0 +1,101 @@
+name: CMS-009 FAQ Public Directory
+run-name: CMS-009 public FAQ contract, MySQL and package validation
+on:
+  pull_request:
+    paths:
+      - 'docs/cms/CMS-009-faq-public-directory-specification.md'
+      - 'reconstruction/cms-009/**'
+      - 'reconstruction/cms-003/src/CmsPageService.php'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - 'index.html'
+      - '.github/workflows/cms-009-faq-public-directory.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/cms/CMS-009-faq-public-directory-specification.md'
+      - 'reconstruction/cms-009/**'
+      - 'reconstruction/cms-003/src/CmsPageService.php'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - 'index.html'
+      - '.github/workflows/cms-009-faq-public-directory.yml'
+  workflow_dispatch:
+jobs:
+  php-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Syntax and public FAQ contract tests
+        run: |
+          php -l reconstruction/cms-003/src/CmsPageService.php
+          php -l reconstruction/cms-009/src/CmsFaqPublicController.php
+          php -l reconstruction/cms-009/tests/http_contract.php
+          php -l reconstruction/cms-009/tests/mysql_public_faq.php
+          php -l reconstruction/rb03-19/public/index.php
+          php -l reconstruction/rb03-28/bootstrap.php
+          php reconstruction/cms-009/tests/http_contract.php
+          php reconstruction/cms-003/tests/http_contract.php
+          php reconstruction/cms-004/tests/http_contract.php
+          php reconstruction/cms-005/tests/http_contract.php
+          php reconstruction/cms-006/tests/http_contract.php
+          php reconstruction/cms-007/tests/http_contract.php
+          php reconstruction/cms-008/tests/http_contract.php
+  mysql-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Create disposable FAQ schema
+        run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_cms009_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: Verify FAQ visibility and query contract
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms009_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-009/tests/mysql_public_faq.php
+  fixed-htdocs-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Build and verify clean fixed-htdocs package
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          bash reconstruction/rb03-29/tests/verify_clean_package.sh
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-009/README.md
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-009/src/CmsFaqPublicController.php
+          test ! -e dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-009/tests
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-009/src/CmsFaqPublicController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          test -f dist/rb03-29/htdocs/index.html
+          grep -q 'href="/faq"' dist/rb03-29/htdocs/index.html
