@@ -62,9 +62,11 @@ Post-merge clean artifact: `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package`, artifac
 
 ## 7. Dropbox archive read-back — final reconciliation
 
-- Correction addendum: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABIw`, revision 3.
-- Final acceptance report: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABEg`, revision 6.
-- Work/artifact/acceptance supplement: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABFA`, revision 14.
-- Master Project Register: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 188; CMS-004 CLOSED, ACC-CMS-004-R1, artifact records and GOV-CR-021 read back.
+- Correction addendum: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABJQ`, current revision.
+- Source snapshot and SHA-256 manifest: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABIQ`, revision 3.
+- Final acceptance and correction source addendum: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABJw`, revision 1.
+- Final acceptance report: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABEg`, current revision.
+- Work/artifact/acceptance supplement: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABFA`, current revision.
+- Master Project Register: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAAABw`, current revision; CMS-004 CLOSED, ACC-CMS-004-R1, artifact records and GOV-CR-021 read back.
 
 **Dual-archive result:** PASS. CMS-004 and the controlled package-fixture hygiene correction are ACCEPTED / CLOSED. Production approval remains NO.
