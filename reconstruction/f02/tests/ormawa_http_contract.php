@@ -17,7 +17,7 @@ $list=$controller->handle($request('GET','/organisasi'));
 $checks['directory returns 200']=$list->status===200;
 $checks['directory title is present']=str_contains($list->body,'Organisasi &amp; UKM');
 $checks['listing links use canonical same-route detail query']=str_contains($list->body,'/organisasi?type=ORMAWA&amp;code=ORG-CI-A');
-$checks['empty state explicitly requires verification and approval']=str_contains($list->body,'div class="empty"')===false; // populated test response
+$emptyController=new OrmawaDirectoryController(static fn(array $filters):array=>['items'=>[],'page'=>1,'page_size'=>10,'total'=>0,'page_count'=>0],static fn(string $type,string $code):?array=>null);\n$empty=$emptyController->handle($request('GET','/organisasi'));\n$checks['empty state explains verification and approval gate']=str_contains($empty->body,'div class="empty"')&&str_contains($empty->body,'diverifikasi dan disetujui');\n$checks['empty state does not fabricate organization records']=!str_contains($empty->body,'Fixture Organization');
 $checks['filter passes ORMAWA type']=$controller->handle($request('GET','/organisasi',['type'=>'ORMAWA']))->status===200&&$calls[1]['type']==='ORMAWA';
 $detail=$controller->handle($request('GET','/organisasi',['type'=>'ORMAWA','code'=>'ORG-CI-A']));
 $checks['detail displays approved public summary and description']=$detail->status===200&&str_contains($detail->body,'Public approved description');
