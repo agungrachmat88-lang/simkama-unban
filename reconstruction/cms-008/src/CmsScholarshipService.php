@@ -234,10 +234,13 @@ final class CmsScholarshipService
 
     private function text(mixed $value,int $max,bool $allowNewlines,string $field):?string
     {
-        if($value===null||$value==='')return null;
+        if($value===null||$value===''){
+            if($nullable)return null;
+            throw new CmsPageValidation('Invalid '.$field.'.');
+        }
         if(!is_string($value)||preg_match('//u',$value)!==1||$this->charLength($value)>$max)throw new CmsPageValidation('Invalid '.$field.'.');
         if($allowNewlines){if(preg_match('/[\x00-\x09\x0B-\x1F\x7F]/u',$value))throw new CmsPageValidation('Invalid '.$field.'.');}
-        elseif(preg_match('/[\x00-\x20\x7F]/u',$value))throw new CmsPageValidation('Invalid '.$field.'.');
+        elseif(preg_match('/[\x00-\x1F\x7F]/u',$value))throw new CmsPageValidation('Invalid '.$field.'.');
         return trim($value)===''?null:trim($value);
     }
 
