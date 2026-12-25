@@ -6,7 +6,7 @@
 **Decision:** ACCEPTED / CLOSED — 10/10 criteria PASS  
 **Source branch:** `cms-006-news-announcements-foundation`  
 **Source commit:** `17285e1c7cd6986ccffd5c3d116e3325b64267d6`  
-**Pull request:** #17 — pending merge at report preparation  
+**Pull request:** #17 — MERGED at `3c41f7a49eedca4d1bb8d404ded872cd2897c3d0`  
 **Production approval:** NO
 
 ## 1. Delivered scope
@@ -45,18 +45,17 @@ The existing CMS-005 session, CSRF, strict Origin, exact-scope RBAC, audit and d
 
 ## 4. Package integrity
 
-GitHub Actions artifact: `17815539016`  
-Artifact name: `simkama-unban-cms-006-news-announcements-candidate`  
-Size: 218,156 bytes  
-GitHub artifact digest / downloaded outer ZIP SHA-256: `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`  
-Inner fixed-htdocs ZIP SHA-256: `7743ef4d828207a99944329a7642d1327e71e42a803ebc89f8a3b05abbe28fc9`  
-Manifest: 64/64 SHA-256 entries verified against the extracted inner ZIP.  
-CMS-006 test-harness directories in runtime package: 0.  
+GitHub PR artifact: `17815539016`, 218,156 bytes, outer ZIP SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`; inner ZIP SHA-256 `7743ef4d828207a99944329a7642d1327e71e42a803ebc89f8a3b05abbe28fc9`.
+
+Post-merge RB03-29 integrated package run: `51703018384` — SUCCESS; artifact `17814454881`, 110,971 bytes, outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`; inner fixed-htdocs ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`.
+
+Manifest: 64/64 SHA-256 entries independently verified against the extracted post-merge inner ZIP. CMS-006 test-harness directories in runtime package: 0.  
 Package includes CMS-006 README, candidate migration and public controller under the private source tree. The migration is not executed or production-approved.
 
 ## 5. Archive and read-back
 
-- GitHub source commit: `17285e1c7cd6986ccffd5c3d116e3325b64267d6`.
+- GitHub source commit: `17285e1c7cd6986ccffd5c3d116e3325b64267d6`; PR #17 merged at `3c41f7a49eedca4d1bb8d404ded872cd2897c3d0`.
+- Post-merge RB03-29 integrated package run `51703018384` SUCCESS; artifact `17814454881` downloaded, extracted and verified 64/64 manifest entries.
 - Dropbox source snapshot part 1: `id:bGi8Yah1SZ0AAAAAAAABQQ` revision 1 — CMS-006 specification, migration, controller and tests.
 - Dropbox source snapshot part 2: `id:bGi8Yah1SZ0AAAAAAAABQw` revision 1 — core service, API, session capabilities, bootstrap, front controller and admin markup.
 - Dropbox source snapshot part 3: `id:bGi8Yah1SZ0AAAAAAAABRQ` revision 1 — admin UI, homepage, CI and package controls.
@@ -69,7 +68,7 @@ No production role grants, user provisioning, official content, student/staff da
 
 ## 7. Final disposition
 
-**CMS-006:** ACCEPTED / CLOSED — 10/10 criteria PASS.  
+**CMS-006:** ACCEPTED / CLOSED — 10/10 criteria PASS; PR #17 merged and post-merge integrated package verified.  
 **Internal acceptance authority:** delegated AI Product Owner for bounded technical scope only; this is not formal university approval.  
 **Production approval:** NO.  
 **Next-work control:** CMS-007 is NOT REGISTERED. A separate GOV-011 scope/dependency review is required before any next CMS implementation.
