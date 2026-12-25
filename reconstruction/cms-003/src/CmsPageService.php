@@ -100,11 +100,13 @@ final class CmsPageService
         $this->authorization->require($actorId,$requestedType===''?'CMS_PAGE_READ':$this->permissionCode($requestedType,'READ'),self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
         $search=$filters['search']??'';
         $status=$filters['status']??'';
+        $category=$filters['category']??'';
         $page=$filters['page']??1;
         $pageSize=$filters['page_size']??20;
         if(!is_string($search)||strlen($search)>100||preg_match('//u',$search)!==1)throw new CmsPageValidation('Invalid search.');
         $search=trim($search);
         if(!is_string($status)||!in_array($status,['','DRAFT','PUBLISHED'],true))throw new CmsPageValidation('Invalid status filter.');
+        if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength($category)>80)throw new CmsPageValidation('Invalid category filter.');
         if(is_string($page)&&preg_match('/^[1-9][0-9]{0,4}$/D',$page))$page=(int)$page;
         if(is_string($pageSize)&&preg_match('/^[1-9][0-9]{0,2}$/D',$pageSize))$pageSize=(int)$pageSize;
         if(!is_int($page)||$page<1||$page>10000||!is_int($pageSize)||$pageSize<1||$pageSize>50)throw new CmsPageValidation('Invalid pagination.');
@@ -113,6 +115,7 @@ final class CmsPageService
         if($requestedType==='')$where.=" AND page_type IN ('GENERAL','SERVICE','PROFILE','FAQ')";
         else{$where.=' AND page_type=:page_type';$params['page_type']=$requestedType;}
         if($status!==''){$where.=' AND status=:status';$params['status']=$status;}
+        if(trim($category)!==''){$where.=' AND category=:category';$params['category']=trim($category);}
         if($search!==''){
             $escaped=str_replace(['!','%','_'],['!!','!%','!_'],$search);
             $where.=" AND (title LIKE :search_title ESCAPE '!' OR slug LIKE :search_slug ESCAPE '!')";
