@@ -56,9 +56,15 @@ const server = http.createServer((req,res) => {
     if (await page.locator('#navigation-target-value').isEnabled()) throw new Error('PAGE target value must be disabled');
     await page.locator('#navigation-page-id').fill('42');
     await page.locator('#navigation-parent').selectOption('1');
+    const validity = await page.locator('#navigation-form').evaluate(form => ({valid:form.checkValidity(),invalid:[...form.elements].filter(field => !field.checkValidity()).map(field => ({id:field.id,value:field.value,message:field.validationMessage}))}));
+    if (!validity.valid) throw new Error('PAGE navigation form invalid: '+JSON.stringify(validity.invalid));
     await page.getByRole('button',{name:'Simpan item'}).click();
+    await page.waitForTimeout(250);
+    if (writes !== 2) {
+      const message = await page.locator('#navigation-message').textContent();
+      throw new Error('PAGE navigation save request was not sent; UI message: '+message);
+    }
     await page.locator('#navigation-rows').getByText('Halaman Profil',{exact:true}).waitFor();
-    if (writes !== 2) throw new Error('PAGE navigation save request was not sent exactly once');
     await context.close();
 
     const readOnly = await browser.newContext();
