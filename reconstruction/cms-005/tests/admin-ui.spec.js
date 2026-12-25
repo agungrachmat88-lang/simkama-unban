@@ -106,7 +106,7 @@ async function main() {
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     await page.getByRole('button',{name:'Buat halaman'}).click();
     await page.getByLabel('Judul',{exact:true}).fill('Halaman Baru');
-    await page.getByLabel('Slug').fill('halaman-baru');
+    await page.getByLabel('Slug',{exact:true}).fill('halaman-baru');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Konten baru');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     check(createPayload && createPayload.slug==='halaman-baru','Draft creation was not submitted');
