@@ -3,7 +3,7 @@
 **Project:** SIMKAMA UNBAN  
 **Work ID:** CMS-004  
 **Version:** 1.0  
-**Status:** IN PROGRESS — implementation and validation  
+**Status:** ACCEPTED / CLOSED — bounded public page rendering integration  
 **Baseline:** GOV-008 accepted scope; CMS-001/002 requirements; CMS-003 published-only service
 
 ## 1. Objective
