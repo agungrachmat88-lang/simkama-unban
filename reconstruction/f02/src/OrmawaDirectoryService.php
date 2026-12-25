@@ -16,10 +16,11 @@ final class OrmawaDirectoryService
 
     public function publicList(array $filters=[]):array
     {
-        [$page,$pageSize,$search]=$this->validateFilters($filters);
+        [$page,$pageSize,$search,$type]=$this->validateFilters($filters);
         $sql=$this->unionSql();
         $where=' WHERE 1=1';
         $params=[];
+        if($type!=='ALL'){$where.=' AND entity_type=:entity_type';$params['entity_type']=$type;}
         if($search!==''){
             $escaped=str_replace(['!','%','_'],['!!','!%','!_'],$search);
             $where.=" AND (name LIKE :n1 ESCAPE '!' OR summary LIKE :s1 ESCAPE '!' OR category LIKE :c1 ESCAPE '!')";
@@ -77,6 +78,8 @@ final class OrmawaDirectoryService
         if(is_string($page)&&preg_match('/^[1-9][0-9]{0,4}$/D',$page))$page=(int)$page;
         if(is_string($pageSize)&&preg_match('/^[1-9][0-9]{0,2}$/D',$pageSize))$pageSize=(int)$pageSize;
         if(!is_int($page)||$page<1||$page>10000||!is_int($pageSize)||$pageSize<1||$pageSize>50)throw new InvalidArgumentException('Invalid pagination.');
-        return [$page,$pageSize,trim($search)];
+        $type=$filters['type']??'ALL';
+        if(!is_string($type)||!in_array($type,['ALL','ORMAWA','UKM'],true))throw new InvalidArgumentException('Invalid directory type.');
+        return [$page,$pageSize,trim($search),$type];
     }
 }
