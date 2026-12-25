@@ -84,7 +84,6 @@ async function main(){
   check(await page.locator('#preview-body').textContent()==='Isi agenda <script>alert(1)</script>','Preview did not preserve inert plain text');
   page.once('dialog',dialog=>dialog.accept());
   await page.getByRole('button',{name:'Terbitkan'}).click();
-  await page.waitForFunction(()=>window.__cms007Published===true,{timeout:100}).catch(()=>{});
   check(published,'Event publish request did not complete after confirmation');
   const storage=await page.evaluate(()=>({local:Object.keys(localStorage),session:Object.keys(sessionStorage)}));
   check(storage.local.length===0&&storage.session.length===0,'CMS session data leaked into browser storage');
