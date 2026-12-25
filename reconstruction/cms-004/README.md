@@ -1,6 +1,6 @@
 # CMS-004 — Public CMS Page Rendering Integration
 
-Status: implementation and validation in progress. Production approval: NO.
+Status: ACCEPTED / CLOSED within the bounded public page rendering scope. Production approval: NO.
 
 Adds a responsive public HTML route `GET /pages/{slug}` that resolves page data through the accepted CMS-003 published-only service. All CMS content is plain text. The renderer escapes text at the output boundary and converts line breaks only after escaping. It does not interpret HTML or Markdown.
 
