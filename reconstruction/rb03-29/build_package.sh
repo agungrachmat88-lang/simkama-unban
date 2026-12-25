@@ -27,9 +27,12 @@ cp "$SOURCE/cms-007/README.md" "$PRIVATE/cms-007/README.md"
 cp -a "$SOURCE/cms-008/src/." "$PRIVATE/cms-008/src/"
 cp -a "$SOURCE/cms-008/migrations/." "$PRIVATE/cms-008/migrations/"
 cp "$SOURCE/cms-008/README.md" "$PRIVATE/cms-008/README.md"
+mkdir -p "$PRIVATE/cms-009/src"
+cp -a "$SOURCE/cms-009/src/." "$PRIVATE/cms-009/src/"
+cp "$SOURCE/cms-009/README.md" "$PRIVATE/cms-009/README.md"
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
-Work: CMS-008 Scholarship Information Publishing Foundation / CMS-007 Agenda and Event Information Publishing Foundation / CMS-006 News and Announcements / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
+Work: CMS-009 FAQ Public Directory and Discovery Foundation / CMS-008 Scholarship Information Publishing Foundation / CMS-007 Agenda and Event Information Publishing Foundation / CMS-006 News and Announcements / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
 Provenance: NEWLY_RECONSTRUCTED from accepted RB03-16/18/19/20/21/22/28 modules plus CMS-003 page lifecycle, CMS-004 public HTML rendering and CMS-005 admin workspace.
 Production approval: NO.
 Database migration: Candidate CMS-006, CMS-007 and CMS-008 migrations included under private reconstruction only; NOT EXECUTED and NOT APPROVED for production.
