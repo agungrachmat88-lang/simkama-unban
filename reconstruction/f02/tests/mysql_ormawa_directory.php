@@ -35,4 +35,24 @@ if($service->publicDetail('ORMAWA','ORG-CI-I')!==null)throw new RuntimeException
 if($service->publicDetail('ORMAWA','ORG-CI-A')===null)throw new RuntimeException('Published organization detail missing.');
 $invalid=false;try{$service->publicList(['type'=>'PRIVATE']);}catch(InvalidArgumentException $e){$invalid=true;}if(!$invalid)throw new RuntimeException('Unsupported directory type accepted.');
 $invalid=false;try{$service->publicList(['page'=>0]);}catch(InvalidArgumentException $e){$invalid=true;}if(!$invalid)throw new RuntimeException('Invalid pagination accepted.');
+// Database-level integrity: the public-profile metadata cannot be published or disclosed without independent evidence.
+$expectConstraintFailure=static function(callable $operation,string $message):void{
+    try{$operation();}catch(PDOException $e){return;}
+    throw new RuntimeException($message);
+};
+$pdo->exec("INSERT INTO ormawa_organisasi(id,kode_organisasi,nama,jenis,status_organisasi) VALUES(13,'ORG-CI-CHECK','Fixture Constraint Check','Organisasi','AKTIF')");
+$expectConstraintFailure(static function()use($pdo,$now):void{
+    $q=$pdo->prepare("INSERT INTO ormawa_public_profile(organisasi_id,ukm_id,verification_status,disclosure_approved,publication_status,created_at,updated_at) VALUES(13,NULL,'PENDING',0,'DRAFT',?,?)");
+    $q->execute([$now,$now]);
+},'Public profile must reference exactly one canonical subject.');
+$expectConstraintFailure(static function()use($pdo,$now):void{
+    $q=$pdo->prepare("INSERT INTO ormawa_public_profile(organisasi_id,ukm_id,verification_status,disclosure_approved,verified_by_user_id,verified_at,disclosure_approved_by_user_id,disclosure_approved_at,publication_status,created_at,updated_at) VALUES(13,NULL,'VERIFIED',1,1,?,1,?,'DRAFT',?,?)");
+    $q->execute([$now,$now,$now,$now]);
+},'Verifier and disclosure approver must be different users.');
+$expectConstraintFailure(static function()use($pdo,$now):void{
+    $q=$pdo->prepare("INSERT INTO ormawa_public_profile(organisasi_id,ukm_id,verification_status,disclosure_approved,publication_status,published_by_user_id,published_at,created_at,updated_at) VALUES(13,NULL,'PENDING',0,'PUBLISHED',3,?,?,?)");
+    $q->execute([$now,$now,$now]);
+},'A profile cannot be published before verification and disclosure approval.');
+$page=$service->publicList(['page'=>1,'page_size'=>1]);
+if($page['total']!==2||count($page['items'])!==1||$page['page_count']!==2)throw new RuntimeException('Bounded pagination contract failed.');
 echo "F02-P03 MySQL integration PASS: active-only, verification, disclosure approval, publication window, type filter, search, detail, inactive suppression and input bounds. Synthetic records are confined to disposable CI schema.\n";
