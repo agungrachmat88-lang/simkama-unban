@@ -140,7 +140,7 @@ final class CmsEventService
         $count=$this->pdo->prepare("SELECT COUNT(*) FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE {$where}");
         foreach($params as $k=>$v)$count->bindValue(':'.$k,$v,PDO::PARAM_STR);$count->execute();$total=(int)$count->fetchColumn();
         $offset=($page-1)*$pageSize;$order=$period==='past'?'DESC':'ASC';
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.published_at,p.valid_until,CASE WHEN p.valid_until IS NOT NULL AND p.valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired,e.event_start_at_utc,e.event_end_at_utc,e.timezone,e.venue,e.organizer,e.registration_url,e.contact_display FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE {$where} ORDER BY e.event_start_at_utc {$order},p.id {$order} LIMIT :limit OFFSET :offset");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.status,p.published_at,p.valid_until,CASE WHEN p.valid_until IS NOT NULL AND p.valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired,e.event_start_at_utc,e.event_end_at_utc,e.timezone,e.venue,e.organizer,e.registration_url,e.contact_display FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE {$where} ORDER BY e.event_start_at_utc {$order},p.id {$order} LIMIT :limit OFFSET :offset");
         foreach($params as $k=>$v)$q->bindValue(':'.$k,$v,PDO::PARAM_STR);$q->bindValue(':limit',$pageSize,PDO::PARAM_INT);$q->bindValue(':offset',$offset,PDO::PARAM_INT);$q->execute();
         $items=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$items[]=$this->normalize($row);
         return ['items'=>$items,'period'=>$period,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
