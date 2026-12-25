@@ -8,16 +8,18 @@ $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$u
 $pdo->exec('INSERT INTO iam_pengguna(id) VALUES(1),(2),(3)');
 $pdo->exec("INSERT INTO ormawa_organisasi(id,kode_organisasi,nama,jenis,status_organisasi) VALUES
  (10,'ORG-CI-A','Fixture Organisasi Aktif','Organisasi','AKTIF'),
- (11,'ORG-CI-I','Fixture Organisasi Nonaktif','Organisasi','NONAKTIF')");
+ (11,'ORG-CI-I','Fixture Organisasi Nonaktif','Organisasi','NONAKTIF'),
+ (12,'ORG-CI-D','Fixture Organisasi Draft','Organisasi','AKTIF')");
 $pdo->exec("INSERT INTO ormawa_ukm(id,kode_ukm,nama,bidang,status_ukm,organisasi_id) VALUES
- (20,'UKM-CI-A','Fixture UKM Aktif','Seni','AKTIF',10)");
+ (20,'UKM-CI-A','Fixture UKM Aktif','Seni','AKTIF',10),
+ (21,'UKM-CI-E','Fixture UKM Expired','Seni','AKTIF',10)");
 $now=gmdate('Y-m-d H:i:s');
 $insert=$pdo->prepare("INSERT INTO ormawa_public_profile(organisasi_id,ukm_id,public_summary,public_description,verification_status,disclosure_approved,publication_status,verified_by_user_id,verified_at,disclosure_approved_by_user_id,disclosure_approved_at,published_by_user_id,published_at,valid_until,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 $insert->execute([10,null,'Ringkasan uji CI','Deskripsi uji CI','VERIFIED',1,'PUBLISHED',1,$now,2,$now,3,$now,null,$now,$now]);
 $insert->execute([11,null,'Nonaktif tidak boleh tampil','Uji status nonaktif','VERIFIED',1,'PUBLISHED',1,$now,2,$now,3,$now,null,$now,$now]);
 $insert->execute([null,20,'Ringkasan UKM uji','Deskripsi UKM uji','VERIFIED',1,'PUBLISHED',1,$now,2,$now,3,$now,null,$now,$now]);
-$insert->execute([null,null,'Draft tidak tampil','Draft uji','PENDING',0,'DRAFT',null,null,null,null,null,null,null,$now,$now]);
-$insert->execute([null,null,'Expired tidak tampil','Expired uji','VERIFIED',1,'PUBLISHED',1,$now,2,$now,3,'2020-01-01 00:00:00',$now,$now,$now]);
+$insert->execute([12,null,'Draft tidak tampil','Draft uji','PENDING',0,'DRAFT',null,null,null,null,null,null,null,$now,$now]);
+$insert->execute([null,21,'Expired tidak tampil','Expired uji','VERIFIED',1,'PUBLISHED',1,$now,2,$now,3,'2020-01-01 00:00:00',$now,$now,$now]);
 $service=new OrmawaDirectoryService($pdo);
 $all=$service->publicList();
 if($all['total']!==2)throw new RuntimeException('Directory must expose only active, verified, disclosure-approved, currently published profiles.');
