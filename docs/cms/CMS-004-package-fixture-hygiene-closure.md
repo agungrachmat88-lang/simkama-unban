@@ -66,3 +66,12 @@ Post-merge clean artifact: `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package`, artifac
 - Final acceptance report: `id:bGi8Yah1SZ0AAAAAAAABEg` current revision.
 - Work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA` revision 9.
 - Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw` revision 184; CMS-004 status, acceptance, artifacts and current position read back.
+
+
+## 7. Dropbox archive read-back
+
+- Correction addendum: `id:bGi8Yah1SZ0AAAAAAAABJQ` revision 2.
+- Source snapshot and SHA-256 manifest: `id:bGi8Yah1SZ0AAAAAAAABIQ` revision 3.
+- Final acceptance report: `id:bGi8Yah1SZ0AAAAAAAABEg` current revision.
+- Work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA` current revision.
+- Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw` revision 184; CMS-004 status, acceptance, artifacts and current position read back.
