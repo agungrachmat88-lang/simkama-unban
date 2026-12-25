@@ -137,7 +137,9 @@ final class CmsPublicPageController
         $summary = trim((string)($page['summary'] ?? ''));
         $body = $this->escape((string)($page['body'] ?? ''));
         $body = nl2br($body, false);
-        $type = $this->pageTypeLabel((string)($page['page_type'] ?? 'GENERAL'));
+        $pageType = (string)($page['page_type'] ?? 'GENERAL');
+        $type = $this->pageTypeLabel($pageType);
+        $backPath = $pageType === 'NEWS' ? '/news' : ($pageType === 'ANNOUNCEMENT' ? '/announcements' : '/');
         $published = $this->formatPublicationDate((string)($page['published_at'] ?? ''));
 
         $summaryHtml = $summary === ''
@@ -176,7 +178,7 @@ footer{background:var(--navy);color:#b9c4ce;padding:26px 22px;text-align:center;
 <div class="top">UNIVERSITAS BANDUNG <span style="float:right">PORTAL INFORMASI &amp; LAYANAN KEMAHASISWAAN</span></div>
 <header><nav class="nav">
 <a class="brand" href="/"><span class="seal">UB</span><span><strong>SIMKAMA</strong><small>UNIVERSITAS BANDUNG</small></span></a>
-<a class="back" href="/">← Kembali ke Portal</a>
+<a class="back" href="$backPath">← Kembali</a>
 </nav></header>
 <main>
 <div class="crumb"><a href="/">Beranda</a> / Informasi</div>
