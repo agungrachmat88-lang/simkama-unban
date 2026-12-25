@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 node --check "$ROOT/admin/app.js"
 test -s "$ROOT/admin/index.html"
 test -s "$ROOT/admin/styles.css"
