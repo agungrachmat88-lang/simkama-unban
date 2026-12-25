@@ -109,4 +109,4 @@ $sessions->revoke($principal,'127.0.0.1');
 $assert($sessions->authenticate($created['session_token'],'127.0.0.1')===null,'Revoked session remained valid.');
 $assert((int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn()===4,'Unexpected CMS revision count.');
 $assert((int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code='CMS_PAGE_PUBLISHED'")->fetchColumn()===1,'CMS publication audit missing.');
-echo "CMS-005 MySQL admin workspace integration: {$assertions}/19 assertions PASS; CSRF grace=2; pages=3; dashboard draft=2,published=1,expiring=1\n";
+echo "CMS-005 MySQL admin workspace integration: {$assertions}/21 assertions PASS; CSRF grace=2; pages=3; dashboard draft=2,published=1,expiring=1\n";
