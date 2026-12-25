@@ -43,6 +43,7 @@
     byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
     byId('nav-events').hidden = !has('CMS_EVENT_READ');
     byId('nav-scholarships').hidden = !has('CMS_SCHOLARSHIP_READ');
+    byId('nav-scholarships').hidden = !has('CMS_SCHOLARSHIP_READ');
     const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ') || has('CMS_SCHOLARSHIP_READ');
     if (!any) { showView('no-access-view'); return; }
     if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
@@ -59,6 +60,10 @@
   const setScholarshipFields = (enabled) => {
     byId('scholarship-fields').hidden = !enabled;
     byId('scholarship-fields').querySelectorAll('input,textarea').forEach((input) => { input.disabled = !enabled; });
+  };
+  const setScholarshipFields = (enabled) => {
+    byId('scholarship-fields').hidden = !enabled;
+    byId('scholarship-fields').querySelectorAll('input,textarea').forEach((input) => { input.disabled = !enabled; input.required = enabled && ['scholarship-provider','scholarship-source','scholarship-verified'].includes(input.id); });
   };
   const showView = (id) => {
     views.forEach((view) => { byId(view).hidden = view !== id; });
@@ -217,6 +222,16 @@
       valid_until:byId('page-valid-until').value ? byId('page-valid-until').value.replace('T',' ') + ':00' : null,
       body:byId('page-body').value
     };
+    if (data.page_type === 'SCHOLARSHIP') {
+      data.provider_name = byId('scholarship-provider').value.trim();
+      data.eligibility_summary = byId('scholarship-eligibility').value.trim() || null;
+      data.required_documents_summary = byId('scholarship-documents').value.trim() || null;
+      data.opening_date = byId('scholarship-opening').value || null;
+      data.closing_date = byId('scholarship-closing').value || null;
+      data.official_source_url = byId('scholarship-source').value.trim();
+      data.public_contact = byId('scholarship-contact').value.trim() || null;
+      data.source_verified_at = byId('scholarship-verified').value;
+    }
     if (data.page_type === 'EVENT') {
       data.event_start_at = byId('event-start').value;
       data.event_end_at = byId('event-end').value;
@@ -248,6 +263,7 @@
     byId('page-category-label').hidden = currentContentType === 'PAGE';
     setEventFields(currentContentType === 'EVENT');
     setScholarshipFields(currentContentType === 'SCHOLARSHIP');
+    setScholarshipFields(currentContentType === 'SCHOLARSHIP');
     byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
@@ -272,6 +288,17 @@
       byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT' && type !== 'EVENT' && type !== 'SCHOLARSHIP';
       setEventFields(type === 'EVENT');
       setScholarshipFields(type === 'SCHOLARSHIP');
+      setScholarshipFields(type === 'SCHOLARSHIP');
+      if (type === 'SCHOLARSHIP') {
+        byId('scholarship-provider').value = page.provider_name || '';
+        byId('scholarship-eligibility').value = page.eligibility_summary || '';
+        byId('scholarship-documents').value = page.required_documents_summary || '';
+        byId('scholarship-opening').value = page.opening_date || '';
+        byId('scholarship-closing').value = page.closing_date || '';
+        byId('scholarship-source').value = page.official_source_url || '';
+        byId('scholarship-contact').value = page.public_contact || '';
+        byId('scholarship-verified').value = page.source_verified_at || '';
+      }
       if (type === 'EVENT') {
         byId('event-start').value = (page.event_start_at || '').replace(' ','T').slice(0,16);
         byId('event-end').value = (page.event_end_at || '').replace(' ','T').slice(0,16);
@@ -331,6 +358,8 @@
       byId('preview-body').textContent = page.body || '';
       byId('preview-event-details').hidden = type !== 'EVENT';
       byId('preview-scholarship-details').hidden = type !== 'SCHOLARSHIP';
+      byId('preview-scholarship-details').textContent = type === 'SCHOLARSHIP' ? ('Penyedia: ' + (page.provider_name || '') + '\nPersyaratan: ' + (page.eligibility_summary || 'Tidak dicantumkan') + '\nDokumen: ' + (page.required_documents_summary || 'Tidak dicantumkan') + '\nPeriode: ' + (page.opening_date || '—') + ' – ' + (page.closing_date || '—') + '\nStatus: ' + (page.scholarship_state || '') + '\nSumber: ' + (page.official_source_url || '') + '\nDiverifikasi: ' + (page.source_verified_at || '')) : '';
+      byId('preview-scholarship-details').hidden = type !== 'SCHOLARSHIP';
       byId('preview-scholarship-details').textContent = type === 'SCHOLARSHIP' ? ('Penyedia: ' + page.provider_name + '\\nStatus: ' + page.scholarship_state + '\\nTanggal dibuka: ' + (page.opening_date || 'Belum diumumkan') + '\\nBatas akhir: ' + (page.closing_date || 'Belum diumumkan') + '\\nSumber resmi: ' + page.official_source_url + '\\nTerakhir diverifikasi: ' + page.source_verified_at) : '';
       byId('preview-event-details').textContent = type === 'EVENT' ? ('Waktu: ' + formatEventDate(page.event_start_at) + ' – ' + formatEventDate(page.event_end_at) + ' WIB\nTempat: ' + (page.venue || '') + '\nPenyelenggara: ' + (page.organizer || '') + (page.registration_url ? '\nTautan eksternal: ' + page.registration_url : '') + (page.contact_display ? '\nKontak: ' + page.contact_display : '')) : '';
       byId('preview-panel').hidden = false;
@@ -369,6 +398,7 @@
       else if (has('CMS_ANNOUNCEMENT_READ')) await loadPages();
       else if (has('CMS_EVENT_READ')) await loadPages();
       else if (has('CMS_SCHOLARSHIP_READ')) await loadPages();
+      else if (has('CMS_SCHOLARSHIP_READ')) await loadPages();
       showMessage(workspaceMessage,'Berhasil masuk.',true);
     } catch (error) { showMessage(loginMessage,error.status===401?'Nama pengguna atau kata sandi tidak valid.':friendly(error)); }
   });
@@ -386,6 +416,7 @@
   byId('nav-news').addEventListener('click',() => setContentType('NEWS'));
   byId('nav-announcements').addEventListener('click',() => setContentType('ANNOUNCEMENT'));
   byId('nav-events').addEventListener('click',() => setContentType('EVENT'));
+  byId('nav-scholarships').addEventListener('click',() => setContentType('SCHOLARSHIP'));
   byId('nav-scholarships').addEventListener('click',() => setContentType('SCHOLARSHIP'));
   byId('dashboard-refresh').addEventListener('click',loadDashboard);
   byId('new-page-button').addEventListener('click',clearEditor);
