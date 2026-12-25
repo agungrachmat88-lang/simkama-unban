@@ -13,6 +13,7 @@ $pdo->exec("CREATE TABLE cms_event_detail(page_id BIGINT UNSIGNED PRIMARY KEY) E
 $pdo->exec("CREATE TABLE cms_scholarship_detail(page_id BIGINT UNSIGNED PRIMARY KEY) ENGINE=InnoDB");
 $migration=file_get_contents(__DIR__.'/../migrations/20261225_cms011_seo_metadata.sql');
 if(!is_string($migration))throw new RuntimeException('CMS-011 migration missing.');
+$migration=preg_replace('/^--.*(?:\r?\n|$)/m','',$migration)??$migration;
 $statements=preg_split('/;\s*/',$migration)?:[];
 foreach($statements as $statement)if(trim($statement)!=='')$pdo->exec(trim($statement));
 foreach($statements as $statement)if(trim($statement)!=='')$pdo->exec(trim($statement));
