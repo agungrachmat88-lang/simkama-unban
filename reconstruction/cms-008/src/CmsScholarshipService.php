@@ -196,10 +196,10 @@ final class CmsScholarshipService
         if(!is_string($body)||trim($body)===''||strlen($body)>100000||preg_match('//u',$body)!==1)throw new CmsPageValidation('Invalid scholarship body.');
         if($summary!==null&&(!is_string($summary)||$this->charLength($summary)>500))throw new CmsPageValidation('Invalid scholarship summary.');
         if($category!==null){if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength(trim($category))>80||preg_match('/[\x00-\x1F\x7F]/u',$category))throw new CmsPageValidation('Invalid scholarship category.');$category=trim($category);if($category==='')$category=null;}
-        $provider=$this->text($i['provider_name']??null,200,false,'provider');
+        $provider=$this->text($i['provider_name']??null,200,false,'provider',false);
         if($provider===null)throw new CmsPageValidation('Provider name is required.');
-        $eligibility=$this->text($i['eligibility_summary']??null,3000,true,'eligibility');
-        $documents=$this->text($i['required_documents_summary']??null,3000,true,'required documents');
+        $eligibility=$this->text($i['eligibility_summary']??null,3000,true,'eligibility',true);
+        $documents=$this->text($i['required_documents_summary']??null,3000,true,'required documents',true);
         $opening=$this->dateValue($i['opening_date']??null,true,'opening date');
         $closing=$this->dateValue($i['closing_date']??null,true,'closing date');
         if($opening!==null&&$closing!==null&&$closing<$opening)throw new CmsPageValidation('Closing date must not precede opening date.');
@@ -209,7 +209,7 @@ final class CmsScholarshipService
         if(!is_array($parts)||strtolower((string)($parts['scheme']??''))!=='https'||empty($parts['host'])||isset($parts['user'])||isset($parts['pass'])||filter_var($url,FILTER_VALIDATE_URL)===false)throw new CmsPageValidation('Official source URL must be HTTPS.');
         $verified=$this->dateValue($i['source_verified_at']??null,false,'source verified date');
         if($verified> (new DateTimeImmutable('today',new DateTimeZone(self::TZ)))->format('Y-m-d'))throw new CmsPageValidation('Source verified date cannot be in the future.');
-        $contact=$this->text($i['public_contact']??null,200,true,'public contact');
+        $contact=$this->text($i['public_contact']??null,200,false,'public contact',true);
         if($until!==null){
             if(!is_string($until)||!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D',$until))throw new CmsPageValidation('Invalid publication expiry.');
             $this->dateTimeValue($until);
@@ -232,10 +232,10 @@ final class CmsScholarshipService
         if(!$date||($errors!==false&&($errors['warning_count']>0||$errors['error_count']>0))||$date->format('Y-m-d H:i:s')!==$value)throw new CmsPageValidation('Invalid publication expiry.');
     }
 
-    private function text(mixed $value,int $max,bool $allowNewlines,string $field):?string
+    private function text(mixed $value,int $max,bool $allowNewlines,string $field,bool $nullable=false):?string
     {
         if($value===null||$value===''){
-            if($allowNewlines)return null;
+            if($nullable)return null;
             throw new CmsPageValidation('Invalid '.$field.'.');
         }
         if(!is_string($value)||preg_match('//u',$value)!==1||$this->charLength($value)>$max)throw new CmsPageValidation('Invalid '.$field.'.');
