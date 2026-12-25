@@ -41,14 +41,14 @@ GitHub Actions run [51693590434](https://github.com/agungrachmat88-lang/simkama-
 | R1-05 | CMS-004 public renderer and API remain operational | PASS | Real Apache/MySQL HTTP integration job SUCCESS |
 | R1-06 | Corrected candidate artifact is uploaded and integrity digest recorded | PASS | Artifact metadata |
 | R1-07 | Correction is merged to main and source is readable | PASS | PR #9 merged; merge commit recorded |
-| R1-08 | Dropbox correction report and Master Project Register are archived and read back | PENDING | Must be completed before final closure |
+| R1-08 | Dropbox correction report and Master Project Register are archived and read back | PASS | Dropbox correction addendum, source snapshot, final report, register supplement and MPR read-back verified |
 
 ## 5. Final disposition
 
 The package hygiene defect is corrected and GitHub CI evidence is PASS. The corrected candidate artifact supersedes the prior CMS-004 fixed-htdocs candidate for future technical review. The accepted public rendering implementation is unchanged.
 
-**Technical correction result:** 7/7 implementation/CI checks PASS; dual-archive criterion R1-08 remains pending until Dropbox report and register read-back are complete.  
-**CMS-004 work status:** temporarily reopened for controlled correction; return to ACCEPTED / CLOSED only after Dropbox dual-archive and MPR read-back.  
+**Technical correction result:** 8/8 correction acceptance criteria PASS; dual-archive read-back completed in Dropbox source snapshot `id:bGi8Yah1SZ0AAAAAAAABIQ` revision 3, correction addendum `id:bGi8Yah1SZ0AAAAAAAABJQ` revision 2, final report `id:bGi8Yah1SZ0AAAAAAAABEg`, register supplement `id:bGi8Yah1SZ0AAAAAAAABFA` revision 9, and Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` revision 184.  
+**CMS-004 work status:** ACCEPTED / CLOSED after correction and dual-archive/MPR read-back.  
 **Production boundary:** no production migration, hosting upload, deployment, official content, operator provisioning or student-data processing is authorized.
 ## 6. Post-merge integrated package verification
 
@@ -57,3 +57,12 @@ After PR #9 merged to `main`, the integrated RB03-29 fixed-htdocs package workfl
 Post-merge clean artifact: `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package`, artifact ID `17811951854`, size 80,109 bytes, SHA-256 `5865bdce3459f58a179ddf05d061912a91a45e232cfde8af3f566ed435fd707e`; inner package SHA-256 `ffe3db897ead5089c90fd0995f1f41a39e4bec0abd8c624c1fd2201e0f0e3172`; expires 25 March 2027. This confirms the cleanup is present on merged `main`, not only on the PR test branch.
 
 **Final correction result:** 8/8 correction acceptance criteria PASS; post-merge integrated package verification also PASS. CMS-004 remains ACCEPTED / CLOSED. Production approval remains NO.
+
+
+## 7. Dropbox archive read-back
+
+- Correction addendum: `id:bGi8Yah1SZ0AAAAAAAABJQ` revision 2.
+- Source snapshot and SHA-256 manifest: `id:bGi8Yah1SZ0AAAAAAAABIQ` revision 3.
+- Final acceptance report: `id:bGi8Yah1SZ0AAAAAAAABEg` current revision.
+- Work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA` revision 9.
+- Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw` revision 184; CMS-004 status, acceptance, artifacts and current position read back.
