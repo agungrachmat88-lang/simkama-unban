@@ -38,7 +38,7 @@
   };
   const applyPermissions = () => {
     byId('nav-dashboard').hidden = !has('CMS_DASHBOARD_VIEW');
-    byId('nav-pages').hidden = !(has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE'));
+    byId('nav-pages').hidden = !has('CMS_PAGE_READ');
     byId('nav-news').hidden = !has('CMS_NEWS_READ');
     byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
     const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ');
