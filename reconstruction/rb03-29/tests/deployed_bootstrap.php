@@ -12,7 +12,7 @@ $classes = [
  'Simkama\Identity\StudentBindingManager','Simkama\Identity\StudentBindingResolver',
  'Simkama\Identity\StudentSelfServiceRequestFacade','Simkama\Security\AuthenticationService',
  'Simkama\Security\AuthorizationService','Simkama\Security\AuditLogger',
- 'Simkama\Security\SessionManager','Simkama\Security\LoginThrottle','Simkama\Security\SecureCookie'
+ 'Simkama\Cms004\CmsPublicPageController','Simkama\Security\SessionManager','Simkama\Security\LoginThrottle','Simkama\Security\SecureCookie'
 ];
 foreach ($classes as $class) {
  if (!class_exists($class)) throw new RuntimeException('Packaged class failed to autoload: '.$class);
