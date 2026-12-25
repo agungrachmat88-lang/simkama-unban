@@ -91,7 +91,13 @@ jobs:
           bash reconstruction/rb03-29/tests/verify_clean_package.sh
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/CmsPublicDirectoryController.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/http_contract.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/CmsPublicDirectoryController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryController.php
+          grep -q "path==='/organisasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/profil'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/layanan'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
