@@ -190,6 +190,7 @@ final class CmsScholarshipService
         if($summary!==null&&(!is_string($summary)||$this->charLength($summary)>500))throw new CmsPageValidation('Invalid scholarship summary.');
         if($category!==null){if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength(trim($category))>80||preg_match('/[\x00-\x1F\x7F]/u',$category))throw new CmsPageValidation('Invalid scholarship category.');$category=trim($category);if($category==='')$category=null;}
         $provider=$this->text($i['provider_name']??null,200,false,'provider');
+        if($provider===null)throw new CmsPageValidation('Provider name is required.');
         $eligibility=$this->text($i['eligibility_summary']??null,3000,true,'eligibility');
         $documents=$this->text($i['required_documents_summary']??null,3000,true,'required documents');
         $opening=$this->dateValue($i['opening_date']??null,true,'opening date');
