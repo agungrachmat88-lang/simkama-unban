@@ -12,6 +12,8 @@ test -f "$HTDOCS/index.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-003/src/CmsPageHttpController.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-003/src/CmsPageService.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php"
+test -f "$HTDOCS/_simkama_private/reconstruction/rb03-30/testing_schema_bootstrap.php"
+test -f "$HTDOCS/_simkama_private/reconstruction/rb03-30/migrations/20261225_simkama_canonical_test.sql"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-006/README.md"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-006/src/CmsEditorialPublicController.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-006/migrations/20261225_cms006_news_announcements.sql"
@@ -40,4 +42,4 @@ for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
     exit 1
   fi
 done
-echo "PASS | clean fixed-htdocs package contains homepage, assets and CMS-003/004/005/006/007/008/009/010; no disposable test fixtures"
+echo "PASS | fixed-htdocs package contains runtime modules and isolated testing bootstrap; no disposable fixtures"

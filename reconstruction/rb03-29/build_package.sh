@@ -17,6 +17,9 @@ for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cm
   test -d "$SOURCE/$module"
   cp -a "$SOURCE/$module" "$PRIVATE/$module"
 done
+mkdir -p "$PRIVATE/rb03-30/migrations"
+cp "$SOURCE/rb03-30/testing_schema_bootstrap.php" "$PRIVATE/rb03-30/testing_schema_bootstrap.php"
+cp "$SOURCE/rb03-30/migrations/20261225_simkama_canonical_test.sql" "$PRIVATE/rb03-30/migrations/20261225_simkama_canonical_test.sql"
 mkdir -p "$PRIVATE/cms-006/src" "$PRIVATE/cms-006/migrations" "$PRIVATE/cms-007/src" "$PRIVATE/cms-007/migrations" "$PRIVATE/cms-008/src" "$PRIVATE/cms-008/migrations"
 cp -a "$SOURCE/cms-006/src/." "$PRIVATE/cms-006/src/"
 cp -a "$SOURCE/cms-006/migrations/." "$PRIVATE/cms-006/migrations/"
@@ -35,11 +38,11 @@ cp -a "$SOURCE/cms-010/src/." "$PRIVATE/cms-010/src/"
 cp "$SOURCE/cms-010/README.md" "$PRIVATE/cms-010/README.md"
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
-Work: CMS-010 Public Navigation Management Foundation / CMS-009 FAQ Public Directory and Discovery Foundation / CMS-008 Scholarship Information Publishing Foundation / CMS-007 Agenda and Event Information Publishing Foundation / CMS-006 News and Announcements / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
-Provenance: NEWLY_RECONSTRUCTED from accepted RB03-16/18/19/20/21/22/28 modules plus CMS-003 page lifecycle, CMS-004 public HTML rendering, CMS-005 admin workspace and CMS-010 navigation management.
-Production approval: NO.
-Database migration: Candidate CMS-006, CMS-007 and CMS-008 migrations included under private reconstruction only; NOT EXECUTED and NOT APPROVED for production.
-Credentials and institutional seed data: NOT INCLUDED.
+Work: CMS runtime/database compatibility repair
+Provenance: reconstructed RB03-17 canonical schema candidate plus CMS-005/006/007/008 and RB03-18/21 disposable testing deltas.
+Production approval: NO. Testing-only isolated schema bootstrap; existing simkama_test is preserved and never altered.
+Database migration: a separate schema is provisioned only by a one-time token-guarded endpoint; no accounts, roles, permissions or student data are seeded.
+Credentials: not included.
 META
 printf 'Package built: %s\n' "$OUT"
 find "$OUT" -type f -print | sort
