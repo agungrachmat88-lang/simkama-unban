@@ -91,7 +91,7 @@ final class CmsFaqPublicController
 
     private function error(HttpRequest $request,int $status,string $title,string $message):HttpResponse
     {
-        if($request->path==='/api/v1/public/faq')return HttpResponse::json($status,['error'=>$status===400?'invalid_request':'not_found']);
+        if($request->path==='/api/v1/public/faq')return HttpResponse::json($status,['error'=>$status===400?'invalid_request':($status===503?'service_unavailable':'not_found')]);
         $html='<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'.$this->escape($title).' | SIMKAMA</title></head><body><main><h1>'.$this->escape($title).'</h1><p>'.$this->escape($message).'</p><a href="/">Kembali ke portal</a></main></body></html>';
         return new HttpResponse($status,$this->headers(),$html);
     }
