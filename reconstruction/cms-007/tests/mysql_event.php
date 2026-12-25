@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-use DateTimeImmutable;
-use DateTimeZone;
-use PDO;
 use Simkama\Cms\CmsPageValidation;
 use Simkama\Cms\CmsPageNotFound;
 use Simkama\Cms007\CmsEventService;
