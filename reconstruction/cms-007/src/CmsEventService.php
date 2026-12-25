@@ -30,8 +30,8 @@ final class CmsEventService
         $this->authorization->require($actorId,'CMS_EVENT_CREATE',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
         $this->pdo->beginTransaction();
         try{
-            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,summary,body,page_type,category,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:summary,:body,'EVENT',:category,'DRAFT',:actor,NULL,NULL,:until,NOW(),NOW())");
-            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'actor'=>$actorId,'until'=>$d['valid_until']]);
+            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,seo_title,seo_description,summary,body,page_type,category,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:seo_title,:seo_description,:summary,:body,'EVENT',:category,'DRAFT',:actor,NULL,NULL,:until,NOW(),NOW())");
+            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title'],'seo_description'=>$d['seo_description'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'actor'=>$actorId,'until'=>$d['valid_until']]);
             $id=(int)$this->pdo->lastInsertId();
             $this->writeEventDetail($id,$d);
             $this->snapshot($id,$d,'DRAFT',$actorId,'Initial event draft');
@@ -52,8 +52,8 @@ final class CmsEventService
             if(!$p||(string)$p['page_type']!=='EVENT')throw new CmsPageNotFound();
             $this->authorization->require($actorId,'CMS_EVENT_EDIT',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
             if($p['status']!=='DRAFT')throw new CmsPageConflict();
-            $u=$this->pdo->prepare("UPDATE cms_page SET slug=:slug,title=:title,summary=:summary,body=:body,category=:category,valid_until=:until,updated_at=NOW() WHERE id=:id AND page_type='EVENT' AND status='DRAFT'");
-            $u->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'until'=>$d['valid_until'],'id'=>$pageId]);
+            $u=$this->pdo->prepare("UPDATE cms_page SET slug=:slug,title=:title,seo_title=:seo_title,seo_description=:seo_description,summary=:summary,body=:body,category=:category,valid_until=:until,updated_at=NOW() WHERE id=:id AND page_type='EVENT' AND status='DRAFT'");
+            $u->execute(['slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title'],'seo_description'=>$d['seo_description'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'until'=>$d['valid_until'],'id'=>$pageId]);
             $this->writeEventDetail($pageId,$d);
             $this->snapshot($pageId,$d,'DRAFT',$actorId,'Event draft updated');
             $this->audit->record($actorId,'CMS_EVENT_DRAFT_UPDATED','cms_page',$pageId,[],$ip);
@@ -155,9 +155,12 @@ final class CmsEventService
 
     private function validate(array $i):array
     {
-        $slug=$i['slug']??null;$title=$i['title']??null;$body=$i['body']??null;$summary=$i['summary']??null;$category=$i['category']??null;$until=$i['valid_until']??null;
+        $slug=$i['slug']??null;$title=$i['title']??null;$body=$i['body']??null;$summary=$i['summary']??null;$category=$i['category']??null;$until=$i['valid_until']??null;$seoTitle=$i['seo_title']??null;$seoDescription=$i['seo_description']??null;
         if(!is_string($slug)||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug)||strlen($slug)>220)throw new CmsPageValidation('Invalid event slug.');
         if(!is_string($title)||trim($title)===''||$this->charLength($title)>200)throw new CmsPageValidation('Invalid event title.');
+        if($seoTitle!==null&&(!is_string($seoTitle)||$this->charLength($seoTitle)>200||preg_match('//u',$seoTitle)!==1||preg_match('/[\\x00-\\x1F\\x7F]/u',$seoTitle)))throw new CmsPageValidation('Invalid SEO title.');
+        if($seoDescription!==null&&(!is_string($seoDescription)||$this->charLength($seoDescription)>320||preg_match('//u',$seoDescription)!==1||preg_match('/[\\x00-\\x1F\\x7F]/u',$seoDescription)))throw new CmsPageValidation('Invalid SEO description.');
+        $seoTitle=$seoTitle===null||trim($seoTitle)===''?null:trim($seoTitle);$seoDescription=$seoDescription===null||trim($seoDescription)===''?null:trim($seoDescription);
         if(!is_string($body)||trim($body)===''||strlen($body)>100000||preg_match('//u',$body)!==1)throw new CmsPageValidation('Invalid event body.');
         if($summary!==null&&(!is_string($summary)||$this->charLength($summary)>500))throw new CmsPageValidation('Invalid event summary.');
         if($category!==null){if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength(trim($category))>80||preg_match('/[\x00-\x1F\x7F]/u',$category))throw new CmsPageValidation('Invalid event category.');$category=trim($category);if($category==='')$category=null;}
@@ -175,7 +178,7 @@ final class CmsEventService
         }else{$registration=null;}
         $contact=$i['contact_display']??null;
         if($contact!==null&&$contact!=='')$contact=$this->text($contact,200,true,'contact');else $contact=null;
-        return ['slug'=>$slug,'title'=>trim($title),'summary'=>$summary,'body'=>$body,'category'=>$category,'valid_until'=>$until,'event_start_at_utc'=>$start->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),'event_end_at_utc'=>$end->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),'timezone'=>self::TZ,'venue'=>$venue,'organizer'=>$organizer,'registration_url'=>$registration,'contact_display'=>$contact];
+        return ['slug'=>$slug,'title'=>trim($title),'seo_title'=>$seoTitle,'seo_description'=>$seoDescription,'summary'=>$summary,'body'=>$body,'category'=>$category,'valid_until'=>$until,'event_start_at_utc'=>$start->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),'event_end_at_utc'=>$end->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),'timezone'=>self::TZ,'venue'=>$venue,'organizer'=>$organizer,'registration_url'=>$registration,'contact_display'=>$contact];
     }
 
     private function parseDateTime(mixed $value,DateTimeZone $zone):DateTimeImmutable
@@ -203,8 +206,8 @@ final class CmsEventService
     private function snapshot(int $pageId,array $d,string $status,int $actor,string $note):void
     {
         $q=$this->pdo->prepare('SELECT COALESCE(MAX(version_no),0)+1 FROM cms_content_revision WHERE page_id=:id');$q->execute(['id'=>$pageId]);$version=(int)$q->fetchColumn();
-        $q=$this->pdo->prepare('INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(:id,:version,:slug,:title,:category,:body,:status,:actor,:note,NOW())');
-        $q->execute(['id'=>$pageId,'version'=>$version,'slug'=>$d['slug'],'title'=>$d['title'],'category'=>$d['category'],'body'=>$d['body'],'status'=>$status,'actor'=>$actor,'note'=>$note]);
+        $q=$this->pdo->prepare('INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,seo_title_snapshot,seo_description_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(:id,:version,:slug,:title,:seo_title,:seo_description,:category,:body,:status,:actor,:note,NOW())');
+        $q->execute(['id'=>$pageId,'version'=>$version,'slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title']??null,'seo_description'=>$d['seo_description']??null,'category'=>$d['category'],'body'=>$d['body'],'status'=>$status,'actor'=>$actor,'note'=>$note]);
         $revisionId=(int)$this->pdo->lastInsertId();
         $r=$this->pdo->prepare('INSERT INTO cms_event_revision(content_revision_id,event_start_at_utc,event_end_at_utc,timezone,venue,organizer,registration_url,contact_display,created_at) VALUES(:revision,:start,:end,:timezone,:venue,:organizer,:url,:contact,NOW())');
         $r->execute(['revision'=>$revisionId,'start'=>$d['event_start_at_utc'],'end'=>$d['event_end_at_utc'],'timezone'=>$d['timezone'],'venue'=>$d['venue'],'organizer'=>$d['organizer'],'url'=>$d['registration_url'],'contact'=>$d['contact_display']]);
@@ -212,7 +215,7 @@ final class CmsEventService
 
     private function rowToInput(array $p):array
     {
-        return ['slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary'],'body'=>(string)$p['body'],'category'=>$p['category'],'valid_until'=>$p['valid_until'],'event_start_at_utc'=>$p['event_start_at_utc'],'event_end_at_utc'=>$p['event_end_at_utc'],'timezone'=>$p['timezone'],'venue'=>$p['venue'],'organizer'=>$p['organizer'],'registration_url'=>$p['registration_url'],'contact_display'=>$p['contact_display']];
+        return ['slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'seo_title'=>$p['seo_title']??null,'seo_description'=>$p['seo_description']??null,'summary'=>$p['summary'],'body'=>(string)$p['body'],'category'=>$p['category'],'valid_until'=>$p['valid_until'],'event_start_at_utc'=>$p['event_start_at_utc'],'event_end_at_utc'=>$p['event_end_at_utc'],'timezone'=>$p['timezone'],'venue'=>$p['venue'],'organizer'=>$p['organizer'],'registration_url'=>$p['registration_url'],'contact_display'=>$p['contact_display']];
     }
 
     private function normalize(array $p):array
@@ -222,7 +225,7 @@ final class CmsEventService
         $end=(new DateTimeImmutable((string)$p['event_end_at_utc'],new DateTimeZone('UTC')))->setTimezone($zone);
         $now=new DateTimeImmutable('now',new DateTimeZone('UTC'));
         $state=$now>$end?'PAST':($now<$start?'UPCOMING':'ONGOING');
-        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)($p['body']??''),'page_type'=>'EVENT','category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],'updated_at'=>(string)($p['updated_at']??''),'event_start_at'=>$start->format('Y-m-d H:i:s'),'event_end_at'=>$end->format('Y-m-d H:i:s'),'timezone'=>self::TZ,'event_state'=>$state,'venue'=>(string)$p['venue'],'organizer'=>(string)$p['organizer'],'registration_url'=>$p['registration_url']===null?null:(string)$p['registration_url'],'contact_display'=>$p['contact_display']===null?null:(string)$p['contact_display']];
+        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'seo_title'=>$p['seo_title']??null,'seo_description'=>$p['seo_description']??null,'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)($p['body']??''),'page_type'=>'EVENT','category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],'updated_at'=>(string)($p['updated_at']??''),'event_start_at'=>$start->format('Y-m-d H:i:s'),'event_end_at'=>$end->format('Y-m-d H:i:s'),'timezone'=>self::TZ,'event_state'=>$state,'venue'=>(string)$p['venue'],'organizer'=>(string)$p['organizer'],'registration_url'=>$p['registration_url']===null?null:(string)$p['registration_url'],'contact_display'=>$p['contact_display']===null?null:(string)$p['contact_display']];
     }
 
     private function positiveInt(mixed $value,int $max,string $field):int
