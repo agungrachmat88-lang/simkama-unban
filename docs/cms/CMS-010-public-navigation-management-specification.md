@@ -3,7 +3,7 @@
 **Project:** SIMKAMA UNBAN  
 **Work ID:** CMS-010  
 **Governance:** GOV-014 — ACCEPTED / CLOSED  
-**Status:** REGISTERED / NOT STARTED — sole next CMS implementation item  
+**Status:** IMPLEMENTED — CI-validated candidate; final acceptance pending merge and dual archive  
 **Authority:** Internal technical scope only; not formal university approval  
 **Production approval:** NO
 
@@ -106,7 +106,7 @@ Homepage fragment links are not standalone route records and are outside the fir
 
 ## 8. Work control and production boundary
 
-CMS-010 is the sole next CMS item and remains REGISTERED / NOT STARTED until GOV-014 is closed and MPR reconciliation is complete. No parallel CMS item is authorized.
+CMS-010 was registered as the sole next CMS item after GOV-014 closure. Implementation is complete on branch `cms-010-public-navigation`; final acceptance is contingent on merge, post-merge verification, Dropbox read-back and MPR reconciliation. No parallel CMS item is authorized.
 
 The implementation must remain an isolated technical candidate. No official navigation dataset, production role grants, production migration, production credentials, real student/staff data, hosting upload or deployment is authorized.
 
