@@ -568,3 +568,17 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 
 **Dropbox archive records:** CMS-003 specification `id:bGi8Yah1SZ0AAAAAAAABBA`; canonical final acceptance report `id:bGi8Yah1SZ0AAAAAAAABBg`; supplementary verification evidence `id:bGi8Yah1SZ0AAAAAAAABCA`; work/artifact/acceptance register supplement `id:bGi8Yah1SZ0AAAAAAAABCg`. All four Paper records and the Dropbox MPR work/artifact/acceptance entries were read back. The GitHub repository remains the authoritative version-controlled source for executable code; the Actions ZIP is temporary and expires 23 January 2027.
+
+
+## 19. GOV-008 — CMS Next-Work Scope and Dependency Review
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-008 | CMS Next-Work Scope and Dependency Review | Inspect CMS-001/002/003, current public frontend, CMS JSON endpoint and fixed-htdocs integration; define and register the next bounded CMS work | ACCEPTED / CLOSED — review and registration only | Review artifact: `docs/governance/GOV-008-cms-next-work-scope-dependency-review.md`; GitHub commit `17199f9bf41bedc18e71e77a50fc1eee2d03b652`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABDg`, revision 1; read-back pending final reconciliation. |
+| CMS-004 | Public CMS Page Rendering Integration | Render only published CMS pages as safe responsive public HTML via existing CMS service; preserve static homepage/API; escape plain-text content; fixed-htdocs integration and synthetic tests | NOT STARTED / READY — scope approved; implementation not begun | Scope baseline in GOV-008; 10 proposed acceptance criteria; production release remains NOT APPROVED. |
+
+**GOV-008 decision:** Internal Product Owner ACCEPTED / CLOSED for scope/dependency review and registration only. CMS-004 is the sole next eligible active Work ID; do not begin another work item in parallel.
+
+**CMS-004 boundary:** No admin dashboard/editor, media, news/announcements, scheduler, rich text, official content, student data, production migration, hosting certification or deployment.
+
+**Latest project position:** CMS-001, CMS-002 and CMS-003 remain ACCEPTED / CLOSED within their exact scopes. CMS-004 is NOT STARTED / READY. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
