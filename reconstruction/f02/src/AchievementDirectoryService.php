@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace Simkama\\F02;
+namespace Simkama\F02;
 use PDO;
 use InvalidArgumentException;
 
