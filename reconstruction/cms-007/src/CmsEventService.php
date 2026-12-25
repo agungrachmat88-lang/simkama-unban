@@ -72,7 +72,7 @@ final class CmsEventService
             $this->authorization->require($actorId,'CMS_EVENT_PUBLISH',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
             if($p['status']!=='DRAFT')throw new CmsPageConflict();
             if((int)$p['author_user_id']===$actorId)throw new AuthorizationDenied('Self-publication is not allowed.');
-            if($p['valid_until']!==null&&strtotime((string)$p['valid_until'])<=time())throw new CmsPageValidation('Publication expiry must be in the future.');
+            if((int)$p['is_expired']===1)throw new CmsPageValidation('Publication expiry must be in the future.');
             $u=$this->pdo->prepare("UPDATE cms_page SET status='PUBLISHED',reviewer_user_id=:actor,published_at=NOW(),updated_at=NOW() WHERE id=:id AND page_type='EVENT' AND status='DRAFT'");
             $u->execute(['actor'=>$actorId,'id'=>$pageId]);
             $d=$this->rowToInput($p);
@@ -94,9 +94,12 @@ final class CmsEventService
 
     public function preview(int $actorId,int $pageId):array
     {
+        if($pageId<1)throw new CmsPageValidation('Invalid event identifier.');
         $this->authorization->require($actorId,'CMS_EVENT_PREVIEW',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
-        $data=$this->detailForAdmin($actorId,$pageId);
-        return $data;
+        $q=$this->pdo->prepare("SELECT p.*,e.event_start_at_utc,e.event_end_at_utc,e.timezone,e.venue,e.organizer,e.registration_url,e.contact_display FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE p.id=:id AND p.page_type='EVENT'");
+        $q->execute(['id'=>$pageId]);$p=$q->fetch(PDO::FETCH_ASSOC);
+        if(!$p)throw new CmsPageNotFound();
+        return $this->normalize($p);
     }
 
     public function listForAdmin(int $actorId,array $filters=[]):array
@@ -137,7 +140,7 @@ final class CmsEventService
         $count=$this->pdo->prepare("SELECT COUNT(*) FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE {$where}");
         foreach($params as $k=>$v)$count->bindValue(':'.$k,$v,PDO::PARAM_STR);$count->execute();$total=(int)$count->fetchColumn();
         $offset=($page-1)*$pageSize;$order=$period==='past'?'DESC':'ASC';
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.published_at,p.valid_until,e.event_start_at_utc,e.event_end_at_utc,e.timezone,e.venue,e.organizer,e.registration_url,e.contact_display FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE {$where} ORDER BY e.event_start_at_utc {$order},p.id {$order} LIMIT :limit OFFSET :offset");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.published_at,p.valid_until,CASE WHEN p.valid_until IS NOT NULL AND p.valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired,e.event_start_at_utc,e.event_end_at_utc,e.timezone,e.venue,e.organizer,e.registration_url,e.contact_display FROM cms_page p JOIN cms_event_detail e ON e.page_id=p.id WHERE {$where} ORDER BY e.event_start_at_utc {$order},p.id {$order} LIMIT :limit OFFSET :offset");
         foreach($params as $k=>$v)$q->bindValue(':'.$k,$v,PDO::PARAM_STR);$q->bindValue(':limit',$pageSize,PDO::PARAM_INT);$q->bindValue(':offset',$offset,PDO::PARAM_INT);$q->execute();
         $items=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$items[]=$this->normalize($row);
         return ['items'=>$items,'period'=>$period,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
