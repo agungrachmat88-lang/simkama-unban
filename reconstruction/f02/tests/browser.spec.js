@@ -17,6 +17,13 @@ const assert = require('node:assert/strict');
     assert.equal(response.status(), 200);
     await page.getByRole('heading', { name: 'Organisasi & UKM' }).waitFor();
     assert.equal(await page.locator('.item').count(), 2);
+    let keyboardReachedSearch = false;
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.press('Tab');
+      keyboardReachedSearch = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') === 'Cari organisasi atau UKM');
+      if (keyboardReachedSearch) break;
+    }
+    assert.equal(keyboardReachedSearch, true, 'search field must be reachable by keyboard');
     assert.equal(await page.locator('html').evaluate(el => el.scrollWidth <= window.innerWidth), true, 'desktop must not overflow horizontally');
     await page.screenshot({ path: 'artifacts/f02-p03-desktop.png', fullPage: true });
     await page.getByRole('link', { name: 'Fixture Organisasi Mahasiswa' }).click();
@@ -39,7 +46,7 @@ const assert = require('node:assert/strict');
     const headers = await (await fetch('http://127.0.0.1:8087/organisasi')).headers;
     assert.equal(headers.get('x-content-type-options'), 'nosniff');
     assert.equal(headers.get('x-frame-options'), 'DENY');
-    console.log('F02-P03 Playwright browser contract PASS: desktop, tablet, mobile, no horizontal overflow, directory, detail, search and security headers.');
+    console.log('F02-P03 Playwright browser contract PASS: desktop, tablet, mobile, no horizontal overflow, directory, detail, search, keyboard focus and security headers.');
   } finally {
     await browser.close();
     server.kill('SIGTERM');
