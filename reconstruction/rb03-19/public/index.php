@@ -34,10 +34,10 @@ try{
     if(!$controllers){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
     $request=HttpRequest::fromGlobals();
     if($request->path==='/news'||$request->path==='/announcements'||str_starts_with($request->path,'/news/')||str_starts_with($request->path,'/announcements/'))$controllers[5]->handle($request)->send();
-    if(str_starts_with($request->path,'/pages/'))$controllers[4]->handle($request)->send();
+    if(str_starts_with($request->path,'/pages/')||$request->path==='/news'||str_starts_with($request->path,'/news/')||$request->path==='/announcements'||str_starts_with($request->path,'/announcements/'))$controllers[4]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/auth/'))$controllers[0]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/identity-bindings')||$request->path==='/api/v1/student-data-requests/self')$controllers[1]->handle($request)->send();
-    if($request->path==='/api/v1/cms/dashboard'||str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/'))$controllers[3]->handle($request)->send();
+    if($request->path==='/api/v1/cms/dashboard'||str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/')||str_starts_with($request->path,'/api/v1/public/news')||str_starts_with($request->path,'/api/v1/public/announcements'))$controllers[3]->handle($request)->send();
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
