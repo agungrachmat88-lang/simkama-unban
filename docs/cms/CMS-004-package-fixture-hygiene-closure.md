@@ -50,3 +50,10 @@ The package hygiene defect is corrected and GitHub CI evidence is PASS. The corr
 **Technical correction result:** 7/7 implementation/CI checks PASS; dual-archive criterion R1-08 remains pending until Dropbox report and register read-back are complete.  
 **CMS-004 work status:** temporarily reopened for controlled correction; return to ACCEPTED / CLOSED only after Dropbox dual-archive and MPR read-back.  
 **Production boundary:** no production migration, hosting upload, deployment, official content, operator provisioning or student-data processing is authorized.
+## 6. Post-merge integrated package verification
+
+After PR #9 merged to `main`, the integrated RB03-29 fixed-htdocs package workflow was also rerun: GitHub Actions run `51693935526` — SUCCESS. The `package-and-apache` job completed all steps, including fixture removal, clean-package verification, SHA-256 manifest/ZIP creation and artifact upload.
+
+Post-merge clean artifact: `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package`, artifact ID `17811951854`, size 80,109 bytes, SHA-256 `5865bdce3459f58a179ddf05d061912a91a45e232cfde8af3f566ed435fd707e`; inner package SHA-256 `ffe3db897ead5089c90fd0995f1f41a39e4bec0abd8c624c1fd2201e0f0e3172`; expires 25 March 2027. This confirms the cleanup is present on merged `main`, not only on the PR test branch.
+
+**Final correction result:** 8/8 correction acceptance criteria PASS; post-merge integrated package verification also PASS. CMS-004 remains ACCEPTED / CLOSED. Production approval remains NO.
