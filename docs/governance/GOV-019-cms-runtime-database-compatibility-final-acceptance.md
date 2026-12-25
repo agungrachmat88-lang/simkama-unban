@@ -47,7 +47,7 @@ The Admin login form is reachable and the login backend successfully queries the
 - Existing database catalog: `simkama_test` — 63 tables still present.
 - Existing MySQL volume `9c2bfae2-c876-4595-97c5-8909a33de206` remains attached and was not deleted or reset.
 - No production database was changed.
-- No user, role, role-permission, data-scope, student or institutional records were seeded or copied.
+- The CMS migrations added 20 CMS permission-catalog entries; no role grants, users, role assignments, data scopes, student records or institutional records were seeded or copied.
 - The new canonical schema is testing-only and is not approved for production.
 - MySQL backup schedule remains unconfigured and should be addressed before any production migration.
 
