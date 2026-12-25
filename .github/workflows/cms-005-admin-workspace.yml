@@ -120,6 +120,8 @@ jobs:
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-16/src/SessionManager.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-20/src/AuthHttpController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/src/HttpRequest.php
+          (cd dist/rb03-29 && find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          (cd dist/rb03-29 && zip -qr SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip htdocs)
           sha256sum dist/rb03-29/SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip
       - name: Archive CMS-005 candidate package
         uses: actions/upload-artifact@v4
