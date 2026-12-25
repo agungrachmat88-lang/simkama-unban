@@ -1,6 +1,6 @@
 # CMS-009 — FAQ Public Directory and Discovery Foundation
 
-Status: IMPLEMENTATION IN PROGRESS — isolated candidate  
+Status: ACCEPTED / CLOSED — 10/10 gates PASS  
 Work ID: CMS-009  
 Governance: GOV-013 ACCEPTED / CLOSED  
 Production approval: NO
