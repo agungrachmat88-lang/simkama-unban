@@ -101,6 +101,10 @@ The migration is additive, idempotent, has restrictive FKs and CHECK constraints
 
 ## 8. Test plan and evidence
 
+The isolated Playwright browser harness validates desktop (1440px), tablet (768px), and mobile (390px) viewports, including horizontal overflow and responsive grid behavior. Screenshots are archived as CI artifacts; all fixtures are synthetic and served only by the ephemeral PHP test router.
+
+
+
 CI-only tests use clearly synthetic fixtures in a disposable MySQL schema. These fixtures are never seeded into any app, preview, or production database.
 
 Required checks:
