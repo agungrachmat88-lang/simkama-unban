@@ -106,7 +106,7 @@ final class CmsEventHttpController
         $type=strtolower(trim(explode(';',$request->header('content-type')??'')[0]));
         if($type!=='application/json')throw new CmsPageValidation('JSON required.');
         try{$data=json_decode($request->body,true,24,JSON_THROW_ON_ERROR);}catch(Throwable $e){throw new CmsPageValidation('Malformed JSON.');}
-        if(!is_array($data)||array_is_list($data))throw new CmsPageValidation('JSON object required.');
+        $raw=trim($request->body);if(!is_array($data)||$raw===''||$raw[0]!=='{'||($data!==[]&&array_is_list($data)))throw new CmsPageValidation('JSON object required.');
         return $data;
     }
 
