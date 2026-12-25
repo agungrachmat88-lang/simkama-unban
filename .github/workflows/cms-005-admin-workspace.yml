@@ -1,0 +1,130 @@
+name: CMS-005 Admin Workspace and Page Management UI
+on:
+  pull_request:
+    paths:
+      - 'docs/cms/CMS-005-admin-workspace-ui-foundation.md'
+      - 'reconstruction/cms-005/**'
+      - 'reconstruction/cms-003/src/**'
+      - 'reconstruction/rb03-16/src/SessionManager.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-19/src/HttpRequest.php'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-29/**'
+      - '.github/workflows/cms-005-admin-workspace.yml'
+      - 'admin.html'
+      - 'assets/admin.css'
+      - 'assets/admin.js'
+      - 'assets/style.css'
+      - 'index.html'
+  workflow_dispatch:
+jobs:
+  php-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: PHP syntax and HTTP contracts
+        run: |
+          bash reconstruction/cms-003/tests/php_lint.sh
+          php -l reconstruction/cms-005/tests/mysql_admin_workspace.php
+          php -l reconstruction/cms-005/tests/http_contract.php
+          php -l reconstruction/rb03-16/src/SessionManager.php
+          php -l reconstruction/rb03-20/src/AuthHttpController.php
+          php -l reconstruction/rb03-19/src/HttpRequest.php
+          php -l reconstruction/cms-003/src/CmsPageService.php
+          php -l reconstruction/cms-003/src/CmsPageHttpController.php
+  mysql-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Create isolated disposable schemas
+        run: |
+          mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_cms005_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms004_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: CMS-005 session, RBAC, dashboard and page read integration
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms005_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-005/tests/mysql_admin_workspace.php
+      - name: CMS-003 page lifecycle regression
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-003/tests/mysql_lifecycle.php
+      - name: CMS-004 published-only rendering regression
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms004_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-004/tests/mysql_public_rendering.php
+  browser:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.52.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Playwright test dependency
+        working-directory: reconstruction/cms-005/tests
+        run: npm install --no-save playwright@1.52.0
+      - name: Real Chromium admin workspace tests
+        run: node reconstruction/cms-005/tests/admin-ui.spec.js
+  fixed-htdocs-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Build and assert clean fixed-htdocs package
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          bash reconstruction/rb03-29/tests/verify_clean_package.sh
+          test -f dist/rb03-29/htdocs/admin.html
+          test -f dist/rb03-29/htdocs/assets/admin.css
+          test -f dist/rb03-29/htdocs/assets/admin.js
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-005/migrations/CMS-005-CSRF-GRACE-DELTA.sql
+          php -l dist/rb03-29/htdocs/index.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageHttpController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-16/src/SessionManager.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-20/src/AuthHttpController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/src/HttpRequest.php
+          sha256sum dist/rb03-29/SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip
+      - name: Archive CMS-005 candidate package
+        uses: actions/upload-artifact@v4
+        with:
+          name: simkama-unban-cms-005-admin-workspace-candidate
+          path: dist/rb03-29/
+          if-no-files-found: error
+          retention-days: 90
