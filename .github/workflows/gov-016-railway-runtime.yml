@@ -1,0 +1,54 @@
+name: GOV-016 Railway runtime package validation
+
+on:
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/gov-016-railway-runtime.yml'
+      - 'reconstruction/rb03-29/**'
+      - 'index.html'
+      - 'admin.html'
+      - 'assets/**'
+  push:
+    branches: [main]
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/gov-016-railway-runtime.yml'
+      - 'reconstruction/rb03-29/**'
+      - 'index.html'
+      - 'admin.html'
+      - 'assets/**'
+
+permissions:
+  contents: read
+
+jobs:
+  package-and-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build fixed-htdocs package
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          bash reconstruction/rb03-29/tests/verify_clean_package.sh
+      - name: Verify PHP source syntax
+        run: |
+          find dist/rb03-29/htdocs -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Build Apache PHP 8.4 container
+        run: docker build --pull -t simkama-unban:gov-016 .
+      - name: Verify container runtime and public/private boundaries
+        run: |
+          docker run -d --name simkama-gov016 -p 8080:80 simkama-unban:gov-016
+          trap 'docker rm -f simkama-gov016 >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ >/tmp/home.html; then break; fi
+            sleep 2
+          done
+          grep -q 'SIMKAMA' /tmp/home.html
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/_simkama_private/)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/_simkama_private/reconstruction/rb03-28/bootstrap.php)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/admin.html)" = 200
+          echo 'PASS | homepage, admin shell, and private source denial'

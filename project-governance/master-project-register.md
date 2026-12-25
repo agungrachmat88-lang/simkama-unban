@@ -799,3 +799,11 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 | CMS-011 | SEO Metadata and Indexing Foundation | Shared SEO title/meta description, revision snapshots, canonical public metadata, publication-aware sitemap and robots directives using explicit canonical-origin configuration | REGISTERED / NOT STARTED — sole next CMS implementation item | Registered by GOV-015 / ACC-GOV-015. Specification and implementation evidence to be produced in CMS-011. Production approval NO. |
 
 **CMS-011 work control:** CMS-011 has not started. No CMS-012 or parallel implementation is authorized. Production approval remains NO.
+
+## 33. GOV-016 — Railway Testing Deployment Foundation
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-016 | Railway Testing Deployment Foundation | Prepare a reproducible Apache/PHP 8.4 fixed-htdocs container and isolated testing deployment plan; validate package build, HTTP security boundaries and compatibility before creating a new application service in the existing SIMKAMA testing environment | IN PROGRESS — sole active hosting work item | Review, Docker build, isolated service deployment and browser/HTTP verification pending. Existing MySQL testing service must remain unchanged. Production approval NO. |
+
+**Work boundary:** GOV-016 is infrastructure preparation for a separate testing application service. It does not start CMS-011 implementation, alter the MySQL service or its volume, apply schema migrations, add production credentials, provision university users, publish official data, configure the production domain or deploy to production. CMS-011 remains REGISTERED / NOT STARTED. No parallel CMS work is authorized.
