@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__,2).'/rb03-28/bootstrap.php';
-use Simkama\\F02\\AchievementDirectoryService;
+use Simkama\F02\AchievementDirectoryService;
 $pdo=new PDO(sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',getenv('DB_HOST'),getenv('DB_PORT')?:'3306',getenv('DB_NAME')),getenv('DB_USER'),getenv('DB_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
 // IAM users 1..3 are seeded by the preceding ORMAWA integration contract.
 $pdo->exec("INSERT INTO mahasiswa_prestasi(id,mahasiswa_id,nama_prestasi,level_prestasi,penyelenggara,tanggal_prestasi,status_verifikasi,bukti_dokumen_id) VALUES
@@ -22,4 +22,4 @@ $detail=$s->publicDetail('juara-inovasi');if(!$detail||isset($detail['mahasiswa_
 foreach(['pending-consent','unverified-source','expired-award','withdrawn-award'] as $slug)if($s->publicDetail($slug)!==null)throw new RuntimeException('Ineligible record visible: '.$slug);
 try{$s->publicDetail('bad/slug');throw new RuntimeException('Invalid slug accepted.');}catch(InvalidArgumentException $e){}
 try{$s->publicList(['page'=>10001]);throw new RuntimeException('Unbounded page accepted.');}catch(InvalidArgumentException $e){}
-echo "F02-P04 MySQL positive/negative eligibility tests PASS\\n";
+echo "F02-P04 MySQL positive/negative eligibility tests PASS\n";
