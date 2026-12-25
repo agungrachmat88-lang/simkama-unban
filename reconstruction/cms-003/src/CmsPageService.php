@@ -28,8 +28,8 @@ final class CmsPageService
         $this->authorization->require($actorId,$this->permissionCode($d['page_type'],'CREATE'),self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
         $this->pdo->beginTransaction();
         try {
-            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,summary,body,page_type,category,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:summary,:body,:type,:category,'DRAFT',:actor,NULL,NULL,:until,NOW(),NOW())");
-            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'type'=>$d['page_type'],'category'=>$d['category'],'actor'=>$actorId,'until'=>$d['valid_until']]);
+            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,seo_title,seo_description,summary,body,page_type,category,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:seo_title,:seo_description,:summary,:body,:type,:category,'DRAFT',:actor,NULL,NULL,:until,NOW(),NOW())");
+            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title'],'seo_description'=>$d['seo_description'],'summary'=>$d['summary'],'body'=>$d['body'],'type'=>$d['page_type'],'category'=>$d['category'],'actor'=>$actorId,'until'=>$d['valid_until']]);
             $id=(int)$this->pdo->lastInsertId();
             $this->snapshot($id,$d,'DRAFT',$actorId,'Initial draft');
             $this->audit->record($actorId,$this->eventCode($d['page_type'],'DRAFT_CREATED'),'cms_page',$id,[],$ip);
@@ -48,8 +48,8 @@ final class CmsPageService
             $this->authorization->require($actorId,$this->permissionCode($existingType,'EDIT'),self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
             if($d['page_type']!==$existingType)throw new CmsPageValidation('Content type cannot be changed after creation.');
             if($row['status']!=='DRAFT')throw new CmsPageConflict();
-            $q=$this->pdo->prepare("UPDATE cms_page SET slug=:slug,title=:title,summary=:summary,body=:body,category=:category,valid_until=:until,updated_at=NOW() WHERE id=:id AND status='DRAFT'");
-            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'until'=>$d['valid_until'],'id'=>$pageId]);
+            $q=$this->pdo->prepare("UPDATE cms_page SET slug=:slug,title=:title,seo_title=:seo_title,seo_description=:seo_description,summary=:summary,body=:body,category=:category,valid_until=:until,updated_at=NOW() WHERE id=:id AND status='DRAFT'");
+            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title'],'seo_description'=>$d['seo_description'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'until'=>$d['valid_until'],'id'=>$pageId]);
             if($q->rowCount()!==1)throw new CmsPageConflict();
             $this->snapshot($pageId,$d,'DRAFT',$actorId,'Draft updated');
             $this->audit->record($actorId,$this->eventCode($d['page_type'],'DRAFT_UPDATED'),'cms_page',$pageId,[],$ip);
@@ -62,7 +62,7 @@ final class CmsPageService
         if($pageId<1)throw new CmsPageValidation('Invalid page identifier.');
         $this->pdo->beginTransaction();
         try {
-            $q=$this->pdo->prepare('SELECT id,slug,title,summary,body,page_type,category,status,author_user_id,valid_until,CASE WHEN valid_until IS NOT NULL AND valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired FROM cms_page WHERE id=:id FOR UPDATE');
+            $q=$this->pdo->prepare('SELECT id,slug,title,seo_title,seo_description,summary,body,page_type,category,status,author_user_id,valid_until,CASE WHEN valid_until IS NOT NULL AND valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired FROM cms_page WHERE id=:id FOR UPDATE');
             $q->execute(['id'=>$pageId]); $p=$q->fetch(PDO::FETCH_ASSOC);
             if(!$p)throw new CmsPageNotFound();
             $this->authorization->require($actorId,$this->permissionCode((string)$p['page_type'],'PUBLISH'),self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
@@ -88,7 +88,7 @@ final class CmsPageService
     public function publicBySlug(string $slug):array
     {
         if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))throw new CmsPageNotFound();
-        $q=$this->pdo->prepare("SELECT id,slug,title,summary,body,page_type,category,status,published_at,valid_until,created_at,updated_at FROM cms_page WHERE slug=:slug AND page_type IN ('GENERAL','SERVICE','PROFILE','FAQ') AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
+        $q=$this->pdo->prepare("SELECT id,slug,title,seo_title,seo_description,summary,body,page_type,category,status,published_at,valid_until,created_at,updated_at FROM cms_page WHERE slug=:slug AND page_type IN ('GENERAL','SERVICE','PROFILE','FAQ') AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW()) LIMIT 1");
         $q->execute(['slug'=>$slug]); $p=$q->fetch(PDO::FETCH_ASSOC); if(!$p)throw new CmsPageNotFound(); return $this->normalize($p);
     }
 
@@ -310,14 +310,17 @@ final class CmsPageService
     private function snapshot(int $id,array $d,string $status,int $actor,string $note):void
     {
         $q=$this->pdo->prepare('SELECT COALESCE(MAX(version_no),0)+1 FROM cms_content_revision WHERE page_id=:id'); $q->execute(['id'=>$id]); $v=(int)$q->fetchColumn();
-        $q=$this->pdo->prepare('INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(:id,:v,:slug,:title,:category,:body,:status,:actor,:note,NOW())');
-        $q->execute(['id'=>$id,'v'=>$v,'slug'=>$d['slug'],'title'=>$d['title'],'category'=>$d['category']??null,'body'=>$d['body'],'status'=>$status,'actor'=>$actor,'note'=>$note]);
+        $q=$this->pdo->prepare('INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,seo_title_snapshot,seo_description_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(:id,:v,:slug,:title,:seo_title,:seo_description,:category,:body,:status,:actor,:note,NOW())');
+        $q->execute(['id'=>$id,'v'=>$v,'slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title']??null,'seo_description'=>$d['seo_description']??null,'category'=>$d['category']??null,'body'=>$d['body'],'status'=>$status,'actor'=>$actor,'note'=>$note]);
     }
     private function validate(array $i):array
     {
-        $slug=$i['slug']??null;$title=$i['title']??null;$body=$i['body']??null;$summary=$i['summary']??null;$type=$i['page_type']??'GENERAL';$category=$i['category']??null;$until=$i['valid_until']??null;
+        $slug=$i['slug']??null;$title=$i['title']??null;$body=$i['body']??null;$summary=$i['summary']??null;$type=$i['page_type']??'GENERAL';$category=$i['category']??null;$until=$i['valid_until']??null;$seoTitle=$i['seo_title']??null;$seoDescription=$i['seo_description']??null;
         if(!is_string($slug)||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug)||strlen($slug)>220)throw new CmsPageValidation('Invalid slug.');
         if(!is_string($title)||trim($title)===''||$this->charLength($title)>200)throw new CmsPageValidation('Invalid title.');
+        if($seoTitle!==null&&(!is_string($seoTitle)||$this->charLength($seoTitle)>200||preg_match('//u',$seoTitle)!==1||preg_match('/[\\x00-\\x1F\\x7F]/u',$seoTitle)))throw new CmsPageValidation('Invalid SEO title.');
+        if($seoDescription!==null&&(!is_string($seoDescription)||$this->charLength($seoDescription)>320||preg_match('//u',$seoDescription)!==1||preg_match('/[\\x00-\\x1F\\x7F]/u',$seoDescription)))throw new CmsPageValidation('Invalid SEO description.');
+        $seoTitle=$seoTitle===null||trim($seoTitle)===''?null:trim($seoTitle);$seoDescription=$seoDescription===null||trim($seoDescription)===''?null:trim($seoDescription);
         if(!is_string($body)||trim($body)===''||strlen($body)>100000||preg_match('//u',$body)!==1)throw new CmsPageValidation('Invalid body.');
         if($summary!==null&&(!is_string($summary)||$this->charLength($summary)>500))throw new CmsPageValidation('Invalid summary.');
         if(!is_string($type)||!in_array($type,self::PAGE_TYPES,true))throw new CmsPageValidation('Invalid page type.');
@@ -327,7 +330,7 @@ final class CmsPageService
             $date=\DateTimeImmutable::createFromFormat('!Y-m-d H:i:s',$until);$errors=\DateTimeImmutable::getLastErrors();
             if(!$date||($errors!==false&&($errors['warning_count']>0||$errors['error_count']>0))||$date->format('Y-m-d H:i:s')!==$until)throw new CmsPageValidation('Invalid expiry.');
         }
-        return ['slug'=>$slug,'title'=>trim($title),'summary'=>$summary,'body'=>$body,'page_type'=>$type,'category'=>$category,'valid_until'=>$until];
+        return ['slug'=>$slug,'title'=>trim($title),'seo_title'=>$seoTitle,'seo_description'=>$seoDescription,'summary'=>$summary,'body'=>$body,'page_type'=>$type,'category'=>$category,'valid_until'=>$until];
     }
     private function charLength(string $value):int
     {
@@ -337,7 +340,7 @@ final class CmsPageService
     }
     private function normalize(array $p):array
     {
-        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)$p['body'],'page_type'=>(string)$p['page_type'],'category'=>isset($p['category'])&&$p['category']!==null?(string)$p['category']:null,'status'=>(string)$p['status'],'published_at'=>isset($p['published_at'])&&$p['published_at']!==null?(string)$p['published_at']:null,'valid_until'=>isset($p['valid_until'])&&$p['valid_until']!==null?(string)$p['valid_until']:null];
+        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'seo_title'=>isset($p['seo_title'])&&$p['seo_title']!==null?(string)$p['seo_title']:null,'seo_description'=>isset($p['seo_description'])&&$p['seo_description']!==null?(string)$p['seo_description']:null,'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)$p['body'],'page_type'=>(string)$p['page_type'],'category'=>isset($p['category'])&&$p['category']!==null?(string)$p['category']:null,'status'=>(string)$p['status'],'published_at'=>isset($p['published_at'])&&$p['published_at']!==null?(string)$p['published_at']:null,'valid_until'=>isset($p['valid_until'])&&$p['valid_until']!==null?(string)$p['valid_until']:null];
     }
 }
 class CmsPageValidation extends RuntimeException {}
