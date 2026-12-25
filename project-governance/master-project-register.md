@@ -330,7 +330,7 @@ The primary Artifact Register has reached its practical row capacity. The follow
 
 - CMS-005 specification: `docs/cms/CMS-005-admin-workspace-ui-foundation.md`; implementation `reconstruction/cms-005/`; runtime UI `admin.html`, `assets/admin.css`, `assets/admin.js`; final report `docs/cms/CMS-005-final-acceptance-report.md`.
 - CMS-005 merged-main Dropbox source snapshot: Paper `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 1; 15-file manifest, source and report read back.
-- CMS-005 Dropbox final acceptance report: Paper `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 2; canonical report and AC-10 PASS read back.
+- CMS-005 Dropbox final acceptance report: Paper `id:bGi8Yah1SZ0AAAAAAAABOQ` revision 3; canonical report and AC-10 PASS read back.
 - CMS-005 CI evidence: run `51697364243` SUCCESS (HTTP 19/19, MySQL 25/25, Chromium 22/22, package PASS); final browser-preservation run `51698219952` SUCCESS (HTTP 19/19, MySQL 25/25, Chromium 24/24, package PASS); CMS-003/CMS-004 regressions SUCCESS.
 - CMS-005 post-merge package artifact `17813173407`, 103,506 bytes, SHA-256 `c4dd071a5ee59edddb07214424aeeeca25cc1c0907ecc5ca4462f8c6f41801ba`; inner ZIP SHA-256 `bed1117d1f16e406d38e967325835a1964d9518c593b0c5019c912cc087b5bef`; 61/61 manifest checksums PASS; forbidden fixtures 0.
 
