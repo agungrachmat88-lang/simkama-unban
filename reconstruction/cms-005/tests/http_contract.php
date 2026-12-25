@@ -70,4 +70,4 @@ $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages/0',$origin,['__Host-sim
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages',$origin,[],'',['page'=>'1']));$assert($r->status===401,'Unauthenticated page list was accepted.');
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages/23/preview',$origin,['__Host-simkama_session'=>$token],''));$assert($r->status===200,'CMS-003 preview route regressed.');
 
-echo "CMS-005 HTTP contract: {$checks}/16 assertions PASS\n";
+echo "CMS-005 HTTP contract: {$checks}/19 assertions PASS\n";
