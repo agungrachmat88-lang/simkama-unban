@@ -40,7 +40,7 @@ final class CmsNavigationService
         $this->authorization->require($actorId, 'CMS_NAVIGATION_READ', self::SCOPE_TYPE, self::SCOPE_REF_TYPE, self::SCOPE_REF_ID);
         $nav = $this->findPrimary();
         if ($nav === null) return ['navigation'=>null,'items'=>[]];
-        $q = $this->pdo->prepare('SELECT id,navigation_id,parent_item_id,page_id,label,target_type,target_value,sort_order,is_visible FROM cms_navigation_item WHERE navigation_id=:nav ORDER BY COALESCE(parent_item_id,id),sort_order,id');
+        $q = $this->pdo->prepare('SELECT id,navigation_id,parent_item_id,page_id,label,target_type,target_value,sort_order,is_visible FROM cms_navigation_item WHERE navigation_id=:nav ORDER BY parent_item_id IS NOT NULL,COALESCE(parent_item_id,id),sort_order,id');
         $q->execute(['nav'=>$nav['id']]);
         $items = [];
         foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $row) {
