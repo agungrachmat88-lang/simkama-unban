@@ -58,11 +58,22 @@ jobs:
           mysql -h 127.0.0.1 -uroot -pcms011_test_password cms011_test < reconstruction/cms-011/migrations/20261225_cms011_seo_metadata.sql
           columns="$(mysql -N -h 127.0.0.1 -uroot -pcms011_test_password cms011_test -e "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='cms011_test' AND ((table_name='cms_page' AND column_name IN ('seo_title','seo_description')) OR (table_name='cms_content_revision' AND column_name IN ('seo_title_snapshot','seo_description_snapshot')))")"
           test "$columns" = "4"
+      - name: MySQL sitemap and robots publication-window integration
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: cms011_http_test
+          DB_USER: root
+          DB_PASSWORD: cms011_test_password
+          DB_PORT: 3306
+        run: |
+          mysql -h 127.0.0.1 -uroot -pcms011_test_password -e "CREATE DATABASE cms011_http_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+          php reconstruction/cms-011/tests/mysql_sitemap.php
       - name: PHP syntax and canonical-origin contract
         run: |
           php -l reconstruction/cms-011/src/CmsSeoService.php
           php -l reconstruction/cms-011/src/CmsSeoHttpController.php
           php -l reconstruction/cms-011/tests/http_contract.php
+          php -l reconstruction/cms-011/tests/mysql_sitemap.php
           php -l reconstruction/cms-003/src/CmsPageService.php
           php -l reconstruction/cms-004/src/CmsPublicPageController.php
           php -l reconstruction/cms-006/src/CmsEditorialPublicController.php
