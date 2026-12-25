@@ -50,7 +50,7 @@ final class CmsScholarshipPublicController
             }
             $form='<form class="filters" method="get"><input type="hidden" name="period" value="'.$this->escape($period).'"><label for="scholarship-search">Cari beasiswa</label><input id="scholarship-search" name="search" maxlength="100" value="'.$this->escape($search).'"><label for="scholarship-category">Kategori</label><input id="scholarship-category" name="category" maxlength="80" value="'.$this->escape($category).'"><button type="submit">Terapkan</button></form>';
             $content='<div class="section-top"><p class="eyebrow">SIMKAMA UNBAN · PENGEMBANGAN MAHASISWA</p><h1>'.$this->escape($title).'</h1><p>Informasi peluang beasiswa berdasarkan sumber resmi penyedia.</p><a class="switch" href="/beasiswa?period='.$switch.'">'.$switchLabel.'</a></div>'.$form.'<section class="scholarships">'.$items.'</section>'.$pagination;
-            return new HttpResponse(200,$this->headers(),$this->shell($title,$content));
+            return new HttpResponse(200,$this->headers(),$this->shell($title,$content,$title,'Informasi beasiswa resmi untuk mahasiswa Universitas Bandung.','/beasiswa'));
         }catch(CmsPageValidation $e){return $this->errorPage(400,'Permintaan tidak valid','Parameter pencarian atau filter beasiswa tidak valid.');}
         catch(Throwable $e){return $this->errorPage(503,'Layanan sementara tidak tersedia','Silakan coba kembali beberapa saat lagi.');}
     }
