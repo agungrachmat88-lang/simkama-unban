@@ -605,7 +605,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **CMS-004 boundary:** No admin dashboard/editor, media, news/announcements, scheduler, rich text, official content, student data, production migration, hosting certification or deployment.
 
-**Latest project position:** CMS-001 through CMS-006, GOV-009 and GOV-010 are ACCEPTED / CLOSED within their exact scopes. CMS-006 — News and Announcements Publishing Foundation — is ACCEPTED / CLOSED under ACC-CMS-006 after 10/10 criteria PASS, full regression CI, source/package archive and MPR read-back. Agenda/Event Management is deferred; CMS-007 is NOT REGISTERED and requires a separate GOV-011 scope/dependency review before implementation. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
+**Latest project position:** CMS-001 through CMS-006 and GOV-009/GOV-010 are ACCEPTED / CLOSED within their exact scopes. GOV-011 — Post-CMS-006 Agenda and Event Scope/Dependency Review — is IN PROGRESS as the sole active work item. CMS-007 — Agenda and Event Information Publishing Foundation — remains NOT REGISTERED until GOV-011 is accepted and closed. P65-RB.03 remains ACCEPTED / CLOSED for controlled technical reconstruction only. Production approval remains NO.
 
 ## 20. GOV-009 — CMS Next-Work Scope and Dependency Review
 
@@ -660,3 +660,17 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **Package integrity:** PR candidate artifact `17815539016` (218,156 bytes; SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`) and post-merge integrated package artifact `17814454881` (110,971 bytes; outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`; inner ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`); post-merge 64/64 checksums verified; no CMS-006 tests included in runtime package.
 
 **Production boundary:** no production migration, role grants, user provisioning, official content, student/staff data, hosting upload or deployment. CMS-007 is NOT REGISTERED; GOV-011 review is required before subsequent implementation.
+
+
+## 24. GOV-011 — Post-CMS-006 Agenda and Event Scope/Dependency Review
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-011 | Post-CMS-006 Agenda and Event Scope/Dependency Review | Review CMS-001–CMS-006, event information requirements, event data model, public agenda routes, RBAC, operational registration boundary and package dependencies; define next bounded work | IN PROGRESS — governance review only | Draft decision artifact `docs/governance/GOV-011-post-cms006-agenda-event-scope-review.md` commit `26b637823ea42290c481ce66bf56ff147d482590`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 1; GOV11-01–09 PASS, GOV11-10 archive/MPR final read-back pending. |
+| CMS-007 | Agenda and Event Information Publishing Foundation | Candidate only: informational EVENT content type, structured date/time and location metadata, published-only public agenda; no registration/RSVP/attendance or participant data | NOT REGISTERED — gated by GOV-011 acceptance/closure | No implementation authorized. Candidate scope is documented in GOV-011; register only after GOV-011 acceptance and closure. |
+
+**GOV-011 current decision:** REVIEW — 9/10 criteria PASS; GOV11-10 remains pending final dual-archive and MPR read-back. CMS-007 remains NOT REGISTERED. No application implementation is included in GOV-011.
+
+**GOV-011 artifact:** GitHub `docs/governance/GOV-011-post-cms006-agenda-event-scope-review.md` commit `26b637823ea42290c481ce66bf56ff147d482590`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABUg` revision 1. Final acceptance report and MPR read-back remain pending.
+
+**CMS-007 boundary candidate:** Informational agenda/event publishing only. No RSVP, registration submission, attendance, capacity, participant records, payments, recurring events, calendar sync, media upload, production role grants, real student/staff data, production migration or deployment. Production approval remains NO.
