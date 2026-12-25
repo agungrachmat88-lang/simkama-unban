@@ -15,6 +15,9 @@ use Simkama\Cms007\CmsEventService;
 use Simkama\Cms008\CmsScholarshipHttpController;
 use Simkama\Cms008\CmsScholarshipPublicController;
 use Simkama\Cms008\CmsScholarshipService;
+use Simkama\Cms008\CmsScholarshipHttpController;
+use Simkama\Cms008\CmsScholarshipPublicController;
+use Simkama\Cms008\CmsScholarshipService;
 use Simkama\Cms\CmsPageService;
 
 $root=dirname(__DIR__,3);
