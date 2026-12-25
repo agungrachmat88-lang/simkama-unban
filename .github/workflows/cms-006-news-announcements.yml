@@ -13,6 +13,8 @@ on:
       - 'reconstruction/cms-004/tests/**'
       - 'reconstruction/cms-005/tests/**'
       - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-20/tests/auth_http.php'
       - 'reconstruction/rb03-28/bootstrap.php'
       - 'reconstruction/rb03-29/**'
       - 'admin.html'
@@ -49,7 +51,10 @@ jobs:
           php -l reconstruction/cms-004/tests/mysql_public_rendering.php
           php -l reconstruction/cms-005/tests/mysql_admin_workspace.php
           php -l reconstruction/rb03-19/public/index.php
+          php -l reconstruction/rb03-20/src/AuthHttpController.php
+          php -l reconstruction/rb03-20/tests/auth_http.php
           php -l reconstruction/rb03-28/bootstrap.php
+          php reconstruction/rb03-20/tests/auth_http.php
           php reconstruction/cms-003/tests/http_contract.php
           php reconstruction/cms-004/tests/http_contract.php
           php reconstruction/cms-005/tests/http_contract.php
@@ -164,10 +169,13 @@ jobs:
           php -l dist/rb03-29/htdocs/index.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-006/src/CmsEditorialPublicController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-007/src/CmsEventService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-007/src/CmsEventHttpController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-007/src/CmsEventPublicController.php
           (cd dist/rb03-29 && find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
           (cd dist/rb03-29 && zip -qr SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip htdocs)
           sha256sum dist/rb03-29/SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip
-      - name: Archive CMS-006 candidate package
+      - name: Archive CMS-007 candidate package
         uses: actions/upload-artifact@v4
         with:
           name: simkama-unban-cms-007-agenda-event-candidate
