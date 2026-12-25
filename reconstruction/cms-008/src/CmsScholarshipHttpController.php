@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Simkama\Cms007;
+namespace Simkama\Cms008;
 
 use PDO;
 use PDOException;
