@@ -60,8 +60,9 @@ Package includes CMS-006 README, candidate migration and public controller under
 - Dropbox source snapshot part 2: `id:bGi8Yah1SZ0AAAAAAAABQw` revision 1 — core service, API, session capabilities, bootstrap, front controller and admin markup.
 - Dropbox source snapshot part 3: `id:bGi8Yah1SZ0AAAAAAAABRQ` revision 1 — admin UI, homepage, CI and package controls.
 - Each source snapshot document was read back; source code, test and manifest sections were present.
-- Dropbox final acceptance report `id:bGi8Yah1SZ0AAAAAAAABSA` revision 2 was read back.
-- GitHub MPR `project-governance/master-project-register.md` and Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` revision 238 were read back with CMS-006 ACCEPTED / CLOSED.
+- Dropbox final acceptance report `id:bGi8Yah1SZ0AAAAAAAABSA` was read back.
+- Dropbox post-merge package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABUA` revision 1 was read back; 64/64 entries were independently verified.
+- GitHub MPR `project-governance/master-project-register.md` and Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` was read back with CMS-006 ACCEPTED / CLOSED.
 - Package artifact and 64-entry checksum manifest were independently downloaded and verified.
 
 ## 6. Security and production boundary
