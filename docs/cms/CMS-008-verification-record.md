@@ -73,6 +73,7 @@ GitHub artifact ID 17820610276, simkama-unban-cms-008-scholarship-candidate:
 - GitHub merge commit: 2b88ece23f2b47128abd2132c3bfc22fd1477603
 - GitHub CI run: https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51713381236
 - Dropbox verification record: id:bGi8Yah1SZ0AAAAAAAABcA
+- Dropbox merged-main source snapshot: id:bGi8Yah1SZ0AAAAAAAABdA (revision 1).
 - Dropbox final acceptance report: id:bGi8Yah1SZ0AAAAAAAABbg
 - Dropbox Master Project Register: id:bGi8Yah1SZ0AAAAAAAAABw
 - GitHub Master Project Register: project-governance/master-project-register.md
