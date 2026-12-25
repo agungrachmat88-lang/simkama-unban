@@ -10,15 +10,16 @@ mkdir -p "$OUT" "$PRIVATE"
 cp "$PACKAGE/.htaccess" "$OUT/.htaccess"
 cp "$PACKAGE/index.php" "$OUT/index.php"
 cp "$ROOT/index.html" "$OUT/index.html"
+cp "$ROOT/admin.html" "$OUT/admin.html"
 cp -a "$ROOT/assets" "$OUT/assets"
 cp "$PACKAGE/_simkama_private/.htaccess" "$OUT/_simkama_private/.htaccess"
-for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cms-004; do
+for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cms-004 cms-005; do
   test -d "$SOURCE/$module"
   cp -a "$SOURCE/$module" "$PRIVATE/$module"
 done
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
-Work: CMS-004 public CMS page rendering / P65-RB.03-29 package candidate
+Work: CMS-005 admin workspace and page management UI / CMS-004 public page rendering / P65-RB.03-29 package candidate
 Provenance: NEWLY_RECONSTRUCTED from accepted RB03-16/18/19/20/21/22/28 modules plus CMS-003 page management and CMS-004 public HTML rendering.
 Production approval: NO.
 Database migration: NOT INCLUDED OR EXECUTED.
