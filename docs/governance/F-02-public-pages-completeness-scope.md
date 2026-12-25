@@ -399,3 +399,67 @@ All workflows below completed SUCCESS against the same validated head `f8942a9ff
 - No production migration, merge, production deployment or paid resource usage was performed.
 
 **Final status: F02-P02 = FULL PASS / CLOSED (technical implementation scope only). Do not repeat or reopen absent a defect or formally approved change. F02-P01 and P03 remain CLOSED. F-02 overall remains IN PROGRESS / NOT ACCEPTED because P04–P09 and overall F-02 acceptance remain open. F-01 remains OPEN / NOT ACCEPTED.**
+
+
+## 16. Final acceptance record — F02-P02 Layanan Mahasiswa
+
+**Decision: FULL PASS / CLOSED — technical implementation acceptance only.**  
+**Validated PR head:** `f8942a9ffb8f181d5514ca12d7998fb6fdb18492`.  
+**PR:** [#36](https://github.com/agungrachmat88-lang/simkama-unban/pull/36), remains DRAFT / OPEN / UNMERGED.
+
+### Scope delivered
+- Public directory route `GET /layanan`, allowlisted to existing CMS `SERVICE` page type.
+- Detail content reuses published-only `GET /pages/{slug}`.
+- No duplicate table, migration, CMS lifecycle, role, permission grant, transactional workflow or fabricated production service record.
+- Existing publication-window predicate and bounded search/pagination are reused from CMS-003.
+- Controller is GET-only, escapes output, returns generic error states, and applies restrictive security headers.
+- Empty/no-result state is explicit; page copy describes informational service guidance and does not claim online transactions.
+
+### Dedicated browser evidence
+F-02 workflow [51829087119](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087119) — all jobs SUCCESS:
+- `service-browser`: PASS using isolated PHP server and synthetic fixtures.
+- `browser`: PASS.
+- `profile-browser`: PASS (P01 regression).
+- `mysql-integration`: PASS.
+- `php-contract`: PASS.
+- `fixed-htdocs-package`: PASS.
+
+Dedicated service browser checks:
+- Desktop 1440×900, tablet 768×1024, mobile 390×844.
+- HTTP 200, correct page heading, two isolated synthetic service cards and canonical detail link.
+- Search for “Konsultasi” returns the matching record.
+- No-result state returns HTTP 200 and truthful empty-state copy.
+- No horizontal overflow at all three viewport widths.
+- Desktop/tablet/mobile screenshots archived in CI artifact `f02-p02-service-browser-evidence` with 90-day retention.
+- Browser fixture is test-only; no production database or real institutional service data is accessed.
+
+### Same-head regression evidence
+All workflows below ran against the validated head and completed SUCCESS:
+- F-02: [51829087119](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087119)
+- CMS-003: [51829087202](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087202)
+- CMS-004: [51829087132](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087132)
+- CMS-009: [51829087129](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087129)
+- CMS-008: [51829087128](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087128)
+- CMS-010: [51829087126](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087126)
+- GOV-017: [51829087118](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087118)
+- CMS-005: [51829087112](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087112)
+- GOV-016: [51829087107](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51829087107)
+
+### Acceptance gate disposition
+| Gate | Result | Evidence |
+|---|---|---|
+| G1 Scope traceability | PASS | SERVICE allowlist, existing CMS source and page detail |
+| G2 Route correctness | PASS | GET /layanan and /pages/{slug}; front-controller/package checks |
+| G3 Publication integrity | PASS | Disposable MySQL published-only/type-isolation and publication-window tests |
+| G4 Privacy/security | PASS | Bounded queries, parameterized source, escaping, generic errors, security headers |
+| G5 UX states | PASS | Populated, search, no-result, invalid and unavailable response contracts |
+| G6 Responsive/accessibility | PASS | Playwright desktop/tablet/mobile, semantic search controls, no-overflow checks |
+| G7 CMS reuse | PASS | CMS-003 page lifecycle and CMS-004 detail renderer reused; no duplicate schema/IAM |
+| G8 Regression | PASS | All eight same-head CMS/governance regression workflows listed above |
+| G9 Evidence/archive | PASS | Source/test read-back, CI run records and browser screenshot artifact |
+| G10 Release/cost boundary | PASS | Isolated CI only; no Railway usage, production migration, merge or deployment |
+
+### Defect disposition and limitations
+No unresolved F02-P02 implementation defect was identified in the validated code, browser checks, MySQL integration, package boundary or regression workflows. The isolated browser fixtures intentionally contain synthetic records and are not published content. Actual service names, requirements, responsible units, channels and procedures must be verified by their institutional owners before publication. This is a content approval/release prerequisite, not an open technical defect.
+
+**Final status: F02-P02 = FULL PASS / CLOSED (technical implementation scope only).** Do not repeat or reopen absent a defect or formally approved change. F02-P01 and F02-P03 remain closed. F-02 overall remains IN PROGRESS / NOT ACCEPTED because other page families remain unaccepted. F-01 remains OPEN / NOT ACCEPTED. PR #36 remains draft/open/unmerged; no production release is authorized.
