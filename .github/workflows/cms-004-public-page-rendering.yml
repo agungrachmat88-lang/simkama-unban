@@ -67,7 +67,7 @@ jobs:
       - name: Verify static homepage, assets, deep route and private denial
         run: |
           test "$(curl -s -o /tmp/home -w '%{http_code}' http://127.0.0.1:8080/)" = "200"
-          grep -q 'Ruang tumbuh' /tmp/home
+          grep -q 'Ruang untuk bertumbuh' /tmp/home
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/assets/style.css)" = "200"
           test "$(curl -s -o /tmp/admin -w '%{http_code}' http://127.0.0.1:8080/admin.html)" = "200"
           grep -q 'noindex,nofollow' /tmp/admin
@@ -164,7 +164,7 @@ jobs:
       - name: Verify live public HTML, JSON compatibility and homepage
         run: |
           test "$(curl -s -o /tmp/cms-home -w '%{http_code}' http://127.0.0.1/)" = "200"
-          grep -q 'Ruang tumbuh' /tmp/cms-home
+          grep -q 'Ruang untuk bertumbuh' /tmp/cms-home
           test "$(curl -s -o /tmp/cms-html -w '%{http_code}' http://127.0.0.1/pages/http-page)" = "200"
           grep -q 'Halaman HTTP' /tmp/cms-html
           grep -q '&lt;script&gt;alert(1)&lt;/script&gt;' /tmp/cms-html
