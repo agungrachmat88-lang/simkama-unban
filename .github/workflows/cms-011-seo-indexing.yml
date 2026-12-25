@@ -20,12 +20,43 @@ on:
 jobs:
   php-contract:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: cms011_test_password
+          MYSQL_DATABASE: cms011_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pcms011_test_password"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           extensions: mbstring,pdo_mysql
+      - name: Idempotent migration smoke test on disposable MySQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mysql-client
+          mysql -h 127.0.0.1 -uroot -pcms011_test_password cms011_test <<'SQL'
+          CREATE TABLE cms_page (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(200) NOT NULL
+          ) ENGINE=InnoDB;
+          CREATE TABLE cms_content_revision (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            title_snapshot VARCHAR(200) NOT NULL
+          ) ENGINE=InnoDB;
+          SQL
+          mysql -h 127.0.0.1 -uroot -pcms011_test_password cms011_test < reconstruction/cms-011/migrations/20261225_cms011_seo_metadata.sql
+          mysql -h 127.0.0.1 -uroot -pcms011_test_password cms011_test < reconstruction/cms-011/migrations/20261225_cms011_seo_metadata.sql
+          columns="$(mysql -N -h 127.0.0.1 -uroot -pcms011_test_password cms011_test -e "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='cms011_test' AND ((table_name='cms_page' AND column_name IN ('seo_title','seo_description')) OR (table_name='cms_content_revision' AND column_name IN ('seo_title_snapshot','seo_description_snapshot')))")"
+          test "$columns" = "4"
       - name: PHP syntax and canonical-origin contract
         run: |
           php -l reconstruction/cms-011/src/CmsSeoService.php
