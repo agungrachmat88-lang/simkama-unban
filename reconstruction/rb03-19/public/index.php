@@ -9,6 +9,8 @@ use Simkama\Http\HttpResponse;
 use Simkama\F02\CmsPublicDirectoryController;
 use Simkama\F02\OrmawaDirectoryController;
 use Simkama\F02\OrmawaDirectoryService;
+use Simkama\F02\AchievementDirectoryService;
+use Simkama\F02\AchievementDirectoryController;
 use Simkama\Cms\CmsPageHttpController;
 use Simkama\Cms004\CmsPublicPageController;
 use Simkama\Cms006\CmsEditorialPublicController;
@@ -63,6 +65,14 @@ try{
     if($request->path==='/profil'||$request->path==='/layanan'){
         $directory=new CmsPublicDirectoryController(static fn(string $type,array $filters):array=>CmsPageService::fromPdo($controllers[12])->publicDirectoryList($type,$filters));
         $directory->handle($request)->send();
+    }
+    if($request->path==='/prestasi'||str_starts_with($request->path,'/prestasi/')){
+        $achievementService=new AchievementDirectoryService($controllers[12]);
+        $achievementController=new AchievementDirectoryController(
+            static fn(array $filters):array=>$achievementService->publicList($filters),
+            static fn(string $slug):?array=>$achievementService->publicDetail($slug)
+        );
+        $achievementController->handle($request)->send();
     }
     if($request->path==='/organisasi'){
         $directoryService=new OrmawaDirectoryService($controllers[12]);
