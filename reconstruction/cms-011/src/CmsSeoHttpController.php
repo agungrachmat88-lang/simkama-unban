@@ -24,16 +24,22 @@ final class CmsSeoHttpController
         if ($request->method!=='GET') return $this->notFound();
         if (!self::validOrigin($this->origin)) return new HttpResponse(503, ['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'no-store'], 'SEO origin is not configured.');
         if ($request->path==='/robots.txt') {
-            $body="User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /preview\nSitemap: ".$this->origin."/sitemap.xml\n";
+            $body="User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /preview\nSitemap: ".$this->origin."/sitemap.xml\n";
             return new HttpResponse(200,['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'public, max-age=300','X-Content-Type-Options'=>'nosniff'],$body);
         }
         if ($request->path!=='/sitemap.xml') return $this->notFound();
         try {
             $urls=[$this->origin.'/', $this->origin.'/news', $this->origin.'/announcements', $this->origin.'/agenda', $this->origin.'/beasiswa', $this->origin.'/faq'];
-            foreach ($this->service->publicEntries() as $entry) $urls[]=$this->origin.$entry['path'];
-            $urls=array_values(array_unique($urls));
             $xml='<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-            foreach ($urls as $url) $xml.='<url><loc>'.htmlspecialchars($url,ENT_XML1|ENT_QUOTES,'UTF-8').'</loc></url>';
+            foreach (array_values(array_unique($urls)) as $url) $xml.='<url><loc>'.htmlspecialchars($url,ENT_XML1|ENT_QUOTES,'UTF-8').'</loc></url>';
+            foreach ($this->service->publicEntries() as $entry) {
+                $url=$this->origin.$entry['path'];
+                $xml.='<url><loc>'.htmlspecialchars($url,ENT_XML1|ENT_QUOTES,'UTF-8').'</loc>';
+                if (!empty($entry['lastmod'])) {
+                    try { $lastmod=(new \\DateTimeImmutable((string)$entry['lastmod']))->format('Y-m-d\\TH:i:sP'); $xml.='<lastmod>'.htmlspecialchars($lastmod,ENT_XML1|ENT_QUOTES,'UTF-8').'</lastmod>'; } catch (\\Throwable $ignored) {}
+                }
+                $xml.='</url>';
+            }
             $xml.='</urlset>';
             return new HttpResponse(200,['Content-Type'=>'application/xml; charset=utf-8','Cache-Control'=>'public, max-age=300','X-Content-Type-Options'=>'nosniff'],$xml);
         } catch (Throwable $e) {
