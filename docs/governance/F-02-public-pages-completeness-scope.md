@@ -172,4 +172,39 @@ Related regression workflows triggered by the same PR:
 
 **F02-P01/P02 status:** IMPLEMENTED / CI PASS / LIVE PREVIEW BLOCKED BY NON-ZERO COST RISK.  
 **F-02 overall status:** IN PROGRESS / NOT ACCEPTED.  
-**F-01 status:** unchanged; OPEN / NOT ACCEPTED.  
+**F-01 status:** unchanged; OPEN / NOT ACCEPTED.
+
+## 11. Implementation progress — F02-P03 ORMAWA/UKM
+
+**Status:** IMPLEMENTED IN BRANCH / CI REVALIDATION REQUIRED / PREVIEW DEFERRED / NOT ACCEPTED.
+
+### Source and route
+- Canonical master source: RB03-17 candidate schema tables `ormawa_organisasi` and `ormawa_ukm`; no duplicate master table is created.
+- Public read-only route: `GET /organisasi`.
+- Detail route: `GET /organisasi?type=ORMAWA&code={kode}` or `GET /organisasi?type=UKM&code={kode}`.
+- Filters: `type=ALL|ORMAWA|UKM`, bounded search and pagination.
+- No organization, UKM, member, officer, contact, activity, logo or achievement fixture is loaded into application/preview/production data.
+
+### Publication and disclosure gates
+The read model exposes a record only when its canonical master status is exactly `AKTIF`, a linked public profile exists, verification is `VERIFIED`, disclosure approval is recorded, publication is `PUBLISHED`, and the publication window is currently valid. Verification and disclosure approvers must be different users. Unknown statuses, pending/rejected/draft/withdrawn, future-published, expired and inactive records fail closed.
+
+### Public-field boundary
+Only master name, category, public summary, and approved public description are rendered. No leadership, membership, student identifiers, personal contacts, internal approval references or private operational tables are joined. The route is read-only; it adds no IAM role, permission grant, authoring workflow or transaction.
+
+### Implementation artifacts
+- `reconstruction/f02/src/OrmawaDirectoryService.php`
+- `reconstruction/f02/src/OrmawaDirectoryController.php`
+- `reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql`
+- `reconstruction/f02/tests/ormawa_http_contract.php`
+- `reconstruction/f02/tests/mysql_ormawa_directory.php`
+- `reconstruction/f02/tests/fixtures/f02_p03_base_schema.sql`
+- `docs/governance/F02-P03-ORMAWA-UKM-directory-specification.md`
+
+CI fixtures are synthetic and confined to the disposable GitHub Actions MySQL schema. The test suite also asserts database CHECK constraints for subject exclusivity, independent verification/disclosure approval, publication prerequisites and bounded pagination.
+
+### Release and acceptance boundary
+- No production migration execution, merge, deployment, or paid resource usage.
+- Railway live preview and viewport checks remain deferred until a genuinely no-charge environment is available.
+- CI success does not substitute for browser preview verification.
+- F02-P03 remains OPEN / NOT ACCEPTED until all applicable CI/regression checks pass and preview/accessibility gates can be completed under the no-charge condition.
+- F-01 remains OPEN / NOT ACCEPTED, unchanged.
