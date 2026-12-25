@@ -450,13 +450,15 @@ GOV-003 is accepted/closed. It reconciles P65-RB.02 work, artifact, and acceptan
 
 P65-RB.01 is accepted/closed for its baseline reconciliation and rebuild feasibility audit, with the original report recovered from Library and archived in GitHub and Dropbox. Its PASS WITH LIMITATIONS decision and all unexecuted runtime/database tests remain unchanged. GOV-004 is accepted/closed for synchronizing P65-RB.01 records in both Master Project Register copies. Pekerjaan 65 remains open. P65-RB.03 was the controlled reconstruction Work ID and is now ACCEPTED / CLOSED under GOV-CR-019. The reconstructed baseline is distinct from missing historical originals. Pekerjaan 65 remains OPEN for remaining product, institutional and production workstreams.
 
+CMS-003 is ACCEPTED / CLOSED under ACC-CMS-003 for the bounded backend page-management vertical slice: draft create/update, protected preview, separate-actor publication, revision history, audit events, and published-only public JSON read. It does not include the browser admin editor or remaining CMS modules. Production roles, official scopes, database migration, hosting certification and deployment remain NOT APPROVED.
+
 ## 10. Final acceptance record
 
 **Internal Product Owner decision:** ACCEPTED  
-**Work status:** GOV-001 through GOV-007, CMS-001/CMS-002, P65-RB.01, P65-RB.02 and P65-RB.03 are ACCEPTED / CLOSED within their stated scopes. Pekerjaan 65 remains OPEN for other workstreams.
-**Acceptance basis:** GOV-007 confirms GitHub and Dropbox MPR work, artifact, acceptance and change records through RB03-32 are synchronized and read back. RB03-32 confirms five parent gates PASS for P65-RB.03 technical reconstruction. No institutional or production approval is implied.
+**Work status:** GOV-001 through GOV-007, CMS-001/CMS-002/CMS-003, P65-RB.01, P65-RB.02 and P65-RB.03 are ACCEPTED / CLOSED within their stated scopes. Pekerjaan 65 remains OPEN for other workstreams.
+**Acceptance basis:** GOV-007 confirms GitHub and Dropbox MPR work, artifact, acceptance and change records through RB03-32 are synchronized and read back. RB03-32 confirms five parent gates PASS for P65-RB.03 technical reconstruction. ACC-CMS-003 confirms 13/13 criteria PASS, HTTP 7/7 PASS, disposable MySQL lifecycle 18/18 PASS, PHP 8.4 lint, fixed-htdocs package smoke test and GitHub artifact upload PASS. No institutional or production approval is implied.
 **P65-RB.03:** ACCEPTED / CLOSED under GOV-CR-019 for controlled technical reconstruction and integrated technical continuity only. Original P64/P65 source and Database Master v1.1 remain NOT RECOVERED; the selected RB03-17 database is NEWLY_RECONSTRUCTED. Pekerjaan 65 remains OPEN for other workstreams; official university authority/master data and production deployment remain outside this technical acceptance.  
-**Restriction:** Preserve one active Work ID at a time. CLOSED work may not be reopened without a demonstrated defect and approved Change Request.
+**Restriction:** Preserve one active Work ID at a time. For any subsequent Work ID, complete a separate scope and dependency review before execution. CLOSED work may not be reopened without a demonstrated defect and approved Change Request.
 
 ## 11. Supplemental Work Register — P65-RB.03-23
 
@@ -539,3 +541,27 @@ Dropbox Paper: design id:bGi8Yah1SZ0AAAAAAAAA1A revision 1; GOV-CR-012 id:bGi8Ya
 Dropbox Paper: GOV-CR-014 id:bGi8Yah1SZ0AAAAAAAAA4g rev1; design id:bGi8Yah1SZ0AAAAAAAAA5A rev1; report id:bGi8Yah1SZ0AAAAAAAAA5g rev1; artifact register id:bGi8Yah1SZ0AAAAAAAAA6A rev1; work/acceptance register id:bGi8Yah1SZ0AAAAAAAAA6g rev1.
 Acceptance ID: ACC-RB03-26 — ACCEPTED / CLOSED; 12/12 criteria PASS.
 Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
+
+
+## 18. CMS-003 — CMS Page Management Vertical Slice
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| CMS-003 | CMS Page Management Vertical Slice | Draft create/update, protected preview, separate-actor publish, transactional revisions, audit trail, published-only public JSON read, integrated fixed-htdocs package | ACCEPTED / CLOSED — bounded backend vertical slice only | ACC-CMS-003; 13/13 acceptance criteria PASS; HTTP contract 7/7 PASS; disposable MySQL lifecycle 18/18 PASS; PHP 8.4 lint, package smoke test and artifact upload PASS; PR #7 merged to main commit 1154a335557cbe63d86572058d22cfbc42399ce3. |
+
+**Acceptance ID:** ACC-CMS-003 — ACCEPTED / CLOSED. Final acceptance report: docs/cms/CMS-003-final-acceptance-report.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABBg revision 1.
+
+**Artifact records**
+- reconstruction/cms-003/src/CmsPageService.php
+- reconstruction/cms-003/src/CmsPageHttpController.php
+- reconstruction/cms-003/tests/http_contract.php
+- reconstruction/cms-003/tests/mysql_lifecycle.php
+- reconstruction/cms-003/tests/php_lint.sh
+- .github/workflows/cms-003-page-management.yml
+- docs/cms/CMS-003-page-management-vertical-slice.md
+- docs/cms/CMS-003-final-acceptance-report.md
+- Integration: reconstruction/rb03-28/bootstrap.php; reconstruction/rb03-19/public/index.php; reconstruction/rb03-29/build_package.sh.
+
+**GitHub package artifact:** cms-003-fixed-htdocs-candidate; artifact ID 17810628108; workflow run 51690120245; 68,556 bytes; SHA-256 30da4cd50b723bd14534a314f94c6dfb1e402be34d81d93d800534c3edce9e5f; expires 23 January 2027.
+
+**Production boundary:** CMS permissions and SYSTEM / SYSTEM / 1 are synthetic test fixtures only. The RB03-17 database remains a reconstructed candidate, not a production schema. Admin browser UI, news/announcements, media, banners, galleries, FAQ, navigation manager, scheduler and rich text remain outside CMS-003. Production migration, hosting certification, deployment and student-data processing remain NOT APPROVED.
