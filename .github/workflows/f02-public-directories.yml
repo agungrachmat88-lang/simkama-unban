@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'docs/governance/F-02-public-pages-completeness-scope.md'
+      - 'index.html'
       - 'reconstruction/f02/**'
       - 'reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql'
       - 'reconstruction/cms-003/src/CmsPageService.php'
@@ -101,3 +102,4 @@ jobs:
           grep -q "path==='/organisasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/profil'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/layanan'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q 'href="/organisasi"' index.html
