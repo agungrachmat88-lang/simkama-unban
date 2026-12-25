@@ -340,7 +340,7 @@ The primary Artifact Register has reached its practical row capacity. The follow
 | ART-CMS-006-DB-S1 | CMS-006 | CMS-006 source snapshot part 1 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABQQ` | Revision 1; spec, migration, public controller and tests read back |
 | ART-CMS-006-DB-S2 | CMS-006 | CMS-006 source snapshot part 2 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABQw` | Revision 1; CMS page service/API, session capabilities, bootstrap, front controller and admin markup read back |
 | ART-CMS-006-DB-S3 | CMS-006 | CMS-006 source snapshot part 3 | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABRQ` | Revision 1; admin UI, homepage, workflow and package controls read back |
-| ART-CMS-006-DB-AR | CMS-006 | CMS-006 final acceptance report | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABSA` | Revision 1; 10/10 acceptance matrix and final disposition read back |
+| ART-CMS-006-DB-AR | CMS-006 | CMS-006 final acceptance report | Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABSA` | Revision 2; 10/10 acceptance matrix, merged PR and post-merge package integrity read back |
 | ART-CMS-006-PKG | CMS-006 | Fixed-htdocs integrated candidate package | GitHub Actions artifacts `17815539016` (PR candidate) and `17814454881` (post-merge RB03-29) | Post-merge artifact 110,971 bytes; outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`; inner ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`; 64/64 manifest hashes PASS; CMS-006 test harness directories 0 |
 
 ## 4. Acceptance Register
@@ -654,7 +654,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **Dropbox source snapshot:** Part 1 `id:bGi8Yah1SZ0AAAAAAAABQQ` revision 1; Part 2 `id:bGi8Yah1SZ0AAAAAAAABQw` revision 1; Part 3 `id:bGi8Yah1SZ0AAAAAAAABRQ` revision 1. All three source snapshots were read back.
 
-**Dropbox final acceptance report:** `id:bGi8Yah1SZ0AAAAAAAABSA` revision 1; report and acceptance matrix read back.
+**Dropbox final acceptance report:** `id:bGi8Yah1SZ0AAAAAAAABSA` revision 2; report and acceptance matrix read back.
 
 **Package integrity:** PR candidate artifact `17815539016` (218,156 bytes; SHA-256 `881e9dec1e6213bbe7f8f87b9b3e2537df7d1dd5b6df20f008fae07dfbaa976e`) and post-merge integrated package artifact `17814454881` (110,971 bytes; outer SHA-256 `5d5bfd8868d5bed07ea152b45f725d5c14846a4cf074b2f2b0dac64e25674bac`; inner ZIP SHA-256 `c12f2ca6ef52e032f1c346f22a5a073a97e5b8629b91d8b2b5bde95358fe62de`); post-merge 64/64 checksums verified; no CMS-006 tests included in runtime package.
 
