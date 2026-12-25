@@ -120,7 +120,7 @@ Both corrected artifacts expire 25 March 2027. GitHub Actions artifacts are temp
 - Dropbox source snapshot and SHA-256 manifest: `id:bGi8Yah1SZ0AAAAAAAABIQ`, revision 3 (18 source/spec/test/integration files).
 - Dropbox package correction addendum: `id:bGi8Yah1SZ0AAAAAAAABJQ`, revision 2.
 - Dropbox work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA`, current revision.
-- Dropbox Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 191; CMS-004 work row, acceptance row, artifact-supplement link and latest project position read back.
+- Dropbox Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw`, current revision; CMS-004 work row, acceptance row, artifact-supplement link and latest project position read back.
 
 ## 8. Final decision
 
