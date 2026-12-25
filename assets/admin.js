@@ -8,6 +8,8 @@
   let currentPageCount = 1;
   let currentSearch = '';
   let currentStatus = '';
+  let currentCategory = '';
+  let currentContentType = 'PAGE';
 
   const byId = (id) => document.getElementById(id);
   const loginView = byId('login-view');
@@ -30,21 +32,29 @@
     applyPermissions();
   };
   const has = (code) => permissions[code] === true;
+  const permissionCode = (action, type = currentContentType) => {
+    const prefix = type === 'NEWS' ? 'CMS_NEWS' : type === 'ANNOUNCEMENT' ? 'CMS_ANNOUNCEMENT' : 'CMS_PAGE';
+    return prefix + '_' + action;
+  };
   const applyPermissions = () => {
     byId('nav-dashboard').hidden = !has('CMS_DASHBOARD_VIEW');
     byId('nav-pages').hidden = !(has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE'));
-    byId('new-page-button').hidden = !has('CMS_PAGE_CREATE');
-    if (!has('CMS_DASHBOARD_VIEW') && !has('CMS_PAGE_READ') && !has('CMS_PAGE_CREATE')) showView('no-access-view');
-    else if (!has('CMS_DASHBOARD_VIEW')) showView('pages-view');
-    else showView('dashboard-view');
+    byId('nav-news').hidden = !has('CMS_NEWS_READ');
+    byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
+    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ');
+    if (!any) { showView('no-access-view'); return; }
+    if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
+    if (has('CMS_PAGE_READ')) setContentType('PAGE');
+    else if (has('CMS_NEWS_READ')) setContentType('NEWS');
+    else setContentType('ANNOUNCEMENT');
   };
   const showView = (id) => {
     views.forEach((view) => { byId(view).hidden = view !== id; });
+    const activeNav = id === 'dashboard-view' ? 'nav-dashboard' :
+      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : 'nav-pages') : '';
     document.querySelectorAll('.nav-button').forEach((button) => {
-      if (button.dataset.view) {
-        if (button.dataset.view === id) button.setAttribute('aria-current','page');
-        else button.removeAttribute('aria-current');
-      }
+      if (button.id === activeNav) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
     });
   };
   class ApiError extends Error {
