@@ -33,7 +33,7 @@ final class AuthHttpController
     {
         $audit=new AuditLogger($pdo);
         $sessions=new SessionManager($pdo,$audit);
-        $throttle=new LoginThrottle($pdo,$fingerprintKey);
+        $throttle=new LoginThrottle($pdo,$fingerprintKey);\n        $authorization=new AuthorizationService($pdo);
         $auth=new AuthenticationService($pdo,$sessions,$throttle,$audit);
         return new self(
             static fn(string $username,string $password,string $ip):array=>$auth->login($username,$password,$ip),
@@ -80,7 +80,7 @@ final class AuthHttpController
             $token=$request->cookies[self::COOKIE]??null;
             $principal=($this->authenticate)(is_string($token)?$token:null);
             if(!is_array($principal)||!isset($principal['user_id'],$principal['session_id'])||!is_string($principal['username']??null))return HttpResponse::json(401,['error'=>'authentication_required']);
-            $rotated=($this->rotateCsrf)($principal,$this->clientIp());
+            $rotated=($this->rotateCsrf)($principal,$this->clientIp());\n            $capabilities=($this->capabilities)($principal);\n            if(!is_array($capabilities))return HttpResponse::json(503,['error'=>'service_unavailable']);
             if(!is_array($rotated)||!is_string($rotated['csrf_token']??null)||!preg_match('/^[a-f0-9]{64}$/D',$rotated['csrf_token'])||!is_int($rotated['expires_in']??null)||$rotated['expires_in']<1)return HttpResponse::json(503,['error'=>'service_unavailable']);
             return HttpResponse::json(200,[
                 'authenticated'=>true,
