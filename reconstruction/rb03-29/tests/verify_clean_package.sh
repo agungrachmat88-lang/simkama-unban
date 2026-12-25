@@ -20,6 +20,12 @@ test -f "$HTDOCS/_simkama_private/reconstruction/cms-007/src/CmsEventService.php
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-007/src/CmsEventHttpController.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-007/src/CmsEventPublicController.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-007/migrations/20261225_cms007_event_information.sql"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-008/README.md"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-008/src/CmsScholarshipService.php"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-008/src/CmsScholarshipHttpController.php"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-008/src/CmsScholarshipPublicController.php"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-008/migrations/20261225_cms008_scholarship_information.sql"
+test ! -e "$HTDOCS/_simkama_private/reconstruction/cms-008/tests"
 test ! -e "$HTDOCS/_simkama_private/reconstruction/cms-007/tests"
 test ! -e "$HTDOCS/_simkama_private/reconstruction/cms-006/tests"
 for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
@@ -28,4 +34,4 @@ for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
     exit 1
   fi
 done
-echo "PASS | clean fixed-htdocs package contains homepage, assets and CMS-003/004/005/006/007; no disposable test fixtures"
+echo "PASS | clean fixed-htdocs package contains homepage, assets and CMS-003/004/005/006/007/008; no disposable test fixtures"
