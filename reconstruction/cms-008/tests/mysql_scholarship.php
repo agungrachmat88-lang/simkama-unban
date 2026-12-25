@@ -90,9 +90,10 @@ $expired=$base;$expired['slug']='beasiswa-kedaluwarsa';$expired['title']='Beasis
 
 $history=$pdo->prepare('SELECT r.version_no,r.status_snapshot,r.seo_title_snapshot,r.seo_description_snapshot,s.provider_name,s.source_verified_at FROM cms_content_revision r JOIN cms_scholarship_revision s ON s.content_revision_id=r.id WHERE r.page_id=:id ORDER BY r.version_no');$history->execute(['id'=>$id]);$revisions=$history->fetchAll();
 if(count($revisions)!==3||$revisions[0]['provider_name']!=='Penyedia Resmi'||$revisions[1]['provider_name']!=='Penyedia Resmi Terverifikasi'||$revisions[2]['status_snapshot']!=='PUBLISHED'||$revisions[0]['seo_title_snapshot']!=='SEO Beasiswa awal'||$revisions[1]['seo_title_snapshot']!=='SEO Beasiswa diperbarui'||$revisions[2]['seo_description_snapshot']!=='Deskripsi beasiswa diperbarui')throw new RuntimeException('Scholarship revision snapshots are inconsistent.');
+putenv('PUBLIC_CANONICAL_ORIGIN=https://canonical.example.edu');
 $publicController=new CmsScholarshipPublicController($service);
 $html=$publicController->handle(new HttpRequest('GET','/beasiswa/beasiswa-unggulan'));
-if($html->status!==200||!str_contains($html->body,'Beasiswa Unggulan')||!str_contains($html->body,'&lt;script&gt;')||str_contains($html->body,'<script>')||!str_contains($html->body,'rel="noopener noreferrer"'))throw new RuntimeException('Public scholarship detail rendering or escaping failed.');
+if($html->status!==200||!str_contains($html->body,'Beasiswa Unggulan')||!str_contains($html->body,'&lt;script&gt;')||str_contains($html->body,'<script>')||!str_contains($html->body,'rel="noopener noreferrer"')||!str_contains($html->body,'<title>SEO Beasiswa diperbarui | SIMKAMA UNBAN</title>')||!str_contains($html->body,'name="description" content="Deskripsi beasiswa diperbarui"')||!str_contains($html->body,'href="https://canonical.example.edu/beasiswa/beasiswa-unggulan"'))throw new RuntimeException('Public scholarship detail rendering or escaping failed.');
 $listHtml=$publicController->handle(new HttpRequest('GET','/beasiswa',[],[],'',['period'=>'active']));
 if($listHtml->status!==200||!str_contains($listHtml->body,'Beasiswa Unggulan'))throw new RuntimeException('Public scholarship listing route failed.');
 $missing=$publicController->handle(new HttpRequest('GET','/beasiswa/not-published'));
