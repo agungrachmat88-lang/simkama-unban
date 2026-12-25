@@ -12,6 +12,9 @@ use Simkama\Cms006\CmsEditorialPublicController;
 use Simkama\Cms007\CmsEventHttpController;
 use Simkama\Cms007\CmsEventPublicController;
 use Simkama\Cms007\CmsEventService;
+use Simkama\Cms008\CmsScholarshipHttpController;
+use Simkama\Cms008\CmsScholarshipPublicController;
+use Simkama\Cms008\CmsScholarshipService;
 use Simkama\Cms\CmsPageService;
 
 $root=dirname(__DIR__,3);
@@ -31,7 +34,7 @@ function simkamaControllers():?array
         PDO::ATTR_EMULATE_PREPARES=>false,
         PDO::ATTR_TIMEOUT=>8
     ]);
-    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo),CmsPageHttpController::fromPdo($pdo),CmsPublicPageController::fromPdo($pdo),new CmsEditorialPublicController(CmsPageService::fromPdo($pdo)),CmsEventHttpController::fromPdo($pdo),new CmsEventPublicController(CmsEventService::fromPdo($pdo))];
+    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo),CmsPageHttpController::fromPdo($pdo),CmsPublicPageController::fromPdo($pdo),new CmsEditorialPublicController(CmsPageService::fromPdo($pdo)),CmsEventHttpController::fromPdo($pdo),new CmsEventPublicController(CmsEventService::fromPdo($pdo)),CmsScholarshipHttpController::fromPdo($pdo),new CmsScholarshipPublicController(CmsScholarshipService::fromPdo($pdo))];
 }
 
 try{
@@ -40,10 +43,12 @@ try{
     $request=HttpRequest::fromGlobals();
     if($request->path==='/news'||$request->path==='/announcements'||str_starts_with($request->path,'/news/')||str_starts_with($request->path,'/announcements/'))$controllers[5]->handle($request)->send();
     if($request->path==='/agenda'||str_starts_with($request->path,'/agenda/'))$controllers[7]->handle($request)->send();
+    if($request->path==='/beasiswa'||str_starts_with($request->path,'/beasiswa/'))$controllers[9]->handle($request)->send();
     if(str_starts_with($request->path,'/pages/'))$controllers[4]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/auth/'))$controllers[0]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/identity-bindings')||$request->path==='/api/v1/student-data-requests/self')$controllers[1]->handle($request)->send();
     if(str_starts_with($request->path,'/api/v1/cms/events')||str_starts_with($request->path,'/api/v1/public/agenda'))$controllers[6]->handle($request)->send();
+    if(str_starts_with($request->path,'/api/v1/cms/scholarships')||str_starts_with($request->path,'/api/v1/public/scholarships'))$controllers[8]->handle($request)->send();
     if($request->path==='/api/v1/cms/dashboard'||str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/'))$controllers[3]->handle($request)->send();
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){

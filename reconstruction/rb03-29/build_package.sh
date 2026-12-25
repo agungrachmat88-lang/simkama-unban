@@ -17,19 +17,22 @@ for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cm
   test -d "$SOURCE/$module"
   cp -a "$SOURCE/$module" "$PRIVATE/$module"
 done
-mkdir -p "$PRIVATE/cms-006/src" "$PRIVATE/cms-006/migrations" "$PRIVATE/cms-007/src" "$PRIVATE/cms-007/migrations"
+mkdir -p "$PRIVATE/cms-006/src" "$PRIVATE/cms-006/migrations" "$PRIVATE/cms-007/src" "$PRIVATE/cms-007/migrations" "$PRIVATE/cms-008/src" "$PRIVATE/cms-008/migrations"
 cp -a "$SOURCE/cms-006/src/." "$PRIVATE/cms-006/src/"
 cp -a "$SOURCE/cms-006/migrations/." "$PRIVATE/cms-006/migrations/"
 cp "$SOURCE/cms-006/README.md" "$PRIVATE/cms-006/README.md"
 cp -a "$SOURCE/cms-007/src/." "$PRIVATE/cms-007/src/"
 cp -a "$SOURCE/cms-007/migrations/." "$PRIVATE/cms-007/migrations/"
 cp "$SOURCE/cms-007/README.md" "$PRIVATE/cms-007/README.md"
+cp -a "$SOURCE/cms-008/src/." "$PRIVATE/cms-008/src/"
+cp -a "$SOURCE/cms-008/migrations/." "$PRIVATE/cms-008/migrations/"
+cp "$SOURCE/cms-008/README.md" "$PRIVATE/cms-008/README.md"
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
-Work: CMS-007 Agenda and Event Information Publishing Foundation / CMS-006 News and Announcements / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
+Work: CMS-008 Scholarship Information Publishing Foundation / CMS-007 Agenda and Event Information Publishing Foundation / CMS-006 News and Announcements / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
 Provenance: NEWLY_RECONSTRUCTED from accepted RB03-16/18/19/20/21/22/28 modules plus CMS-003 page lifecycle, CMS-004 public HTML rendering and CMS-005 admin workspace.
 Production approval: NO.
-Database migration: Candidate CMS-006 and CMS-007 migrations included under private reconstruction only; NOT EXECUTED and NOT APPROVED for production.
+Database migration: Candidate CMS-006, CMS-007 and CMS-008 migrations included under private reconstruction only; NOT EXECUTED and NOT APPROVED for production.
 Credentials and institutional seed data: NOT INCLUDED.
 META
 printf 'Package built: %s\n' "$OUT"
