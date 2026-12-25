@@ -65,6 +65,10 @@ if($newsId<1||$announcementId<1)throw new RuntimeException('Editorial draft crea
 $denied=false;try{$service->createDraft(3,$news);}catch(AuthorizationDenied $e){$denied=true;}if(!$denied)throw new RuntimeException('Unassigned user created news.');
 $newsOnly=$service->listForAdmin(4,['page_type'=>'NEWS']);
 if($newsOnly['total']!==3||array_filter($newsOnly['items'],static fn($item)=>$item['page_type']!=='NEWS'))throw new RuntimeException('NEWS scoped list mismatch.');
+$newsCategory=$service->listForAdmin(4,['page_type'=>'NEWS','category'=>'Akademik']);
+if($newsCategory['total']!==2||array_filter($newsCategory['items'],static fn($item)=>$item['category']!=='Akademik'))throw new RuntimeException('NEWS admin category filter mismatch.');
+$newsCategoryEmpty=$service->listForAdmin(4,['page_type'=>'NEWS','category'=>'Beasiswa']);
+if($newsCategoryEmpty['total']!==0)throw new RuntimeException('NEWS category filter leaked another category.');
 $crossDenied=false;try{$service->listForAdmin(4,['page_type'=>'ANNOUNCEMENT']);}catch(AuthorizationDenied $e){$crossDenied=true;}if(!$crossDenied)throw new RuntimeException('News-only user read announcements.');
 $detailDenied=false;try{$service->detailForAdmin(4,$announcementId);}catch(AuthorizationDenied $e){$detailDenied=true;}if(!$detailDenied)throw new RuntimeException('News-only user read announcement detail.');
 $news['category']='Kemahasiswaan';$service->updateDraft(1,$newsId,$news);
