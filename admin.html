@@ -44,6 +44,7 @@
           <button type="button" class="nav-button" data-view="pages-view" id="nav-news" hidden>Berita</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-announcements" hidden>Pengumuman</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-events" hidden>Agenda</button>
+          <button type="button" class="nav-button" data-view="pages-view" id="nav-scholarships" hidden>Beasiswa</button>
         </nav>
         <p class="sidebar-note">Akses menu mengikuti izin aktif. Server tetap memeriksa izin pada setiap permintaan.</p>
       </aside>
@@ -129,6 +130,7 @@
               <option value="NEWS">Berita</option>
               <option value="ANNOUNCEMENT">Pengumuman</option>
               <option value="EVENT">Agenda</option>
+              <option value="SCHOLARSHIP">Beasiswa</option>
             </select>
             <label id="page-category-label" for="page-category">Kategori (opsional)</label>
             <input id="page-category" name="category" maxlength="80" autocomplete="off">
@@ -149,6 +151,27 @@
               <input id="event-contact" maxlength="200">
               <p class="muted small">SIMKAMA hanya menampilkan tautan eksternal. Form pendaftaran, data peserta, kapasitas, dan presensi tidak dikelola pada modul ini.</p>
             </section>
+            <section id="scholarship-fields" class="event-fields" hidden aria-labelledby="scholarship-fields-title">
+              <h2 id="scholarship-fields-title">Informasi beasiswa</h2>
+              <p class="muted small">Hanya informasi publik. Pendaftaran dan pengiriman dokumen dilakukan melalui penyedia resmi.</p>
+              <label for="scholarship-provider">Penyedia beasiswa</label>
+              <input id="scholarship-provider" maxlength="200" required>
+              <label for="scholarship-eligibility">Ringkasan persyaratan / kelayakan (opsional)</label>
+              <textarea id="scholarship-eligibility" rows="3" maxlength="3000"></textarea>
+              <label for="scholarship-documents">Ringkasan dokumen yang diperlukan (opsional)</label>
+              <textarea id="scholarship-documents" rows="3" maxlength="3000"></textarea>
+              <label for="scholarship-opening">Tanggal mulai pendaftaran (opsional)</label>
+              <input id="scholarship-opening" type="date">
+              <label for="scholarship-closing">Batas akhir pendaftaran (opsional)</label>
+              <input id="scholarship-closing" type="date">
+              <label for="scholarship-source-url">Tautan informasi resmi penyedia (HTTPS)</label>
+              <input id="scholarship-source-url" type="url" maxlength="2048" pattern="https://.*" placeholder="https://..." required>
+              <label for="scholarship-source-verified">Tanggal terakhir verifikasi sumber resmi</label>
+              <input id="scholarship-source-verified" type="date" required>
+              <label for="scholarship-contact">Kontak publik (opsional)</label>
+              <input id="scholarship-contact" maxlength="200">
+              <p class="muted small">Jangan memasukkan NIK, NIM, IPK, pendapatan keluarga, rekening, atau data pribadi pendaftar. SIMKAMA tidak mengelola formulir aplikasi.</p>
+            </section>
             <label for="page-valid-until">Berlaku sampai (opsional)</label>
             <input id="page-valid-until" name="valid_until" type="datetime-local">
             <label for="page-body">Isi halaman (teks biasa)</label>
@@ -165,6 +188,7 @@
             <h2 id="preview-title"></h2>
             <p id="preview-summary" class="muted"></p>
             <div id="preview-event-details" class="preview-event-details" hidden></div>
+            <div id="preview-scholarship-details" class="preview-event-details" hidden></div>
             <pre id="preview-body" class="preview-body"></pre>
           </section>
         </section>
