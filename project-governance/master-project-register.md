@@ -329,7 +329,7 @@ The primary Artifact Register has reached its practical row capacity. The follow
 - GOV-009 decision artifact: GitHub `docs/governance/GOV-009-cms-next-work-scope-dependency-review.md` (main commit `e47e931d5da5bf8c9d740d0bd9835a2e67a6b4d0`); Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABKQ` revision 4; report and G1–G8 scope read back.
 
 - CMS-005 specification: `docs/cms/CMS-005-admin-workspace-ui-foundation.md`; implementation `reconstruction/cms-005/`; runtime UI `admin.html`, `assets/admin.css`, `assets/admin.js`; final report `docs/cms/CMS-005-final-acceptance-report.md`.
-- CMS-005 merged-main Dropbox source snapshot: Paper `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 1; 15-file manifest, source and report read back.
+- CMS-005 canonical reconciled Dropbox source snapshot: Paper `id:bGi8Yah1SZ0AAAAAAAABgw` revision 1; exact accepted main commit `12b74947c286ce4894d7bb07c153a4e97d4070a3`; 18-file Git blob manifest and source read back. Earlier snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` is retained as historical.
 - CMS-005 Dropbox final acceptance report: Paper `id:bGi8Yah1SZ0AAAAAAAABOQ`; canonical report and AC-10 PASS read back.
 - CMS-005 CI evidence: run `51697364243` SUCCESS (HTTP 19/19, MySQL 25/25, Chromium 22/22, package PASS); final browser-preservation run `51698219952` SUCCESS (HTTP 19/19, MySQL 25/25, Chromium 24/24, package PASS); CMS-003/CMS-004 regressions SUCCESS.
 - CMS-005 post-merge package artifact `17814360796`, 103,635 bytes, SHA-256 `233813a7c73ee2edc74bc42f031864b573110eab1935a1e149cd9fb811501dd5`; inner ZIP SHA-256 `2a1ced1d2b93526d809ee735188e0a984b20e96f841b1f0f09709be89639ce13`; 61/61 manifest checksums PASS; forbidden fixtures 0.
@@ -634,7 +634,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **Final decision:** ACC-CMS-005 — ACCEPTED / CLOSED, 10/10 criteria PASS. GitHub/Dropbox source snapshot, final report, package manifest and MPR records are archived and read back.
 
-**Dropbox archive:** merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ`; Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` read back after CMS-005 closure.
+**Dropbox archive:** canonical reconciled source snapshot `id:bGi8Yah1SZ0AAAAAAAABgw` revision 1 (accepted main commit `12b74947c286ce4894d7bb07c153a4e97d4070a3`, 18-file manifest); historical source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ`; final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ`; package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 2; Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` latest revision read back.
 
 **Production boundary:** synthetic CI principals only. No production role grants, user provisioning, schema migration, official content, student/staff data, hosting upload or deployment. GitHub Pages automatic deployment remains disabled under GOV-CR-022. No CMS-006 is registered; a separate scope/dependency review is required before subsequent CMS work.
 
