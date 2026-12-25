@@ -31,6 +31,8 @@ final class CmsPageHttpController
                     'publish'=>$service->publish($args['actor_id'],$args['id'],$args['ip']),
                     'preview'=>$service->preview($args['actor_id'],$args['id']),
                     'public'=>$service->publicBySlug($args['slug']),
+                    'public_list'=>$service->publicListByType($args['type'],$args['filters']),
+                    'public_detail'=>$service->publicByTypeAndSlug($args['type'],$args['slug']),
                     'list'=>$service->listForAdmin($args['actor_id'],$args['filters']),
                     'detail'=>$service->detailForAdmin($args['actor_id'],$args['id']),
                     'dashboard'=>$service->dashboardSummary($args['actor_id']),
@@ -45,9 +47,16 @@ final class CmsPageHttpController
     {
         $route=$this->resolve($request->method,$request->path);
         if($route===null)return HttpResponse::json(404,['error'=>'not_found']);
-        if($route['action']==='public'){
-            try{return HttpResponse::json(200,($this->invoke)('public',['slug'=>$route['slug']]));}
-            catch(CmsPageNotFound $e){return HttpResponse::json(404,['error'=>'not_found']);}
+        if(in_array($route['action'],['public','public_list','public_detail'],true)){
+            try{
+                $args=match($route['action']){
+                    'public'=>['slug'=>$route['slug']],
+                    'public_list'=>['type'=>$route['type'],'filters'=>$request->query],
+                    'public_detail'=>['type'=>$route['type'],'slug'=>$route['slug']],
+                };
+                return HttpResponse::json(200,($this->invoke)($route['action'],$args));
+            }catch(CmsPageNotFound $e){return HttpResponse::json(404,['error'=>'not_found']);}
+            catch(CmsPageValidation $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
             catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
         }
         if(in_array($request->method,['POST','PUT'],true)&&!$this->validOrigin($request->header('origin')))return HttpResponse::json(403,['error'=>'origin_rejected']);
@@ -87,6 +96,8 @@ final class CmsPageHttpController
     private function resolve(string $method,string $path):?array
     {
         if($method==='GET'&&preg_match('#^/api/v1/public/pages/([a-z0-9]+(?:-[a-z0-9]+)*)$#D',$path,$m))return ['action'=>'public','slug'=>$m[1]];
+        if($method==='GET'&&preg_match('#^/api/v1/public/(news|announcements)$#D',$path,$m))return ['action'=>'public_list','type'=>$m[1]==='news'?'NEWS':'ANNOUNCEMENT'];
+        if($method==='GET'&&preg_match('#^/api/v1/public/(news|announcements)/([a-z0-9]+(?:-[a-z0-9]+)*)$#D',$path,$m))return ['action'=>'public_detail','type'=>$m[1]==='news'?'NEWS':'ANNOUNCEMENT','slug'=>$m[2]];
         if($method==='GET'&&$path==='/api/v1/cms/dashboard')return ['action'=>'dashboard'];
         if($method==='GET'&&$path==='/api/v1/cms/pages')return ['action'=>'list'];
         if($method==='GET'&&preg_match('#^/api/v1/cms/pages/([1-9][0-9]{0,17})$#D',$path,$m)){
