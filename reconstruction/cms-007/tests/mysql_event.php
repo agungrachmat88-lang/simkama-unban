@@ -84,7 +84,7 @@ $past=$event;$past['slug']='seminar-lampau';$past['title']='Seminar Lampau';$pas
 $pastId=$service->createDraft(1,$past);$service->publish(2,$pastId);
 $archive=$service->publicList(['period'=>'past']);
 if($archive['total']!==1||$archive['items'][0]['slug']!=='seminar-lampau'||$archive['items'][0]['event_state']!=='PAST')throw new RuntimeException('Past event archive failed.');
-$crossDenied=false;try{$service->detailForAdmin(4,$id);}catch(AuthorizationDenied $e){$crossDenied=true;}if(!$crossDenied)throw new RuntimeException('Event reader was denied read permission unexpectedly.');
+$crossDenied=false;try{$service->detailForAdmin(3,$id);}catch(AuthorizationDenied $e){$crossDenied=true;}if(!$crossDenied)throw new RuntimeException('Unassigned actor read event detail.');
 $revisions=$pdo->prepare('SELECT r.version_no,r.status_snapshot,er.venue,er.event_start_at_utc FROM cms_content_revision r JOIN cms_event_revision er ON er.content_revision_id=r.id WHERE r.page_id=:id ORDER BY r.version_no');$revisions->execute(['id'=>$id]);$history=$revisions->fetchAll();
 if(count($history)!==3||$history[0]['venue']!=='Auditorium Universitas Bandung'||$history[1]['venue']!=='Aula Utama'||$history[2]['status_snapshot']!=='PUBLISHED')throw new RuntimeException('Event metadata revision snapshots are inconsistent.');
 $publicController=new CmsEventPublicController($service);
