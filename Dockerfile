@@ -2,7 +2,8 @@
 FROM php:8.4-apache AS package
 WORKDIR /src
 COPY . .
-RUN php reconstruction/rb03-30/tests/sql_splitter.php \
+RUN find reconstruction -type f -name '*.php' -print0 | xargs -0 -n1 php -l \
+ && php reconstruction/rb03-30/tests/sql_splitter.php \
  && bash reconstruction/rb03-29/build_package.sh \
  && bash reconstruction/rb03-29/tests/verify_clean_package.sh
 
