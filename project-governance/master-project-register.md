@@ -771,7 +771,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **CMS-010 archive and evidence:** GitHub merge commit `4ba0606bddfaac48136a255596cb8f6f27338112`; post-merge Actions run `51726150230`; artifact `17825133864`. Dropbox merged source snapshot `id:bGi8Yah1SZ0AAAAAAAABiw` revision 2 and three supplementary source parts `id:bGi8Yah1SZ0AAAAAAAABkQ`, `id:bGi8Yah1SZ0AAAAAAAABkw`, `id:bGi8Yah1SZ0AAAAAAAABlw`; final acceptance report `id:bGi8Yah1SZ0AAAAAAAABlQ` revision 2. All five source/report documents were read back. GitHub main contains the specification, implementation, verification record and final acceptance report.
 
-**Next-work control:** CMS-010 is CLOSED. No CMS-011 or other CMS implementation item is registered or active. A separate governance scope/dependency review is required before selecting any subsequent CMS work.
+**Next-work control:** CMS-010 is CLOSED. GOV-015 subsequently completed the required scope/dependency review and registered CMS-011 as the sole next CMS implementation item. No other CMS work item is active or registered.
 
 **Production boundary:** No production DDL, production role grants, user provisioning, official navigation publication, real student/staff data, production credentials, hosting upload or deployment. Production approval remains NO.
 
@@ -780,8 +780,22 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 | Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
 | --- | --- | --- | --- | --- |
-| GOV-015 | Post-CMS-010 SEO and Next-Work Scope/Dependency Review | Reconcile CMS-001–CMS-010, inspect current public rendering, content metadata, route inventory, sitemap/robots and canonical-origin prerequisites; select at most one bounded next CMS work item | IN PROGRESS — sole active work item | Review and acceptance evidence pending. No CMS-011 is registered or active. Production approval NO. |
+| GOV-015 | Post-CMS-010 SEO and Next-Work Scope/Dependency Review | Reconcile CMS-001–CMS-010, inspect current public rendering, content metadata, route inventory, sitemap/robots and canonical-origin prerequisites; select at most one bounded next CMS work item | ACCEPTED / CLOSED — ACC-GOV-015, 10/10 review criteria PASS | GitHub `docs/governance/GOV-015-post-cms010-seo-next-work-scope-review.md`, commit `a94250ae34c1baa98ccb99c7933a21ff7c1c929f`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABow` revision 1; GitHub/Dropbox MPR read-back; production approval NO. |
 
-**Active work boundary:** GOV-015 is governance review only. It must not modify application code, database schema, production settings, roles, content or deployment. Reopen no accepted work. Candidate CMS-011 may be registered only after GOV-015 acceptance and GitHub/Dropbox MPR read-back.
+**ACC-GOV-015 final decision:** ACCEPTED / CLOSED — 10/10 review criteria PASS. CMS-001/CMS-002 explicitly require per-page SEO metadata, canonical URLs, sitemap and publication-aware indexing. The current schema/revision model and admin form lack SEO title/description fields; no `robots.txt` or `sitemap.xml` implementation exists. Existing public routes and publication-window predicates provide a bounded implementation base.
 
-**Production boundary:** Production approval remains NO.
+**CMS-011 selection:** SEO Metadata and Indexing Foundation — REGISTERED / NOT STARTED as the sole next CMS implementation item. Scope: shared SEO title/meta-description fields, revision snapshots, permission-aware editor controls, escaped title/description/canonical metadata, publication-aware `/sitemap.xml` and `/robots.txt`, explicit `PUBLIC_CANONICAL_ORIGIN` configuration, disposable database and regression validation. Ten implementation gates are specified in GOV-015.
+
+**CMS-011 exclusions and prerequisites:** Social sharing image upload/selection and media/gallery remain deferred pending media storage/privacy review. General site settings and official identity/contact values remain deferred. Production canonical URLs require an institutionally verified HTTPS origin; missing or invalid origin must fail closed. CI may use an isolated synthetic HTTPS origin. No official hostname is asserted.
+
+**Next-work control:** CMS-011 is the sole registered next CMS implementation item. No CMS-012 or parallel CMS work is registered or active. Do not begin CMS-011 until GOV-015 is accepted and both MPR copies are reconciled and read back. GOV-015 is now CLOSED; CMS-011 is not yet started.
+
+**Production boundary:** No production DDL, role grants, user provisioning, official content publication, production credentials, hosting upload, DNS/SSL or deployment. Production approval remains NO.
+
+## 32. CMS-011 — SEO Metadata and Indexing Foundation
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| CMS-011 | SEO Metadata and Indexing Foundation | Shared SEO title/meta description, revision snapshots, canonical public metadata, publication-aware sitemap and robots directives using explicit canonical-origin configuration | REGISTERED / NOT STARTED — sole next CMS implementation item | Registered by GOV-015 / ACC-GOV-015. Specification and implementation evidence to be produced in CMS-011. Production approval NO. |
+
+**CMS-011 work control:** CMS-011 has not started. No CMS-012 or parallel implementation is authorized. Production approval remains NO.
