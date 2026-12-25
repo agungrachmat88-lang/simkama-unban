@@ -615,6 +615,6 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 **Final decision:** ACC-CMS-005 — ACCEPTED / CLOSED, 10/10 criteria PASS. GitHub/Dropbox source snapshot, final report, package manifest and MPR records are archived and read back.
 
-**Dropbox archive:** merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 1; final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ`; Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` read back after CMS-005 closure.
+**Dropbox archive:** merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 4; final acceptance report `id:bGi8Yah1SZ0AAAAAAAABOQ`; Master Project Register `id:bGi8Yah1SZ0AAAAAAAAABw` read back after CMS-005 closure.
 
 **Production boundary:** synthetic CI principals only. No production role grants, user provisioning, schema migration, official content, student/staff data, hosting upload or deployment. GitHub Pages automatic deployment remains disabled under GOV-CR-022. No CMS-006 is registered; a separate scope/dependency review is required before subsequent CMS work.
