@@ -24,6 +24,7 @@ $checks['public published read']=$controller->handle(new HttpRequest('GET','/api
 $checks['unauthenticated page list rejected']=$controller->handle(new HttpRequest('GET','/api/v1/cms/pages'))->status===401;
 $checks['authenticated page list read without CSRF']=$controller->handle(new HttpRequest('GET','/api/v1/cms/pages',[],['__Host-simkama_session'=>'valid']))->status===200;
 $checks['authenticated page detail read']=$controller->handle(new HttpRequest('GET','/api/v1/cms/pages/41',[],['__Host-simkama_session'=>'valid']))->status===200;
+$checks['authenticated protected preview read']=$controller->handle(new HttpRequest('GET','/api/v1/cms/pages/41/preview',[],['__Host-simkama_session'=>'valid']))->status===200;
 $checks['authenticated dashboard read']=$controller->handle(new HttpRequest('GET','/api/v1/cms/dashboard',[],['__Host-simkama_session'=>'valid']))->status===200;
 $checks['unsupported CMS method rejected']=$controller->handle(new HttpRequest('DELETE','/api/v1/cms/pages'))->status===404;
 $checks['malformed public route rejected']=$controller->handle(new HttpRequest('GET','/api/v1/public/pages/%2e%2e'))->status===404;
