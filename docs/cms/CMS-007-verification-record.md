@@ -28,4 +28,4 @@
 
 ## Acceptance
 
-CMS-007 remains NOT ACCEPTED until all G1–G10 gates pass, CI evidence is verified, fixed-htdocs package is validated, GitHub and Dropbox artifacts are archived and read back, and MPR is reconciled.
+**Final acceptance:** CMS-007 ACCEPTED / CLOSED — G1–G10 PASS. GitHub and Dropbox archive/read-back and MPR synchronization are recorded in the final acceptance report. Production approval remains NO.
