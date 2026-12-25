@@ -24,7 +24,7 @@ final class OrmawaDirectoryService
         if($search!==''){
             $escaped=str_replace(['!','%','_'],['!!','!%','!_'],$search);
             $where.=" AND (name LIKE :n1 ESCAPE '!' OR summary LIKE :s1 ESCAPE '!' OR category LIKE :c1 ESCAPE '!')";
-            $params=['n1'=>'%'.$escaped.'%','s1'=>'%'.$escaped.'%','c1'=>'%'.$escaped.'%'];
+            $params+=['n1'=>'%'.$escaped.'%','s1'=>'%'.$escaped.'%','c1'=>'%'.$escaped.'%'];
         }
         $count=$this->pdo->prepare('SELECT COUNT(*) FROM ('.$sql.') directory_rows'.$where);
         foreach($params as $key=>$value)$count->bindValue(':'.$key,$value,PDO::PARAM_STR);
