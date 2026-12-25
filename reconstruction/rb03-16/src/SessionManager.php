@@ -119,6 +119,20 @@ final class SessionManager
                  VALUES(:id,:hash,DATE_ADD(NOW(),INTERVAL 10 MINUTE),NOW())'
             );
             $insert->execute(['id'=>$principal['session_id'],'hash'=>$oldHash]);
+            // Bound grace history per session so repeated reloads cannot grow
+            // the auxiliary table without limit. Keep the ten newest hashes.
+            $prune=$this->pdo->prepare(
+                'DELETE FROM iam_auth_session_csrf_grace
+                 WHERE session_id=:session
+                   AND id NOT IN (
+                     SELECT id FROM (
+                       SELECT id FROM iam_auth_session_csrf_grace
+                       WHERE session_id=:keep_session
+                       ORDER BY created_at DESC,id DESC LIMIT 10
+                     ) AS recent_hashes
+                   )'
+            );
+            $prune->execute(['session'=>$principal['session_id'],'keep_session'=>$principal['session_id']]);
             $update=$this->pdo->prepare(
                 'UPDATE iam_auth_session SET csrf_token_hash=:hash,last_seen_at=NOW()
                  WHERE id=:id AND user_id=:user AND revoked_at IS NULL AND expires_at>NOW()'
@@ -138,6 +152,15 @@ final class SessionManager
     {
         $stmt=$this->pdo->prepare('UPDATE iam_auth_session SET revoked_at=NOW(),revoke_reason=:reason WHERE id=:id AND revoked_at IS NULL');
         $stmt->execute(['reason'=>'USER_LOGOUT','id'=>$principal['session_id']]);
+        // Revocation already makes every CSRF hash unusable. Remove grace
+        // hashes as hygiene when the CMS-005 candidate migration is installed.
+        try {
+            $cleanup=$this->pdo->prepare('DELETE FROM iam_auth_session_csrf_grace WHERE session_id=:id');
+            $cleanup->execute(['id'=>$principal['session_id']]);
+        } catch (PDOException $e) {
+            $missingTable=(string)$e->getCode()==='42S02'||(int)($e->errorInfo[1]??0)===1146;
+            if (!$missingTable) throw $e;
+        }
         $this->audit->record((int)$principal['user_id'],'AUTH_SESSION_REVOKED','iam_auth_session',(int)$principal['session_id'],[], $ip);
     }
 }
