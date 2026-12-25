@@ -2,7 +2,7 @@
 
 **Project:** SIMKAMA UNBAN  
 **Work ID:** F-02  
-**Status:** IN PROGRESS — scope and dependency baseline established; implementation acceptance OPEN  
+**Status:** IN PROGRESS — F02-P01/P02 preview acceptance remains OPEN; F02-P03 technically ACCEPTED (FULL PASS) on evidence recorded below  
 **Branch:** `f02-public-pages-foundation`  
 **Base:** `f01-homepage-approved-features` at `a76ab55b7ffbb131ce1b7bdb24ca972efda788b2`  
 **Authority:** Internal delegated AI Product Owner decision; not formal university approval  
@@ -171,7 +171,7 @@ Related regression workflows triggered by the same PR:
 5. Read back package/source and close F02-P01/P02 only when all evidence is available.
 
 **F02-P01/P02 status:** IMPLEMENTED / CI PASS / LIVE PREVIEW BLOCKED BY NON-ZERO COST RISK.  
-**F-02 overall status:** IN PROGRESS / NOT ACCEPTED.  
+**F-02 overall status:** IN PROGRESS / NOT ACCEPTED. F02-P03 is individually closed; F02-P01/P02 and remaining page families remain open.  
 **F-01 status:** unchanged; OPEN / NOT ACCEPTED.
 
 ## 11. Implementation progress — F02-P03 ORMAWA/UKM
@@ -239,3 +239,35 @@ All latest-head CI/regression workflows passed:
 Browser evidence: desktop/tablet/mobile screenshots and isolated synthetic test fixtures are retained in the 90-day `f02-p03-browser-evidence` artifact from F-02 run 51824446893. The browser checks include listing/detail/search, responsive grid, keyboard access to search, horizontal overflow and response security headers.
 
 **Scope limitation:** this closes only F02-P03 technical implementation. It does not approve publication of real ORMAWA/UKM records, execute the migration in production, authorize merge, or authorize deployment. F-01 and the overall F-02 workstream remain OPEN / NOT ACCEPTED because other work items and acceptance evidence remain outstanding.
+
+## 13. Final acceptance record — F02-P03
+
+**Decision:** FULL PASS / CLOSED — technical implementation acceptance only.  
+**Final PR head:** `3aac9a631c5f167c2fce52c0cdfe33659e06d0d1` (documentation-only reconciliation after tested implementation commit `231304c9368b1bf00583144d1093de947f1e6b3b`).  
+**PR:** [#36](https://github.com/agungrachmat88-lang/simkama-unban/pull/36), remains DRAFT / OPEN / UNMERGED.
+
+### Evidence at tested implementation commit `231304c9368b1bf00583144d1093de947f1e6b3b`
+- F-02 workflow run [51824432839](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824432839): PHP contract PASS; disposable MySQL integration PASS; Playwright browser PASS; fixed-htdocs package boundary PASS.
+- CMS regression: CMS-003 run 51824432846 PASS; CMS-004 run 51824432870 PASS; CMS-005 run 51824432851 PASS; CMS-008 run 51824432827 PASS; CMS-009 run 51824432925 PASS; CMS-010 run 51824433038 PASS.
+- Governance/package regressions: GOV-016 run 51824432850 PASS; GOV-017 run 51824432843 PASS.
+- Browser test covers desktop 1440px, tablet 768px, mobile 390px; no horizontal overflow; directory list/detail/search; keyboard access to search; security headers.
+- Screenshot artifact: run 51824432839, artifact retained by GitHub Actions. Desktop, tablet and mobile screenshots visually inspected.
+- Source, migration, fixture isolation, test contracts and package inclusion read back from branch.
+
+### Acceptance gate disposition
+| Gate | Result | Evidence |
+|---|---|---|
+| G1 Scope/source traceability | PASS | RB03-17 canonical master mapping; no duplicate master |
+| G2 Route correctness | PASS | GET /organisasi list/detail contracts and homepage route link |
+| G3 Publication integrity | PASS | Exact AKTIF + verified + independent disclosure approval + published window; disposable MySQL negative/positive tests |
+| G4 Privacy/security | PASS | Public field allowlist, no operational personal-data joins, escaping, prepared statements, security headers |
+| G5 UX states | PASS | populated, empty, search, detail and generic error/not-found contracts |
+| G6 Responsive/accessibility | PASS | Playwright desktop/tablet/mobile, overflow and keyboard reachability checks; screenshots inspected |
+| G7 CMS/source reuse | PASS | canonical ORMAWA/UKM master tables; additive public metadata only |
+| G8 Regression | PASS | CMS-003/004/005/008/009/010 and GOV-016/017 all green |
+| G9 Evidence/archive | PASS | source and migration read-back; CI run links and screenshot artifact |
+| G10 Release/cost boundary | PASS | no merge, production migration, public deploy or paid Railway usage |
+
+**Limitations retained:** no real ORMAWA/UKM records were seeded; no admin authoring workflow is included; no production migration or live public deployment was authorized. These are explicit boundaries, not unclosed defects in this read-only public directory work item.
+
+**Final status:** F02-P03 = FULL PASS / CLOSED. Do not reopen or repeat this work item absent a defect or formally approved change. The next F-02 work item must not start until separately instructed.
