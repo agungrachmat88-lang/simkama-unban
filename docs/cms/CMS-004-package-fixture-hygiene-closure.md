@@ -59,19 +59,12 @@ Post-merge clean artifact: `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package`, artifac
 **Final correction result:** 8/8 correction acceptance criteria PASS; post-merge integrated package verification also PASS. CMS-004 remains ACCEPTED / CLOSED. Production approval remains NO.
 
 
-## 7. Dropbox archive read-back
 
-- Correction addendum: `id:bGi8Yah1SZ0AAAAAAAABJQ` revision 2.
-- Source snapshot and SHA-256 manifest: `id:bGi8Yah1SZ0AAAAAAAABIQ` revision 3.
-- Final acceptance report: `id:bGi8Yah1SZ0AAAAAAAABEg` current revision.
-- Work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA` revision 9.
-- Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw` revision 184; CMS-004 status, acceptance, artifacts and current position read back.
+## 7. Dropbox archive read-back — final reconciliation
 
+- Correction addendum: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABIw`, revision 3.
+- Final acceptance report: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABEg`, revision 6.
+- Work/artifact/acceptance supplement: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABFA`, revision 14.
+- Master Project Register: Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 188; CMS-004 CLOSED, ACC-CMS-004-R1, artifact records and GOV-CR-021 read back.
 
-## 7. Dropbox archive read-back
-
-- Correction addendum: `id:bGi8Yah1SZ0AAAAAAAABJQ` revision 2.
-- Source snapshot and SHA-256 manifest: `id:bGi8Yah1SZ0AAAAAAAABIQ` revision 3.
-- Final acceptance report: `id:bGi8Yah1SZ0AAAAAAAABEg` current revision.
-- Work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA` current revision.
-- Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw` revision 184; CMS-004 status, acceptance, artifacts and current position read back.
+**Dual-archive result:** PASS. CMS-004 and the controlled package-fixture hygiene correction are ACCEPTED / CLOSED. Production approval remains NO.
