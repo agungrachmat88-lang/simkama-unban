@@ -22,6 +22,19 @@ use Simkama\Cms010\CmsNavigationHttpController;
 $root=dirname(__DIR__,3);
 require_once $root.'/reconstruction/rb03-28/bootstrap.php';
 
+function simkamaBrandPublicHtml(string $html):string
+{
+    if (stripos($html,'<html')===false || stripos($html,'text/html')===false) return $html;
+    $logo='<img class="unban-logo" src="/assets/logo-universitas-bandung.webp" alt="Logo Universitas Bandung">';
+    $html=str_replace('<span class="seal">UB</span>',$logo,$html);
+    $html=str_replace('<a class="back" href="/">← Kembali ke Portal</a>','<div class="public-nav-links" aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/news">Berita</a><a href="/announcements">Pengumuman</a><a href="/agenda">Agenda</a><a href="/beasiswa">Beasiswa</a><a href="/faq">FAQ</a></div>',$html);
+    $styles='.unban-logo{display:block;width:48px;height:58px;object-fit:contain;flex:0 0 auto;background:#fff}.public-nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(9px,1.5vw,18px);flex-wrap:wrap}.public-nav-links a{color:#17365d;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}.public-nav-links a:hover,.public-nav-links a:focus-visible{color:#1769d2;text-decoration:underline}@media(max-width:760px){.nav{align-items:center;flex-wrap:wrap;padding:10px 0}.public-nav-links{width:100%;justify-content:flex-start;gap:8px 14px;padding:8px 0 12px}.public-nav-links a{font-size:10px}.unban-logo{width:40px;height:48px}}';
+    $html=str_replace('</style>',$styles.'</style>',$html);
+    return $html;
+}
+ob_start('simkamaBrandPublicHtml');
+
+
 function simkamaControllers():?array
 {
     $host=getenv('DB_HOST');$name=getenv('DB_NAME');$user=getenv('DB_USER');
