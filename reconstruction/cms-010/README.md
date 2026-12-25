@@ -1,6 +1,6 @@
 # CMS-010 — Public Navigation Management Foundation
 
-**Status:** IMPLEMENTATION CANDIDATE — not accepted until the complete CMS-010 evidence gates pass.  
+**Status:** ACCEPTED / CLOSED — implementation and validation complete.  
 **Production approval:** NO.
 
 ## Runtime contract
@@ -33,6 +33,13 @@ php reconstruction/cms-010/tests/mysql_navigation.php
 ```
 
 The MySQL integration test uses a disposable database and synthetic users/roles only. It covers target allowlists, publication windows, external host restrictions, hierarchy, duplicate labels, scope/permissions, CSRF, Origin and audit events.
+
+## Acceptance evidence
+
+- PR #21 merged to main as 4ba0606bddfaac48136a255596cb8f6f27338112.
+- Post-merge CI run 51726150230 SUCCESS; MySQL/HTTP 30/30; Playwright 11/11; CMS-003–CMS-009 HTTP regressions PASS; clean fixed-htdocs package PASS.
+- Fixed-htdocs artifact 17825133864; outer SHA-256 6c30093e8671a167fcde4fcef337d0c714fc469e994b3719fabb6e37d460a14e; inner ZIP SHA-256 b9198a439ed909adfb69bd9b0110abb7cada48a79ffe3eee9c18348659d27f5e.
+- Final acceptance report: docs/cms/CMS-010-final-acceptance-report.md.
 
 ## Production boundary
 
