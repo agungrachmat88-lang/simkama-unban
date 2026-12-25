@@ -13,6 +13,7 @@ Deliver a same-origin, responsive administrative workspace for authenticated CMS
 
 - `/admin/` workspace with login, logout, dashboard, page list, status filter, search and pagination.
 - Session rehydration through `POST /api/v1/auth/session`; CSRF token rotation is persisted server-side and previous token becomes invalid.
+- The session bootstrap returns effective capability booleans computed server-side from `AuthorizationService` and the active synthetic test scope. The UI hides unavailable navigation/actions but the backend remains authoritative.
 - Session bearer remains in the existing Secure, HttpOnly, SameSite=Lax `__Host-` cookie; no bearer token in JavaScript or JSON.
 - Protected CMS read models:
   - `GET /api/v1/cms/dashboard`
@@ -47,7 +48,7 @@ Deliver a same-origin, responsive administrative workspace for authenticated CMS
 4. Search, status filtering and pagination return bounded results.
 5. Draft create/update, preview and publish remain subject to CMS-003 validation, RBAC, CSRF, and no-self-publication rules.
 6. Admin workspace is included in fixed-htdocs package and private source remains protected.
-7. PHP lint, auth HTTP contract, CMS HTTP contract, MySQL integration, and package smoke tests pass.
+7. PHP lint, auth HTTP contract, CMS HTTP contract, MySQL integration, real Chromium browser tests for login/session restoration, permission-aware navigation, draft editor, preview, publish confirmation, keyboard operation and mobile layout, and package smoke tests pass.
 8. Evidence is recorded in CI and final acceptance report; archive is read back from GitHub and Dropbox; MPR is updated before closure.
 
 ## 6. Known integration prerequisite
