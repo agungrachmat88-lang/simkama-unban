@@ -63,7 +63,7 @@ $logoutHeaders=['origin'=>$headers['origin'],'content-type'=>'application/json',
 $res=$controller->handle($req('POST','/api/v1/auth/session',['__Host-simkama_session'=>'synthetic-session'], $headers,'{}'));
 $sessionPayload=json_decode($res->body,true);
 $assert($res->status===200&&$sessionPayload['authenticated']===true&&$sessionPayload['user']['username']==='synthetic.actor','Session bootstrap rehydrates principal and returns rotated CSRF');
-$assert($sessionPayload['csrf_token']==='cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'&&!str_contains($res->body,'synthetic-session'),'Session bootstrap never exposes bearer token');
+$assert($sessionPayload['csrf_token']==='cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'&&!str_contains($res->body,'synthetic-session'),'Session bootstrap never exposes bearer token');\n$assert(($sessionPayload['capabilities']['dashboard_view']??false)===true&&($sessionPayload['capabilities']['page_create']??true)===false,'Session bootstrap returns server-derived permission capabilities');
 $res=$controller->handle($req('POST','/api/v1/auth/session',[], $headers,'{}'));
 $assert($res->status===401,'Session bootstrap without cookie rejected');
 $res=$controller->handle($req('POST','/api/v1/auth/logout',[], $logoutHeaders,'{}'));
