@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
-namespace Simkama\\F02;
+namespace Simkama\F02;
 use Closure;
 use InvalidArgumentException;
-use Simkama\\Http\\HttpRequest;
-use Simkama\\Http\\HttpResponse;
+use Simkama\Http\HttpRequest;
+use Simkama\Http\HttpResponse;
 use Throwable;
 
 /** Public achievement listing/detail; no student identity or evidence is rendered. */
@@ -17,9 +17,9 @@ final class AchievementDirectoryController
   if($r->method!=='GET')return $this->error(404,'Halaman tidak ditemukan','Halaman yang Anda cari tidak tersedia.');
   try{
    if($r->path==='/prestasi'){
-    $d=($this->list)($r->query);if(!is_array($d)||!isset($d['items'],$d['page'],$d['page_count'])||!is_array($d['items']))throw new \\RuntimeException('Invalid public result.');
+    $d=($this->list)($r->query);if(!is_array($d)||!isset($d['items'],$d['page'],$d['page_count'])||!is_array($d['items']))throw new \RuntimeException('Invalid public result.');
     $cards='';
-    foreach($d['items'] as $i){foreach(['public_slug','nama_prestasi','level_prestasi','penyelenggara','tanggal_prestasi'] as $k)if(!isset($i[$k]))throw new \\RuntimeException('Incomplete public result.');
+    foreach($d['items'] as $i){foreach(['public_slug','nama_prestasi','level_prestasi','penyelenggara','tanggal_prestasi'] as $k)if(!isset($i[$k]))throw new \RuntimeException('Incomplete public result.');
      $url='/prestasi/'.$this->e((string)$i['public_slug']);
      $cards.='<article class="item"><h2><a href="'.$url.'">'.$this->e((string)$i['nama_prestasi']).'</a></h2><p>'.$this->e((string)$i['level_prestasi']).' · '.$this->e((string)$i['penyelenggara']).'</p><time datetime="'.$this->e((string)$i['tanggal_prestasi']).'">'.$this->e((string)$i['tanggal_prestasi']).'</time></article>';
     }
