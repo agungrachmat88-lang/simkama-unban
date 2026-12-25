@@ -39,9 +39,9 @@
   const applyPermissions = () => {
     byId('nav-dashboard').hidden = !has('CMS_DASHBOARD_VIEW');
     byId('nav-pages').hidden = !(has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE'));
-    byId('nav-news').hidden = !(has('CMS_NEWS_READ') || has('CMS_NEWS_CREATE'));
-    byId('nav-announcements').hidden = !(has('CMS_ANNOUNCEMENT_READ') || has('CMS_ANNOUNCEMENT_CREATE'));
-    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE') || has('CMS_NEWS_READ') || has('CMS_NEWS_CREATE') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_ANNOUNCEMENT_CREATE');
+    byId('nav-news').hidden = !has('CMS_NEWS_READ');
+    byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
+    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ');
     if (!any) { showView('no-access-view'); return; }
     if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
     if (has('CMS_PAGE_READ')) setContentType('PAGE');
@@ -279,10 +279,10 @@
   async function publishPage(id = currentPageId) {
     const type = currentContentType === 'PAGE' ? byId('page-type').value : currentContentType;
     if (!has(permissionCode('PUBLISH',type)) || !id) return;
-    if (!window.confirm('Terbitkan halaman ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
+    if (!window.confirm('Terbitkan konten ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
     try {
       await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
-      showMessage(workspaceMessage,'Halaman berhasil diterbitkan.',true);
+      showMessage(workspaceMessage,'Konten berhasil diterbitkan.',true);
       await loadPages();
       if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
       showView('pages-view');
