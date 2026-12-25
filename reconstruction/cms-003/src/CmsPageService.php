@@ -77,6 +77,58 @@ final class CmsPageService
         if(!$p)throw new CmsPageNotFound(); return $this->normalize($p);
     }
 
+    /** Permission-checked, bounded CMS page read model. */
+    public function listPages(int $actorId,array $filters=[]):array
+    {
+        $this->authorization->require($actorId,'CMS_PAGE_READ',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        $page=max(1,min(100000,(int)($filters['page']??1)));
+        $perPage=max(1,min(50,(int)($filters['per_page']??20)));
+        $status=$filters['status']??'';
+        if(!is_string($status)||!in_array($status,['','DRAFT','PUBLISHED'],true))throw new CmsPageValidation('Invalid status filter.');
+        $search=$filters['q']??'';
+        if(!is_string($search)||strlen($search)>200||preg_match('//u',$search)!==1)throw new CmsPageValidation('Invalid search filter.');
+        $where=[];$params=[];
+        if($status!==''){$where[]='status=:status';$params['status']=$status;}
+        if(trim($search)!==''){$where[]='(title LIKE :search OR slug LIKE :search OR summary LIKE :search)';$params['search']='%'.trim($search).'%';}
+        $clause=$where?' WHERE '.implode(' AND ',$where):'';
+        $count=$this->pdo->prepare('SELECT COUNT(*) FROM cms_page'.$clause);$count->execute($params);$total=(int)$count->fetchColumn();
+        $offset=($page-1)*$perPage;
+        $sql='SELECT id,slug,title,summary,page_type,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at FROM cms_page'.$clause.' ORDER BY updated_at DESC,id DESC LIMIT '.$perPage.' OFFSET '.$offset;
+        $q=$this->pdo->prepare($sql);$q->execute($params);
+        return ['items'=>array_map([$this,'normalizeListItem'],$q->fetchAll(PDO::FETCH_ASSOC)),'page'=>$page,'per_page'=>$perPage,'total'=>$total,'pages'=>(int)ceil($total/$perPage)];
+    }
+
+    public function getPage(int $actorId,int $pageId):array
+    {
+        $this->authorization->require($actorId,'CMS_PAGE_READ',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        if($pageId<1)throw new CmsPageNotFound();
+        $q=$this->pdo->prepare('SELECT id,slug,title,summary,body,page_type,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at FROM cms_page WHERE id=:id');
+        $q->execute(['id'=>$pageId]);$p=$q->fetch(PDO::FETCH_ASSOC);
+        if(!$p)throw new CmsPageNotFound();
+        return $this->normalizeDetail($p);
+    }
+
+    public function dashboard(int $actorId):array
+    {
+        $this->authorization->require($actorId,'CMS_DASHBOARD_VIEW',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        $q=$this->pdo->query("SELECT
+            SUM(CASE WHEN status='DRAFT' THEN 1 ELSE 0 END) AS draft_count,
+            SUM(CASE WHEN status='PUBLISHED' THEN 1 ELSE 0 END) AS published_count,
+            SUM(CASE WHEN status='PUBLISHED' AND valid_until IS NOT NULL AND valid_until>NOW() AND valid_until<=DATE_ADD(NOW(),INTERVAL 30 DAY) THEN 1 ELSE 0 END) AS expiring_soon_count
+            FROM cms_page");
+        $r=$q->fetch(PDO::FETCH_ASSOC)?:[];
+        return ['draft_count'=>(int)($r['draft_count']??0),'published_count'=>(int)($r['published_count']??0),'expiring_soon_count'=>(int)($r['expiring_soon_count']??0)];
+    }
+
+    private function normalizeListItem(array $p):array
+    {
+        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary']===null?null:(string)$p['summary'],'page_type'=>(string)$p['page_type'],'status'=>(string)$p['status'],'author_user_id'=>(int)$p['author_user_id'],'reviewer_user_id'=>$p['reviewer_user_id']===null?null:(int)$p['reviewer_user_id'],'published_at'=>$p['published_at'],'valid_until'=>$p['valid_until'],'updated_at'=>$p['updated_at']];
+    }
+    private function normalizeDetail(array $p):array
+    {
+        return $this->normalizeListItem($p)+['body'=>(string)$p['body'],'created_at'=>$p['created_at']];
+    }
+
     public function publicBySlug(string $slug):array
     {
         if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug))throw new CmsPageNotFound();
