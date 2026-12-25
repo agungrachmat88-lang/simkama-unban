@@ -25,6 +25,28 @@ on:
       - 'assets/style.css'
       - 'index.html'
       - '.github/workflows/cms-006-news-announcements.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/cms/CMS-008-scholarship-information-specification.md'
+      - 'reconstruction/cms-008/**'
+      - 'reconstruction/cms-007/src/**'
+      - 'reconstruction/cms-007/tests/**'
+      - 'reconstruction/cms-006/tests/**'
+      - 'reconstruction/cms-005/tests/**'
+      - 'reconstruction/cms-004/tests/**'
+      - 'reconstruction/cms-003/tests/**'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-20/src/AuthHttpController.php'
+      - 'reconstruction/rb03-20/tests/auth_http.php'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-29/**'
+      - 'admin.html'
+      - 'assets/admin.css'
+      - 'assets/admin.js'
+      - 'assets/style.css'
+      - 'index.html'
+      - '.github/workflows/cms-006-news-announcements.yml'
   workflow_dispatch:
 jobs:
   php-contract:
