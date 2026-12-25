@@ -2,7 +2,7 @@
 
 **Project:** SIMKAMA UNBAN  
 **Work ID:** CMS-009  
-**Status:** IMPLEMENTATION IN PROGRESS — isolated candidate  
+**Status:** ACCEPTED / CLOSED — 10/10 gates PASS  
 **Governance:** GOV-013 ACCEPTED / CLOSED  
 **Production approval:** NO
 
