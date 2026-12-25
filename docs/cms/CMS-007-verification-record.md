@@ -1,7 +1,7 @@
 # CMS-007 — Verification Record
 
 **Work ID:** CMS-007  
-**Status:** IMPLEMENTATION AND AUTOMATED REGRESSION PASS — final integration/merge and reconciliation pending  
+**Status:** ACCEPTED / CLOSED — all G1–G10 evidence gates PASS  
 **PR:** #18  
 **Branch:** cms-007-agenda-event-foundation  
 **Production approval:** NO
@@ -17,15 +17,15 @@
 
 ## Current evidence
 
-- GitHub PR #18 created.
-- CMS-007 implementation and tests are committed to branch cms-007-agenda-event-foundation.
-- CMS-007 workflow run `51709038297` — SUCCESS: PHP contract, disposable MySQL integration, Chromium browser (CMS-005/006/007), and fixed-htdocs package all passed.
-- Validated head: `1e45d0688803797fa3716b664baa663a1cf19a60`.
-- CMS-003 cross-workflow run `51709038333` — SUCCESS; CMS-005 cross-workflow run `51709038310` — SUCCESS.
-- Candidate package artifact `17817884544`, `simkama-unban-cms-007-agenda-event-candidate`, 246,765 bytes, SHA-256 `8a674d97d103c9c365762d8ce47abb2f63351336a5cbf1e23ef0bccbbfc224d0`, expires 25 March 2027.
-- Dropbox Paper verification record `id:bGi8Yah1SZ0AAAAAAAABVA`, revision 1, created and read back. CMS-004 cross-workflow run `51709038331` was still in progress at this update.
-- No production migration, role grant, user provisioning or hosting deployment has been performed.
+- GitHub PR #18 merged to main as commit `64a2cdabe925023425c4bf38e1474748ad2965b0`.
+- Latest integrated CMS-007 workflow run `51709486476`: all four jobs (PHP/HTTP, disposable MySQL, Chromium, fixed-htdocs package) SUCCESS.
+- Regression workflows: CMS-003 run `51709486416` SUCCESS; CMS-005 run `51709486409` SUCCESS; CMS-004 run `51709486512` SUCCESS.
+- CMS-007 HTTP contract 14/14 PASS; MySQL migration/lifecycle/RBAC/revision/expiry/public agenda integration PASS; Chromium 21/21 assertions PASS.
+- CMS-003 HTTP 7/7 and MySQL 18/18 PASS; CMS-004 HTTP/rendering 13/13 and MySQL 7/7 PASS plus real Apache fixed-htdocs smoke PASS; CMS-005 HTTP 19/19, MySQL 25/25 and Chromium 24/24 PASS; CMS-006 HTTP 8/8, MySQL integration PASS and Chromium 22 assertions PASS.
+- Workflow artifact `17818641131` is available through 25 March 2027. Artifact ZIP SHA-256 `662b52977dcb6c97dcb7e3977d7d115af69891ab3f5153aa49041ab915ab8017`; nested fixed-htdocs package SHA-256 `0db666b864aa3cd1403ecd21c04209b225cdb6b3f7476143cc307cb24bf8915e`. Manifest 69/69 hashes verified; public and private `.htaccess` files present; CMS-007 tests excluded from runtime package.
+- GitHub source, specification, migration, front-controller integration, package and final report are on main. Dropbox Paper final acceptance report `id:bGi8Yah1SZ0AAAAAAAABVg` revision 1 is archived.
+- No production migration, role grant, user provisioning, real student/staff data or hosting deployment has been performed.
 
 ## Acceptance
 
-**Final acceptance:** CMS-007 ACCEPTED / CLOSED — G1–G10 PASS. GitHub and Dropbox archive/read-back and MPR synchronization are recorded in the final acceptance report. Production approval remains NO.
+**Final acceptance:** CMS-007 ACCEPTED / CLOSED — G1–G10 PASS. GitHub and Dropbox report archives and MPR read-back are recorded. Production approval remains NO.
