@@ -82,6 +82,16 @@ final class CmsFaqPublicController
         catch(Throwable $e){return $this->error($request,503,'Layanan sementara tidak tersedia','Silakan coba kembali beberapa saat lagi.');}
     }
 
+    private function validCanonicalOrigin(string $origin):bool
+    {
+        if($origin===''||strlen($origin)>255||!preg_match('#^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?$#D',$origin))return false;
+        $parts=parse_url($origin);
+        if(!is_array($parts)||!isset($parts['scheme'],$parts['host'])||strtolower($parts['scheme'])!=='https'||isset($parts['user'],$parts['pass'],$parts['path'],$parts['query'],$parts['fragment']))return false;
+        $host=strtolower((string)$parts['host']);
+        if(strlen($host)>253||!preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/D',$host))return false;
+        return !isset($parts['port'])||((int)$parts['port']>=1&&(int)$parts['port']<=65535);
+    }
+
     private function shell(string $content):string
     {
         return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Pertanyaan yang sering diajukan tentang layanan kemahasiswaan Universitas Bandung."><title>FAQ | SIMKAMA UNBAN</title><style>
