@@ -101,7 +101,14 @@ GitHub Actions artifacts are temporary. The permanent reproducible archive path 
 - The page content contract remains plain text. Arbitrary HTML remains inert escaped text.
 - The fixed-htdocs package is a candidate artifact, not evidence of a certified production hosting environment.
 
-## 7. Final decision
+## 7. Dual-archive read-back
+
+- Dropbox specification: `id:bGi8Yah1SZ0AAAAAAAABEA`, revision 1.
+- Dropbox final acceptance report: `id:bGi8Yah1SZ0AAAAAAAABEg`, current revision.
+- Dropbox work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA`, current revision.
+- Dropbox Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 177; CMS-004 work row, acceptance row, artifact-supplement link and latest project position read back.
+
+## 8. Final decision
 
 All 10 CMS-004 acceptance criteria are PASS within the approved bounded scope. Source integration, security tests, disposable MySQL behavior, live Apache/MySQL route, JSON compatibility, static homepage preservation, fixed-htdocs packaging, post-merge regression and dual-archive records have been verified.
 
