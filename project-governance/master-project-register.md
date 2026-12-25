@@ -868,3 +868,19 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **Change control:** GOV-CR-024. PR #27 merged as `5e9efadd368df89d3e8c7152efc02d3d95aadf9c`; PR #28 merged as `a62c187fe80ec98034f948eae1de14814709a13c`; PR #29 merged as `8951bf0f0e402c803f563d130979d169d9fbd2b6`. Final acceptance report: GitHub `docs/governance/GOV-019-cms-runtime-database-compatibility-final-acceptance.md`, commit `11d6978870aab2ee16a9761b3f3f0f5bcb657a4b`; Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABrQ` revision 1.
 
 **Final decision:** ACCEPTED / CLOSED for the bounded testing runtime, canonical database connectivity, public CMS route rendering, public navigation API and login-backend database integration. CMS-011 remains the sole next CMS implementation item and remains NOT STARTED. Real Admin account provisioning, official content import, production database migration, production credentials and production deployment remain outside this acceptance and require separate approval.
+
+## 37. IAM-001 — Seven-Role Authorization and Permission Baseline
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| IAM-001 | Seven-Role Authorization and Permission Baseline | Establish the owner-approved seven primary authenticated roles, role boundaries, RBAC plus exact data scopes, module/action permission matrix, segregation of duties, role assignment lifecycle and minimum permission-code catalogue | ACCEPTED / CLOSED — product design specification only; production IAM NOT ACCEPTED | GitHub PR #33 merged; merge commit `c111cb159c29895eee97913aa3453ca07b3554f8`; source `docs/governance/IAM-001-seven-role-permission-baseline.md`; source read-back verified on main. No application code, DB, account, role grant, permission seed or Railway resource changed. |
+
+**Binding product role decision:** Exactly seven primary authenticated roles are approved: Super Admin, Admin Kemahasiswaan, Pimpinan, Admin Prodi, Operator ORMAWA, Mahasiswa, and Alumni. This explicit owner decision supersedes the earlier 13-role draft and supersedes the conflicting GOV-018 section 4 statement that the seven-role list was unverified. GOV-018 remains closed for its route/source inventory; only its role-catalogue conclusion is superseded by IAM-001. Content Reviewer remains an optional workflow capability and is not an eighth primary role. Public Visitor remains unauthenticated and is not a role.
+
+**Authorization controls:** RBAC plus exact data scope; default deny; server-side enforcement on every protected API/object; explicit permission codes; scoped data access; no role-name-only authorization; no self-approval; independent approval for privileged grants; auditable workflow decisions; multiple assignments require explicit active context. The permission matrix is a product baseline and must not be interpreted as institutional delegation or production authorization.
+
+**Deferred production prerequisites:** Confirm the actual delegation of authority against approved university regulations/SK; map every API and existing IAM implementation to the matrix; execute positive and negative authorization tests for all seven roles and scopes; validate privileged-role dual control and revocation behavior. No production account, role assignment, student data access or permission seed is authorized by IAM-001.
+
+**Work control:** IAM-001 is CLOSED at the specification/documentation level. The next implementation sequence remains governed by the existing register; IAM-001 does not silently authorize dashboard development or production IAM provisioning. CMS-011 remains the sole registered next CMS implementation item unless a separately approved change request changes that sequence.
+
+**Production approval:** NO.
