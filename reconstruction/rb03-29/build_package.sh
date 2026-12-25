@@ -27,10 +27,6 @@ cp "$SOURCE/cms-007/README.md" "$PRIVATE/cms-007/README.md"
 cp -a "$SOURCE/cms-008/src/." "$PRIVATE/cms-008/src/"
 cp -a "$SOURCE/cms-008/migrations/." "$PRIVATE/cms-008/migrations/"
 cp "$SOURCE/cms-008/README.md" "$PRIVATE/cms-008/README.md"
-mkdir -p "$PRIVATE/cms-008/src" "$PRIVATE/cms-008/migrations"
-cp -a "$SOURCE/cms-008/src/." "$PRIVATE/cms-008/src/"
-cp -a "$SOURCE/cms-008/migrations/." "$PRIVATE/cms-008/migrations/"
-cp "$SOURCE/cms-008/README.md" "$PRIVATE/cms-008/README.md"
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
 Work: CMS-008 Scholarship Information Publishing Foundation / CMS-007 Agenda and Event Information Publishing Foundation / CMS-006 News and Announcements / CMS-005 admin workspace / CMS-004 public rendering / P65-RB.03-29 package candidate
