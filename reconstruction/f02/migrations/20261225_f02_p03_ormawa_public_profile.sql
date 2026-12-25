@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS ormawa_public_profile (
   CONSTRAINT chk_ormawa_public_profile_disclosure CHECK (disclosure_approved IN (0,1)),
   CONSTRAINT chk_ormawa_public_profile_verified_evidence CHECK ((verification_status='VERIFIED' AND verified_by_user_id IS NOT NULL AND verified_at IS NOT NULL) OR (verification_status<>'VERIFIED')),
   CONSTRAINT chk_ormawa_public_profile_disclosure_evidence CHECK ((disclosure_approved=1 AND disclosure_approved_by_user_id IS NOT NULL AND disclosure_approved_at IS NOT NULL) OR (disclosure_approved=0)),
+  CONSTRAINT chk_ormawa_public_profile_independent_review CHECK (disclosure_approved=0 OR verified_by_user_id<>disclosure_approved_by_user_id),
   CONSTRAINT chk_ormawa_public_profile_published_evidence CHECK ((publication_status='PUBLISHED' AND verification_status='VERIFIED' AND disclosure_approved=1 AND published_by_user_id IS NOT NULL AND published_at IS NOT NULL) OR (publication_status<>'PUBLISHED'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
