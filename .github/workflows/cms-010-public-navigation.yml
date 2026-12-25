@@ -73,8 +73,16 @@ jobs:
         with:
           php-version: '8.4'
           extensions: mbstring,pdo_mysql
-      - name: Create disposable navigation schema
-        run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_cms010_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: Create disposable baseline and navigation schemas
+        run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_rb03_17_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms010_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: Verify exact reconstructed RB03-17 schema provenance
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_rb03_17_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/rb03-17/tests/baseline_verification.php
       - name: Validate navigation lifecycle, HTTP and authorization
         env:
           DB_HOST: 127.0.0.1
