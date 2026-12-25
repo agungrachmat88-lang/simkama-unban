@@ -46,7 +46,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#navigation-target-value').fill('/faq');
     await page.locator('#navigation-sort').fill('2');
     await page.getByRole('button',{name:'Simpan item'}).click();
-    await page.getByText('Layanan',{exact:true}).waitFor();
+    await page.locator('#navigation-rows').getByText('Layanan',{exact:true}).waitFor();
     if (writes !== 1) throw new Error('Navigation save request was not sent exactly once');
     if (await page.locator('#navigation-form').isVisible()) throw new Error('Navigation editor did not close after save');
     await page.getByRole('button',{name:'Item baru'}).click();
@@ -57,7 +57,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#navigation-page-id').fill('42');
     await page.locator('#navigation-parent').selectOption('1');
     await page.getByRole('button',{name:'Simpan item'}).click();
-    await page.getByText('Halaman Profil',{exact:true}).waitFor();
+    await page.locator('#navigation-rows').getByText('Halaman Profil',{exact:true}).waitFor();
     if (writes !== 2) throw new Error('PAGE navigation save request was not sent exactly once');
     await context.close();
 
