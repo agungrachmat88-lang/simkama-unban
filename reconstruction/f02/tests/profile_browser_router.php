@@ -6,8 +6,8 @@ require_once __DIR__.'/../../../reconstruction/rb03-16/src/Exceptions.php';
 require_once __DIR__.'/../../cms-003/src/CmsPageService.php';
 require_once __DIR__.'/../src/CmsPublicDirectoryController.php';
 
-use Simkama\\F02\\CmsPublicDirectoryController;
-use Simkama\\Http\\HttpRequest;
+use Simkama\F02\CmsPublicDirectoryController;
+use Simkama\Http\HttpRequest;
 
 $request=HttpRequest::fromGlobals();
 $profiles=[
