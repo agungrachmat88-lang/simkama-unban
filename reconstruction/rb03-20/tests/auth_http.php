@@ -23,6 +23,7 @@ $controller=new AuthHttpController(
  static function(?string $token)use(&$authCalls,&$logoutMode):?array{$authCalls++;if($logoutMode==='invalid'||$token!=='synthetic-session')return null;return ['user_id'=>41,'username'=>'synthetic.actor','session_id'=>9001];},
  static function(array $principal,?string $csrf)use(&$csrfCalls,&$logoutMode):void{$csrfCalls++;if($logoutMode==='badcsrf'||$csrf!=='csrf-valid')throw new CsrfRejected('internal csrf detail');},
  static function(array $principal,string $ip):array{return ['csrf_token'=>'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc','expires_in'=>3600];},
+ static fn(array $principal):array=>['dashboard_view'=>true,'page_read'=>true,'page_create'=>false,'page_edit'=>true,'page_preview'=>true,'page_publish'=>false],
  static function(array $principal)use(&$revoked):void{$revoked[]=$principal['session_id'];},
  static function(string $token,int $expires)use(&$issued):void{$issued[]=['token'=>$token,'expires'=>$expires];},
  static function()use(&$cleared):void{$cleared++;},
@@ -63,7 +64,8 @@ $logoutHeaders=['origin'=>$headers['origin'],'content-type'=>'application/json',
 $res=$controller->handle($req('POST','/api/v1/auth/session',['__Host-simkama_session'=>'synthetic-session'], $headers,'{}'));
 $sessionPayload=json_decode($res->body,true);
 $assert($res->status===200&&$sessionPayload['authenticated']===true&&$sessionPayload['user']['username']==='synthetic.actor','Session bootstrap rehydrates principal and returns rotated CSRF');
-$assert($sessionPayload['csrf_token']==='cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'&&!str_contains($res->body,'synthetic-session'),'Session bootstrap never exposes bearer token');\n$assert(($sessionPayload['capabilities']['dashboard_view']??false)===true&&($sessionPayload['capabilities']['page_create']??true)===false,'Session bootstrap returns server-derived permission capabilities');
+$assert($sessionPayload['csrf_token']==='cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'&&!str_contains($res->body,'synthetic-session'),'Session bootstrap never exposes bearer token');
+$assert(($sessionPayload['capabilities']['dashboard_view']??false)===true&&($sessionPayload['capabilities']['page_create']??true)===false,'Session bootstrap returns server-derived permission capabilities');
 $res=$controller->handle($req('POST','/api/v1/auth/session',[], $headers,'{}'));
 $assert($res->status===401,'Session bootstrap without cookie rejected');
 $res=$controller->handle($req('POST','/api/v1/auth/logout',[], $logoutHeaders,'{}'));
