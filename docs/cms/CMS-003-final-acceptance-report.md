@@ -80,8 +80,8 @@ CMS-003 does not deliver the browser-based admin editor/dashboard, media managem
 ## 8. Master Project Register synchronization
 
 - GitHub Master Project Register: commit `3983abdc13386a73e42eb2ac3ba3a1a8446b8c7f`; read-back confirms CMS-003, ACC-CMS-003, artifact records, acceptance evidence, and production boundary.
-- Dropbox Master Project Register: Paper revision 167; section 18 CMS-003 read back; current project position and final acceptance record updated.
+- Dropbox Master Project Register: current Paper revision; section 18 CMS-003 read back; current project position and final acceptance record updated.
 - Dropbox CMS-003 specification: Paper revision 6; final acceptance path and evidence corrected and read back.
 - Dropbox CMS-003 final acceptance report: Paper revision 5; report content read back.
 
-**Dual-archive result:** PASS. Executable source and versioned specifications are in GitHub; the CMS-003 specification, canonical acceptance report, supplementary verification evidence and work/artifact/acceptance register supplement are preserved in Dropbox and read back. Dropbox supplementary records: verification notes `id:bGi8Yah1SZ0AAAAAAAABCA` current revision; register supplement `id:bGi8Yah1SZ0AAAAAAAABCg` revision 5.
+**Dual-archive result:** PASS. Executable source and versioned specifications are in GitHub; the CMS-003 specification, canonical acceptance report, supplementary verification evidence and work/artifact/acceptance register supplement are preserved in Dropbox and read back. Dropbox supplementary records: verification notes `id:bGi8Yah1SZ0AAAAAAAABCA` current revision; register supplement `id:bGi8Yah1SZ0AAAAAAAABCg` current revision.
