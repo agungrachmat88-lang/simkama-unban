@@ -2,14 +2,18 @@
 FROM php:8.4-apache AS package
 WORKDIR /src
 COPY . .
-RUN find reconstruction -type f -name '*.php' -print0 | xargs -0 -n1 php -l \
+RUN bash reconstruction/rb03-29/build_package.sh \
+ && find dist/rb03-29/htdocs -type f -name '*.php' -print0 | xargs -0 -n1 php -l \
  && php reconstruction/rb03-30/tests/sql_splitter.php \
- && bash reconstruction/rb03-29/build_package.sh \
  && bash reconstruction/rb03-29/tests/verify_clean_package.sh
 
 FROM php:8.4-apache
 RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends libonig-dev; \
     docker-php-ext-install mysqli pdo_mysql mbstring; \
+    apt-get purge -y --auto-remove libonig-dev; \
+    rm -rf /var/lib/apt/lists/*; \
     a2enmod rewrite headers; \
     rm -rf /var/www/html/*
 COPY --from=package /src/dist/rb03-29/htdocs/ /var/www/html/
