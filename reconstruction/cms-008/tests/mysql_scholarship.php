@@ -97,5 +97,5 @@ if($listHtml->status!==200||!str_contains($listHtml->body,'Beasiswa Unggulan'))t
 $missing=$publicController->handle(new HttpRequest('GET','/beasiswa/not-published'));
 if($missing->status!==404)throw new RuntimeException('Missing scholarship route did not return generic 404.');
 $audit=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code LIKE 'CMS_SCHOLARSHIP_%'")->fetchColumn();
-if($audit!==9)throw new RuntimeException('Scholarship lifecycle audit count mismatch: '.$audit);
+if($audit!==10)throw new RuntimeException('Scholarship lifecycle audit count mismatch: '.$audit);
 echo "CMS-008 MySQL scholarship integration: migration idempotence, no role grants, least privilege, exact-scope RBAC, lifecycle, immutable type, revisions, expiry, HTTPS source, verification date, derived status and safe public listing PASS.\n";
