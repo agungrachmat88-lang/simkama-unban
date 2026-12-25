@@ -1,6 +1,6 @@
 # CMS-008 — Scholarship Information Publishing Foundation
 
-Status: IN PROGRESS — sole active CMS work item  
+Status: ACCEPTED / CLOSED — ACC-CMS-008, 10/10 gates PASS  
 Work ID: CMS-008  
 Governance: GOV-012 ACCEPTED / CLOSED  
 Production approval: NO
