@@ -20,7 +20,7 @@ const server = http.createServer((req,res) => {
 (async () => {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const browser = await chromium.launch({headless:true});
-  let items = [{id:1,parent_item_id:null,page_id:null,label:'Beranda',target_type:'ROUTE',target_value:'/',sort_order:0,is_visible:true,target_valid:true}];
+  let items = [{id:1,parent_item_id:null,page_id:null,label:'Beranda',target_type:'ROUTE',target_value:'/',sort_order:0,is_visible:true,target_valid:true},{id:3,parent_item_id:1,page_id:42,label:'Profil',target_type:'PAGE',target_value:null,sort_order:1,is_visible:true,target_valid:true}];
   let writes = 0;
   try {
     const context = await browser.newContext();
@@ -37,6 +37,10 @@ const server = http.createServer((req,res) => {
     await page.getByRole('heading',{name:'Navigasi utama'}).waitFor();
     if (await page.getByRole('button',{name:'Item baru'}).isHidden()) throw new Error('Manager cannot see create control');
     if (await page.getByText('Beranda',{exact:true}).count() !== 1) throw new Error('Existing root item not rendered');
+    await page.getByRole('button',{name:'Ubah'}).nth(1).click();
+    if (await page.locator('#navigation-page-id').isDisabled()) throw new Error('PAGE target field remained disabled while editing');
+    if (await page.locator('#navigation-target-value').isEnabled()) throw new Error('PAGE target allowed arbitrary target_value');
+    await page.getByRole('button',{name:'Batal'}).click();
     await page.getByRole('button',{name:'Item baru'}).click();
     await page.locator('#navigation-label').fill('Layanan');
     await page.locator('#navigation-target-value').fill('/faq');
@@ -45,6 +49,16 @@ const server = http.createServer((req,res) => {
     await page.getByText('Layanan',{exact:true}).waitFor();
     if (writes !== 1) throw new Error('Navigation save request was not sent exactly once');
     if (await page.locator('#navigation-form').isVisible()) throw new Error('Navigation editor did not close after save');
+    await page.getByRole('button',{name:'Item baru'}).click();
+    await page.locator('#navigation-label').fill('Halaman Profil');
+    await page.locator('#navigation-target-type').selectOption('PAGE');
+    if (await page.locator('#navigation-page-id').isDisabled()) throw new Error('PAGE target field is disabled for a new item');
+    if (await page.locator('#navigation-target-value').isEnabled()) throw new Error('PAGE target value must be disabled');
+    await page.locator('#navigation-page-id').fill('42');
+    await page.locator('#navigation-parent').selectOption('1');
+    await page.getByRole('button',{name:'Simpan item'}).click();
+    await page.getByText('Halaman Profil',{exact:true}).waitFor();
+    if (writes !== 2) throw new Error('PAGE navigation save request was not sent exactly once');
     await context.close();
 
     const readOnly = await browser.newContext();
@@ -56,7 +70,7 @@ const server = http.createServer((req,res) => {
     if (await readerPage.getByRole('button',{name:'Item baru'}).isVisible()) throw new Error('Read-only user can see create control');
     if (await readerPage.getByRole('button',{name:'Ubah'}).count() !== 0) throw new Error('Read-only user can see edit control');
     await readOnly.close();
-    console.log('CMS-010 Playwright navigation admin: 6 assertions PASS; manager can create, reader is read-only');
+    console.log('CMS-010 Playwright navigation admin: 10 assertions PASS; manager can create ROUTE/PAGE items, reader is read-only');
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
