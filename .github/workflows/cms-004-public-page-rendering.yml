@@ -1,0 +1,148 @@
+name: CMS-004 Public CMS Page Rendering Integration
+on:
+  pull_request:
+    paths:
+      - 'reconstruction/cms-004/**'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-29/**'
+      - 'docs/cms/CMS-004-public-page-rendering-integration.md'
+      - '.github/workflows/cms-004-public-page-rendering.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  php-contract-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: PHP lint and HTML security contract
+        run: |
+          php -l reconstruction/cms-004/src/CmsPublicPageController.php
+          php -l reconstruction/cms-004/tests/http_contract.php
+          php -l reconstruction/cms-004/tests/mysql_public_rendering.php
+          php -l reconstruction/rb03-28/bootstrap.php
+          php -l reconstruction/rb03-19/public/index.php
+          php reconstruction/cms-004/tests/http_contract.php
+          bash reconstruction/cms-003/tests/php_lint.sh
+          php reconstruction/cms-003/tests/http_contract.php
+      - name: Build and inspect fixed-htdocs package
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          test -f dist/rb03-29/htdocs/index.html
+          test -f dist/rb03-29/htdocs/assets/style.css
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php
+          php reconstruction/rb03-29/tests/deployed_bootstrap.php
+      - name: Start Apache fixed-htdocs smoke server
+        run: |
+          mkdir -p dist/rb03-29/htdocs/assets
+          printf 'secret' > dist/rb03-29/htdocs/.env
+          docker run -d --name simkama-cms004 -p 8080:80 -v "$PWD/dist/rb03-29/htdocs:/var/www/html" php:8.4-apache bash -lc "a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          for i in $(seq 1 30); do
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/ || true)"
+            if [[ "$code" == "200" ]]; then break; fi
+            sleep 2
+          done
+          test "$code" = "200"
+      - name: Verify static homepage, assets, deep route and private denial
+        run: |
+          test "$(curl -s -o /tmp/home -w '%{http_code}' http://127.0.0.1:8080/)" = "200"
+          grep -q 'Ruang tumbuh' /tmp/home
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/assets/style.css)" = "200"
+          test "$(curl -s -o /tmp/page -w '%{http_code}' http://127.0.0.1:8080/pages/synthetic-page)" = "503"
+          grep -q 'service_unavailable' /tmp/page
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php)" = "403"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.env)" = "403"
+      - name: Build and archive fixed-htdocs candidate
+        run: |
+          cd dist/rb03-29
+          find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          zip -qr SIMKAMA-UNBAN-CMS-004-fixed-htdocs.zip htdocs PACKAGE-METADATA.txt SHA256SUMS.txt
+          sha256sum SIMKAMA-UNBAN-CMS-004-fixed-htdocs.zip > PACKAGE-ZIP-SHA256.txt
+      - name: Upload CMS-004 fixed-htdocs candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: simkama-unban-cms-004-fixed-htdocs-candidate
+          path: |
+            dist/rb03-29/SIMKAMA-UNBAN-CMS-004-fixed-htdocs.zip
+            dist/rb03-29/SHA256SUMS.txt
+            dist/rb03-29/PACKAGE-ZIP-SHA256.txt
+          if-no-files-found: error
+          retention-days: 90
+      - name: Stop Apache
+        if: always()
+        run: docker rm -f simkama-cms004 || true
+  mysql-published-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: simkama_cms_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP 8.4 with PDO MySQL
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: MySQL published-only rendering integration
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-004/tests/mysql_public_rendering.php
+      - name: Build package for real Apache and MySQL HTTP integration
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          test -f dist/rb03-29/htdocs/index.html
+      - name: Start Apache with disposable MySQL connection
+        run: |
+          docker run -d --name simkama-cms004-e2e --network host \
+            -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_NAME=simkama_cms_test \
+            -e DB_USER=root -e DB_PASSWORD=root \
+            -e APP_ORIGIN=https://simkama.example.test \
+            -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
+            php:8.4-apache \
+            bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite >/dev/null && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
+          for i in $(seq 1 45); do
+            code="$(curl --silent --output /tmp/cms-page --write-out '%{http_code}' http://127.0.0.1/pages/http-page || true)"
+            if [[ "$code" == "200" ]]; then break; fi
+            sleep 2
+          done
+          test "$code" = "200"
+      - name: Verify live public HTML, JSON compatibility and homepage
+        run: |
+          test "$(curl -s -o /tmp/cms-home -w '%{http_code}' http://127.0.0.1/)" = "200"
+          grep -q 'Ruang tumbuh' /tmp/cms-home
+          test "$(curl -s -o /tmp/cms-html -w '%{http_code}' http://127.0.0.1/pages/http-page)" = "200"
+          grep -q 'Halaman HTTP' /tmp/cms-html
+          grep -q '&lt;script&gt;alert(1)&lt;/script&gt;' /tmp/cms-html
+          ! grep -q '<script>alert(1)</script>' /tmp/cms-html
+          test "$(curl -s -o /tmp/cms-json -w '%{http_code}' http://127.0.0.1/api/v1/public/pages/http-page)" = "200"
+          grep -q '"status":"PUBLISHED"' /tmp/cms-json
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php)" = "403"
+      - name: Stop Apache integration server
+        if: always()
+        run: docker rm -f simkama-cms004-e2e || true
