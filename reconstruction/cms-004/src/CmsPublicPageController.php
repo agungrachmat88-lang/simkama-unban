@@ -66,21 +66,21 @@ final class CmsPublicPageController
         try {
             if ($listing) {
                 if (!is_callable($this->list)) {
-                    throw new \\RuntimeException('Public listing is unavailable.');
+                    throw new \RuntimeException('Public listing is unavailable.');
                 }
                 $result = ($this->list)($type, $request->query);
                 if (!is_array($result) || !is_array($result['items'] ?? null)) {
-                    throw new \\RuntimeException('Invalid public listing result.');
+                    throw new \RuntimeException('Invalid public listing result.');
                 }
                 return $this->renderListing($type, $result, $request->query);
             }
             $page = ($this->lookup)($slug, $type);
             if (!is_array($page)) {
-                throw new \\RuntimeException('Invalid public page result.');
+                throw new \RuntimeException('Invalid public page result.');
             }
             foreach (['slug','title','body','page_type','published_at'] as $required) {
                 if (!isset($page[$required]) || !is_string($page[$required])) {
-                    throw new \\RuntimeException('Incomplete public page result.');
+                    throw new \RuntimeException('Incomplete public page result.');
                 }
             }
             return $this->renderPage($page);
@@ -99,7 +99,7 @@ final class CmsPublicPageController
         $items = '';
         foreach ($result['items'] as $item) {
             if (!is_array($item) || !is_string($item['slug'] ?? null) || !is_string($item['title'] ?? null)) {
-                throw new \\RuntimeException('Invalid public listing item.');
+                throw new \RuntimeException('Invalid public listing item.');
             }
             $slug = $this->escape($item['slug']);
             $itemTitle = $this->escape($item['title']);
