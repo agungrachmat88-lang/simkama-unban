@@ -2,8 +2,6 @@
 declare(strict_types=1);
 
 use Simkama\Cms\CmsPageHttpController;
-use Simkama\Cms\CmsPageNotFound;
-use Simkama\Cms004\CmsPublicPageController;
 use Simkama\Http\HttpRequest;
 use Simkama\Security\CsrfRejected;
 
@@ -45,32 +43,12 @@ $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages',$origin,['__Host-simka
 $assert($r->status===200&&end($seen)['args']['filters']['page_type']==='NEWS','Authenticated editorial admin list passes type filter');
 $r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages',$origin,[],'',['page_type'=>'NEWS']));
 $assert($r->status===401,'Editorial admin list requires authenticated session');
-
-$news=['slug'=>'berita-uji','title'=>'Berita <script>alert(1)</script>','summary'=>'Ringkasan <img src=x>','body'=>"Baris satu\n<script>alert(2)</script>",'page_type'=>'NEWS','category'=>'Akademik','status'=>'PUBLISHED','published_at'=>'2026-12-25 08:00:00'];
-$public=new CmsPublicPageController(
- static function(string $slug,?string $type=null)use($news):array{
-  if($slug!=='berita-uji'||$type!=='NEWS')throw new CmsPageNotFound();
-  return $news;
- },
- static function(string $type,array $filters):array{
-  if($type!=='NEWS')throw new CmsPageNotFound();
-  return ['items'=>[['slug'=>'berita-uji','title'=>'Berita <script>alert(1)</script>','summary'=>'Ringkasan <img src=x>','category'=>'Akademik','published_at'=>'2026-12-25 08:00:00']],'page'=>1,'page_size'=>10,'total'=>1,'page_count'=>1];
- }
-);
-$r=$public->handle(new HttpRequest('GET','/news',[],[], '',['search'=>'berita','category'=>'Akademik']));
-$assert($r->status===200&&str_contains($r->body,'/news/berita-uji')&&str_contains($r->body,'Akademik'),'Public news HTML listing');
-$assert(!str_contains($r->body,'<script>')&&str_contains($r->body,'&lt;script&gt;')&&!str_contains($r->body,'<img'),'Public listing output escaping');
-$r=$public->handle(new HttpRequest('GET','/news/berita-uji'));
-$assert($r->status===200&&str_contains($r->body,'&lt;script&gt;alert(1)&lt;/script&gt;')&&!str_contains($r->body,'<script>'),'Public news HTML detail escaping');
-$r=$public->handle(new HttpRequest('GET','/announcements/berita-uji'));
-$assert($r->status===404,'News slug cannot be rendered as announcement');
-$r=$public->handle(new HttpRequest('GET','/announcements'));
-$assert($r->status===404,'Wrong-type listing is not exposed by the news-only fixture');
-$assert(str_contains($public->handle(new HttpRequest('GET','/news'))->headers['Content-Security-Policy'],"form-action 'self'"),'Public search form has same-origin CSP');
+$r=$cms->handle(new HttpRequest('GET','/api/v1/public/news/invalid_slug'));
+$assert($r->status===404,'Noncanonical editorial public slug is rejected');
 $front=file_get_contents(__DIR__.'/../../../reconstruction/rb03-19/public/index.php');
-$assert(is_string($front)&&str_contains($front,"\$request->path==='/news'")&&str_contains($front,"/api/v1/public/announcements"),'Front controller dispatches editorial public routes');
+$assert(is_string($front)&&str_contains($front,'new CmsEditorialPublicController')&&str_contains($front,"\$request->path==='/news'"),'Front controller dispatches editorial routes to CMS-006 public controller');
 
 $passed=count(array_filter($checks));$failed=count($checks)-$passed;
 foreach($checks as $name=>$pass)echo ($pass?'PASS':'FAIL').' | '.$name.PHP_EOL;
-echo "CMS-006 HTTP/public rendering contract: {$passed}/".count($checks)." PASS".PHP_EOL;
+echo "CMS-006 HTTP API contract: {$passed}/".count($checks)." PASS".PHP_EOL;
 if($failed>0)exit(1);
