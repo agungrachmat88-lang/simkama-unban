@@ -76,7 +76,7 @@ async function main(){
   await page.getByLabel('Tanggal berakhir (opsional)').fill('2027-02-10');
   await page.getByLabel('URL sumber resmi HTTPS').fill('https://example.org/beasiswa-baru');
   await page.getByLabel('Tanggal terakhir diverifikasi').fill('2026-12-25');
-  await page.getByLabel('Kontak publik (opsional)').fill('beasiswa@example.org');
+  await page.locator('#scholarship-contact').fill('beasiswa@example.org');
   await page.getByLabel('Isi halaman (teks biasa)').fill('Informasi resmi penyedia');
   await page.getByRole('button',{name:'Simpan draft'}).click();
   check(created&&created.page_type==='SCHOLARSHIP'&&created.provider_name==='Penyedia Resmi','Scholarship type/provider payload mismatch');
