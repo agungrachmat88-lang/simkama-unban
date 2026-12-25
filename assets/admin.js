@@ -8,6 +8,8 @@
   let currentPageCount = 1;
   let currentSearch = '';
   let currentStatus = '';
+  let currentCategory = '';
+  let currentContentType = 'PAGE';
 
   const byId = (id) => document.getElementById(id);
   const loginView = byId('login-view');
@@ -30,21 +32,29 @@
     applyPermissions();
   };
   const has = (code) => permissions[code] === true;
+  const permissionCode = (action, type = currentContentType) => {
+    const prefix = type === 'NEWS' ? 'CMS_NEWS' : type === 'ANNOUNCEMENT' ? 'CMS_ANNOUNCEMENT' : 'CMS_PAGE';
+    return prefix + '_' + action;
+  };
   const applyPermissions = () => {
     byId('nav-dashboard').hidden = !has('CMS_DASHBOARD_VIEW');
-    byId('nav-pages').hidden = !(has('CMS_PAGE_READ') || has('CMS_PAGE_CREATE'));
-    byId('new-page-button').hidden = !has('CMS_PAGE_CREATE');
-    if (!has('CMS_DASHBOARD_VIEW') && !has('CMS_PAGE_READ') && !has('CMS_PAGE_CREATE')) showView('no-access-view');
-    else if (!has('CMS_DASHBOARD_VIEW')) showView('pages-view');
-    else showView('dashboard-view');
+    byId('nav-pages').hidden = !has('CMS_PAGE_READ');
+    byId('nav-news').hidden = !has('CMS_NEWS_READ');
+    byId('nav-announcements').hidden = !has('CMS_ANNOUNCEMENT_READ');
+    const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ');
+    if (!any) { showView('no-access-view'); return; }
+    if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
+    if (has('CMS_PAGE_READ')) setContentType('PAGE');
+    else if (has('CMS_NEWS_READ')) setContentType('NEWS');
+    else setContentType('ANNOUNCEMENT');
   };
   const showView = (id) => {
     views.forEach((view) => { byId(view).hidden = view !== id; });
+    const activeNav = id === 'dashboard-view' ? 'nav-dashboard' :
+      id === 'pages-view' ? (currentContentType === 'NEWS' ? 'nav-news' : currentContentType === 'ANNOUNCEMENT' ? 'nav-announcements' : 'nav-pages') : '';
     document.querySelectorAll('.nav-button').forEach((button) => {
-      if (button.dataset.view) {
-        if (button.dataset.view === id) button.setAttribute('aria-current','page');
-        else button.removeAttribute('aria-current');
-      }
+      if (button.id === activeNav) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
     });
   };
   class ApiError extends Error {
@@ -124,8 +134,20 @@
     };
     return messages[error.code] || 'Permintaan tidak dapat diproses.';
   }
+  function setContentType(type) {
+    currentContentType = type;
+    currentPage = 1; currentSearch = ''; currentStatus = ''; currentCategory = '';
+    byId('page-search').value = ''; byId('page-status').value = ''; byId('page-category-filter').value = '';
+    const title = type === 'NEWS' ? 'Berita' : type === 'ANNOUNCEMENT' ? 'Pengumuman' : 'Halaman';
+    byId('pages-title').textContent = title;
+    byId('new-page-button').textContent = type === 'NEWS' ? 'Buat berita' : type === 'ANNOUNCEMENT' ? 'Buat pengumuman' : 'Buat halaman';
+    byId('new-page-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
+    showView('pages-view');
+    loadPages();
+  }
   async function loadPages() {
-    if (!has('CMS_PAGE_READ')) {
+    const readCode = permissionCode('READ');
+    if (!has(readCode)) {
       byId('filter-form').hidden = true; byId('page-table-wrap').hidden = true; byId('page-pagination').hidden = true;
       byId('page-rows').replaceChildren(); showMessage(workspaceMessage,'Akun dapat membuat halaman, tetapi tidak memiliki izin membaca daftar halaman.'); return;
     }
@@ -133,13 +155,15 @@
     const params = new URLSearchParams({ page:String(currentPage), page_size:'20' });
     if (currentSearch) params.set('search',currentSearch);
     if (currentStatus) params.set('status',currentStatus);
+    if (currentCategory) params.set('category',currentCategory);
+    if (currentContentType !== 'PAGE') params.set('page_type',currentContentType);
     try {
       const data = await api('/api/v1/cms/pages?' + params.toString());
       currentPageCount = Math.max(1,Number(data.page_count || 1));
       const body = byId('page-rows'); body.replaceChildren();
       if (!Array.isArray(data.items) || data.items.length === 0) {
         const row = document.createElement('tr'); const cell = document.createElement('td');
-        cell.colSpan = 5; cell.className = 'empty-cell'; cell.textContent = 'Belum ada halaman pada filter ini.';
+        cell.colSpan = 6; cell.className = 'empty-cell'; cell.textContent = 'Belum ada halaman pada filter ini.';
         row.appendChild(cell); body.appendChild(row);
       } else {
         data.items.forEach((item) => {
@@ -147,12 +171,14 @@
           const title = textCell(row,item.title);
           title.setAttribute('data-page-title',String(item.id));
           textCell(row,item.slug);
+          textCell(row,item.category || '—');
           textCell(row,item.status === 'DRAFT' ? 'Draft' : 'Terbit');
           textCell(row,formatDate(item.updated_at));
           const actions = document.createElement('td');
-          if (item.status === 'DRAFT' && has('CMS_PAGE_EDIT')) actions.appendChild(actionButton('Edit',editPage,item.id));
-          if (has('CMS_PAGE_PREVIEW')) actions.appendChild(actionButton('Pratinjau',previewPage,item.id));
-          if (item.status === 'DRAFT' && has('CMS_PAGE_PUBLISH')) actions.appendChild(actionButton('Terbitkan',publishPage,item.id,'button-danger'));
+          const type = item.page_type || currentContentType;
+          if (item.status === 'DRAFT' && has(permissionCode('EDIT',type))) actions.appendChild(actionButton('Edit',editPage,item.id));
+          if (has(permissionCode('PREVIEW',type))) actions.appendChild(actionButton('Pratinjau',previewPage,item.id));
+          if (item.status === 'DRAFT' && has(permissionCode('PUBLISH',type))) actions.appendChild(actionButton('Terbitkan',publishPage,item.id,'button-danger'));
           row.appendChild(actions); body.appendChild(row);
         });
       }
@@ -168,33 +194,46 @@
       slug:byId('page-slug').value.trim(),
       summary:byId('page-summary').value.trim(),
       page_type:byId('page-type').value,
+      category:byId('page-category').value.trim() || null,
       valid_until:byId('page-valid-until').value ? byId('page-valid-until').value.replace('T',' ') + ':00' : null,
       body:byId('page-body').value
     };
   }
   function clearEditor() {
     currentPageId = null; byId('page-form').hidden = false; byId('page-form').reset(); byId('preview-panel').hidden = true;
-    byId('editor-title').textContent = 'Buat halaman';
-    byId('save-draft-button').hidden = !has('CMS_PAGE_CREATE');
+    byId('editor-title').textContent = currentContentType === 'NEWS' ? 'Buat berita' : currentContentType === 'ANNOUNCEMENT' ? 'Buat pengumuman' : 'Buat halaman';
+    const type = currentContentType === 'PAGE' ? 'GENERAL' : currentContentType;
+    byId('page-type').value = type;
+    byId('page-type').disabled = currentContentType !== 'PAGE';
+    byId('page-type').querySelectorAll('option').forEach(option => { if (option.value === 'NEWS' || option.value === 'ANNOUNCEMENT') option.hidden = currentContentType === 'PAGE'; });
+    byId('page-category').hidden = currentContentType === 'PAGE';
+    byId('page-category-label').hidden = currentContentType === 'PAGE';
+    byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
   }
   async function editPage(id) {
-    if (!has('CMS_PAGE_EDIT')) return;
     try {
       const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id));
+      const type = page.page_type || 'GENERAL';
+      if (!has(permissionCode('EDIT',type))) return;
+      currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' ? type : 'PAGE';
       currentPageId = Number(page.id);
       byId('page-form').hidden = false;
-      byId('editor-title').textContent = 'Edit draft';
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : 'Edit draft';
       byId('page-title').value = page.title || '';
       byId('page-slug').value = page.slug || '';
       byId('page-summary').value = page.summary || '';
-      byId('page-type').value = page.page_type || 'GENERAL';
+      byId('page-type').value = type;
+      byId('page-type').disabled = true;
+      byId('page-category').value = page.category || '';
+      byId('page-category').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT';
+      byId('page-category-label').hidden = type !== 'NEWS' && type !== 'ANNOUNCEMENT';
       byId('page-valid-until').value = page.valid_until ? page.valid_until.replace(' ','T').slice(0,16) : '';
       byId('page-body').value = page.body || '';
-      byId('save-draft-button').hidden = false;
-      byId('preview-button').hidden = !has('CMS_PAGE_PREVIEW');
-      byId('publish-button').hidden = !has('CMS_PAGE_PUBLISH');
+      byId('save-draft-button').hidden = !has(permissionCode('EDIT',type));
+      byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
+      byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       byId('preview-panel').hidden = true;
       showView('editor-view');
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
@@ -203,8 +242,9 @@
     event.preventDefault();
     if (!byId('page-form').reportValidity()) return;
     const isEdit = currentPageId !== null;
-    if (isEdit && !has('CMS_PAGE_EDIT')) return;
-    if (!isEdit && !has('CMS_PAGE_CREATE')) return;
+    const type = byId('page-type').value;
+    if (isEdit && !has(permissionCode('EDIT',type))) return;
+    if (!isEdit && !has(permissionCode('CREATE',type))) return;
     try {
       if (isEdit) {
         await api('/api/v1/cms/pages/' + encodeURIComponent(currentPageId),{method:'PUT',body:readForm()});
@@ -212,14 +252,15 @@
         const result = await api('/api/v1/cms/pages',{method:'POST',body:readForm()});
         currentPageId = Number(result.page_id);
       }
-      byId('editor-title').textContent = 'Edit draft';
-      byId('preview-button').hidden = !has('CMS_PAGE_PREVIEW');
-      byId('publish-button').hidden = !has('CMS_PAGE_PUBLISH');
+      byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : 'Edit draft';
+      byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
+      byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
       showMessage(workspaceMessage,'Draft berhasil disimpan.',true);
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
   async function previewPage(id = currentPageId) {
-    if (!has('CMS_PAGE_PREVIEW')) return;
+    const type = currentContentType === 'PAGE' ? byId('page-type').value : currentContentType;
+    if (!has(permissionCode('PREVIEW',type))) return;
     if (!id) { showMessage(workspaceMessage,'Simpan draft sebelum membuat pratinjau.'); return; }
     const previewOnly = id !== currentPageId;
     try {
@@ -230,17 +271,18 @@
       byId('preview-panel').hidden = false;
       byId('page-form').hidden = previewOnly;
       byId('editor-title').textContent = previewOnly ? 'Pratinjau halaman' : 'Edit draft';
-      byId('preview-button').hidden = previewOnly || !has('CMS_PAGE_PREVIEW');
-      byId('publish-button').hidden = previewOnly || !has('CMS_PAGE_PUBLISH');
+      byId('preview-button').hidden = previewOnly || !has(permissionCode('PREVIEW',type));
+      byId('publish-button').hidden = previewOnly || !has(permissionCode('PUBLISH',type));
       showView('editor-view');
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
   async function publishPage(id = currentPageId) {
-    if (!has('CMS_PAGE_PUBLISH') || !id) return;
-    if (!window.confirm('Terbitkan halaman ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
+    const type = currentContentType === 'PAGE' ? byId('page-type').value : currentContentType;
+    if (!has(permissionCode('PUBLISH',type)) || !id) return;
+    if (!window.confirm('Terbitkan konten ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
     try {
       await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
-      showMessage(workspaceMessage,'Halaman berhasil diterbitkan.',true);
+      showMessage(workspaceMessage,'Konten berhasil diterbitkan.',true);
       await loadPages();
       if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
       showView('pages-view');
@@ -271,11 +313,13 @@
     }
   });
   byId('nav-dashboard').addEventListener('click',async () => { showView('dashboard-view'); await loadDashboard(); });
-  byId('nav-pages').addEventListener('click',async () => { currentPage=1; showView('pages-view'); await loadPages(); });
+  byId('nav-pages').addEventListener('click',() => setContentType('PAGE'));
+  byId('nav-news').addEventListener('click',() => setContentType('NEWS'));
+  byId('nav-announcements').addEventListener('click',() => setContentType('ANNOUNCEMENT'));
   byId('dashboard-refresh').addEventListener('click',loadDashboard);
   byId('new-page-button').addEventListener('click',clearEditor);
   byId('filter-form').addEventListener('submit',async (event) => {
-    event.preventDefault(); currentSearch=byId('page-search').value.trim(); currentStatus=byId('page-status').value; currentPage=1; await loadPages();
+    event.preventDefault(); currentSearch=byId('page-search').value.trim(); currentStatus=byId('page-status').value; currentCategory=byId('page-category-filter').value.trim(); currentPage=1; await loadPages();
   });
   byId('page-previous').addEventListener('click',async () => { if(currentPage>1){currentPage--;await loadPages();} });
   byId('page-next').addEventListener('click',async () => { if(currentPage<currentPageCount){currentPage++;await loadPages();} });

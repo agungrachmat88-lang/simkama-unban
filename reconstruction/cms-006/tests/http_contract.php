@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+
+use Simkama\Cms\CmsPageHttpController;
+use Simkama\Http\HttpRequest;
+use Simkama\Security\CsrfRejected;
+
+require_once __DIR__.'/../../../reconstruction/rb03-28/bootstrap.php';
+
+$checks=[];
+$assert=static function(bool $ok,string $name)use(&$checks):void{$checks[$name]=$ok;};
+$token=str_repeat('a',64);$csrf=str_repeat('b',64);
+$principal=['user_id'=>7,'session_id'=>99,'username'=>'editor','expires_in'=>3600];
+$seen=[];
+$cms=new CmsPageHttpController(
+ static fn(?string $value):?array=>$value===$token?$principal:null,
+ static function(array $p,?string $value)use($csrf):void{if($value!==$csrf)throw new CsrfRejected('invalid');},
+ static function(string $action,array $args)use(&$seen):mixed{
+  $seen[]=['action'=>$action,'args'=>$args];
+  return match($action){
+   'public_list'=>['items'=>[['slug'=>'berita-uji','title'=>'Berita Uji','summary'=>'Ringkasan','category'=>'Akademik','page_type'=>$args['type'],'published_at'=>'2026-12-25 08:00:00']],'page'=>2,'page_size'=>10,'total'=>11,'page_count'=>2],
+   'public_detail'=>['slug'=>$args['slug'],'title'=>'Detail','body'=>'Isi aman','page_type'=>$args['type'],'category'=>'Akademik','status'=>'PUBLISHED'],
+   'list'=>['items'=>[],'page'=>1,'page_size'=>20,'total'=>0,'page_count'=>0],
+   default=>throw new RuntimeException('Unexpected action')
+  };
+ },
+ 'https://simkama.test'
+);
+$origin=['origin'=>'https://simkama.test'];
+$r=$cms->handle(new HttpRequest('GET','/api/v1/public/news',[],[],'',['page'=>'2','category'=>'Akademik']));
+$data=json_decode($r->body,true);
+$assert($r->status===200&&$data['items'][0]['page_type']==='NEWS'&&$data['page']===2,'Public news list API route and filters');
+$r=$cms->handle(new HttpRequest('GET','/api/v1/public/announcements',[],[],'',['page'=>'1']));
+$data=json_decode($r->body,true);
+$assert($r->status===200&&$data['items'][0]['page_type']==='ANNOUNCEMENT','Public announcements list API route');
+$r=$cms->handle(new HttpRequest('GET','/api/v1/public/news/berita-uji'));
+$data=json_decode($r->body,true);
+$assert($r->status===200&&$data['page_type']==='NEWS','Public news detail API route');
+$r=$cms->handle(new HttpRequest('GET','/api/v1/public/announcements/berita-uji'));
+$data=json_decode($r->body,true);
+$assert($r->status===200&&$data['page_type']==='ANNOUNCEMENT','Public announcement detail type binding');
+$r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages',$origin,['__Host-simkama_session'=>$token],'',['page_type'=>'NEWS']));
+$assert($r->status===200&&end($seen)['args']['filters']['page_type']==='NEWS','Authenticated editorial admin list passes type filter');
+$r=$cms->handle(new HttpRequest('GET','/api/v1/cms/pages',$origin,[],'',['page_type'=>'NEWS']));
+$assert($r->status===401,'Editorial admin list requires authenticated session');
+$r=$cms->handle(new HttpRequest('GET','/api/v1/public/news/invalid_slug'));
+$assert($r->status===404,'Noncanonical editorial public slug is rejected');
+$front=file_get_contents(__DIR__.'/../../../reconstruction/rb03-19/public/index.php');
+$assert(is_string($front)&&str_contains($front,'new CmsEditorialPublicController')&&str_contains($front,"\$request->path==='/news'"),'Front controller dispatches editorial routes to CMS-006 public controller');
+
+$passed=count(array_filter($checks));$failed=count($checks)-$passed;
+foreach($checks as $name=>$pass)echo ($pass?'PASS':'FAIL').' | '.$name.PHP_EOL;
+echo "CMS-006 HTTP API contract: {$passed}/".count($checks)." PASS".PHP_EOL;
+if($failed>0)exit(1);

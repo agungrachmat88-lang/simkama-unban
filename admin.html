@@ -41,6 +41,8 @@
         <nav class="side-nav" aria-label="Navigasi admin">
           <button type="button" class="nav-button" data-view="dashboard-view" id="nav-dashboard">Dashboard</button>
           <button type="button" class="nav-button" data-view="pages-view" id="nav-pages">Halaman</button>
+          <button type="button" class="nav-button" data-view="pages-view" id="nav-news" hidden>Berita</button>
+          <button type="button" class="nav-button" data-view="pages-view" id="nav-announcements" hidden>Pengumuman</button>
         </nav>
         <p class="sidebar-note">Akses menu mengikuti izin aktif. Server tetap memeriksa izin pada setiap permintaan.</p>
       </aside>
@@ -76,6 +78,9 @@
             <label class="filter-search" for="page-search">Cari judul atau slug
               <input id="page-search" type="search" maxlength="100" autocomplete="off">
             </label>
+            <label for="page-category-filter">Kategori
+              <input id="page-category-filter" maxlength="80" autocomplete="off">
+            </label>
             <label for="page-status">Status
               <select id="page-status">
                 <option value="">Semua status</option>
@@ -88,8 +93,8 @@
           <div class="table-wrap" id="page-table-wrap">
             <table>
               <caption>Daftar halaman CMS yang dapat diakses</caption>
-              <thead><tr><th scope="col">Judul</th><th scope="col">Slug</th><th scope="col">Status</th><th scope="col">Diperbarui</th><th scope="col">Aksi</th></tr></thead>
-              <tbody id="page-rows"><tr><td colspan="5" class="empty-cell">Memuat data…</td></tr></tbody>
+              <thead><tr><th scope="col">Judul</th><th scope="col">Slug</th><th scope="col">Kategori</th><th scope="col">Status</th><th scope="col">Diperbarui</th><th scope="col">Aksi</th></tr></thead>
+              <tbody id="page-rows"><tr><td colspan="6" class="empty-cell">Memuat data…</td></tr></tbody>
             </table>
           </div>
           <div class="pagination" id="page-pagination">
@@ -114,13 +119,17 @@
             <input id="page-slug" name="slug" required maxlength="220" pattern="[a-z0-9]+(-[a-z0-9]+)*">
             <label for="page-summary">Ringkasan</label>
             <textarea id="page-summary" name="summary" rows="2" maxlength="500"></textarea>
-            <label for="page-type">Jenis halaman</label>
+            <label for="page-type">Jenis konten</label>
             <select id="page-type" name="page_type">
               <option value="GENERAL">Umum</option>
               <option value="SERVICE">Layanan</option>
               <option value="PROFILE">Profil</option>
               <option value="FAQ">FAQ</option>
+              <option value="NEWS">Berita</option>
+              <option value="ANNOUNCEMENT">Pengumuman</option>
             </select>
+            <label id="page-category-label" for="page-category">Kategori (opsional)</label>
+            <input id="page-category" name="category" maxlength="80" autocomplete="off">
             <label for="page-valid-until">Berlaku sampai (opsional)</label>
             <input id="page-valid-until" name="valid_until" type="datetime-local">
             <label for="page-body">Isi halaman (teks biasa)</label>

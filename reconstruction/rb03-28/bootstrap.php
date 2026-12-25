@@ -20,6 +20,7 @@ declare(strict_types=1);
     ];
 
     $prefixes = [
+        'Simkama\\Cms006\\' => SIMKAMA_ROOT . '/reconstruction/cms-006/src/',
         'Simkama\\Cms004\\' => SIMKAMA_ROOT . '/reconstruction/cms-004/src/',
         'Simkama\\Cms\\' => SIMKAMA_ROOT . '/reconstruction/cms-003/src/',
         'Simkama\\Http\\' => SIMKAMA_ROOT . '/reconstruction/rb03-19/src/',
