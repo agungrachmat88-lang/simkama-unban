@@ -105,7 +105,7 @@ async function main() {
     check(await page.locator('#preview-body script').count()===0,'Preview executed or parsed script markup');
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     await page.getByRole('button',{name:'Buat halaman'}).click();
-    await page.getByLabel('Judul').fill('Halaman Baru');
+    await page.getByLabel('Judul',{exact:true}).fill('Halaman Baru');
     await page.getByLabel('Slug').fill('halaman-baru');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Konten baru');
     await page.getByRole('button',{name:'Simpan draft'}).click();
