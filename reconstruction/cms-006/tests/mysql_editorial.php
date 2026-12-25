@@ -50,6 +50,8 @@ use Simkama\Cms\CmsPageService;
 use Simkama\Cms\CmsPageNotFound;
 use Simkama\Cms\CmsPageValidation;
 use Simkama\Security\AuthorizationDenied;
+use Simkama\Cms006\CmsEditorialPublicController;
+use Simkama\Http\HttpRequest;
 
 $service=CmsPageService::fromPdo($pdo);
 $news=['slug'=>'berita-digital-unban','title'=>'Berita Digital UNBAN','summary'=>'Ringkasan berita','body'=>'Isi berita biasa','page_type'=>'NEWS','category'=>'Akademik'];
