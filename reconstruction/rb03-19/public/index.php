@@ -53,6 +53,6 @@ try{
     if($request->path==='/api/v1/cms/dashboard'||str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/'))$controllers[3]->handle($request)->send();
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
-    error_log('SIMKAMA bootstrap/request exception: '.$e::class);
+    error_log('SIMKAMA bootstrap/request exception: '.$e::class.' at '.$e->getFile().':'.$e->getLine());
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
 }
