@@ -164,7 +164,7 @@ final class CmsPageService
         $q=$this->pdo->query(
             "SELECT
                SUM(CASE WHEN status='DRAFT' THEN 1 ELSE 0 END) AS draft_count,
-               SUM(CASE WHEN status='PUBLISHED' THEN 1 ELSE 0 END) AS published_count,
+               SUM(CASE WHEN status='PUBLISHED' AND (valid_until IS NULL OR valid_until>NOW()) THEN 1 ELSE 0 END) AS published_count,
                SUM(CASE WHEN status='PUBLISHED' AND valid_until IS NOT NULL
                          AND valid_until>NOW() AND valid_until<=DATE_ADD(NOW(),INTERVAL 7 DAY)
                         THEN 1 ELSE 0 END) AS expiring_soon_count
