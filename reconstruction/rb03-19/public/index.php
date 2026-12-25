@@ -22,6 +22,13 @@ use Simkama\Cms010\CmsNavigationHttpController;
 $root=dirname(__DIR__,3);
 require_once $root.'/reconstruction/rb03-28/bootstrap.php';
 
+$simkamaRequestPath=parse_url((string)($_SERVER['REQUEST_URI']??'/'),PHP_URL_PATH);
+if($simkamaRequestPath==='/_ops/testing-schema-bootstrap'){
+    require_once $root.'/reconstruction/rb03-30/testing_schema_bootstrap.php';
+    simkamaTestingSchemaBootstrap();
+    exit;
+}
+
 function simkamaControllers():?array
 {
     $host=getenv('DB_HOST');$name=getenv('DB_NAME');$user=getenv('DB_USER');
@@ -56,5 +63,7 @@ try{
     if($request->path==='/api/v1/cms/dashboard'||str_starts_with($request->path,'/api/v1/cms/pages')||str_starts_with($request->path,'/api/v1/public/pages/'))$controllers[3]->handle($request)->send();
     $controllers[2]->handle($request)->send();
 }catch(Throwable $e){
+    $message=preg_replace('/(password|passwd|pwd)(\\s*[=:]\\s*)\\S+/i','$1$2[redacted]',$e->getMessage());
+    error_log('[SIMKAMA_RUNTIME] class='.get_class($e).' code='.$e->getCode().' message='.substr((string)$message,0,500));
     HttpResponse::json(503,['error'=>'service_unavailable'])->send();
 }
