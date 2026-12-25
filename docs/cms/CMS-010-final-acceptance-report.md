@@ -91,9 +91,11 @@ Post-merge artifact:
 - GitHub implementation: reconstruction/cms-010/.
 - GitHub final acceptance report: docs/cms/CMS-010-final-acceptance-report.md.
 - Dropbox CMS-010 specification: id:bGi8Yah1SZ0AAAAAAAABiQ (acceptance state mirrored and read back).
-- Dropbox merged source snapshot: id:bGi8Yah1SZ0AAAAAAAABiw (full runtime, admin, test, package and workflow source snapshot).
+- Dropbox merged source snapshot: id:bGi8Yah1SZ0AAAAAAAABiw revision 2 (full runtime, admin, test, package and workflow source snapshot).
+- Supplementary exact-source snapshots: id:bGi8Yah1SZ0AAAAAAAABkQ revision 2, id:bGi8Yah1SZ0AAAAAAAABkw revision 2 and id:bGi8Yah1SZ0AAAAAAAABlw revision 1; all source parts read back.
+- GitHub verification record: docs/cms/CMS-010-verification-record.md; 10/10 gate evidence and source archive inventory recorded.
 - Dropbox final acceptance report: id:bGi8Yah1SZ0AAAAAAAABlQ.
-- Master Project Register: GitHub and Dropbox copies record ACC-CMS-010, artifact checksums, source snapshot, final report and CLOSED status; both copies are read back.
+- Master Project Register: GitHub and Dropbox copies record ACC-CMS-010, artifact checksums, source snapshots, verification record, final report and CLOSED status; both copies are read back.
 
 ## 6. Acceptance matrix
 
