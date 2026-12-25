@@ -137,9 +137,11 @@ async function main() {
     const overflow = await restricted.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
     check(overflow,'Mobile admin layout overflows viewport');
     check(await restricted.locator('label[for="page-search"]').count()===1,'Accessible form label missing');
+    await restricted.keyboard.press('Tab');
+    check(await restricted.locator('.skip-link').evaluate(el => document.activeElement === el),'Skip link is not keyboard reachable');
     await restrictedContext.close();
     await context.close();
-    console.log(`CMS-005 Playwright browser tests: ${assertions}/21 assertions PASS`);
+    console.log(`CMS-005 Playwright browser tests: ${assertions}/22 assertions PASS`);
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
