@@ -64,7 +64,8 @@ const server = http.createServer((req,res) => {
       const message = await page.locator('#navigation-message').textContent();
       throw new Error('PAGE navigation save request was not sent; UI message: '+message);
     }
-    await page.locator('#navigation-rows').getByText('Halaman Profil',{exact:true}).waitFor();
+    const navState = await page.evaluate(() => ({rows:document.querySelector('#navigation-rows').innerText,message:document.querySelector('#navigation-message').innerText,formHidden:document.querySelector('#navigation-form').hidden}));
+    if (!navState.rows.includes('Halaman Profil')) throw new Error('PAGE item not rendered; state='+JSON.stringify(navState)+'; captured='+JSON.stringify(items[items.length-1]));
     await context.close();
 
     const readOnly = await browser.newContext();
