@@ -884,3 +884,6 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **Work control:** IAM-001 is CLOSED at the specification/documentation level. The next implementation sequence remains governed by the existing register; IAM-001 does not silently authorize dashboard development or production IAM provisioning. CMS-011 remains the sole registered next CMS implementation item unless a separately approved change request changes that sequence.
 
 **Production approval:** NO.
+
+
+**IAM-001 dual-archive closure addendum — 25 December 2026:** Complete source also archived to Dropbox Paper, `id:bGi8Yah1SZ0AAAAAAAABrw`, revision 1, at `/Paper Docs/SIMKAMA UNBAN — IAM-001 Seven-Role Permission Baseline.paper`. Source read-back confirms all seven role identifiers and the permission matrix. Dropbox Master Project Register `id:bGi8Yah1SZ0AAAAAAAABw` updated with IAM-001 work, artifact and acceptance records; final revision 333 read back. GitHub source and MPR read-back verified. Archive verification PASS.
