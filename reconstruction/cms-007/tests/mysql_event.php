@@ -41,7 +41,7 @@ if((int)$pdo->query('SELECT COUNT(*) FROM iam_role_permission')->fetchColumn()!=
 $tables=$pdo->query("SELECT table_name FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name IN ('cms_event_detail','cms_event_revision')")->fetchAll(PDO::FETCH_COLUMN);
 if(count($tables)!==2)throw new RuntimeException('CMS-007 event tables missing.');
 
-$pdo->exec("INSERT INTO iam_pengguna(id,username,password_hash,status_akun) VALUES(1,'event-author','x','ACTIVE'),(2,'event-publisher','x','ACTIVE'),(3,'unassigned','x','ACTIVE'),(4,'event-reader','x','ACTIVE')");
+$pdo->exec("INSERT INTO iam_pengguna(id,username,password_hash,status_akun) VALUES(1,'event-author','x','ACTIVE'),(2,'event-publisher','x','ACTIVE'),(3,'unassigned','x','ACTIVE'),(4,'event-reader','x','ACTIVE'),(5,'wrong-scope','x','ACTIVE')");
 $pdo->exec("INSERT INTO iam_peran(id,kode_peran,nama_peran,status_aktif) VALUES(1,'EVENT_EDITOR','Event editor',1),(2,'EVENT_READER','Event reader',1)");
 $codes=$pdo->query("SELECT kode_permission,id FROM iam_permission WHERE kode_permission LIKE 'CMS_EVENT_%'")->fetchAll(PDO::FETCH_KEY_PAIR);
 foreach([1,2] as $uid){
@@ -50,6 +50,8 @@ foreach([1,2] as $uid){
 }
 $q=$pdo->prepare("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES(4,2,NOW(),'ACTIVE',1)");$q->execute();$readerAssignment=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'SYSTEM','SYSTEM',1,NOW())")->execute([$readerAssignment]);
+$q=$pdo->prepare("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES(5,1,NOW(),'ACTIVE',1)");$q->execute();$wrongScopeAssignment=(int)$pdo->lastInsertId();
+$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'UNIT','UNIT',99,NOW())")->execute([$wrongScopeAssignment]);
 $grant=$pdo->prepare('INSERT INTO iam_role_permission(role_id,permission_id) VALUES(?,?)');
 foreach($codes as $code=>$id)$grant->execute([1,(int)$id]);
 $grant->execute([2,(int)$codes['CMS_EVENT_READ']]);
@@ -69,9 +71,11 @@ $detail=$service->detailForAdmin(1,$id);
 if($detail['page_type']!=='EVENT'||$detail['event_state']!=='UPCOMING'||$detail['venue']!=='Auditorium Universitas Bandung')throw new RuntimeException('Event draft detail or local timezone normalization failed.');
 if($service->listForAdmin(1)['total']!==1)throw new RuntimeException('Admin event list failed.');
 $preview=$service->preview(1,$id);if($preview['status']!=='DRAFT'||$preview['registration_url']!==$event['registration_url'])throw new RuntimeException('Protected event preview failed.');
-$event['venue']='Aula Utama';$service->updateDraft(1,$id,$event);
-if($service->detailForAdmin(1,$id)['venue']!=='Aula Utama')throw new RuntimeException('Event metadata update failed.');
+$event['venue']='Aula Utama';$event['page_type']='GENERAL';$service->updateDraft(1,$id,$event);
+if($service->detailForAdmin(1,$id)['venue']!=='Aula Utama'||$service->detailForAdmin(1,$id)['page_type']!=='EVENT')throw new RuntimeException('Event metadata update or immutable type failed.');
 $readerDenied=false;try{$service->updateDraft(4,$id,$event);}catch(AuthorizationDenied $e){$readerDenied=true;}if(!$readerDenied)throw new RuntimeException('Read-only event actor edited draft.');
+$previewDenied=false;try{$service->preview(4,$id);}catch(AuthorizationDenied $e){$previewDenied=true;}if(!$previewDenied)throw new RuntimeException('Read-only event actor received preview without EVENT_PREVIEW.');
+$scopeDenied=false;try{$service->detailForAdmin(5,$id);}catch(AuthorizationDenied $e){$scopeDenied=true;}if(!$scopeDenied)throw new RuntimeException('Wrong data scope received event read access.');
 $selfPublishDenied=false;try{$service->publish(1,$id);}catch(AuthorizationDenied $e){$selfPublishDenied=true;}if(!$selfPublishDenied)throw new RuntimeException('Event author self-published.');
 $service->publish(2,$id);
 $public=$service->publicList(['period'=>'upcoming']);
@@ -94,6 +98,7 @@ $listHtml=$publicController->handle(new HttpRequest('GET','/agenda',[],[],'',['p
 if($listHtml->status!==200||!str_contains($listHtml->body,'Seminar Informatika'))throw new RuntimeException('Public agenda list route failed.');
 $missing=$publicController->handle(new HttpRequest('GET','/agenda/not-published'));
 if($missing->status!==404)throw new RuntimeException('Missing event route did not return generic 404.');
+$expired=$event;$expired['slug']='agenda-kedaluwarsa';$expired['title']='Agenda Kedaluwarsa';$expired['valid_until']='2000-01-01 00:00:00';$expiredId=$service->createDraft(1,$expired);$expiryDenied=false;try{$service->publish(2,$expiredId);}catch(CmsPageValidation $e){$expiryDenied=true;}if(!$expiryDenied)throw new RuntimeException('Expired event draft was published.');
 $audit=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code LIKE 'CMS_EVENT_%'")->fetchColumn();
-if($audit!==5)throw new RuntimeException('Event lifecycle audit count mismatch: '.$audit);
-echo "CMS-007 MySQL event integration: migration idempotence, least privilege, event lifecycle, RBAC, revision snapshots, public agenda ordering, timezone and XSS safety PASS.\n";
+if($audit!==6)throw new RuntimeException('Event lifecycle audit count mismatch: '.$audit);
+echo "CMS-007 MySQL event integration: migration idempotence, least privilege, event lifecycle, exact-scope RBAC, revision snapshots, expiry, public agenda ordering, timezone and XSS safety PASS.\n";
