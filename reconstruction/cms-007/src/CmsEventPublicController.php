@@ -50,7 +50,7 @@ final class CmsEventPublicController
             }
             $form='<form class="filters" method="get"><input type="hidden" name="period" value="'.$this->escape($period).'"><label for="agenda-search">Cari kegiatan</label><input id="agenda-search" name="search" maxlength="100" value="'.$this->escape($search).'"><label for="agenda-category">Kategori</label><input id="agenda-category" name="category" maxlength="80" value="'.$this->escape($category).'"><button type="submit">Terapkan</button></form>';
             $content='<div class="section-top"><p class="eyebrow">SIMKAMA UNBAN · KEGIATAN</p><h1>'.$this->escape($title).'</h1><p>Informasi waktu, tempat, dan penyelenggara kegiatan.</p><a class="switch" href="/agenda?period='.$switch.'">'.$switchLabel.'</a></div>'.$form.'<section class="events">'.$items.'</section>'.$pagination;
-            return new HttpResponse(200,$this->headers(),$this->shell($title,$content));
+            return new HttpResponse(200,$this->headers(),$this->shell($title,$content,$title,'Agenda kegiatan dan informasi kemahasiswaan Universitas Bandung.','/agenda'));
         }catch(CmsPageValidation $e){return $this->errorPage(400,'Permintaan tidak valid','Parameter pencarian atau filter agenda tidak valid.');}
         catch(Throwable $e){return $this->errorPage(503,'Layanan sementara tidak tersedia','Silakan coba kembali beberapa saat lagi.');}
     }
