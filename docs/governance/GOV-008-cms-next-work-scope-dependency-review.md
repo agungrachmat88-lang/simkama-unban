@@ -112,3 +112,20 @@ This review authorizes internal technical design and isolated implementation/tes
 **Internal Product Owner approval:** Approved by delegated AI Product Owner within the project's internal delegation.  
 **CMS-004 status:** NOT STARTED / READY — implementation not yet begun.  
 **GOV-008 status:** ACCEPTED / CLOSED after dual-archive verification.
+
+## 13. GOV-008 acceptance criteria
+
+| ID | Acceptance criterion | Evidence | Result |
+| --- | --- | --- | --- |
+| AC-01 | Authoritative Dropbox MPR state inspected | Revision 169 baseline and CMS-003 section read-back | PASS |
+| AC-02 | CMS-001 scope baseline inspected | GitHub source read-back | PASS |
+| AC-03 | CMS-002 UX and dependencies inspected | Dropbox Paper sections 4–17 read-back | PASS |
+| AC-04 | CMS-003 implementation boundary inspected | Specification, final report, controller and README read-back | PASS |
+| AC-05 | Current public frontend and routing inspected | Root README, public front controller and package README read-back | PASS |
+| AC-06 | Concrete next gap identified without reopening closed work | Static frontend versus published-only JSON endpoint gap documented | PASS |
+| AC-07 | Next work scope and exclusions are bounded | CMS-004 included/excluded scope documented | PASS |
+| AC-08 | Dependencies and production blockers are distinguished | Readiness matrix and production boundary documented | PASS |
+| AC-09 | Measurable CMS-004 acceptance criteria defined | AC-01 through AC-10 in section 9 | PASS |
+| AC-10 | Review artifact and MPR records archived and read back | GitHub and Dropbox artifacts and MPR section 19 verified | PASS |
+
+**Acceptance ID:** ACC-GOV-008 — ACCEPTED / CLOSED. **Result:** 10/10 criteria PASS. This acceptance covers review, scope definition and registration only; it does not represent CMS-004 implementation.
