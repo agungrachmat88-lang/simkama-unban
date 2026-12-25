@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Production publication is blocked until an explicit repository-level approval flag is enabled.
+    if: github.event_name == 'workflow_dispatch' && vars.ALLOW_PAGES_DEPLOY == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
