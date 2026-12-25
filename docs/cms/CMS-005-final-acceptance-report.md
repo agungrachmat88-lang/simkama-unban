@@ -124,15 +124,15 @@ No review queue, approval/rejection states, comments, scheduling/cron, archive/r
 
 | ID | Acceptance criterion | Result | Evidence |
 | --- | --- | --- | --- |
-| AC-01 | Same-origin cookie-only login/session bootstrap, reload rehydration, no bearer exposure | PASS | HTTP 19/19; MySQL 25/25; browser 22/22 |
+| AC-01 | Same-origin cookie-only login/session bootstrap, reload rehydration, no bearer exposure | PASS | HTTP 19/19; MySQL 25/25; final browser regression 24/24 |
 | AC-02 | CSRF rotation, 10-minute grace, one-way hashes and revoked/expired fail-closed | PASS | MySQL 25/25; RB03-16 MySQL + MariaDB workflows PASS |
 | AC-03 | Exact active assignment, permission and scope; unassigned users denied | PASS | MySQL 25/25; synthetic unscoped principal denial |
 | AC-04 | Dashboard counts reflect actual supported records only | PASS | MySQL 25/25; draft=2, published=1, expiring=1 fixture |
 | AC-05 | Protected bounded pagination, search, status filters and page detail | PASS | HTTP 19/19; MySQL 25/25 |
-| AC-06 | Draft create/edit, safe preview and distinct-actor publish | PASS | MySQL 25/25; CMS-003 lifecycle 18/18; browser 22/22 |
-| AC-07 | Keyboard, labels, responsive layout and recoverable form behavior | PASS | Playwright Chromium 22/22 |
+| AC-06 | Draft create/edit, safe preview and distinct-actor publish | PASS | MySQL 25/25; CMS-003 lifecycle 18/18; final browser regression 24/24 |
+| AC-07 | Keyboard, labels, responsive layout and recoverable form behavior | PASS | Playwright Chromium 24/24, including recoverable save/retry preservation |
 | AC-08 | CMS-003/CMS-004/homepage/private-boundary/clean-package regression | PASS | CMS-003 HTTP 7/7 + MySQL 18/18; CMS-004 HTTP 13/13 + MySQL 7/7; post-merge RB03-29 PASS |
-| AC-09 | Real browser tests cover login, reload, permissions, list/detail, dashboard, draft, preview, publish and responsive behavior | PASS | Playwright Chromium 22/22 |
+| AC-09 | Real browser tests cover login, reload, permissions, list/detail, dashboard, draft, preview, publish and responsive behavior | PASS | Final Playwright Chromium regression 24/24 |
 | AC-10 | GitHub/Dropbox source, test, CI, manifest, report and MPR archived/read back | PASS | GitHub main source and report read back; Dropbox merged-main source snapshot `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 1 read back; final report `id:bGi8Yah1SZ0AAAAAAAABOQ` read back; Dropbox MPR `id:bGi8Yah1SZ0AAAAAAAAABw` and GitHub MPR `project-governance/master-project-register.md` read back; both record ACC-CMS-005 ACCEPTED / CLOSED and no CMS-006 registration; package artifact and 61/61 SHA-256 manifest independently verified. |
 
 ## 8. Final disposition
