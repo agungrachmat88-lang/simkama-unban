@@ -4,7 +4,7 @@
 **Work ID:** CMS-004  
 **Acceptance ID:** ACC-CMS-004  
 **Date:** 25 December 2026  
-**Status:** ACCEPTED / CLOSED — bounded public page rendering integration  
+**Status:** ACCEPTED / CLOSED — bounded public rendering integration and controlled package hygiene correction  
 **Internal acceptance authority:** Delegated AI Product Owner; not formal university sign-off  
 **Production approval:** NO
 
@@ -29,7 +29,9 @@ The implementation:
 
 - Repository: https://github.com/agungrachmat88-lang/simkama-unban
 - Pull request: https://github.com/agungrachmat88-lang/simkama-unban/pull/8 — MERGED
-- Merge commit: `bb4e1d1070629382f173c38f09737afdf453afa7`
+- Initial implementation merge: `bb4e1d1070629382f173c38f09737afdf453afa7`
+- Controlled package correction PR: https://github.com/agungrachmat88-lang/simkama-unban/pull/9 — MERGED
+- Correction merge commit: `f646c1497e158251e2eef31150ebebac7bc3e0e9`
 - Tested branch commit: `705e2c3ac3e33d83e5f56bf03de9e8f668d323d7`
 - Specification: `docs/cms/CMS-004-public-page-rendering-integration.md`
 - Implementation: `reconstruction/cms-004/src/CmsPublicPageController.php`
@@ -55,25 +57,35 @@ The implementation:
 - Packaged bootstrap and private source placement: PASS.
 - Static homepage HTTP 200; CMS route without DB configuration HTTP 503; private paths HTTP 403.
 
+**Controlled package fixture correction**
+- Correction workflow: https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51693590434 — SUCCESS; both PHP/package and MySQL/Apache jobs passed.
+- Post-merge integrated package workflow: https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51693935526 — SUCCESS; Apache boundary 10/10 and clean-package check PASS.
+- Both workflows remove disposable `.env`, `database.sql`, `probe.php` and `assets/probe.txt` before manifest/ZIP generation and assert their absence.
+
 ## 4. Package evidence
 
-**CMS-004 candidate artifact**
+**Superseded artifacts — not release candidates**
+- Artifact `17811941220` contained a disposable `.env` fixture.
+- Artifact `17811581459` was a post-merge Apache test-fixture bundle containing `.env`, `database.sql`, `probe.php` and `assets/probe.txt`.
+- Both are marked SUPERSEDED and must not be used as clean packages.
+
+**Corrected CMS-004 candidate**
 - Artifact name: `simkama-unban-cms-004-fixed-htdocs-candidate`
-- GitHub Actions artifact ID: `17811941220`
-- Workflow run: `51692358459`
-- Size: 80,155 bytes
-- SHA-256: `9a196c982666eb9c55148f39c2892d0fe8d810da1c4af2af11a190d42358006d`
-- Retention expiry: 25 March 2027.
+- GitHub Actions artifact ID: `17812127959`; run `51693590434`
+- Size: 80,044 bytes
+- Artifact SHA-256: `dbe4ba75cbb9826b8581d3250767793024b911ef5aa43c9841e08fe084e64656`
+- Inner fixed-htdocs ZIP SHA-256: `9cd9963c6e0b53d6fc56ec4ecbb2b7ee4ead25c301cd089ac671f4ffa9cec3f7`
+- Manifest and ZIP independently verified to contain no disposable fixtures.
 
-**Post-merge fixed-htdocs package artifact**
+**Post-merge corrected fixed-htdocs package**
 - Artifact name: `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package`
-- GitHub Actions artifact ID: `17811581459`
-- Workflow run: `51692546439`
-- Size: 80,586 bytes
-- SHA-256: `1e03b747fb0794945ef995e21fda12f182437938da1c12f7d185de5ac86cbb45`
-- Retention expiry: 25 March 2027.
+- GitHub Actions artifact ID: `17811951854`; run `51693935526`
+- Size: 80,109 bytes
+- Artifact SHA-256: `5865bdce3459f58a179ddf05d061912a91a45e232cfde8af3f566ed435fd707e`
+- Inner package SHA-256: `ffe3db897ead5089c90fd0995f1f41a39e4bec0abd8c624c1fd2201e0f0e3172`
+- Manifest and ZIP independently verified to contain no disposable fixtures.
 
-GitHub Actions artifacts are temporary. The permanent reproducible archive path is the merged source plus deterministic fixed-htdocs builder, with SHA-256 manifest generated during package verification.
+Both corrected artifacts expire 25 March 2027. GitHub Actions artifacts are temporary. The permanent reproducible archive path is merged main source plus deterministic fixed-htdocs builder and SHA-256 manifest.
 
 ## 5. Acceptance matrix
 
@@ -85,12 +97,12 @@ GitHub Actions artifacts are temporary. The permanent reproducible archive path 
 | AC-04 | Multiline plain-text body is readable without HTML interpretation | PASS | HTTP rendering contract |
 | AC-05 | Static homepage and CMS-003 JSON API remain compatible | PASS | Homepage 200 and JSON API 200 |
 | AC-06 | Generic 404/503 does not leak internals | PASS | Missing/service-failure HTTP assertions |
-| AC-07 | Fixed-htdocs includes route/homepage/assets and denies private source | PASS | Package build, bootstrap and Apache 10/10 |
+| AC-07 | Fixed-htdocs includes route/homepage/assets and denies private source | PASS | Package build, bootstrap, clean-fixture assertion and Apache 10/10 |
 | AC-08 | Disposable MySQL proves published-only rendering | PASS | MySQL 7/7 and real Apache/MySQL test |
 | AC-09 | Responsive UX behavior is checked at desktop/tablet/mobile breakpoints | PASS | CSS/markup assertions at 760px and 500px |
-| AC-10 | Source, tests, CI evidence, manifest and reports are archived/read back in GitHub and Dropbox | PASS after dual-archive completion | Merged GitHub source, Dropbox specification/report/register read-back |
+| AC-10 | Source, tests, CI evidence, manifest and reports are archived/read back in GitHub and Dropbox | PASS | Merged GitHub source/tests/workflows, Dropbox source snapshot/SHA-256 manifest, specification, final report, correction addendum and register read-back |
 
-**Final result:** 10/10 acceptance criteria PASS.
+**Final result:** 10/10 original CMS-004 acceptance criteria PASS; 8/8 controlled package hygiene correction criteria PASS.
 
 ## 6. Security and production boundaries
 
@@ -105,18 +117,20 @@ GitHub Actions artifacts are temporary. The permanent reproducible archive path 
 
 - Dropbox specification: `id:bGi8Yah1SZ0AAAAAAAABEA`, revision 1.
 - Dropbox final acceptance report: `id:bGi8Yah1SZ0AAAAAAAABEg`, current revision.
+- Dropbox source snapshot and SHA-256 manifest: `id:bGi8Yah1SZ0AAAAAAAABIQ`, revision 3 (18 source/spec/test/integration files).
+- Dropbox package correction addendum: `id:bGi8Yah1SZ0AAAAAAAABJQ`, revision 2.
 - Dropbox work/artifact/acceptance supplement: `id:bGi8Yah1SZ0AAAAAAAABFA`, current revision.
-- Dropbox Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 177; CMS-004 work row, acceptance row, artifact-supplement link and latest project position read back.
+- Dropbox Master Project Register: `id:bGi8Yah1SZ0AAAAAAAAABw`, revision 184; CMS-004 work row, acceptance row, artifact-supplement link and latest project position read back.
 
 ## 8. Final decision
 
-All 10 CMS-004 acceptance criteria are PASS within the approved bounded scope. Source integration, security tests, disposable MySQL behavior, live Apache/MySQL route, JSON compatibility, static homepage preservation, fixed-htdocs packaging, post-merge regression and dual-archive records have been verified.
+All 10 CMS-004 acceptance criteria and all 8 controlled package hygiene correction criteria are PASS within the approved bounded scope. Source integration, security tests, disposable MySQL behavior, live Apache/MySQL route, JSON compatibility, static homepage preservation, clean fixed-htdocs packaging, post-merge regression, source snapshot, SHA-256 manifest and dual-archive records have been verified.
 
 **CMS-004 is ACCEPTED / CLOSED** as an internal technical work item. This is not formal university approval and does not authorize production deployment or official content publication.
 
 
 ## 9. Controlled package fixture hygiene correction — 25 December 2026
 
-A post-acceptance binary inspection identified disposable Apache smoke-test fixtures in the candidate fixed-htdocs package. The renderer and public API were unchanged. CMS-004 was temporarily reopened only for this bounded artifact-hygiene correction. PR #9 was merged to `main` at `f646c1497e158251e2eef31150ebebac7bc3e0e9`. GitHub Actions run `51693590434` completed SUCCESS: `php-contract-package` and `mysql-published-only` both passed, including clean-package assertions, ZIP-level forbidden-path checks, and live Apache/MySQL public HTML + JSON + homepage verification. The corrected artifact `simkama-unban-cms-004-fixed-htdocs-candidate` (ID `17812127959`, 80,044 bytes) has SHA-256 `dbe4ba75cbb9826b8581d3250767793024b911ef5aa43c9841e08fe084e64656` and expires 25 March 2027. Detailed correction report: `docs/cms/CMS-004-package-fixture-hygiene-closure.md`. Dropbox archive and MPR read-back are required before the correction is finally closed.
+A post-acceptance binary inspection identified disposable Apache smoke-test fixtures in the candidate fixed-htdocs package. The renderer and public API were unchanged. CMS-004 was temporarily reopened only for this bounded artifact-hygiene correction. PR #9 was merged to `main` at `f646c1497e158251e2eef31150ebebac7bc3e0e9`. GitHub Actions run `51693590434` completed SUCCESS: `php-contract-package` and `mysql-published-only` both passed, including clean-package assertions, ZIP-level forbidden-path checks, and live Apache/MySQL public HTML + JSON + homepage verification. The corrected artifact `simkama-unban-cms-004-fixed-htdocs-candidate` (ID `17812127959`, 80,044 bytes) has SHA-256 `dbe4ba75cbb9826b8581d3250767793024b911ef5aa43c9841e08fe084e64656` and expires 25 March 2027. Detailed correction report: `docs/cms/CMS-004-package-fixture-hygiene-closure.md`. Dropbox source snapshot, correction addendum, final report, register supplement and MPR were read back. Correction criterion R1-08 is PASS; no open findings remain.
 
 Post-merge integrated package verification: GitHub Actions run `51693935526` SUCCESS on merged main; `package-and-apache` completed clean-package verification, manifest/ZIP build and upload. Artifact `SIMKAMA-UNBAN-RB03-29-fixed-htdocs-package` ID `17811951854`, size 80,109 bytes, SHA-256 `5865bdce3459f58a179ddf05d061912a91a45e232cfde8af3f566ed435fd707e`; inner package SHA-256 `ffe3db897ead5089c90fd0995f1f41a39e4bec0abd8c624c1fd2201e0f0e3172`.
