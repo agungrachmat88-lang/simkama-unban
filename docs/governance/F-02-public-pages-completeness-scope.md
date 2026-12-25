@@ -1,0 +1,120 @@
+# F-02 — Public Pages Completeness and Discovery Foundation
+
+**Project:** SIMKAMA UNBAN  
+**Work ID:** F-02  
+**Status:** IN PROGRESS — scope and dependency baseline established; implementation acceptance OPEN  
+**Branch:** `f02-public-pages-foundation`  
+**Base:** `f01-homepage-approved-features` at `a76ab55b7ffbb131ce1b7bdb24ca972efda788b2`  
+**Authority:** Internal delegated AI Product Owner decision; not formal university approval  
+**Production approval:** NO  
+**Cost boundary:** Testing and repository work only within no-charge/free allowance; stop before any paid usage or charge.
+
+## 1. Purpose
+
+Complete the approved public information architecture beyond the homepage by ensuring each public page family has a defined purpose, route, source of truth, content owner, permission boundary, responsive UX, empty/error state, and objective acceptance evidence.
+
+F-02 is separate from F-01 (homepage visual alignment) and CMS-011 (SEO metadata, canonical URLs, sitemap and robots). F-02 must not duplicate or reopen accepted CMS-003 through CMS-010 capabilities.
+
+## 2. Baseline and verified routes
+
+The current public front controller and accepted CMS specifications establish:
+
+| Existing route | Current supported purpose |
+|---|---|
+| `/` | Public homepage |
+| `/news`, `/news/{slug}` | News listing and published news detail |
+| `/announcements`, `/announcements/{slug}` | Announcement listing and published detail |
+| `/agenda`, `/agenda/{slug}` | Event/agenda listing and published detail |
+| `/beasiswa`, `/beasiswa/{slug}` | Scholarship listing and published detail |
+| `/faq` | Public FAQ directory |
+| `/pages/{slug}` | Published general CMS page, including eligible profile/service content and FAQ detail |
+
+The current front controller dispatches these families to accepted CMS controllers. F-02 may reuse these routes and the shared published-only CMS page renderer where the content model fits. No standalone route is presumed to exist for ORMAWA, achievements, gallery, alumni, contact, downloads or search until source and routing evidence establishes it.
+
+## 3. Public page families in F-02
+
+| ID | Page family | Intended public experience | Existing route / route decision | Source of truth and publication gate |
+|---|---|---|---|---|
+| F02-P01 | Profil Kemahasiswaan | Institutional profile, scope, services overview and approved public information | Reuse `/pages/{slug}`; slug must be approved and unique | CMS page lifecycle; official wording/content must be institutionally verified before publication |
+| F02-P02 | Layanan Mahasiswa | Discoverable service directory with eligibility, requirements, procedure, channel and responsible unit where verified | Reuse CMS pages and existing FAQ; do not imply online transactions | CMS pages/FAQ; service owner and procedure must be verified; transactional workflow excluded |
+| F02-P03 | ORMAWA/UKM | Public directory and detail profiles | Route design deferred pending approved profile schema and route policy; do not invent endpoint | Authoritative organization register, approved public fields, owner and review process required |
+| F02-P04 | Prestasi Mahasiswa | Verified achievement showcase and detail | Route design deferred pending source and consent controls | Verified achievement record, evidence review, disclosure/consent and privacy approval required |
+| F02-P05 | Galeri Kegiatan | Published albums/photos with category, title, date, description and alt text | Homepage anchor exists in F-01; full public album/detail route must be separately defined after media foundation | Approved gallery content; file validation, licensing, privacy, malware and storage controls required |
+| F02-P06 | Alumni | Public alumni information and approved stories/resources | Route design deferred; no route asserted | Verified source, consent for personal stories, owner and data minimization required |
+| F02-P07 | Kontak | Official contact information and public contact channels | Reuse CMS page only after verified official values; no invented details | Institutionally verified contact values and publication approval |
+| F02-P08 | Pusat Unduhan | Public document/resource directory with safe file delivery | Route and file delivery mechanism deferred pending document inventory and storage controls | Approved public files, version/owner, license, file type/size validation and private-file denial |
+| F02-P09 | Pencarian | Search published public content with clear result/no-result behavior | No verified public search route or API in current router; route/API requires explicit implementation contract | Search only over published public records; never index drafts, private, admin, API or restricted content |
+
+## 4. Reuse and non-duplication rules
+
+1. News, announcements, events/agenda, scholarships and FAQ remain owned by their accepted CMS-006 through CMS-009 modules and their existing controllers.
+2. General profile/service pages reuse CMS-003 page lifecycle and CMS-004 published-only public rendering at `/pages/{slug}`.
+3. Navigation remains owned by CMS-010. F-02 only proposes valid destinations after route/content validation; it does not create a second navigation manager.
+4. SEO metadata, canonical origin, sitemap and robots remain CMS-011; F-02 must not duplicate them.
+5. Gallery must reuse the approved gallery requirement already captured in project decisions; it must not bypass a media storage/security foundation.
+6. No new authenticated role, role grant, permission shortcut or role-specific dashboard is part of F-02. Preserve the current approved seven-role IAM baseline and server-side authorization.
+7. No content is fabricated to fill a page. An unavailable dataset results in a deliberate empty/unavailable state, and no unpublished/private record is exposed.
+
+## 5. Explicit exclusions
+
+- Production deployment, hosting upload, production database changes, production credentials, DNS/SSL.
+- Changes to accepted CMS-003–CMS-010 behavior except backward-compatible integration approved through change control.
+- CMS-011 SEO implementation.
+- New role catalogue, role grants, user provisioning, role dashboards or institutional authority assumptions.
+- Online application, registration, complaint, booking, scholarship submission or other transactions unless a separate operational module is approved and implemented.
+- Public release of student/alumni personal data, achievement evidence, private documents or unapproved institutional contact details.
+- Gallery/media upload implementation until its storage, validation, malware, licensing, privacy and orphan-reference controls are specified and tested.
+
+## 6. Dependency findings from baseline review
+
+| Dependency | Finding | Required action before implementation |
+|---|---|---|
+| General profile/service content | Existing `/pages/{slug}` renderer can display published CMS pages as escaped plain text | Confirm page slug, content owner, required fields and publication approval |
+| ORMAWA/UKM | No authoritative directory or approved public-field schema established in the reviewed route inventory | Define source record, public fields, owner, moderation and route contract |
+| Achievements | Requires verification and consent/privacy controls | Define verification status, evidence handling, consent, public disclosure and removal lifecycle |
+| Gallery | Homepage preview/empty state is not gallery backend | Define media storage and upload security controls before implementation |
+| Alumni | No verified alumni source or consent model | Define minimal public data model and owner; stories require explicit disclosure approval |
+| Contact | Official values not established | Keep unavailable/hidden until verified; no invented address/email/phone |
+| Downloads | No approved document inventory or secure public file delivery contract | Define file registry, public/private classification, scanning/validation and versioning |
+| Search | No verified route/controller in current front controller | Define published-only search index/query, rate/size bounds, URL policy and tests |
+
+## 7. Delivery sequence
+
+F-02 is one governed workstream, delivered as independently testable page-family increments with traceability:
+
+1. F02-P01 Profile and F02-P02 Service directory using existing CMS page/FAQ capabilities where possible.
+2. F02-P03 ORMAWA/UKM directory after source schema and ownership are approved.
+3. F02-P04 Achievement showcase after verification and consent controls.
+4. F02-P05 Gallery after media foundation and gallery workflow contract.
+5. F02-P06 Alumni after source and disclosure model.
+6. F02-P07 Contact after official values are verified.
+7. F02-P08 Downloads after secure document storage/delivery contract.
+8. F02-P09 Search after route and published-only search contract.
+9. Full route, navigation, privacy, responsive, accessibility and regression validation.
+
+The order may change only when a documented dependency or evidence requires it. Do not claim all nine page families are implemented merely because the scope document exists.
+
+## 8. Mandatory acceptance gates
+
+| Gate | Required evidence |
+|---|---|
+| G1 — Scope traceability | Every CMS-001/CMS-002 public IA item mapped to a page, route, owner, source, permission and acceptance criterion |
+| G2 — Route correctness | Every visible link resolves to a verified public route; no guessed endpoints or dead links |
+| G3 — Source and publication integrity | Public pages use authoritative source records and published/in-window content only |
+| G4 — Privacy and security | No draft/private/student/alumni restricted data; safe escaping, file controls and authorization where applicable |
+| G5 — UX completeness | Loading, populated, empty, no-result, error and unavailable states defined |
+| G6 — Responsive/accessibility | Representative mobile/tablet/desktop checks, keyboard navigation, semantic structure, alt text and contrast |
+| G7 — CMS reuse | Existing CMS-003–CMS-010 capabilities reused without duplicate lifecycle, tables or permission model |
+| G8 — Regression | Existing CMS public routes, admin workspace, package and homepage regressions pass |
+| G9 — Evidence and archive | Source, tests, CI, route/browser evidence, manifest and acceptance report read back from repository/archive |
+| G10 — Release boundary | No merge or production deployment without separate explicit authorization; no paid spend |
+
+## 9. Current decision
+
+**F-02 scope baseline: ESTABLISHED.**  
+**Implementation acceptance: OPEN / NOT ACCEPTED.**  
+**Production approval: NO.**
+
+The F-02 branch is stacked on the current F-01 draft branch so the testing integration can include both workstreams without merging F-01 or changing production. F-01 remains OPEN / NOT ACCEPTED; this F-02 instruction changes the active work priority but does not alter F-01's acceptance status.
+
+The current branch commit contains this scope/dependency specification only. No application routes, database schema, CMS behavior, production resources or official content have been changed.
