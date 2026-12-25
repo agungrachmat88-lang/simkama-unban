@@ -24,7 +24,8 @@ require_once $root.'/reconstruction/rb03-28/bootstrap.php';
 
 function simkamaBrandPublicHtml(string $html):string
 {
-    if (stripos($html,'<html')===false || stripos($html,'text/html')===false) return $html;
+    if (stripos($html,'<html')===false) return $html;
+    header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",true);
     $logo='<img class="unban-logo" src="/assets/logo-universitas-bandung.webp" alt="Logo Universitas Bandung">';
     $html=str_replace('<span class="seal">UB</span>',$logo,$html);
     $html=str_replace('<a class="back" href="/">← Kembali ke Portal</a>','<div class="public-nav-links" aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/news">Berita</a><a href="/announcements">Pengumuman</a><a href="/agenda">Agenda</a><a href="/beasiswa">Beasiswa</a><a href="/faq">FAQ</a></div>',$html);
