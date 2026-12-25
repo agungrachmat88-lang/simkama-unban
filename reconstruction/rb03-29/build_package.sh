@@ -13,7 +13,7 @@ cp "$ROOT/index.html" "$OUT/index.html"
 cp "$ROOT/admin.html" "$OUT/admin.html"
 cp -a "$ROOT/assets" "$OUT/assets"
 cp "$PACKAGE/_simkama_private/.htaccess" "$OUT/_simkama_private/.htaccess"
-for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cms-004 cms-005; do
+for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cms-004 cms-005 cms-011; do
   test -d "$SOURCE/$module"
   cp -a "$SOURCE/$module" "$PRIVATE/$module"
 done

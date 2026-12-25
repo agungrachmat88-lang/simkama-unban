@@ -30,8 +30,8 @@ final class CmsScholarshipService
         $this->authorization->require($actorId,'CMS_SCHOLARSHIP_CREATE',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
         $this->pdo->beginTransaction();
         try{
-            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,summary,body,page_type,category,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:summary,:body,'SCHOLARSHIP',:category,'DRAFT',:actor,NULL,NULL,:until,NOW(),NOW())");
-            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'actor'=>$actorId,'until'=>$d['valid_until']]);
+            $q=$this->pdo->prepare("INSERT INTO cms_page(slug,title,seo_title,seo_description,summary,body,page_type,category,status,author_user_id,reviewer_user_id,published_at,valid_until,created_at,updated_at) VALUES(:slug,:title,:seo_title,:seo_description,:summary,:body,'SCHOLARSHIP',:category,'DRAFT',:actor,NULL,NULL,:until,NOW(),NOW())");
+            $q->execute(['slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title'],'seo_description'=>$d['seo_description'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'actor'=>$actorId,'until'=>$d['valid_until']]);
             $id=(int)$this->pdo->lastInsertId();
             $this->writeDetail($id,$d);
             $this->snapshot($id,$d,'DRAFT',$actorId,'Initial scholarship information draft');
@@ -52,8 +52,8 @@ final class CmsScholarshipService
             if(!$p||(string)$p['page_type']!=='SCHOLARSHIP')throw new CmsPageNotFound();
             $this->authorization->require($actorId,'CMS_SCHOLARSHIP_EDIT',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
             if($p['status']!=='DRAFT')throw new CmsPageConflict();
-            $u=$this->pdo->prepare("UPDATE cms_page SET slug=:slug,title=:title,summary=:summary,body=:body,category=:category,valid_until=:until,updated_at=NOW() WHERE id=:id AND page_type='SCHOLARSHIP' AND status='DRAFT'");
-            $u->execute(['slug'=>$d['slug'],'title'=>$d['title'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'until'=>$d['valid_until'],'id'=>$pageId]);
+            $u=$this->pdo->prepare("UPDATE cms_page SET slug=:slug,title=:title,seo_title=:seo_title,seo_description=:seo_description,summary=:summary,body=:body,category=:category,valid_until=:until,updated_at=NOW() WHERE id=:id AND page_type='SCHOLARSHIP' AND status='DRAFT'");
+            $u->execute(['slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title'],'seo_description'=>$d['seo_description'],'summary'=>$d['summary'],'body'=>$d['body'],'category'=>$d['category'],'until'=>$d['valid_until'],'id'=>$pageId]);
             $this->writeDetail($pageId,$d);
             $this->snapshot($pageId,$d,'DRAFT',$actorId,'Scholarship information draft updated');
             $this->audit->record($actorId,'CMS_SCHOLARSHIP_DRAFT_UPDATED','cms_page',$pageId,[],$ip);
@@ -122,7 +122,7 @@ final class CmsScholarshipService
         $count=$this->pdo->prepare("SELECT COUNT(*) FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where}");
         foreach($params as $k=>$v)$count->bindValue(':'.$k,$v,PDO::PARAM_STR);$count->execute();$total=(int)$count->fetchColumn();
         $offset=($page-1)*$pageSize;
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY COALESCE(d.opening_date,d.closing_date,'9999-12-31') ASC,p.id ASC LIMIT :limit OFFSET :offset");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.seo_title,p.seo_description,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY COALESCE(d.opening_date,d.closing_date,'9999-12-31') ASC,p.id ASC LIMIT :limit OFFSET :offset");
         foreach($params as $k=>$v)$q->bindValue(':'.$k,$v,PDO::PARAM_STR);$q->bindValue(':limit',$pageSize,PDO::PARAM_INT);$q->bindValue(':offset',$offset,PDO::PARAM_INT);$q->execute();
         $items=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$items[]=$this->normalize($row);
         return ['items'=>$items,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
@@ -151,7 +151,7 @@ final class CmsScholarshipService
         foreach($params as $k=>$v)$count->bindValue(':'.$k,$v,PDO::PARAM_STR);$count->execute();$total=(int)$count->fetchColumn();
         $offset=($page-1)*$pageSize;
         $order=$period==='closed'?'d.closing_date DESC,p.id DESC':"COALESCE(d.opening_date,d.closing_date,'9999-12-31') ASC,p.id ASC";
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY {$order} LIMIT :limit OFFSET :offset");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.seo_title,p.seo_description,p.summary,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE {$where} ORDER BY {$order} LIMIT :limit OFFSET :offset");
         foreach($params as $k=>$v)$q->bindValue(':'.$k,$v,PDO::PARAM_STR);$q->bindValue(':limit',$pageSize,PDO::PARAM_INT);$q->bindValue(':offset',$offset,PDO::PARAM_INT);$q->execute();
         $items=[];foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$items[]=$this->normalize($row);
         return ['items'=>$items,'period'=>$period,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
@@ -160,7 +160,7 @@ final class CmsScholarshipService
     public function publicBySlug(string $slug):array
     {
         if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug)||strlen($slug)>220)throw new CmsPageNotFound();
-        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.summary,p.body,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE p.slug=:slug AND p.page_type='SCHOLARSHIP' AND p.status='PUBLISHED' AND p.published_at<=NOW() AND (p.valid_until IS NULL OR p.valid_until>NOW()) LIMIT 1");
+        $q=$this->pdo->prepare("SELECT p.id,p.slug,p.title,p.seo_title,p.seo_description,p.summary,p.body,p.category,p.status,p.published_at,p.valid_until,p.updated_at,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE p.slug=:slug AND p.page_type='SCHOLARSHIP' AND p.status='PUBLISHED' AND p.published_at<=NOW() AND (p.valid_until IS NULL OR p.valid_until>NOW()) LIMIT 1");
         $q->execute(['slug'=>$slug]);$p=$q->fetch(PDO::FETCH_ASSOC);
         if(!$p)throw new CmsPageNotFound();
         return $this->normalize($p);
@@ -168,7 +168,7 @@ final class CmsScholarshipService
 
     private function rowToInput(array $p):array
     {
-        return ['slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary'],'body'=>(string)$p['body'],'category'=>$p['category'],'valid_until'=>$p['valid_until'],'provider_name'=>$p['provider_name'],'eligibility_summary'=>$p['eligibility_summary'],'required_documents_summary'=>$p['required_documents_summary'],'opening_date'=>$p['opening_date'],'closing_date'=>$p['closing_date'],'official_source_url'=>$p['official_source_url'],'public_contact'=>$p['public_contact'],'source_verified_at'=>$p['source_verified_at']];
+        return ['slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'seo_title'=>$p['seo_title']??null,'seo_description'=>$p['seo_description']??null,'summary'=>$p['summary'],'body'=>(string)$p['body'],'category'=>$p['category'],'valid_until'=>$p['valid_until'],'provider_name'=>$p['provider_name'],'eligibility_summary'=>$p['eligibility_summary'],'required_documents_summary'=>$p['required_documents_summary'],'opening_date'=>$p['opening_date'],'closing_date'=>$p['closing_date'],'official_source_url'=>$p['official_source_url'],'public_contact'=>$p['public_contact'],'source_verified_at'=>$p['source_verified_at']];
     }
 
     private function writeDetail(int $id,array $d):void
@@ -180,8 +180,8 @@ final class CmsScholarshipService
     private function snapshot(int $pageId,array $d,string $status,int $actor,string $note):void
     {
         $q=$this->pdo->prepare('SELECT COALESCE(MAX(version_no),0)+1 FROM cms_content_revision WHERE page_id=:id');$q->execute(['id'=>$pageId]);$version=(int)$q->fetchColumn();
-        $q=$this->pdo->prepare('INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(:id,:version,:slug,:title,:category,:body,:status,:actor,:note,NOW())');
-        $q->execute(['id'=>$pageId,'version'=>$version,'slug'=>$d['slug'],'title'=>$d['title'],'category'=>$d['category'],'body'=>$d['body'],'status'=>$status,'actor'=>$actor,'note'=>$note]);
+        $q=$this->pdo->prepare('INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,seo_title_snapshot,seo_description_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(:id,:version,:slug,:title,:seo_title,:seo_description,:category,:body,:status,:actor,:note,NOW())');
+        $q->execute(['id'=>$pageId,'version'=>$version,'slug'=>$d['slug'],'title'=>$d['title'],'seo_title'=>$d['seo_title']??null,'seo_description'=>$d['seo_description']??null,'category'=>$d['category'],'body'=>$d['body'],'status'=>$status,'actor'=>$actor,'note'=>$note]);
         $revisionId=(int)$this->pdo->lastInsertId();
         $r=$this->pdo->prepare('INSERT INTO cms_scholarship_revision(content_revision_id,provider_name,eligibility_summary,required_documents_summary,opening_date,closing_date,official_source_url,public_contact,source_verified_at,created_at) VALUES(:revision,:provider,:eligibility,:documents,:opening,:closing,:url,:contact,:verified,NOW())');
         $r->execute(['revision'=>$revisionId,'provider'=>$d['provider_name'],'eligibility'=>$d['eligibility_summary'],'documents'=>$d['required_documents_summary'],'opening'=>$d['opening_date'],'closing'=>$d['closing_date'],'url'=>$d['official_source_url'],'contact'=>$d['public_contact'],'verified'=>$d['source_verified_at']]);
@@ -189,9 +189,12 @@ final class CmsScholarshipService
 
     private function validate(array $i):array
     {
-        $slug=$i['slug']??null;$title=$i['title']??null;$body=$i['body']??null;$summary=$i['summary']??null;$category=$i['category']??null;$until=$i['valid_until']??null;
+        $slug=$i['slug']??null;$title=$i['title']??null;$body=$i['body']??null;$summary=$i['summary']??null;$category=$i['category']??null;$until=$i['valid_until']??null;$seoTitle=$i['seo_title']??null;$seoDescription=$i['seo_description']??null;
         if(!is_string($slug)||!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D',$slug)||strlen($slug)>220)throw new CmsPageValidation('Invalid scholarship slug.');
         if(!is_string($title)||trim($title)===''||$this->charLength($title)>200)throw new CmsPageValidation('Invalid scholarship title.');
+        if($seoTitle!==null&&(!is_string($seoTitle)||$this->charLength($seoTitle)>200||preg_match('//u',$seoTitle)!==1||preg_match('/[\\x00-\\x1F\\x7F]/u',$seoTitle)))throw new CmsPageValidation('Invalid SEO title.');
+        if($seoDescription!==null&&(!is_string($seoDescription)||$this->charLength($seoDescription)>320||preg_match('//u',$seoDescription)!==1||preg_match('/[\\x00-\\x1F\\x7F]/u',$seoDescription)))throw new CmsPageValidation('Invalid SEO description.');
+        $seoTitle=$seoTitle===null||trim($seoTitle)===''?null:trim($seoTitle);$seoDescription=$seoDescription===null||trim($seoDescription)===''?null:trim($seoDescription);
         if(!is_string($body)||trim($body)===''||strlen($body)>100000||preg_match('//u',$body)!==1)throw new CmsPageValidation('Invalid scholarship body.');
         if($summary!==null&&(!is_string($summary)||$this->charLength($summary)>500))throw new CmsPageValidation('Invalid scholarship summary.');
         if($category!==null){if(!is_string($category)||preg_match('//u',$category)!==1||$this->charLength(trim($category))>80||preg_match('/[\x00-\x1F\x7F]/u',$category))throw new CmsPageValidation('Invalid scholarship category.');$category=trim($category);if($category==='')$category=null;}
@@ -213,7 +216,7 @@ final class CmsScholarshipService
             if(!is_string($until)||!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D',$until))throw new CmsPageValidation('Invalid publication expiry.');
             $this->dateTimeValue($until);
         }
-        return ['slug'=>$slug,'title'=>trim($title),'summary'=>$summary,'body'=>$body,'category'=>$category,'valid_until'=>$until,'provider_name'=>$provider,'eligibility_summary'=>$eligibility,'required_documents_summary'=>$documents,'opening_date'=>$opening,'closing_date'=>$closing,'official_source_url'=>$url,'public_contact'=>$contact,'source_verified_at'=>$verified];
+        return ['slug'=>$slug,'title'=>trim($title),'seo_title'=>$seoTitle,'seo_description'=>$seoDescription,'summary'=>$summary,'body'=>$body,'category'=>$category,'valid_until'=>$until,'provider_name'=>$provider,'eligibility_summary'=>$eligibility,'required_documents_summary'=>$documents,'opening_date'=>$opening,'closing_date'=>$closing,'official_source_url'=>$url,'public_contact'=>$contact,'source_verified_at'=>$verified];
     }
 
     private function dateValue(mixed $value,bool $nullable,string $field):?string
@@ -257,7 +260,7 @@ final class CmsScholarshipService
         elseif($opening!==null&&$opening>$today)$state='UPCOMING';
         elseif($opening!==null&&$opening<=$today&&($closing===null||$closing>=$today))$state='OPEN';
         else $state='DATE_NOT_PUBLISHED';
-        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)($p['body']??''),'page_type'=>'SCHOLARSHIP','category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],'updated_at'=>(string)($p['updated_at']??''),'provider_name'=>(string)$p['provider_name'],'eligibility_summary'=>$p['eligibility_summary']===null?null:(string)$p['eligibility_summary'],'required_documents_summary'=>$p['required_documents_summary']===null?null:(string)$p['required_documents_summary'],'opening_date'=>$opening,'closing_date'=>$closing,'official_source_url'=>(string)$p['official_source_url'],'public_contact'=>$p['public_contact']===null?null:(string)$p['public_contact'],'source_verified_at'=>(string)$p['source_verified_at'],'scholarship_state'=>$state];
+        return ['id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'seo_title'=>$p['seo_title']??null,'seo_description'=>$p['seo_description']??null,'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)($p['body']??''),'page_type'=>'SCHOLARSHIP','category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],'updated_at'=>(string)($p['updated_at']??''),'provider_name'=>(string)$p['provider_name'],'eligibility_summary'=>$p['eligibility_summary']===null?null:(string)$p['eligibility_summary'],'required_documents_summary'=>$p['required_documents_summary']===null?null:(string)$p['required_documents_summary'],'opening_date'=>$opening,'closing_date'=>$closing,'official_source_url'=>(string)$p['official_source_url'],'public_contact'=>$p['public_contact']===null?null:(string)$p['public_contact'],'source_verified_at'=>(string)$p['source_verified_at'],'scholarship_state'=>$state];
     }
 
     private function positiveInt(mixed $value,int $max,string $field):int

@@ -209,11 +209,26 @@
       showMessage(workspaceMessage,'Daftar halaman berhasil dimuat.',true);
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
+  function seoRoutePath(type, slug) {
+    const safeSlug = slug || 'slug';
+    const prefix = type === 'NEWS' ? '/news/' : type === 'ANNOUNCEMENT' ? '/announcements/' : type === 'EVENT' ? '/agenda/' : type === 'SCHOLARSHIP' ? '/beasiswa/' : '/pages/';
+    return prefix + safeSlug;
+  }
+  function updateSeoPreview() {
+    const type = byId('page-type').value || 'GENERAL';
+    const title = byId('page-seo-title').value.trim() || byId('page-title').value.trim() || 'Judul halaman';
+    const description = byId('page-seo-description').value.trim() || byId('page-summary').value.trim() || byId('page-title').value.trim() || 'Ringkasan halaman';
+    byId('seo-preview-title').textContent = title + ' | SIMKAMA UNBAN';
+    byId('seo-preview-description').textContent = description;
+    byId('seo-preview-url').textContent = seoRoutePath(type, byId('page-slug').value.trim());
+  }
   function readForm() {
     const data = {
       title:byId('page-title').value.trim(),
       slug:byId('page-slug').value.trim(),
       summary:byId('page-summary').value.trim(),
+      seo_title:byId('page-seo-title').value.trim() || null,
+      seo_description:byId('page-seo-description').value.trim() || null,
       page_type:byId('page-type').value,
       category:byId('page-category').value.trim() || null,
       valid_until:byId('page-valid-until').value ? byId('page-valid-until').value.replace('T',' ') + ':00' : null,
@@ -250,6 +265,7 @@
     byId('page-category-label').hidden = currentContentType === 'PAGE';
     setEventFields(currentContentType === 'EVENT');
     setScholarshipFields(currentContentType === 'SCHOLARSHIP');
+    updateSeoPreview();
     byId('save-draft-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
     byId('preview-button').hidden = true; byId('publish-button').hidden = true;
     showView('editor-view');
@@ -267,6 +283,8 @@
       byId('page-title').value = page.title || '';
       byId('page-slug').value = page.slug || '';
       byId('page-summary').value = page.summary || '';
+      byId('page-seo-title').value = page.seo_title || '';
+      byId('page-seo-description').value = page.seo_description || '';
       byId('page-type').value = type;
       byId('page-type').disabled = true;
       byId('page-category').value = page.category || '';
@@ -294,6 +312,7 @@
       }
       byId('page-valid-until').value = page.valid_until ? page.valid_until.replace(' ','T').slice(0,16) : '';
       byId('page-body').value = page.body || '';
+      updateSeoPreview();
       byId('save-draft-button').hidden = !has(permissionCode('EDIT',type));
       byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
@@ -497,6 +516,8 @@
   byId('page-previous').addEventListener('click',async () => { if(currentPage>1){currentPage--;await loadPages();} });
   byId('page-next').addEventListener('click',async () => { if(currentPage<currentPageCount){currentPage++;await loadPages();} });
   byId('page-form').addEventListener('submit',saveDraft);
+  ['page-title','page-slug','page-summary','page-type','page-seo-title','page-seo-description'].forEach(id => byId(id).addEventListener('input',updateSeoPreview));
+  byId('page-type').addEventListener('change',updateSeoPreview);
   byId('preview-button').addEventListener('click',() => previewPage());
   byId('publish-button').addEventListener('click',() => publishPage());
   byId('back-to-pages').addEventListener('click',async () => { byId('page-form').hidden = false; byId('preview-panel').hidden = true; showView('pages-view'); await loadPages(); });

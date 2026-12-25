@@ -66,7 +66,7 @@ async function main() {
         check(req.headers()['x-csrf-token'] === csrf,'Create request omitted CSRF token');
         return json(route,201,{page_id:10,status:'DRAFT'});
       }
-      if (url.pathname === '/api/v1/cms/pages/1' && method === 'GET') return json(route,200,{id:1,title:'Panduan Editor',slug:'panduan-editor',summary:'Ringkasan',body:'Teks awal',page_type:'GENERAL',status:'DRAFT',valid_until:null});
+      if (url.pathname === '/api/v1/cms/pages/1' && method === 'GET') return json(route,200,{id:1,title:'Panduan Editor',slug:'panduan-editor',summary:'Ringkasan',seo_title:'SEO Lama',seo_description:'Deskripsi lama',body:'Teks awal',page_type:'GENERAL',status:'DRAFT',valid_until:null});
       if (url.pathname === '/api/v1/cms/pages/1' && method === 'PUT') {
         updatePayload = body;
         check(req.headers()['x-csrf-token'] === csrf,'Update request omitted CSRF token');
@@ -99,6 +99,13 @@ async function main() {
     await page.getByRole('button',{name:'Halaman'}).click();
     await page.getByText('Panduan Editor').waitFor();
     await page.getByRole('button',{name:'Edit'}).click();
+    check(await page.getByLabel('SEO title').inputValue()==='SEO Lama','Existing SEO title was not restored on edit');
+    check(await page.getByLabel('SEO meta description').inputValue()==='Deskripsi lama','Existing SEO description was not restored on edit');
+    await page.getByLabel('SEO title').fill('SEO terbaru');
+    await page.getByLabel('SEO meta description').fill('Deskripsi terbaru');
+    check(await page.locator('#seo-preview-title').textContent()==='SEO terbaru | SIMKAMA UNBAN','SEO snippet title preview did not update');
+    check(await page.locator('#seo-preview-description').textContent()==='Deskripsi terbaru','SEO snippet description preview did not update');
+    check(await page.locator('#seo-preview-url').textContent()==='/pages/panduan-editor','SEO snippet canonical path preview did not update');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Teks yang harus dipertahankan');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     await page.getByText('Halaman berubah atau tidak lagi dapat diedit.').waitFor();
@@ -106,6 +113,7 @@ async function main() {
     await page.getByLabel('Isi halaman (teks biasa)').fill('Isi diperbarui');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     check(updatePayload && updatePayload.body==='Isi diperbarui','Draft edit was not submitted after retry.');
+    check(updatePayload.seo_title==='SEO terbaru'&&updatePayload.seo_description==='Deskripsi terbaru','SEO metadata was not submitted with draft update.');
     await page.getByRole('button',{name:'Pratinjau'}).click();
     await page.getByText('Pratinjau — belum dipublikasikan').waitFor();
     check(await page.locator('#preview-body').textContent().then(t=>t.includes('<script>alert(1)</script>')),'Preview text payload missing');
@@ -114,9 +122,12 @@ async function main() {
     await page.getByRole('button',{name:'Buat halaman'}).click();
     await page.getByLabel('Judul',{exact:true}).fill('Halaman Baru');
     await page.getByLabel('Slug',{exact:true}).fill('halaman-baru');
+    await page.getByLabel('SEO title').fill('SEO halaman baru');
+    await page.getByLabel('SEO meta description').fill('Deskripsi halaman baru');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Konten baru');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     check(createPayload && createPayload.slug==='halaman-baru','Draft creation was not submitted');
+    check(createPayload.seo_title==='SEO halaman baru'&&createPayload.seo_description==='Deskripsi halaman baru','SEO metadata was not submitted on create.');
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     page.on('dialog', dialog => dialog.accept());
     await page.locator('#page-rows').getByRole('button',{name:'Terbitkan'}).first().click();
@@ -148,7 +159,7 @@ async function main() {
     check(await restricted.locator('.skip-link').evaluate(el => document.activeElement === el),'Skip link is not keyboard reachable');
     await restrictedContext.close();
     await context.close();
-    console.log(`CMS-005 Playwright browser tests: ${assertions}/24 assertions PASS`);
+    console.log(`CMS-005 Playwright browser tests: ${assertions} assertions PASS`);
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
