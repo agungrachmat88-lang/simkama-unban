@@ -65,13 +65,23 @@ final class CmsPublicPageController
         }
     }
 
+    private function validCanonicalOrigin(string $origin):bool
+    {
+        if($origin===''||strlen($origin)>255||!preg_match('#^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?$#D',$origin))return false;
+        $parts=parse_url($origin);
+        if(!is_array($parts)||!isset($parts['scheme'],$parts['host'])||strtolower($parts['scheme'])!=='https'||isset($parts['user'],$parts['pass'],$parts['path'],$parts['query'],$parts['fragment']))return false;
+        $host=strtolower((string)$parts['host']);
+        if(strlen($host)>253||!preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/D',$host))return false;
+        return !isset($parts['port'])||((int)$parts['port']>=1&&(int)$parts['port']<=65535);
+    }
+
     private function renderPage(array $page): HttpResponse
     {
         $title = $this->escape((string)($page['title'] ?? ''));
         $summary = trim((string)($page['summary'] ?? ''));
         $seoTitle=trim((string)($page['seo_title']??''));if($seoTitle==='')$seoTitle=(string)($page['title']??'');
         $seoDescription=trim((string)($page['seo_description']??''));if($seoDescription==='')$seoDescription=$summary!==''?$summary:(string)($page['title']??'');
-        $origin=(string)(getenv('PUBLIC_CANONICAL_ORIGIN')?:'');$canonical=\Simkama\Cms011\CmsSeoHttpController::validOrigin($origin)?$origin.'/pages/'.rawurlencode((string)$page['slug']):'';
+        $origin=(string)(getenv('PUBLIC_CANONICAL_ORIGIN')?:'');$canonical=$this->validCanonicalOrigin($origin)?$origin.'/pages/'.rawurlencode((string)$page['slug']):'';
         $body = $this->escape((string)($page['body'] ?? ''));
         $body = nl2br($body, false);
         $type = $this->pageTypeLabel((string)($page['page_type'] ?? 'GENERAL'));
