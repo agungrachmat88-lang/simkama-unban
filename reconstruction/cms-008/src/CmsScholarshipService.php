@@ -67,7 +67,7 @@ final class CmsScholarshipService
         if($pageId<1)throw new CmsPageValidation('Invalid scholarship identifier.');
         $this->pdo->beginTransaction();
         try{
-            $q=$this->pdo->prepare("SELECT p.status,p.page_type,p.author_user_id,CASE WHEN p.valid_until IS NOT NULL AND p.valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE p.id=:id FOR UPDATE");
+            $q=$this->pdo->prepare("SELECT p.*,CASE WHEN p.valid_until IS NOT NULL AND p.valid_until<=NOW() THEN 1 ELSE 0 END AS is_expired,d.provider_name,d.eligibility_summary,d.required_documents_summary,d.opening_date,d.closing_date,d.official_source_url,d.public_contact,d.source_verified_at FROM cms_page p JOIN cms_scholarship_detail d ON d.page_id=p.id WHERE p.id=:id FOR UPDATE");
             $q->execute(['id'=>$pageId]);$p=$q->fetch(PDO::FETCH_ASSOC);
             if(!$p||(string)$p['page_type']!=='SCHOLARSHIP')throw new CmsPageNotFound();
             $this->authorization->require($actorId,'CMS_SCHOLARSHIP_PUBLISH',self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
@@ -77,6 +77,7 @@ final class CmsScholarshipService
             $u=$this->pdo->prepare("UPDATE cms_page SET status='PUBLISHED',published_at=NOW(),reviewer_user_id=:actor,updated_at=NOW() WHERE id=:id AND page_type='SCHOLARSHIP' AND status='DRAFT'");
             $u->execute(['actor'=>$actorId,'id'=>$pageId]);
             if($u->rowCount()!==1)throw new CmsPageConflict();
+            $this->snapshot($pageId,$this->rowToInput($p),'PUBLISHED',$actorId,'Scholarship information published');
             $this->audit->record($actorId,'CMS_SCHOLARSHIP_PUBLISHED','cms_page',$pageId,[],$ip);
             $this->pdo->commit();
         }catch(Throwable $e){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e;}
@@ -163,6 +164,11 @@ final class CmsScholarshipService
         $q->execute(['slug'=>$slug]);$p=$q->fetch(PDO::FETCH_ASSOC);
         if(!$p)throw new CmsPageNotFound();
         return $this->normalize($p);
+    }
+
+    private function rowToInput(array $p):array
+    {
+        return ['slug'=>(string)$p['slug'],'title'=>(string)$p['title'],'summary'=>$p['summary'],'body'=>(string)$p['body'],'category'=>$p['category'],'valid_until'=>$p['valid_until'],'provider_name'=>$p['provider_name'],'eligibility_summary'=>$p['eligibility_summary'],'required_documents_summary'=>$p['required_documents_summary'],'opening_date'=>$p['opening_date'],'closing_date'=>$p['closing_date'],'official_source_url'=>$p['official_source_url'],'public_contact'=>$p['public_contact'],'source_verified_at'=>$p['source_verified_at']];
     }
 
     private function writeDetail(int $id,array $d):void
