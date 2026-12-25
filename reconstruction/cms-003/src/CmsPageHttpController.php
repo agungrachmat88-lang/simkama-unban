@@ -30,6 +30,9 @@ final class CmsPageHttpController
                     'update'=>$service->updateDraft($args['actor_id'],$args['id'],$args['input'],$args['ip']),
                     'publish'=>$service->publish($args['actor_id'],$args['id'],$args['ip']),
                     'preview'=>$service->preview($args['actor_id'],$args['id']),
+                    'list'=>$service->listPages($args['actor_id'],$args['filters']),
+                    'detail'=>$service->getPage($args['actor_id'],$args['id']),
+                    'dashboard'=>$service->dashboard($args['actor_id']),
                     'public'=>$service->publicBySlug($args['slug']),
                     default=>throw new \LogicException('Unknown CMS action')
                 };
@@ -55,6 +58,9 @@ final class CmsPageHttpController
             if($route['action']==='preview'){
                 return HttpResponse::json(200,($this->invoke)('preview',['actor_id'=>$principal['user_id'],'id'=>$route['id']]));
             }
+            if($route['action']==='list')return HttpResponse::json(200,($this->invoke)('list',['actor_id'=>$principal['user_id'],'filters'=>$request->query]));
+            if($route['action']==='detail')return HttpResponse::json(200,($this->invoke)('detail',['actor_id'=>$principal['user_id'],'id'=>$route['id']]));
+            if($route['action']==='dashboard')return HttpResponse::json(200,($this->invoke)('dashboard',['actor_id'=>$principal['user_id']]));
             ($this->assertCsrf)($principal,$request->header('x-csrf-token'));
             $input=$this->decodeBody($request);
             $args=['actor_id'=>$principal['user_id'],'input'=>$input,'id'=>$route['id']??null,'ip'=>$this->clientIp()];
@@ -75,6 +81,9 @@ final class CmsPageHttpController
     private function resolve(string $method,string $path):?array
     {
         if($method==='GET'&&preg_match('#^/api/v1/public/pages/([a-z0-9]+(?:-[a-z0-9]+)*)$#D',$path,$m))return ['action'=>'public','slug'=>$m[1]];
+        if($method==='GET'&&$path==='/api/v1/cms/pages')return ['action'=>'list'];
+        if($method==='GET'&&$path==='/api/v1/cms/dashboard')return ['action'=>'dashboard'];
+        if($method==='GET'&&preg_match('#^/api/v1/cms/pages/([1-9][0-9]{0,17})$#D',$path,$m)){$id=filter_var($m[1],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id!==false)return ['action'=>'detail','id'=>$id];}
         if($method==='POST'&&$path==='/api/v1/cms/pages')return ['action'=>'create'];
         if(preg_match('#^/api/v1/cms/pages/([1-9][0-9]{0,17})/(preview|publish)$#D',$path,$m)){
             $id=filter_var($m[1],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id===false)return null;
