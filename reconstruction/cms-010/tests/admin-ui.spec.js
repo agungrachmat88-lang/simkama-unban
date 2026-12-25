@@ -36,7 +36,7 @@ const server = http.createServer((req,res) => {
     await page.goto('http://127.0.0.1:'+server.address().port+'/admin.html');
     await page.getByRole('heading',{name:'Navigasi utama'}).waitFor();
     if (await page.getByRole('button',{name:'Item baru'}).isHidden()) throw new Error('Manager cannot see create control');
-    if (await page.getByText('Beranda',{exact:true}).count() !== 1) throw new Error('Existing root item not rendered');
+    if (await page.locator('#navigation-rows').getByText('Beranda',{exact:true}).count() !== 1) throw new Error('Existing root item not rendered');
     await page.getByRole('button',{name:'Ubah'}).nth(1).click();
     if (await page.locator('#navigation-page-id').isDisabled()) throw new Error('PAGE target field remained disabled while editing');
     if (await page.locator('#navigation-target-value').isEnabled()) throw new Error('PAGE target allowed arbitrary target_value');
