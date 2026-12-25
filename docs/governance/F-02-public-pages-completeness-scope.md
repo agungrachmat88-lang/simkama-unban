@@ -37,7 +37,7 @@ The current front controller dispatches these families to accepted CMS controlle
 |---|---|---|---|---|
 | F02-P01 | Profil Kemahasiswaan | Institutional profile, scope, services overview and approved public information | Reuse `/pages/{slug}`; slug must be approved and unique | CMS page lifecycle; official wording/content must be institutionally verified before publication |
 | F02-P02 | Layanan Mahasiswa | Discoverable service directory with eligibility, requirements, procedure, channel and responsible unit where verified | Reuse CMS pages and existing FAQ; do not imply online transactions | CMS pages/FAQ; service owner and procedure must be verified; transactional workflow excluded |
-| F02-P03 | ORMAWA/UKM | Public directory and detail profiles | Route design deferred pending approved profile schema and route policy; do not invent endpoint | Authoritative organization register, approved public fields, owner and review process required |
+| F02-P03 | ORMAWA/UKM | Public directory and detail profiles | `GET /organisasi`; detail via `GET /organisasi?type=ORMAWA&code={kode}` or `type=UKM` | Canonical `ormawa_organisasi` / `ormawa_ukm` master tables plus independently verified, disclosure-approved and published `ormawa_public_profile` metadata |
 | F02-P04 | Prestasi Mahasiswa | Verified achievement showcase and detail | Route design deferred pending source and consent controls | Verified achievement record, evidence review, disclosure/consent and privacy approval required |
 | F02-P05 | Galeri Kegiatan | Published albums/photos with category, title, date, description and alt text | Homepage anchor exists in F-01; full public album/detail route must be separately defined after media foundation | Approved gallery content; file validation, licensing, privacy, malware and storage controls required |
 | F02-P06 | Alumni | Public alumni information and approved stories/resources | Route design deferred; no route asserted | Verified source, consent for personal stories, owner and data minimization required |
@@ -70,7 +70,7 @@ The current front controller dispatches these families to accepted CMS controlle
 | Dependency | Finding | Required action before implementation |
 |---|---|---|
 | General profile/service content | Existing `/pages/{slug}` renderer can display published CMS pages as escaped plain text | Confirm page slug, content owner, required fields and publication approval |
-| ORMAWA/UKM | No authoritative directory or approved public-field schema established in the reviewed route inventory | Define source record, public fields, owner, moderation and route contract |
+| ORMAWA/UKM | Canonical master tables and a restrictive public-profile metadata contract have been established in F02-P03; no real organization data is seeded | Implemented read-only directory and detail routes; keep public records empty until institutional source data is verified and approved |
 | Achievements | Requires verification and consent/privacy controls | Define verification status, evidence handling, consent, public disclosure and removal lifecycle |
 | Gallery | Homepage preview/empty state is not gallery backend | Define media storage and upload security controls before implementation |
 | Alumni | No verified alumni source or consent model | Define minimal public data model and owner; stories require explicit disclosure approval |
@@ -208,3 +208,13 @@ CI fixtures are synthetic and confined to the disposable GitHub Actions MySQL sc
 - CI success does not substitute for browser preview verification.
 - F02-P03 remains OPEN / NOT ACCEPTED until all applicable CI/regression checks pass and preview/accessibility gates can be completed under the no-charge condition.
 - F-01 remains OPEN / NOT ACCEPTED, unchanged.
+
+
+## 12. Isolated browser validation — no external hosting required
+
+To avoid non-zero Railway usage, F02-P03 browser validation is performed by an isolated PHP built-in server in a GitHub Actions runner. The browser harness uses synthetic fixtures confined to the test router and does not connect to production or seed application data. Playwright verifies desktop (1440px) and mobile (390px) layouts, horizontal overflow, directory rendering, detail navigation, search/filter behavior, and response security headers. Desktop/mobile screenshots are uploaded as a 90-day CI artifact. This is an ephemeral CI preview, not a public deployment; it does not replace institutional content verification or production acceptance.
+
+- Browser router: `reconstruction/f02/tests/browser_router.php`
+- Playwright test: `reconstruction/f02/tests/browser.spec.js`
+- Workflow: `.github/workflows/f02-public-directories.yml`
+- External preview deployment: explicitly not required and remains prohibited while cost risk exists.
