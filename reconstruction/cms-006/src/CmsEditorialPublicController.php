@@ -5,6 +5,7 @@ namespace Simkama\Cms006;
 
 use DateTimeImmutable;
 use Simkama\Cms\CmsPageNotFound;
+use Simkama\Cms\CmsPageValidation;
 use Simkama\Cms\CmsPageService;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
@@ -66,6 +67,7 @@ final class CmsEditorialPublicController
             $content.='<div class="meta">SIMKAMA UNBAN · Dipublikasikan '.$this->escape($this->date((string)($page['published_at']??''))).'</div><div class="body">'.$body.'</div></article>';
             return new HttpResponse(200,$this->headers(),$this->shell($label,$title,$content));
         }catch(CmsPageNotFound $e){return $this->errorPage(404,'Konten tidak ditemukan','Konten yang Anda cari tidak tersedia.');}
+        catch(CmsPageValidation $e){return $this->errorPage(400,'Permintaan tidak valid','Parameter pencarian atau filter tidak valid.');}
         catch(Throwable $e){return $this->errorPage(503,'Layanan sementara tidak tersedia','Silakan coba kembali beberapa saat lagi.');}
     }
 
