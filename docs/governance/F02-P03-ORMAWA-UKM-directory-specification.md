@@ -134,4 +134,32 @@ F02-P03 can close only when:
 - G9: source, migration, tests, CI results and traceability documentation are read back;
 - G10: no merge, production deployment, paid spend or role-baseline change occurs.
 
-**Current acceptance:** all F02-P03 technical gates are eligible for FULL PASS after the final commit's complete CI and regression results are read back; public deployment and real institutional content remain outside this work item's release boundary.
+## 10. Final acceptance record
+
+**Acceptance status: FULL PASS — CLOSED (technical implementation scope only).**
+
+Validated branch head: `3aac9a631c5f167c2fce52c0cdfe33659e06d0d1`  
+Code/test commit with tablet and keyboard checks: `231304c9368b1bf00583144d1093de947f1e6b3b`
+
+Evidence on the validated branch:
+- F-02 PHP contract, MySQL integration, fixed-htdocs package, and isolated Playwright browser: [run 51824446893](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446893) — SUCCESS.
+- CMS-003 lifecycle regression: [run 51824446793](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446793) — SUCCESS.
+- CMS-004 public rendering regression: [run 51824446833](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446833) — SUCCESS.
+- CMS-005 admin workspace regression: [run 51824446805](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446805) — SUCCESS.
+- CMS-008 regression: [run 51824446831](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446831) — SUCCESS.
+- CMS-009 FAQ regression: [run 51824446872](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446872) — SUCCESS.
+- CMS-010 navigation regression: [run 51824446849](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446849) — SUCCESS.
+- GOV-016 package/image validation: [run 51824446896](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446896) — SUCCESS.
+- GOV-017 homepage contract: [run 51824446807](https://github.com/agungrachmat88-lang/simkama-unban/actions/runs/51824446807) — SUCCESS.
+- Browser screenshots (desktop 1440px, tablet 768px, mobile 390px), synthetic fixtures, retained as artifact `f02-p03-browser-evidence` for 90 days in run 51824446893.
+
+Acceptance findings:
+1. Canonical ORMAWA/UKM master tables reused; no duplicate master entity.
+2. Additive metadata migration and CHECK/FK integrity passed on disposable MySQL only.
+3. Public read model enforces active, verified, independently disclosure-approved, published and in-window predicates.
+4. Public output excludes leadership, member/student identifiers, private contacts and internal approval references.
+5. Directory, detail, search, responsive grid, keyboard search access, no-horizontal-overflow and response security-header browser checks passed.
+6. Existing CMS and homepage/package regressions passed.
+7. No production migration, merge, public deployment, paid usage, or role baseline change occurred.
+
+Release boundary remains unchanged: this FULL PASS closes the F02-P03 technical work item only. Real institutional records must be verified and approved before public publication. Production migration, merge and deployment remain NOT APPROVED and require separate authorization.
