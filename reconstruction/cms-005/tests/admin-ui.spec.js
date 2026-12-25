@@ -139,7 +139,7 @@ async function main() {
     check(await restricted.locator('label[for="page-search"]').count()===1,'Accessible form label missing');
     await restrictedContext.close();
     await context.close();
-    console.log(`CMS-005 Playwright browser tests: ${assertions}/18 assertions PASS`);
+    console.log(`CMS-005 Playwright browser tests: ${assertions}/21 assertions PASS`);
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
