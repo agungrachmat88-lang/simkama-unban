@@ -372,6 +372,7 @@
     byId('navigation-item-id').value = String(item.id);
     byId('navigation-label').value = item.label;
     byId('navigation-target-type').value = item.target_type;
+    byId('navigation-target-type').dispatchEvent(new Event('change'));
     byId('navigation-target-value').value = item.target_value || '';
     byId('navigation-page-id').value = item.page_id || '';
     byId('navigation-parent').value = item.parent_item_id || '';
@@ -437,6 +438,7 @@
       await api(id ? '/api/v1/cms/navigation/items/' + encodeURIComponent(id) : '/api/v1/cms/navigation/items',{method:id?'PUT':'POST',body:data});
       byId('navigation-form').hidden = true;
       byId('navigation-form').reset();
+      byId('navigation-target-type').dispatchEvent(new Event('change'));
       await loadNavigation();
       showMessage(byId('navigation-message'),'Item navigasi berhasil disimpan.',true);
     } catch (error) { showMessage(byId('navigation-message'),friendly(error)); }
