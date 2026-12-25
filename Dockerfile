@@ -10,9 +10,10 @@ RUN bash reconstruction/rb03-29/build_package.sh \
 FROM php:8.4-apache
 RUN set -eux; \
     apt-get update; \
-    apt-get install -y --no-install-recommends libonig-dev; \
+    apt-get install -y --no-install-recommends libonig-dev libonig5; \
     docker-php-ext-install mysqli pdo_mysql mbstring; \
-    apt-get purge -y --auto-remove libonig-dev; \
+    apt-get purge -y libonig-dev; \
+    php -r 'foreach (["mysqli", "pdo_mysql", "mbstring"] as $extension) { if (!extension_loaded($extension)) { fwrite(STDERR, "Missing PHP extension: ".$extension.PHP_EOL); exit(1); } }'; \
     rm -rf /var/lib/apt/lists/*; \
     a2enmod rewrite headers; \
     rm -rf /var/www/html/*
