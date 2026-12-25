@@ -134,8 +134,19 @@
     };
     return messages[error.code] || 'Permintaan tidak dapat diproses.';
   }
+  function setContentType(type) {
+    currentContentType = type;
+    currentPage = 1; currentSearch = ''; currentStatus = ''; currentCategory = '';
+    byId('page-search').value = ''; byId('page-status').value = ''; byId('page-category-filter').value = '';
+    const title = type === 'NEWS' ? 'Berita' : type === 'ANNOUNCEMENT' ? 'Pengumuman' : 'Halaman';
+    byId('pages-title').textContent = title;
+    byId('new-page-button').hidden = !(has(permissionCode('CREATE',type)) && has(permissionCode('READ',type)));
+    showView('pages-view');
+    loadPages();
+  }
   async function loadPages() {
-    if (!has('CMS_PAGE_READ')) {
+    const readCode = permissionCode('READ');
+    if (!has(readCode)) {
       byId('filter-form').hidden = true; byId('page-table-wrap').hidden = true; byId('page-pagination').hidden = true;
       byId('page-rows').replaceChildren(); showMessage(workspaceMessage,'Akun dapat membuat halaman, tetapi tidak memiliki izin membaca daftar halaman.'); return;
     }
@@ -143,13 +154,15 @@
     const params = new URLSearchParams({ page:String(currentPage), page_size:'20' });
     if (currentSearch) params.set('search',currentSearch);
     if (currentStatus) params.set('status',currentStatus);
+    if (currentCategory) params.set('category',currentCategory);
+    if (currentContentType !== 'PAGE') params.set('page_type',currentContentType);
     try {
       const data = await api('/api/v1/cms/pages?' + params.toString());
       currentPageCount = Math.max(1,Number(data.page_count || 1));
       const body = byId('page-rows'); body.replaceChildren();
       if (!Array.isArray(data.items) || data.items.length === 0) {
         const row = document.createElement('tr'); const cell = document.createElement('td');
-        cell.colSpan = 5; cell.className = 'empty-cell'; cell.textContent = 'Belum ada halaman pada filter ini.';
+        cell.colSpan = 6; cell.className = 'empty-cell'; cell.textContent = 'Belum ada halaman pada filter ini.';
         row.appendChild(cell); body.appendChild(row);
       } else {
         data.items.forEach((item) => {
@@ -157,12 +170,14 @@
           const title = textCell(row,item.title);
           title.setAttribute('data-page-title',String(item.id));
           textCell(row,item.slug);
+          textCell(row,item.category || '—');
           textCell(row,item.status === 'DRAFT' ? 'Draft' : 'Terbit');
           textCell(row,formatDate(item.updated_at));
           const actions = document.createElement('td');
-          if (item.status === 'DRAFT' && has('CMS_PAGE_EDIT')) actions.appendChild(actionButton('Edit',editPage,item.id));
-          if (has('CMS_PAGE_PREVIEW')) actions.appendChild(actionButton('Pratinjau',previewPage,item.id));
-          if (item.status === 'DRAFT' && has('CMS_PAGE_PUBLISH')) actions.appendChild(actionButton('Terbitkan',publishPage,item.id,'button-danger'));
+          const type = item.page_type || currentContentType;
+          if (item.status === 'DRAFT' && has(permissionCode('EDIT',type))) actions.appendChild(actionButton('Edit',editPage,item.id));
+          if (has(permissionCode('PREVIEW',type))) actions.appendChild(actionButton('Pratinjau',previewPage,item.id));
+          if (item.status === 'DRAFT' && has(permissionCode('PUBLISH',type))) actions.appendChild(actionButton('Terbitkan',publishPage,item.id,'button-danger'));
           row.appendChild(actions); body.appendChild(row);
         });
       }
