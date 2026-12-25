@@ -165,11 +165,11 @@ Related regression workflows triggered by the same PR:
 
 ### Remaining acceptance evidence
 1. Complete CMS-010 browser regression and confirm final run status.
-2. Deploy the F-02 branch only to the isolated testing preview, after a fresh cost check confirms no charge risk.
-3. Verify `/profil`, `/layanan`, published detail links, empty state, invalid query handling and mobile/tablet/desktop rendering on the preview.
-4. Verify existing public routes and CMS/admin regressions against that preview.
+2. Live preview deployment is PAUSED: the latest Railway billing read shows trial plan, currentBill USD 3.51, projectedBill USD 3.53, usage USD 5.91 and credits balance USD 2.40. Although Railway reports no paid plan/invoice, the projected bill is non-zero and the remaining credits do not cover it. No redeploy or additional Railway usage will be initiated under the no-charge instruction.
+3. Live preview verification for `/profil`, `/layanan`, detail links and viewport behavior remains OPEN until a no-charge preview environment is available.
+4. Continue with repository/CI verification only; do not treat CI as a substitute for deployed browser evidence.
 5. Read back package/source and close F02-P01/P02 only when all evidence is available.
 
-**F02-P01/P02 status:** IMPLEMENTED / CI PASS / PREVIEW NOT YET VERIFIED.  
+**F02-P01/P02 status:** IMPLEMENTED / CI PASS / LIVE PREVIEW BLOCKED BY NON-ZERO COST RISK.  
 **F-02 overall status:** IN PROGRESS / NOT ACCEPTED.  
 **F-01 status:** unchanged; OPEN / NOT ACCEPTED.  
