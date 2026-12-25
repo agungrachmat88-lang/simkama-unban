@@ -52,6 +52,11 @@ final class CmsPublicPageController
             if (!is_array($page)) {
                 throw new \RuntimeException('Invalid public page result.');
             }
+            foreach (['slug','title','body','page_type','published_at'] as $required) {
+                if (!isset($page[$required]) || !is_string($page[$required])) {
+                    throw new \RuntimeException('Incomplete public page result.');
+                }
+            }
             return $this->renderPage($page);
         } catch (CmsPageNotFound $e) {
             return $this->errorPage(404, 'Halaman tidak ditemukan', 'Halaman yang Anda cari tidak tersedia.');
@@ -66,7 +71,6 @@ final class CmsPublicPageController
         $summary = trim((string)($page['summary'] ?? ''));
         $body = $this->escape((string)($page['body'] ?? ''));
         $body = nl2br($body, false);
-        $slug = $this->escape((string)($page['slug'] ?? ''));
         $type = $this->pageTypeLabel((string)($page['page_type'] ?? 'GENERAL'));
         $published = $this->formatPublicationDate((string)($page['published_at'] ?? ''));
 
@@ -114,7 +118,7 @@ footer{background:var(--navy);color:#b9c4ce;padding:26px 22px;text-align:center;
 <div class="kicker">'.$this->escape($type).'</div>
 <h1>'.$title.'</h1>
 '.$summaryHtml.'
-<div class="meta"><span>SIMKAMA UNBAN</span><span>Dipublikasikan <time datetime="'.$this->escape((string)$page['published_at']).'">'.$this->escape($published).'</time></span></div>
+<div class="meta"><span>SIMKAMA UNBAN</span><span>Dipublikasikan <time datetime="'.$this->escape((string)($page['published_at'] ?? '')).'">'.$this->escape($published).'</time></span></div>
 <div class="body">'.$body.'</div>
 </article>
 </main>
