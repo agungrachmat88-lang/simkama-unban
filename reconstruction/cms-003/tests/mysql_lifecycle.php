@@ -23,7 +23,7 @@ $ddl=[
 foreach($ddl as $sql)$pdo->exec($sql);
 $pdo->exec("INSERT INTO iam_pengguna(id,username,password_hash,status_akun) VALUES(1,'author','x','ACTIVE'),(2,'reviewer','x','ACTIVE'),(3,'unassigned','x','ACTIVE')");
 $pdo->exec("INSERT INTO iam_peran(id,kode_peran,nama_peran,status_aktif) VALUES(1,'CMS_TEST','CMS test role',1)");
-$codes=['CMS_PAGE_CREATE','CMS_PAGE_EDIT','CMS_PAGE_PREVIEW','CMS_PAGE_PUBLISH'];
+$codes=['CMS_PAGE_CREATE','CMS_PAGE_EDIT','CMS_PAGE_PREVIEW','CMS_PAGE_PUBLISH','CMS_PAGE_READ','CMS_DASHBOARD_VIEW'];
 foreach($codes as $i=>$code){$q=$pdo->prepare('INSERT INTO iam_permission(id,kode_permission,nama_permission,domain) VALUES(?,?,?,?)');$q->execute([$i+1,$code,$code,'CMS']);$pdo->prepare('INSERT INTO iam_role_permission(role_id,permission_id) VALUES(1,?)')->execute([$i+1]);}
 foreach([1,2] as $uid){$q=$pdo->prepare("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES(?,1,NOW(),'ACTIVE',1)");$q->execute([$uid]);$aid=(int)$pdo->lastInsertId();$q=$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'SYSTEM','SYSTEM',1,NOW())");$q->execute([$aid]);}
 $service=CmsPageService::fromPdo($pdo);
@@ -41,6 +41,15 @@ $pdo->prepare('UPDATE cms_page SET valid_until=\'2000-01-01 00:00:00\' WHERE id=
 try{$service->publicBySlug('tentang-simkama');throw new RuntimeException('Expired published page was publicly visible.');}catch(CmsPageNotFound $e){}
 try{$service->updateDraft(1,$id,$input);throw new RuntimeException('Published page was editable as draft.');}catch(CmsPageConflict $e){}
 $expired=$input;$expired['slug']='expired-page';$expired['title']='Expired Page';$expired['valid_until']='2000-01-01 00:00:00';$expiredId=$service->createDraft(1,$expired);
+$draftList=$service->listPages(1,['status'=>'DRAFT','page'=>1,'per_page'=>10]);
+if($draftList['total']!==1||count($draftList['items'])!==1||$draftList['items'][0]['id']!==$expiredId)throw new RuntimeException('Protected draft list/filter/pagination mismatch.');
+$detail=$service->getPage(1,$expiredId);
+if($detail['id']!==$expiredId||$detail['body']!==$expired['body']||$detail['status']!=='DRAFT')throw new RuntimeException('Protected page detail mismatch.');
+$dashboard=$service->dashboard(1);
+if($dashboard!==['draft_count'=>1,'published_count'=>1,'expiring_soon_count'=>0])throw new RuntimeException('Dashboard metrics mismatch: '.json_encode($dashboard));
+$listDenied=false;try{$service->listPages(3);}catch(AuthorizationDenied $e){$listDenied=true;}if(!$listDenied)throw new RuntimeException('Unassigned user bypassed page list read.');
+$detailDenied=false;try{$service->getPage(3,$expiredId);}catch(AuthorizationDenied $e){$detailDenied=true;}if(!$detailDenied)throw new RuntimeException('Unassigned user bypassed page detail read.');
+$dashboardDenied=false;try{$service->dashboard(3);}catch(AuthorizationDenied $e){$dashboardDenied=true;}if(!$dashboardDenied)throw new RuntimeException('Unassigned user bypassed dashboard read.');
 try{$service->publish(2,$expiredId);throw new RuntimeException('Expired page was published.');}catch(CmsPageValidation $e){}
 try{$service->publicBySlug('expired-page');throw new RuntimeException('Expired draft was publicly visible.');}catch(CmsPageNotFound $e){}
 $revisions=(int)$pdo->query('SELECT COUNT(*) FROM cms_content_revision')->fetchColumn();
