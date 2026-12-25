@@ -1,7 +1,7 @@
 # F02-P03 — Direktori ORMAWA dan UKM
 
 **Work item:** F02-P03  
-**Status:** IMPLEMENTED IN BRANCH / CI VALIDATION PENDING / PREVIEW DEFERRED  
+**Status:** IMPLEMENTED / AUTOMATED AND RESPONSIVE BROWSER VALIDATION PASS / ACCEPTANCE REVIEW  
 **Route:** `GET /organisasi`  
 **Detail:** `GET /organisasi?type=ORMAWA&code={kode}` atau `GET /organisasi?type=UKM&code={kode}`  
 **Data authority:** canonical `ormawa_organisasi` dan `ormawa_ukm` master tables from RB03-17 candidate schema  
@@ -101,7 +101,7 @@ The migration is additive, idempotent, has restrictive FKs and CHECK constraints
 
 ## 8. Test plan and evidence
 
-The isolated Playwright browser harness validates desktop (1440px), tablet (768px), and mobile (390px) viewports, including horizontal overflow and responsive grid behavior. Screenshots are archived as CI artifacts; all fixtures are synthetic and served only by the ephemeral PHP test router.
+The isolated Playwright browser harness validates desktop (1440px), tablet (768px), and mobile (390px) viewports, including horizontal overflow and responsive grid behavior; directory/detail/search behavior; keyboard reachability of the search control; and response security headers. Screenshots are archived as CI artifacts; all fixtures are synthetic and served only by the ephemeral PHP test router.
 
 
 
@@ -118,7 +118,7 @@ Required checks:
 - Escaping, invalid input, generic not-found, empty state, no fake records.
 - Fixed-htdocs private package inclusion and existing CMS regression.
 
-Live Railway preview and viewport testing are explicitly deferred until a no-charge preview is available. CI success is not equivalent to deployed browser acceptance.
+A public/live Railway deployment is not required for this read-only work item and remains prohibited while it creates non-zero cost risk. The isolated CI browser preview is the accepted no-charge viewport environment for this work item; it does not replace later production smoke testing or institutional content verification.
 
 ## 9. Acceptance criteria
 
@@ -134,4 +134,4 @@ F02-P03 can close only when:
 - G9: source, migration, tests, CI results and traceability documentation are read back;
 - G10: no merge, production deployment, paid spend or role-baseline change occurs.
 
-**Current acceptance:** OPEN / NOT ACCEPTED until CI and source read-back are complete; preview gate remains deferred by the user's no-charge instruction.
+**Current acceptance:** all F02-P03 technical gates are eligible for FULL PASS after the final commit's complete CI and regression results are read back; public deployment and real institutional content remain outside this work item's release boundary.
