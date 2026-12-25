@@ -12,7 +12,7 @@ use Simkama\Security\CsrfRejected;
 $controller=new CmsPageHttpController(
     static fn(?string $token):?array=>$token==='valid'?['user_id'=>7]:null,
     static function(array $principal,?string $csrf):void { if($csrf!=='csrf-ok') throw new CsrfRejected('csrf'); },
-    static fn(string $action,array $args):mixed=>$action==='public'?['id'=>1,'status'=>'PUBLISHED']:41,
+    static fn(string $action,array $args):mixed=>['action'=>$action,'id'=>$args['id']??null,'status'=>$action==='public'?'PUBLISHED':'OK'],
     'https://simkama.test'
 );
 $checks=[];
