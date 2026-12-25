@@ -14,6 +14,7 @@ test -f "$HTDOCS/_simkama_private/reconstruction/cms-003/src/CmsPageHttpControll
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-003/src/CmsPageService.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-004/src/CmsPublicPageController.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-006/README.md"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-006/src/CmsEditorialPublicController.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-006/migrations/20261225_cms006_news_announcements.sql"
 for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
   if [[ -e "$HTDOCS/$fixture" ]]; then
