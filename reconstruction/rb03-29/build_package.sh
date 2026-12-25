@@ -17,9 +17,6 @@ for module in rb03-16 rb03-18 rb03-19 rb03-20 rb03-21 rb03-22 rb03-28 cms-003 cm
   test -d "$SOURCE/$module"
   cp -a "$SOURCE/$module" "$PRIVATE/$module"
 done
-mkdir -p "$PRIVATE/rb03-30/migrations"
-cp "$SOURCE/rb03-30/testing_schema_bootstrap.php" "$PRIVATE/rb03-30/testing_schema_bootstrap.php"
-cp "$SOURCE/rb03-30/migrations/20261225_simkama_canonical_test.sql" "$PRIVATE/rb03-30/migrations/20261225_simkama_canonical_test.sql"
 mkdir -p "$PRIVATE/cms-006/src" "$PRIVATE/cms-006/migrations" "$PRIVATE/cms-007/src" "$PRIVATE/cms-007/migrations" "$PRIVATE/cms-008/src" "$PRIVATE/cms-008/migrations"
 cp -a "$SOURCE/cms-006/src/." "$PRIVATE/cms-006/src/"
 cp -a "$SOURCE/cms-006/migrations/." "$PRIVATE/cms-006/migrations/"
