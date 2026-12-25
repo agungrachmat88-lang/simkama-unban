@@ -15,8 +15,11 @@ final class CmsSeoHttpController
     {
         if ($origin === '' || strlen($origin)>255 || !preg_match('#^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?$#D', $origin)) return false;
         $parts=parse_url($origin);
-        return is_array($parts) && isset($parts['scheme'],$parts['host'])
-            && strtolower($parts['scheme'])==='https' && !isset($parts['user'],$parts['pass'],$parts['path'],$parts['query'],$parts['fragment']);
+        if (!is_array($parts) || !isset($parts['scheme'],$parts['host'])
+            || strtolower($parts['scheme'])!=='https' || isset($parts['user'],$parts['pass'],$parts['path'],$parts['query'],$parts['fragment'])) return false;
+        $host=strtolower((string)$parts['host']);
+        if (strlen($host)>253 || !preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/D',$host)) return false;
+        return !isset($parts['port']) || ((int)$parts['port']>=1 && (int)$parts['port']<=65535);
     }
 
     public function handle(HttpRequest $request): HttpResponse
