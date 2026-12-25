@@ -1,10 +1,12 @@
-name: CMS-007 Agenda and Event plus accepted CMS regression
-run-name: CMS-007 full regression validation
+name: CMS-008 Scholarship plus accepted CMS regression
+run-name: CMS-008 full regression validation
 on:
   pull_request:
     paths:
       - 'docs/cms/CMS-006-news-announcements-specification.md'
       - 'docs/cms/CMS-007-agenda-event-specification.md'
+      - 'docs/cms/CMS-008-scholarship-information-specification.md'
+      - 'reconstruction/cms-008/**'
       - 'reconstruction/cms-007/**'
       - 'index.html'
       - 'reconstruction/cms-006/**'
@@ -23,6 +25,7 @@ on:
       - 'assets/style.css'
       - 'index.html'
       - '.github/workflows/cms-006-news-announcements.yml'
+      - '.github/workflows/cms-008-scholarship-information.yml'
   workflow_dispatch:
 jobs:
   php-contract:
@@ -45,6 +48,11 @@ jobs:
           php -l reconstruction/cms-007/src/CmsEventPublicController.php
           php -l reconstruction/cms-007/tests/http_contract.php
           php -l reconstruction/cms-007/tests/mysql_event.php
+          php -l reconstruction/cms-008/src/CmsScholarshipService.php
+          php -l reconstruction/cms-008/src/CmsScholarshipHttpController.php
+          php -l reconstruction/cms-008/src/CmsScholarshipPublicController.php
+          php -l reconstruction/cms-008/tests/http_contract.php
+          php -l reconstruction/cms-008/tests/mysql_scholarship.php
           php -l reconstruction/cms-006/tests/mysql_editorial.php
           php -l reconstruction/cms-006/tests/http_contract.php
           php -l reconstruction/cms-003/tests/mysql_lifecycle.php
@@ -60,6 +68,7 @@ jobs:
           php reconstruction/cms-005/tests/http_contract.php
           php reconstruction/cms-006/tests/http_contract.php
           php reconstruction/cms-007/tests/http_contract.php
+          php reconstruction/cms-008/tests/http_contract.php
   mysql-integration:
     runs-on: ubuntu-latest
     services:
@@ -83,7 +92,15 @@ jobs:
           extensions: pdo_mysql
       - name: Create isolated disposable schemas
         run: |
-          mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_cms007_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms006_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms005_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms004_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+          mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_cms008_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms007_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms006_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms005_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms004_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: CMS-008 scholarship migration, lifecycle, RBAC and public information
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms008_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-008/tests/mysql_scholarship.php
       - name: CMS-007 event migration, lifecycle, RBAC and public agenda
         env:
           DB_HOST: 127.0.0.1
@@ -133,17 +150,21 @@ jobs:
       - name: Install CMS-005 Playwright test dependency
         working-directory: reconstruction/cms-005/tests
         run: npm install --no-save playwright@1.52.0
+      - name: Install CMS-008 Playwright test dependency
+        working-directory: reconstruction/cms-008/tests
+        run: npm install --no-save playwright@1.52.0
       - name: Install CMS-007 Playwright test dependency
         working-directory: reconstruction/cms-007/tests
         run: npm install --no-save playwright@1.52.0
       - name: Install CMS-006 Playwright test dependency
         working-directory: reconstruction/cms-006/tests
         run: npm install --no-save playwright@1.52.0
-      - name: Real Chromium CMS-005, CMS-006 and CMS-007 workspace tests
+      - name: Real Chromium CMS-005, CMS-006, CMS-007 and CMS-008 workspace tests
         run: |
           node reconstruction/cms-005/tests/admin-ui.spec.js
           node reconstruction/cms-006/tests/admin-ui.spec.js
           node reconstruction/cms-007/tests/admin-ui.spec.js
+          node reconstruction/cms-008/tests/admin-ui.spec.js
   fixed-htdocs-package:
     runs-on: ubuntu-latest
     steps:
@@ -161,6 +182,15 @@ jobs:
           test -f dist/rb03-29/htdocs/assets/admin.css
           test -f dist/rb03-29/htdocs/assets/admin.js
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-006/src/CmsEditorialPublicController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/README.md
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/src/CmsScholarshipService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/src/CmsScholarshipHttpController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/src/CmsScholarshipPublicController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/migrations/20261225_cms008_scholarship_information.sql
+          test ! -e dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/tests
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/src/CmsScholarshipService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/src/CmsScholarshipHttpController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-008/src/CmsScholarshipPublicController.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-007/src/CmsEventService.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-007/migrations/20261225_cms007_event_information.sql
           test ! -e dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-007/tests
@@ -175,10 +205,10 @@ jobs:
           (cd dist/rb03-29 && find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
           (cd dist/rb03-29 && zip -qr SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip htdocs)
           sha256sum dist/rb03-29/SIMKAMA-UNBAN-RB03-29-fixed-htdocs.zip
-      - name: Archive CMS-007 candidate package
+      - name: Archive CMS-008 candidate package
         uses: actions/upload-artifact@v4
         with:
-          name: simkama-unban-cms-007-agenda-event-candidate
+          name: simkama-unban-cms-008-scholarship-candidate
           path: dist/rb03-29/
           if-no-files-found: error
           retention-days: 90
