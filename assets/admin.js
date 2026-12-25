@@ -1,0 +1,278 @@
+(() => {
+  'use strict';
+  let csrfToken = null;
+  let currentUser = '';
+  let permissions = {};
+  let currentPageId = null;
+  let currentPage = 1;
+  let currentPageCount = 1;
+  let currentSearch = '';
+  let currentStatus = '';
+
+  const byId = (id) => document.getElementById(id);
+  const loginView = byId('login-view');
+  const workspaceView = byId('workspace-view');
+  const loginMessage = byId('login-message');
+  const workspaceMessage = byId('workspace-message');
+  const views = ['dashboard-view','pages-view','editor-view','no-access-view'];
+  const showMessage = (node, text, success = false) => {
+    node.textContent = text || '';
+    node.classList.toggle('success', Boolean(success));
+  };
+  const showLogin = (message = '') => {
+    csrfToken = null; currentUser = ''; permissions = {}; currentPageId = null;
+    workspaceView.hidden = true; byId('logout-button').hidden = true; loginView.hidden = false;
+    showMessage(loginMessage, message);
+  };
+  const showWorkspace = () => {
+    loginView.hidden = true; workspaceView.hidden = false; byId('logout-button').hidden = false;
+    byId('principal-name').textContent = currentUser || 'Akun aktif';
+    applyPermissions();
+  };
+  const has = (code) => permissions[code] === true;
+  const applyPermissions = () => {
+    byId('nav-dashboard').hidden = !has('CMS_DASHBOARD_VIEW');
+    byId('nav-pages').hidden = !has('CMS_PAGE_READ');
+    byId('new-page-button').hidden = !has('CMS_PAGE_CREATE');
+    if (!has('CMS_DASHBOARD_VIEW') && !has('CMS_PAGE_READ')) showView('no-access-view');
+    else if (!has('CMS_DASHBOARD_VIEW')) showView('pages-view');
+    else showView('dashboard-view');
+  };
+  const showView = (id) => {
+    views.forEach((view) => { byId(view).hidden = view !== id; });
+    document.querySelectorAll('.nav-button').forEach((button) => {
+      if (button.dataset.view) {
+        if (button.dataset.view === id) button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+      }
+    });
+  };
+  class ApiError extends Error {
+    constructor(status, code) { super(code || 'request_failed'); this.status = status; this.code = code || 'request_failed'; }
+  }
+  async function api(path, options = {}, retryCsrf = true) {
+    const method = options.method || 'GET';
+    const headers = { 'Accept':'application/json' };
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (method !== 'GET' && method !== 'HEAD' && options.csrf !== false && csrfToken) headers['X-CSRF-Token'] = csrfToken;
+    let response;
+    try {
+      response = await fetch(path, {
+        method, headers, credentials:'same-origin',
+        body: options.body === undefined ? undefined : JSON.stringify(options.body)
+      });
+    } catch (error) {
+      throw new ApiError(0,'network_unavailable');
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      if (response.status === 401 && path !== '/api/v1/auth/session') {
+        showLogin('Sesi berakhir atau tidak lagi aktif. Silakan masuk kembali.');
+      }
+      if (response.status === 403 && data.error === 'csrf_rejected' && retryCsrf) {
+        await bootstrapSession(false);
+        return api(path, options, false);
+      }
+      throw new ApiError(response.status, data.error || 'request_failed');
+    }
+    return data;
+  }
+  async function bootstrapSession(render = true) {
+    const data = await api('/api/v1/auth/session', { method:'POST', csrf:false }, false);
+    csrfToken = data.csrf_token;
+    currentUser = data.username || '';
+    permissions = data.permissions || {};
+    if (render) showWorkspace();
+    return data;
+  }
+  function formatDate(value) {
+    if (!value) return '—';
+    const date = new Date(value.replace(' ','T') + (value.endsWith('Z') ? '' : 'Z'));
+    return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(date);
+  }
+  function textCell(row, value) {
+    const cell = document.createElement('td');
+    cell.textContent = value == null ? '—' : String(value);
+    row.appendChild(cell);
+    return cell;
+  }
+  function actionButton(label, action, id, variant = 'button-secondary') {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'button ' + variant; button.textContent = label;
+    button.addEventListener('click', () => action(id));
+    return button;
+  }
+  async function loadDashboard() {
+    if (!has('CMS_DASHBOARD_VIEW')) return;
+    try {
+      const data = await api('/api/v1/cms/dashboard');
+      byId('count-draft').textContent = String(data.draft_count ?? 0);
+      byId('count-published').textContent = String(data.published_count ?? 0);
+      byId('count-expiring').textContent = String(data.expiring_soon_count ?? 0);
+      showMessage(workspaceMessage,'Ringkasan berhasil diperbarui.',true);
+    } catch (error) { showMessage(workspaceMessage, friendly(error)); }
+  }
+  function friendly(error) {
+    const messages = {
+      forbidden:'Akses tidak diberikan oleh izin aktif.',
+      invalid_request:'Periksa kembali data yang dimasukkan.',
+      conflict:'Halaman berubah atau tidak lagi dapat diedit.',
+      not_found:'Halaman tidak ditemukan.',
+      csrf_rejected:'Sesi keamanan perlu diperbarui. Silakan ulangi tindakan.',
+      network_unavailable:'Koneksi ke server tidak tersedia.',
+      service_unavailable:'Layanan sementara tidak tersedia.'
+    };
+    return messages[error.code] || 'Permintaan tidak dapat diproses.';
+  }
+  async function loadPages() {
+    if (!has('CMS_PAGE_READ')) { showView('no-access-view'); return; }
+    const params = new URLSearchParams({ page:String(currentPage), page_size:'20' });
+    if (currentSearch) params.set('search',currentSearch);
+    if (currentStatus) params.set('status',currentStatus);
+    try {
+      const data = await api('/api/v1/cms/pages?' + params.toString());
+      currentPageCount = Math.max(1,Number(data.page_count || 1));
+      const body = byId('page-rows'); body.replaceChildren();
+      if (!Array.isArray(data.items) || data.items.length === 0) {
+        const row = document.createElement('tr'); const cell = document.createElement('td');
+        cell.colSpan = 5; cell.className = 'empty-cell'; cell.textContent = 'Belum ada halaman pada filter ini.';
+        row.appendChild(cell); body.appendChild(row);
+      } else {
+        data.items.forEach((item) => {
+          const row = document.createElement('tr');
+          const title = textCell(row,item.title);
+          title.setAttribute('data-page-title',String(item.id));
+          textCell(row,item.slug);
+          textCell(row,item.status === 'DRAFT' ? 'Draft' : 'Terbit');
+          textCell(row,formatDate(item.updated_at));
+          const actions = document.createElement('td');
+          if (item.status === 'DRAFT' && has('CMS_PAGE_EDIT')) actions.appendChild(actionButton('Edit',editPage,item.id));
+          if (has('CMS_PAGE_PREVIEW')) actions.appendChild(actionButton('Pratinjau',previewPage,item.id));
+          if (item.status === 'DRAFT' && has('CMS_PAGE_PUBLISH')) actions.appendChild(actionButton('Terbitkan',publishPage,item.id,'button-danger'));
+          row.appendChild(actions); body.appendChild(row);
+        });
+      }
+      byId('page-indicator').textContent = 'Halaman ' + currentPage + ' dari ' + currentPageCount + ' · ' + Number(data.total || 0) + ' halaman';
+      byId('page-previous').disabled = currentPage <= 1;
+      byId('page-next').disabled = currentPage >= currentPageCount;
+      showMessage(workspaceMessage,'Daftar halaman berhasil dimuat.',true);
+    } catch (error) { showMessage(workspaceMessage,friendly(error)); }
+  }
+  function readForm() {
+    return {
+      title:byId('page-title').value.trim(),
+      slug:byId('page-slug').value.trim(),
+      summary:byId('page-summary').value.trim(),
+      page_type:byId('page-type').value,
+      valid_until:byId('page-valid-until').value ? byId('page-valid-until').value.replace('T',' ') + ':00' : null,
+      body:byId('page-body').value
+    };
+  }
+  function clearEditor() {
+    currentPageId = null; byId('page-form').reset(); byId('preview-panel').hidden = true;
+    byId('editor-title').textContent = 'Buat halaman';
+    byId('save-draft-button').hidden = !has('CMS_PAGE_CREATE');
+    byId('preview-button').hidden = true; byId('publish-button').hidden = true;
+    showView('editor-view');
+  }
+  async function editPage(id) {
+    if (!has('CMS_PAGE_EDIT')) return;
+    try {
+      const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id));
+      currentPageId = Number(page.id);
+      byId('editor-title').textContent = 'Edit draft';
+      byId('page-title').value = page.title || '';
+      byId('page-slug').value = page.slug || '';
+      byId('page-summary').value = page.summary || '';
+      byId('page-type').value = page.page_type || 'GENERAL';
+      byId('page-valid-until').value = page.valid_until ? page.valid_until.replace(' ','T').slice(0,16) : '';
+      byId('page-body').value = page.body || '';
+      byId('save-draft-button').hidden = false;
+      byId('preview-button').hidden = !has('CMS_PAGE_PREVIEW');
+      byId('publish-button').hidden = !has('CMS_PAGE_PUBLISH');
+      byId('preview-panel').hidden = true;
+      showView('editor-view');
+    } catch (error) { showMessage(workspaceMessage,friendly(error)); }
+  }
+  async function saveDraft(event) {
+    event.preventDefault();
+    if (!byId('page-form').reportValidity()) return;
+    const isEdit = currentPageId !== null;
+    if (isEdit && !has('CMS_PAGE_EDIT')) return;
+    if (!isEdit && !has('CMS_PAGE_CREATE')) return;
+    try {
+      if (isEdit) {
+        await api('/api/v1/cms/pages/' + encodeURIComponent(currentPageId),{method:'PUT',body:readForm()});
+      } else {
+        const result = await api('/api/v1/cms/pages',{method:'POST',body:readForm()});
+        currentPageId = Number(result.page_id);
+      }
+      byId('editor-title').textContent = 'Edit draft';
+      byId('preview-button').hidden = !has('CMS_PAGE_PREVIEW');
+      byId('publish-button').hidden = !has('CMS_PAGE_PUBLISH');
+      showMessage(workspaceMessage,'Draft berhasil disimpan.',true);
+    } catch (error) { showMessage(workspaceMessage,friendly(error)); }
+  }
+  async function previewPage(id = currentPageId) {
+    if (!has('CMS_PAGE_PREVIEW')) return;
+    if (!id) { showMessage(workspaceMessage,'Simpan draft sebelum membuat pratinjau.'); return; }
+    try {
+      const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/preview');
+      byId('preview-title').textContent = page.title || '';
+      byId('preview-summary').textContent = page.summary || '';
+      byId('preview-body').textContent = page.body || '';
+      byId('preview-panel').hidden = false;
+      showView('editor-view');
+    } catch (error) { showMessage(workspaceMessage,friendly(error)); }
+  }
+  async function publishPage(id = currentPageId) {
+    if (!has('CMS_PAGE_PUBLISH') || !id) return;
+    if (!window.confirm('Terbitkan halaman ini? Penulis tidak dapat menerbitkan draft miliknya sendiri.')) return;
+    try {
+      await api('/api/v1/cms/pages/' + encodeURIComponent(id) + '/publish',{method:'POST',body:{}});
+      showMessage(workspaceMessage,'Halaman berhasil diterbitkan.',true);
+      await loadPages();
+      if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
+      showView('pages-view');
+    } catch (error) { showMessage(workspaceMessage,friendly(error)); }
+  }
+
+  byId('login-form').addEventListener('submit',async (event) => {
+    event.preventDefault();
+    const username=byId('login-username').value.trim();
+    const password=byId('login-password').value;
+    if (!username || !password) { showMessage(loginMessage,'Nama pengguna dan kata sandi wajib diisi.'); return; }
+    try {
+      await api('/api/v1/auth/login',{method:'POST',body:{username,password},csrf:false},false);
+      byId('login-password').value='';
+      await bootstrapSession(true);
+      showMessage(workspaceMessage,'Berhasil masuk.',true);
+    } catch (error) { showMessage(loginMessage,error.status===401?'Nama pengguna atau kata sandi tidak valid.':friendly(error)); }
+  });
+  byId('logout-button').addEventListener('click',async () => {
+    try { await api('/api/v1/auth/logout',{method:'POST',body:{}}); }
+    catch (error) { /* A revoked or expired cookie is cleared by the server/browser on next login. */ }
+    showLogin('Anda telah keluar.');
+  });
+  byId('nav-dashboard').addEventListener('click',async () => { showView('dashboard-view'); await loadDashboard(); });
+  byId('nav-pages').addEventListener('click',async () => { currentPage=1; showView('pages-view'); await loadPages(); });
+  byId('dashboard-refresh').addEventListener('click',loadDashboard);
+  byId('new-page-button').addEventListener('click',clearEditor);
+  byId('filter-form').addEventListener('submit',async (event) => {
+    event.preventDefault(); currentSearch=byId('page-search').value.trim(); currentStatus=byId('page-status').value; currentPage=1; await loadPages();
+  });
+  byId('page-previous').addEventListener('click',async () => { if(currentPage>1){currentPage--;await loadPages();} });
+  byId('page-next').addEventListener('click',async () => { if(currentPage<currentPageCount){currentPage++;await loadPages();} });
+  byId('page-form').addEventListener('submit',saveDraft);
+  byId('preview-button').addEventListener('click',() => previewPage());
+  byId('publish-button').addEventListener('click',() => publishPage());
+  byId('back-to-pages').addEventListener('click',async () => { showView('pages-view'); await loadPages(); });
+
+  bootstrapSession(true).then(async () => {
+    if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
+    else if (has('CMS_PAGE_READ')) await loadPages();
+  }).catch((error) => {
+    if (error.status === 401) showLogin('');
+    else showLogin(friendly(error));
+  });
+})();
