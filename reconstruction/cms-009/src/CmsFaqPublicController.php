@@ -88,7 +88,7 @@ final class CmsFaqPublicController
         $parts=parse_url($origin);
         if(!is_array($parts)||!isset($parts['scheme'],$parts['host'])||strtolower($parts['scheme'])!=='https'||isset($parts['user'],$parts['pass'],$parts['path'],$parts['query'],$parts['fragment']))return false;
         $host=strtolower((string)$parts['host']);
-        if(strlen($host)>253||!preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$/D',$host))return false;
+        if(strlen($host)>253||!preg_match('/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$/D',$host))return false;
         return !isset($parts['port'])||((int)$parts['port']>=1&&(int)$parts['port']<=65535);
     }
 
