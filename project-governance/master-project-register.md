@@ -332,7 +332,7 @@ The primary Artifact Register has reached its practical row capacity. The follow
 - CMS-005 merged-main Dropbox source snapshot: Paper `id:bGi8Yah1SZ0AAAAAAAABLQ` revision 1; 15-file manifest, source and report read back.
 - CMS-005 Dropbox final acceptance report: Paper `id:bGi8Yah1SZ0AAAAAAAABOQ`; canonical report and AC-10 PASS read back.
 - CMS-005 CI evidence: run `51697364243` SUCCESS (HTTP 19/19, MySQL 25/25, Chromium 22/22, package PASS); final browser-preservation run `51698219952` SUCCESS (HTTP 19/19, MySQL 25/25, Chromium 24/24, package PASS); CMS-003/CMS-004 regressions SUCCESS.
-- CMS-005 post-merge package artifact `17813173407`, 103,506 bytes, SHA-256 `c4dd071a5ee59edddb07214424aeeeca25cc1c0907ecc5ca4462f8c6f41801ba`; inner ZIP SHA-256 `bed1117d1f16e406d38e967325835a1964d9518c593b0c5019c912cc087b5bef`; 61/61 manifest checksums PASS; forbidden fixtures 0.
+- CMS-005 post-merge package artifact `17814360796`, 103,635 bytes, SHA-256 `233813a7c73ee2edc74bc42f031864b573110eab1935a1e149cd9fb811501dd5`; inner ZIP SHA-256 `2a1ced1d2b93526d809ee735188e0a984b20e96f841b1f0f09709be89639ce13`; 61/61 manifest checksums PASS; forbidden fixtures 0.
 
 ## 4. Acceptance Register
 
@@ -611,7 +611,7 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 
 | Work ID | Work item | Status | Acceptance / evidence |
 | --- | --- | --- | --- |
-| CMS-005 | Admin Workspace and Page Management UI Foundation | ACCEPTED / CLOSED — bounded CMS Pages admin workspace | ACC-CMS-005 10/10 criteria PASS; PR #13 merged at `212c377531bce867d4510fcf2e0ff50307423c65`; PR #15 merged at `12b74947c286ce4894d7bb07c153a4e97d4070a3`; CI 51697364243 and 51698219952 SUCCESS; HTTP 19/19; MySQL 25/25; Playwright Chromium 24/24; CMS-003/CMS-004 regressions PASS; post-merge package artifact 17813173407 verified, outer SHA-256 `c4dd071a5ee59edddb07214424aeeeca25cc1c0907ecc5ca4462f8c6f41801ba`, inner ZIP SHA-256 `bed1117d1f16e406d38e967325835a1964d9518c593b0c5019c912cc087b5bef`, 61/61 manifest checksums PASS, forbidden fixtures 0; Dropbox package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 1 read back. |
+| CMS-005 | Admin Workspace and Page Management UI Foundation | ACCEPTED / CLOSED — bounded CMS Pages admin workspace | ACC-CMS-005 10/10 criteria PASS; PR #13 merged at `212c377531bce867d4510fcf2e0ff50307423c65`; PR #15 merged at `12b74947c286ce4894d7bb07c153a4e97d4070a3`; CI 51697364243 and 51698219952 SUCCESS; HTTP 19/19; MySQL 25/25; Playwright Chromium 24/24; CMS-003/CMS-004 regressions PASS; post-merge package artifact 17814360796 verified, outer SHA-256 `233813a7c73ee2edc74bc42f031864b573110eab1935a1e149cd9fb811501dd5`, inner ZIP SHA-256 `2a1ced1d2b93526d809ee735188e0a984b20e96f841b1f0f09709be89639ce13`, 61/61 manifest checksums PASS, forbidden fixtures 0; Dropbox package integrity manifest `id:bGi8Yah1SZ0AAAAAAAABOw` revision 2 read back. |
 
 **Final decision:** ACC-CMS-005 — ACCEPTED / CLOSED, 10/10 criteria PASS. GitHub/Dropbox source snapshot, final report, package manifest and MPR records are archived and read back.
 
