@@ -1,5 +1,9 @@
 # CMS-005 module
 
+**Status:** ACCEPTED / CLOSED — 10/10 criteria PASS.  
+**Acceptance:** ACC-CMS-005.  
+**Production approval:** NO.
+
 CMS-005 adds the browser-based admin workspace for CMS Pages only.
 
 ## Contents
