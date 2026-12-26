@@ -25,7 +25,7 @@ The homepage must represent each approved CMS-001 section. A section with no eli
 |---|---|---|---|
 | F01-H01 | Header, institutional identity, primary navigation | Approved logo and CMS navigation | Existing homepage anchors and verified routes |
 | F01-H02 | Hero banner / slider | Published banner content when available; current approved illustrative hero image is temporary | Anchor to service section |
-| F01-H03 | Welcome / profile introduction | Published CMS page content when integrated | Homepage profile section |
+| F01-H03 | Profil Kemahasiswaan | Only verified and approved institutional profile information | Explicit homepage profile section; neutral empty state until official content is approved |
 | F01-H04 | University statistics | Only verified official aggregate data; neutral em dash until connected | No personal student data |
 | F01-H05 | Priority announcements | Published announcement records only | /announcements |
 | F01-H06 | Latest news | Published news records only | /news |
@@ -41,6 +41,8 @@ The homepage must represent each approved CMS-001 section. A section with no eli
 | F01-H16 | Public downloads | Only approved, validated public documents with source/owner and version | Safe empty state until document repository and approval are available |
 | F01-H17 | Portal-wide search | Search only indexed public/published content; exclude private, draft and restricted records | Explicit unavailable state until public search index exists |
 | F01-H18 | Student aspirations and complaints | Privacy-safe channel with approved handler, access control, retention and response procedure | Informational safe state only; no submission form until separate governance/security review |
+
+The separate “Tentang SIMKAMA” introduction describes the portal and must not be treated as the official Profil Kemahasiswaan section or as a substitute for verified institutional profile content.
 
 ## 4. Navigation requirements
 
