@@ -8,6 +8,7 @@ on:
       - 'reconstruction/cms-011/**'
       - 'reconstruction/cms-004/src/CmsPublicPageController.php'
       - 'reconstruction/cms-006/src/CmsEditorialPublicController.php'
+      - 'reconstruction/cms-006/tests/mysql_editorial.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-20/src/AuthHttpController.php'
       - 'reconstruction/rb03-28/bootstrap.php'
@@ -87,7 +88,7 @@ jobs:
           php-version: '8.4'
           extensions: mbstring,pdo_mysql
       - name: Create disposable baseline and navigation schemas
-        run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_rb03_17_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms010_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms011_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+        run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_rb03_17_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms010_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms011_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE DATABASE simkama_cms006_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
       - name: Verify exact reconstructed RB03-17 schema provenance
         env:
           DB_HOST: 127.0.0.1
@@ -96,6 +97,14 @@ jobs:
           DB_PASSWORD: root
           DB_PORT: 3306
         run: php reconstruction/rb03-17/tests/baseline_verification.php
+      - name: Validate CMS-006 editorial rendering and SEO integration
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms006_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-006/tests/mysql_editorial.php
       - name: Validate CMS-011 SEO metadata and public indexing
         env:
           DB_HOST: 127.0.0.1
