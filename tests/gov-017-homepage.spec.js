@@ -52,6 +52,8 @@ const server = http.createServer((req, res) => {
     await page.locator('#hero-title').waitFor();
     assert.equal(await page.locator('h1').count(), 1, 'one primary page heading');
     assert.equal(await page.locator('html').evaluate(el => el.scrollWidth <= window.innerWidth), true, 'desktop must not overflow');
+    assert.equal(await page.locator('#links').isVisible(), true, 'desktop navigation must be visible');
+    assert.equal(await page.locator('#toggle').isVisible(), false, 'desktop menu toggle must be hidden');
 
     const requiredIds = [
       'profil', 'tentang-simkama', 'informasi', 'pengembangan', 'organisasi',
@@ -75,6 +77,8 @@ const server = http.createServer((req, res) => {
 
     await page.setViewportSize({ width: 768, height: 1024 });
     assert.equal(await page.locator('html').evaluate(el => el.scrollWidth <= window.innerWidth), true, 'tablet must not overflow');
+    assert.equal(await page.locator('#toggle').isVisible(), true, 'tablet must use the compact navigation toggle');
+    assert.equal(await page.locator('#links').isVisible(), false, 'tablet navigation must be collapsed initially');
     await page.screenshot({ path: path.join(artifacts, 'f01-homepage-tablet.png'), fullPage: true });
 
     await page.setViewportSize({ width: 390, height: 844 });
