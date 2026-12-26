@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/../../rb03-16/src/Exceptions.php';
 require_once __DIR__.'/../../rb03-16/src/AuditLogger.php';
+require_once __DIR__.'/../../rb03-16/src/AuthorizationService.php';
+require_once __DIR__.'/../src/GalleryAdminService.php';
 require_once __DIR__.'/../src/GalleryService.php';
 
 use Simkama\F02\GalleryService;
