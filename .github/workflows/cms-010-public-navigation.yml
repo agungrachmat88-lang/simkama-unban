@@ -47,6 +47,7 @@ jobs:
           php -l reconstruction/cms-011/src/CmsSeoPublicController.php
           php -l reconstruction/cms-011/tests/mysql_seo_indexing.php
           php -l reconstruction/cms-011/tests/http_seo_route.php
+          php -l reconstruction/cms-003/src/CmsPageHttpController.php
           php -l reconstruction/cms-004/src/CmsPublicPageController.php
           php -l reconstruction/cms-010/src/CmsNavigationService.php
           php -l reconstruction/cms-010/src/CmsNavigationHttpController.php
