@@ -90,7 +90,10 @@ final class GalleryAdminService
     public function deletePhoto(int $actor, int $id): void
     {
         $this->allow($actor,'CMS_GALLERY_DELETE');
-        $q=$this->pdo->prepare("UPDATE galeri_foto SET publication_status='DELETED',unpublished_at=UTC_TIMESTAMP(),updated_by_user_id=:actor,updated_at=UTC_TIMESTAMP() WHERE id=:id AND publication_status<>'DELETED'");
+        $q=$this->pdo->prepare("UPDATE galeri_foto f JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
+          SET f.publication_status='DELETED',f.unpublished_at=UTC_TIMESTAMP(),f.updated_by_user_id=:actor,f.updated_at=UTC_TIMESTAMP(),
+              d.classification='INTERNAL'
+          WHERE f.id=:id AND f.publication_status<>'DELETED' AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id");
         $q->execute(['actor'=>$actor,'id'=>$id]);
         if($q->rowCount()!==1) throw new RuntimeException('Gallery photo not found or already deleted.');
         $this->audit->record($actor,'GALLERY_PHOTO_DELETED','GALERI_FOTO',$id,['reason'=>'Logical delete; canonical media retained for retention policy']);
