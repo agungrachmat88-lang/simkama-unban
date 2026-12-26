@@ -65,8 +65,7 @@ final class GalleryAdminService
         $date=(string)($input['tanggal_kegiatan']??''); $category=(int)($input['kategori_id']??0);
         $desc=$input['deskripsi']??null;
         $parsedDate=\DateTimeImmutable::createFromFormat('!Y-m-d',$date);
-        if($title===''||mb_strlen($title)>180||$alt===''||mb_strlen($alt)>250||$category<1||!preg_match('/^\\d{4}-\\d{2}-\\d{2}$/D',$date)||!$parsedDate||$parsedDate->format('Y-m-d')!==$date||($desc!==null&&!is_string($desc))) throw new RuntimeException('Invalid gallery photo metadata.');
-        $parsedDate=\DateTimeImmutable::createFromFormat('!Y-m-d',$date);if(!$parsedDate||$parsedDate->format('Y-m-d')!==$date)throw new RuntimeException('Invalid gallery activity date.');
+        if($title===''||mb_strlen($title)>180||$alt===''||mb_strlen($alt)>250||$category<1||!preg_match('/^\\d{4}-\\d{2}-\\d{2}$/D',$date)||!$parsedDate||$parsedDate->format('Y-m-d')!==$date||($desc!==null&&(!is_string($desc)||mb_strlen($desc)>5000))) throw new RuntimeException('Invalid gallery photo metadata.');
         $q=$this->pdo->prepare("UPDATE galeri_foto SET judul=:title,tanggal_kegiatan=:date,kategori_id=:category,deskripsi=:description,alt_text=:alt,updated_by_user_id=:actor,updated_at=NOW() WHERE id=:id AND publication_status<>'DELETED'");
         $q->execute(['title'=>$title,'date'=>$date,'category'=>$category,'description'=>$desc,'alt'=>$alt,'actor'=>$actor,'id'=>$id]);
         if($q->rowCount()===0&&!$this->exists('galeri_foto',$id)) throw new RuntimeException('Gallery photo not found.');
