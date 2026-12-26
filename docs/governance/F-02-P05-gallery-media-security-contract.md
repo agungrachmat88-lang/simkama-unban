@@ -106,3 +106,17 @@ Runtime configuration expected for eventual enablement:
 - Existing `APP_ORIGIN` and `LOGIN_FINGERPRINT_KEY` remain required by the authentication runtime.
 
 **Decision: OPEN / NOT ACCEPTED.** Do not start P06. No production role grants, migration, deployment, merge or paid service use.
+
+
+## 11. Validation snapshot — 2026-12-26
+
+- Branch head read back from Git ref: 95da9a6cbd816f5facc7deeaee8aaa40ca10a238.
+- PR #36 read back: OPEN, DRAFT, UNMERGED.
+- F-02 workflow run 51871889607 on this head: all eight jobs (including gallery-admin-browser) were QUEUED at the time of inspection. No test result or screenshot artifact is represented as passing.
+- Latest code changes explicitly require the approved role label Super Admin in addition to an active permission assignment and exact active SYSTEM scope. The permission migration still does not grant permissions.
+- Disposable MySQL fixture contains a Super Admin and a non-Super Admin principal. Integration assertions reject both an unassigned principal and a non-Super Admin principal even if the latter is given the gallery permission in the fixture.
+- GalleryAdminService reorder is idempotent when requested order is already current; activity dates are calendar-validated.
+- A closure-capture defect in the authenticated session resolver was corrected by explicitly capturing the session manager.
+- No live ClamAV daemon/socket, institutional Super Admin grant/scope, completed Actions run, or end-to-end live media upload evidence has been produced.
+
+**Final decision remains OPEN / NOT ACCEPTED.** This is a recorded validation snapshot, not an acceptance certificate. P06 remains blocked.
