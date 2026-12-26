@@ -7,6 +7,7 @@ on:
       - 'reconstruction/cms-010/**'
       - 'reconstruction/cms-011/**'
       - 'reconstruction/cms-004/src/CmsPublicPageController.php'
+      - 'reconstruction/cms-006/src/CmsEditorialPublicController.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-20/src/AuthHttpController.php'
       - 'reconstruction/rb03-28/bootstrap.php'
@@ -49,6 +50,7 @@ jobs:
           php -l reconstruction/cms-011/tests/http_seo_route.php
           php -l reconstruction/cms-003/src/CmsPageHttpController.php
           php -l reconstruction/cms-004/src/CmsPublicPageController.php
+          php -l reconstruction/cms-006/src/CmsEditorialPublicController.php
           php -l reconstruction/cms-010/src/CmsNavigationService.php
           php -l reconstruction/cms-010/src/CmsNavigationHttpController.php
           php -l reconstruction/cms-010/tests/mysql_navigation.php
