@@ -25,7 +25,6 @@ final class GalleryAdminController
     private GalleryService $gallery;
     private ?GalleryUploadService $uploads=null;
     private string $storageRoot;
-    private AuthorizationService $authorization;
     private string $appOrigin;
 
     public function __construct(private readonly PDO $pdo, string $appOrigin, string $fingerprintKey, string $storageRoot, string $clamSocket)
@@ -37,7 +36,6 @@ final class GalleryAdminController
         $this->gallery=new GalleryService($pdo,new AuditLogger($pdo));
         $this->storageRoot=$storageRoot;
         if($clamSocket!==''&&$storageRoot!=='')$this->uploads=new GalleryUploadService($pdo,$audit,new GalleryImageValidator(),new ClamAvInstreamScanner($clamSocket),$storageRoot);
-        $this->authorization=new AuthorizationService($pdo);
         $this->appOrigin=$appOrigin;
     }
 
@@ -67,7 +65,7 @@ final class GalleryAdminController
             }
             if($request->method==='POST'&&preg_match('#^/api/v1/cms/gallery/photos/([1-9][0-9]{0,17})/(publish|unpublish)$#D',$request->path,$m)){
                 $id=(int)$m[1];$status=$m[2]==='publish'?'PUBLISHED':'UNPUBLISHED';
-                $this->authorization->require($actor,'CMS_GALLERY_PUBLISH','SYSTEM','SYSTEM',1);
+                (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actor,'CMS_GALLERY_PUBLISH');
                 $this->gallery->setPublicationStatus($id,$actor,$status,'Admin publication action');
                 return HttpResponse::json(200,['ok'=>true,'status'=>$status]);
             }
