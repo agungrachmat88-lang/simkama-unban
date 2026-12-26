@@ -21,7 +21,7 @@ jobs:
             image: mariadb:10.11.20
     services:
       db:
-        image: \${{ matrix.image }}
+        image: ${{ matrix.image }}
         env:
           MYSQL_ROOT_PASSWORD: rootpass
           MYSQL_DATABASE: simkama_e2e
@@ -40,11 +40,11 @@ jobs:
       DB_NAME: simkama_e2e
       DB_USER: root
       DB_PASSWORD: rootpass
-      DB_ENGINE: \${{ matrix.engine }}
+      DB_ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
       - name: Setup PHP 8.4 with PDO MySQL
         uses: shivammathur/setup-php@v2
@@ -63,18 +63,18 @@ jobs:
         env:
           HTTPS_PORT: 8443
         run: |
-          docker run -d --name simkama-rb03-31 \\
-            --add-host=host.docker.internal:host-gateway \\
-            -p 127.0.0.1:\${HTTPS_PORT}:443 \\
-            -e DB_HOST=host.docker.internal -e DB_PORT=3306 -e DB_NAME=simkama_e2e \\
-            -e DB_USER=root -e DB_PASSWORD=rootpass \\
-            -e APP_ORIGIN=https://simkama.example.test:\${HTTPS_PORT} \\
-            -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \\
-            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \\
-            php:8.4-apache \\
+          docker run -d --name simkama-rb03-31 \
+            --add-host=host.docker.internal:host-gateway \
+            -p "127.0.0.1:${HTTPS_PORT}:443" \
+            -e DB_HOST=host.docker.internal -e DB_PORT=3306 -e DB_NAME=simkama_e2e \
+            -e DB_USER=root -e DB_PASSWORD=rootpass \
+            -e APP_ORIGIN="https://simkama.example.test:${HTTPS_PORT}" \
+            -e LOGIN_FINGERPRINT_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef \
+            -v "$PWD/dist/rb03-29/htdocs:/var/www/html" \
+            php:8.4-apache \
             bash -lc "docker-php-ext-install pdo_mysql && a2enmod rewrite ssl && a2ensite default-ssl && openssl req -x509 -nodes -days 1 -newkey rsa:2048 -keyout /etc/ssl/private/simkama.key -out /etc/ssl/certs/simkama.crt -subj '/CN=simkama.example.test' >/dev/null 2>&1 && sed -i 's#/etc/ssl/certs/ssl-cert-snakeoil.pem#/etc/ssl/certs/simkama.crt#' /etc/apache2/sites-available/default-ssl.conf && sed -i 's#/etc/ssl/private/ssl-cert-snakeoil.key#/etc/ssl/private/simkama.key#' /etc/apache2/sites-available/default-ssl.conf && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf && apache2-foreground"
           for i in $(seq 1 45); do
-            code="$(curl --silent --insecure --resolve simkama.example.test:\${HTTPS_PORT}:127.0.0.1 --output /dev/null --write-out '%{http_code}' https://simkama.example.test:\${HTTPS_PORT}/ || true)"
+            code="$(curl --silent --insecure --resolve "simkama.example.test:${HTTPS_PORT}:127.0.0.1" --output /dev/null --write-out '%{http_code}' "https://simkama.example.test:${HTTPS_PORT}/" || true)"
             if [[ "$code" != "000" ]]; then break; fi
             sleep 2
           done
@@ -98,7 +98,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: SIMKAMA-UNBAN-RB03-31-\${{ matrix.engine }}-e2e-evidence
+          name: SIMKAMA-UNBAN-RB03-31-${{ matrix.engine }}-e2e-evidence
           path: dist/rb03-31/
           if-no-files-found: warn
           retention-days: 90
