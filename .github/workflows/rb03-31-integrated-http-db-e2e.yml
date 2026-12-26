@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   integrated-e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 25
     strategy:
       fail-fast: false
