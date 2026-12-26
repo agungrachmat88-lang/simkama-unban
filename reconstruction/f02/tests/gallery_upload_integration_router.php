@@ -29,7 +29,7 @@ if($request->method==='GET'&&$request->path==='/test/stats'){
  $count=(int)$pdo->query("SELECT COUNT(*) FROM dokumen_lampiran WHERE owner_type='GALERI_FOTO'")->fetchColumn();
  $files=0;
  if($storage!==''&&is_dir($storage))foreach(scandir($storage)?:[] as $entry)if($entry!=='.'&&$entry!=='..'&&is_file($storage.DIRECTORY_SEPARATOR.$entry))$files++;
- \\Simkama\\Http\\HttpResponse::json(200,['document_count'=>$count,'private_file_count'=>$files])->send();
+ \Simkama\Http\HttpResponse::json(200,['document_count'=>$count,'private_file_count'=>$files])->send();
 }
 if($request->method==='GET'&&$request->path==='/test/session'){
  $userId=(int)($request->query['user_id']??0);
