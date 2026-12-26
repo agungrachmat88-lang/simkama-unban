@@ -31,13 +31,14 @@ final class GalleryAdminService
         if($name===''||mb_strlen($name)>120||($desc!==null&&(!is_string($desc)||mb_strlen($desc)>500))) throw new RuntimeException('Invalid gallery category.');
         $slug=$this->slug((string)($input['slug']??$name));
         $status=$input['status']??'ACTIVE'; if(!in_array($status,['ACTIVE','INACTIVE'],true)) throw new RuntimeException('Invalid category status.');
+        $sort=(int)($input['sort_order']??0);if($sort<0||$sort>100000)throw new RuntimeException('Invalid category order.');
         if($id===null){
             $q=$this->pdo->prepare("INSERT INTO galeri_kategori(slug,nama,deskripsi,status,sort_order,created_at,updated_at) VALUES(:slug,:name,:description,:status,:sort,NOW(),NOW())");
-            $q->execute(['slug'=>$slug,'name'=>$name,'description'=>$desc,'status'=>$status,'sort'=>(int)($input['sort_order']??0)]);
+            $q->execute(['slug'=>$slug,'name'=>$name,'description'=>$desc,'status'=>$status,'sort'=>$sort]);
             $id=(int)$this->pdo->lastInsertId(); $event='GALLERY_CATEGORY_CREATED';
         }else{
             $q=$this->pdo->prepare("UPDATE galeri_kategori SET slug=:slug,nama=:name,deskripsi=:description,status=:status,sort_order=:sort,updated_at=NOW() WHERE id=:id");
-            $q->execute(['slug'=>$slug,'name'=>$name,'description'=>$desc,'status'=>$status,'sort'=>(int)($input['sort_order']??0),'id'=>$id]);
+            $q->execute(['slug'=>$slug,'name'=>$name,'description'=>$desc,'status'=>$status,'sort'=>$sort,'id'=>$id]);
             if($q->rowCount()===0 && !$this->exists('galeri_kategori',$id)) throw new RuntimeException('Category not found.');
             $event='GALLERY_CATEGORY_UPDATED';
         }
@@ -64,6 +65,7 @@ final class GalleryAdminService
         $date=(string)($input['tanggal_kegiatan']??''); $category=(int)($input['kategori_id']??0);
         $desc=$input['deskripsi']??null;
         if($title===''||mb_strlen($title)>180||$alt===''||mb_strlen($alt)>250||$category<1||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date)||($desc!==null&&!is_string($desc))) throw new RuntimeException('Invalid gallery photo metadata.');
+        $parsedDate=\DateTimeImmutable::createFromFormat('!Y-m-d',$date);if(!$parsedDate||$parsedDate->format('Y-m-d')!==$date)throw new RuntimeException('Invalid gallery activity date.');
         $q=$this->pdo->prepare("UPDATE galeri_foto SET judul=:title,tanggal_kegiatan=:date,kategori_id=:category,deskripsi=:description,alt_text=:alt,updated_by_user_id=:actor,updated_at=NOW() WHERE id=:id AND publication_status<>'DELETED'");
         $q->execute(['title'=>$title,'date'=>$date,'category'=>$category,'description'=>$desc,'alt'=>$alt,'actor'=>$actor,'id'=>$id]);
         if($q->rowCount()===0&&!$this->exists('galeri_foto',$id)) throw new RuntimeException('Gallery photo not found.');
