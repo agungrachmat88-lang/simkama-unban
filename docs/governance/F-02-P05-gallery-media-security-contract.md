@@ -148,3 +148,21 @@ The guard is called by service boundaries (not only HTTP controllers), including
 The Super Admin guard now joins role, permission and scope on the **same** active `iam_penugasan_peran` assignment. This closes a cross-assignment authorization flaw where a user could otherwise combine a Super Admin assignment without scope with a different role assignment carrying the gallery permission and scope. The disposable MySQL fixture includes that mixed-assignment negative case, alongside non-Super Admin and missing-scope denials.
 
 The workflow also installs GD in the PHP contract job for the WebP sanitization capability. Latest workflow runs are still QUEUED; acceptance remains OPEN / NOT ACCEPTED.
+
+
+## 14. Corrective review — 2026-12-26
+
+The additional review found and corrected these defects:
+- Gallery photo edit listing now includes the existing description field, preventing an edit of another field from silently clearing the description.
+- Photo edits reject inactive categories; upload descriptions are trimmed and bounded.
+- Public gallery listing/detail pages no longer return 503 solely because private media storage is not configured. Image resolution still fails closed and returns no image until an absolute private storage root is configured.
+- Both public image resolution and authenticated admin preview reject any private storage root located inside the web document root.
+- Gallery permission enforcement now uses the canonical IAM scope vocabulary `GLOBAL_TECHNICAL`, not an invented `SYSTEM` scope.
+- `GalleryPermissionGuard` verifies the Super Admin role code, requested permission, and exact active GLOBAL_TECHNICAL scope on the **same** active role assignment. The MySQL negative test covers the mixed-assignment case (Super Admin role on one assignment; permission/scope on a different role assignment).
+- The upload controller calls the same scoped permission guard; no undefined authorization property is used.
+- The media safety test now verifies actual GD WebP sanitization and output dimensions. The PHP contract CI job installs GD.
+- Added live ClamAV INSTREAM CI integration (clean sample plus harmless EICAR signature) and public-gallery browser checks (category, detail, image decode, alt text, empty state and responsive layouts).
+
+**IAM policy exception requiring formal confirmation:** the owner-approved gallery requirement names Super Admin as the operator for content CRUD and publication. The separate IAM-001 baseline describes Super Admin as technical-only and excludes routine content decisions; it also names GLOBAL_TECHNICAL as the Super Admin scope. This implementation follows the explicit gallery requirement at product-design level, but institutional authorization for Super Admin to make gallery publication decisions must be confirmed before production provisioning. Do not silently broaden the role or create production grants.
+
+**Latest state:** corrections are committed on the existing F-02 branch. GitHub Actions has created current-head validation runs, but they remain QUEUED; no PASS or screenshot artifact is claimed. Live runtime storage, ClamAV service configuration and institutional permission/scope provisioning remain unverified. P05 remains **OPEN / NOT ACCEPTED**.
