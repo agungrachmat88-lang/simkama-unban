@@ -5,6 +5,7 @@ require_once __DIR__.'/../../rb03-16/src/AuditLogger.php';
 require_once __DIR__.'/../src/GalleryService.php';
 
 use Simkama\F02\GalleryService;
+use Simkama\F02\GalleryAdminService;
 use Simkama\Security\AuditLogger;
 
 $host=getenv('DB_HOST')?:'127.0.0.1';
@@ -29,11 +30,24 @@ $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute
 $insertPhoto->execute(['public'=>str_repeat('c',32),'slug'=>'foto-pending-scan','category'=>$category,'doc'=>$docPending,'title'=>'Tidak boleh tampil','sort'=>2]);
 $pendingId=(int)$pdo->lastInsertId();
 $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute(['id'=>$pendingId,'doc'=>$docPending]);
+$pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 1,id FROM iam_permission");
+$pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2)");
+$assignment=(int)$pdo->lastInsertId();
+$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignment]);
 $service=new GalleryService($pdo,new AuditLogger($pdo));
+$admin=GalleryAdminService::fromPdo($pdo);
 $list=$service->publicList();
 if(count($list['items'])!==1 || $list['items'][0]['slug']!=='kegiatan-kampus-2026') throw new RuntimeException('Published gallery projection did not fail closed for pending scan.');
 if($service->publicDetail('foto-pending-scan')!==null) throw new RuntimeException('Pending scan detail was exposed.');
-$service->setPublicationStatus($photoId,1,'UNPUBLISHED','Test withdrawal');
+$denied=false;try{$admin->listCategories(1);}catch(\Simkama\Security\AuthorizationDenied $e){$denied=true;}
+if(!$denied)throw new RuntimeException('Unassigned user was allowed to read gallery administration.');
+$catId=$admin->saveCategory(2,['nama'=>'Workshop','slug'=>'workshop','status'=>'ACTIVE']);
+if($catId<1)throw new RuntimeException('Super Admin category create failed.');
+$admin->updatePhoto(2,$photoId,['judul'=>'Judul diperbarui','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$category,'deskripsi'=>'Deskripsi diperbarui','alt_text'=>'Foto kegiatan mahasiswa']);
+$preview=$admin->preview(2,$photoId);if($preview['judul']!=='Judul diperbarui')throw new RuntimeException('Gallery preview did not return updated metadata.');
+$admin->reorder(2,[$photoId,$pendingId]);
+$service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
+$admin->deletePhoto(2,$pendingId);
 if($service->publicDetail('kegiatan-kampus-2026')!==null) throw new RuntimeException('Unpublished gallery photo remained public.');
 $history=(int)$pdo->query("SELECT COUNT(*) FROM workflow_riwayat_status WHERE object_type='GALERI_FOTO'")->fetchColumn();
 $audit=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code='GALLERY_PUBLICATION_CHANGED'")->fetchColumn();
