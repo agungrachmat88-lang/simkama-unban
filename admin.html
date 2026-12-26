@@ -219,6 +219,20 @@
               <button id="publish-button" class="button button-danger" type="button" hidden>Terbitkan</button>
             </div>
           </form>
+          <form id="seo-form" class="editor-form" hidden>
+            <h2>Metadata SEO</h2>
+            <p class="muted small">Metadata ini digunakan pada judul, deskripsi, canonical URL, dan arahan indeks mesin pencari. Kosongkan judul/deskripsi untuk memakai fallback dari konten.</p>
+            <label for="seo-title">SEO title (maks. 200 karakter)</label>
+            <input id="seo-title" maxlength="200" autocomplete="off">
+            <label for="seo-description">Meta description (maks. 320 karakter)</label>
+            <textarea id="seo-description" rows="3" maxlength="320"></textarea>
+            <label for="seo-canonical-path">Canonical path (opsional, path internal)</label>
+            <input id="seo-canonical-path" maxlength="500" placeholder="/pages/slug">
+            <label><input id="seo-robots-index" type="checkbox" checked style="width:auto;min-height:0;margin-right:8px">Izinkan halaman diindeks</label>
+            <label><input id="seo-robots-follow" type="checkbox" checked style="width:auto;min-height:0;margin-right:8px">Izinkan mesin pencari mengikuti tautan</label>
+            <div class="form-actions"><button id="save-seo-button" class="button button-secondary" type="submit">Simpan metadata SEO</button></div>
+            <p id="seo-message" class="message" role="status" aria-live="polite"></p>
+          </form>
           <section id="preview-panel" class="preview-panel" aria-labelledby="preview-title" hidden>
             <div class="preview-banner">Pratinjau — belum dipublikasikan</div>
             <h2 id="preview-title"></h2>

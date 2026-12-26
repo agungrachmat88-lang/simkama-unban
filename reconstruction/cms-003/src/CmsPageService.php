@@ -162,13 +162,36 @@ final class CmsPageService
         $p=$q->fetch(PDO::FETCH_ASSOC);
         if(!$p)throw new CmsPageNotFound();
         $this->authorization->require($actorId,$this->permissionCode((string)$p['page_type'],'READ'),self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        $seo = [
+            'seo_title'=>null,'seo_description'=>null,'canonical_path'=>null,
+            'robots_index'=>1,'robots_follow'=>1
+        ];
+        $seoTable = $this->pdo->prepare(
+            "SELECT 1 FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='cms_page_seo'"
+        );
+        $seoTable->execute();
+        if ($seoTable->fetchColumn()) {
+            $seoQuery = $this->pdo->prepare(
+                'SELECT seo_title,seo_description,canonical_path,robots_index,robots_follow
+                 FROM cms_page_seo WHERE page_id=:id LIMIT 1'
+            );
+            $seoQuery->execute(['id'=>$pageId]);
+            $seo = $seoQuery->fetch(PDO::FETCH_ASSOC) ?: $seo;
+        }
         return [
             'id'=>(int)$p['id'],'slug'=>(string)$p['slug'],'title'=>(string)$p['title'],
             'summary'=>$p['summary']===null?null:(string)$p['summary'],'body'=>(string)$p['body'],
             'page_type'=>(string)$p['page_type'],'category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],
             'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],
             'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],
-            'created_at'=>(string)$p['created_at'],'updated_at'=>(string)$p['updated_at']
+            'created_at'=>(string)$p['created_at'],'updated_at'=>(string)$p['updated_at'],
+            'seo'=>[
+                'seo_title'=>$seo['seo_title']===null?null:(string)$seo['seo_title'],
+                'seo_description'=>$seo['seo_description']===null?null:(string)$seo['seo_description'],
+                'canonical_path'=>$seo['canonical_path']===null?null:(string)$seo['canonical_path'],
+                'robots_index'=>(int)$seo['robots_index'],
+                'robots_follow'=>(int)$seo['robots_follow']
+            ]
         ];
     }
 

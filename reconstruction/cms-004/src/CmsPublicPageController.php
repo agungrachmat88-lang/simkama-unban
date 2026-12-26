@@ -36,6 +36,9 @@ final class CmsPublicPageController
                 throw new CmsPageNotFound();
             }
             $page['published_at'] = $publishedAt;
+            $seo = $pdo->prepare('SELECT seo_title,seo_description,canonical_path,robots_index,robots_follow FROM cms_page_seo WHERE page_id=:id LIMIT 1');
+            $seo->execute(['id' => $page['id']]);
+            $page['seo'] = $seo->fetch(PDO::FETCH_ASSOC) ?: [];
             return $page;
         });
     }
@@ -67,8 +70,28 @@ final class CmsPublicPageController
 
     private function renderPage(array $page): HttpResponse
     {
-        $title = $this->escape((string)($page['title'] ?? ''));
+        $rawTitle = (string)($page['title'] ?? '');
         $summary = trim((string)($page['summary'] ?? ''));
+        $seo = is_array($page['seo'] ?? null) ? $page['seo'] : [];
+        $seoTitle = trim((string)($seo['seo_title'] ?? ''));
+        $seoDescription = trim((string)($seo['seo_description'] ?? ''));
+        $metaTitle = $seoTitle !== '' ? $seoTitle : $rawTitle . ' | SIMKAMA UNBAN';
+        $metaDescription = $seoDescription !== '' ? $seoDescription : ($summary !== '' ? $summary : $rawTitle);
+        $robots = ((int)($seo['robots_index'] ?? 1) === 1 ? 'index' : 'noindex') . ',' . ((int)($seo['robots_follow'] ?? 1) === 1 ? 'follow' : 'nofollow');
+        $canonicalPath = trim((string)($seo['canonical_path'] ?? ''));
+        $originInput = trim((string)(getenv('PUBLIC_CANONICAL_ORIGIN') ?: ''));
+        $originParts = parse_url($originInput);
+        $canonicalOrigin = is_array($originParts)
+            && strtolower((string)($originParts['scheme'] ?? '')) === 'https'
+            && !empty($originParts['host'])
+            && !isset($originParts['user'], $originParts['pass'], $originParts['query'], $originParts['fragment'])
+            && (!isset($originParts['path']) || $originParts['path'] === '' || $originParts['path'] === '/')
+                ? 'https://' . strtolower((string)$originParts['host']) . (isset($originParts['port']) && (int)$originParts['port'] !== 443 ? ':' . (int)$originParts['port'] : '')
+                : '';
+        $canonicalUrl = $canonicalOrigin !== '' && $canonicalPath !== '' && str_starts_with($canonicalPath, '/') && !str_starts_with($canonicalPath, '//')
+            ? $canonicalOrigin . $canonicalPath
+            : ($canonicalOrigin !== '' ? $canonicalOrigin . '/pages/' . rawurlencode((string)$page['slug']) : '');
+        $title = $this->escape($rawTitle);
         $body = $this->escape((string)($page['body'] ?? ''));
         $body = nl2br($body, false);
         $type = $this->pageTypeLabel((string)($page['page_type'] ?? 'GENERAL'));
@@ -84,9 +107,17 @@ final class CmsPublicPageController
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243d">
-<meta name="robots" content="index,follow">
-<meta name="description" content="'.$this->escape($summary !== '' ? $summary : (string)($page['title'] ?? '')).'">
-<title>'.$title.' | SIMKAMA UNBAN</title>
+<meta name="robots" content="'.$this->escape($robots).'">
+<meta name="description" content="'.$this->escape($metaDescription).'">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SIMKAMA UNBAN">
+<meta property="og:title" content="'.$this->escape($metaTitle).'">
+<meta property="og:description" content="'.$this->escape($metaDescription).'">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="'.$this->escape($metaTitle).'">
+<meta name="twitter:description" content="'.$this->escape($metaDescription).'">
+'.($canonicalUrl !== '' ? '<link rel="canonical" href="'.$this->escape($canonicalUrl).'">' : '').'
+<title>'.$this->escape($metaTitle).'</title>
 <style>
 :root{color-scheme:light;--navy:#10243d;--gold:#b89357;--ink:#172b40;--muted:#687583;--paper:#f5f4f0}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.7}

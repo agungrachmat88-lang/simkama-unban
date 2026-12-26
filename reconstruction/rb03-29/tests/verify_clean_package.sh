@@ -42,4 +42,4 @@ for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
     exit 1
   fi
 done
-echo "PASS | fixed-htdocs package contains portal entry page, runtime modules and isolated testing bootstrap; no disposable fixtures"
+echo "PASS | fixed-htdocs package contains portal entry page, CMS-011 runtime modules and isolated testing bootstrap; no disposable fixtures"

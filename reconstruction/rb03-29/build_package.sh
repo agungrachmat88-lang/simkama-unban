@@ -34,6 +34,10 @@ cp "$SOURCE/cms-009/README.md" "$PRIVATE/cms-009/README.md"
 mkdir -p "$PRIVATE/cms-010/src"
 cp -a "$SOURCE/cms-010/src/." "$PRIVATE/cms-010/src/"
 cp "$SOURCE/cms-010/README.md" "$PRIVATE/cms-010/README.md"
+mkdir -p "$PRIVATE/cms-011/src" "$PRIVATE/cms-011/migrations"
+cp -a "$SOURCE/cms-011/src/." "$PRIVATE/cms-011/src/"
+cp -a "$SOURCE/cms-011/migrations/." "$PRIVATE/cms-011/migrations/"
+cp "$SOURCE/cms-011/README.md" "$PRIVATE/cms-011/README.md"
 cat > "$ROOT/dist/rb03-29/PACKAGE-METADATA.txt" <<'META'
 SIMKAMA UNBAN — fixed-htdocs integrated application package
 Work: CMS runtime/database compatibility repair
