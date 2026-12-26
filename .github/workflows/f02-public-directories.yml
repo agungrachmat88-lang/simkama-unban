@@ -42,6 +42,10 @@ on:
       - 'reconstruction/f02/tests/browser_router.php'
       - '.github/workflows/f02-public-directories.yml'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   php-contract:
     runs-on: ubuntu-latest
