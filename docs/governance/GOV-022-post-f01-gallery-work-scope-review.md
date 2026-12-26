@@ -1,3 +1,5 @@
+> **Record reconciliation notice — 26 December 2026:** This document is a duplicate/supplemental GOV-022 draft created during parallel register reconciliation. The authoritative GOV-022 work item and acceptance record is `docs/governance/GOV-022-post-f01-f02-scope-review.md` (latest main commit `23457d630f38c2ff1cb31db5d1b477a15e2bca2e`) and Dropbox Paper `id:bGi8Yah1SZ0AAAAAAAABvA` revision 2. This duplicate document does not create a second GOV-022 work item; use the canonical record for the registered decision, findings and next-work control.
+
 # GOV-022 — Post-F-01 Gallery Work Scope and Dependency Review
 
 **Project:** SIMKAMA UNBAN — Sistem Informasi Kemahasiswaan Universitas Bandung  
