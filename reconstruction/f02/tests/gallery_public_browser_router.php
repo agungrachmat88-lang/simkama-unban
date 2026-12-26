@@ -6,6 +6,14 @@ require_once __DIR__.'/../src/GalleryPublicController.php';
 use Simkama\F02\GalleryPublicController;
 use Simkama\Http\HttpRequest;
 
+$request=HttpRequest::fromGlobals();
+if($request->path==='/'||$request->path==='/index.html'){
+    header('Content-Type: text/html; charset=utf-8');
+    readfile(dirname(__DIR__,3).'/index.html');
+    return;
+}
+if(str_starts_with($request->path,'/assets/'))return false;
+
 $imagePath=sys_get_temp_dir().'/simkama-f02-p05-browser-preview.webp';
 if(!is_file($imagePath)){
     $bytes=base64_decode('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEAAUAmJaQAA3AA/v89WAAAAA==',true);
@@ -27,4 +35,4 @@ $controller=new GalleryPublicController(
  static function(string $slug)use($photos):?array{foreach($photos as $p)if($p['slug']===$slug)return $p;return null;},
  static fn(string $id):?array=>in_array($id,[str_repeat('a',32),str_repeat('b',32)],true)?['path'=>$imagePath,'mime_type'=>'image/webp','size_bytes'=>filesize($imagePath)]:null
 );
-$controller->handle(HttpRequest::fromGlobals())->send();
+$controller->handle($request)->send();
