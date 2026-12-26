@@ -144,8 +144,9 @@ $service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
 $admin->deletePhoto(2,$photoId);
 $activeAfterDelete=$admin->listPhotos(2,['status'=>'']);
 $deletedAfterDelete=$admin->listPhotos(2,['status'=>'DELETED']);
-$activeIds=array_map(static fn(array $p):int=>(int)$p['id'],$activeAfterDelete['items']);
-$deletedIds=array_map(static fn(array $p):int=>(int)$p['id'],$deletedAfterDelete['items']);
+// GalleryAdminService::listPhotos returns a plain row list; the HTTP controller exposes that same list.
+$activeIds=array_map(static fn(array $p):int=>(int)$p['id'],$activeAfterDelete);
+$deletedIds=array_map(static fn(array $p):int=>(int)$p['id'],$deletedAfterDelete);
 if(in_array($photoId,$activeIds,true))throw new RuntimeException('Default admin list must exclude logically deleted gallery photos.');
 if(!in_array($photoId,$deletedIds,true))throw new RuntimeException('Deleted gallery photos must remain visible under the explicit DELETED filter.');
 $partialOrderRejected=false;
