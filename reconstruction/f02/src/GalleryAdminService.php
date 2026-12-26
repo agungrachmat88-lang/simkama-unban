@@ -101,6 +101,23 @@ final class GalleryAdminService
         return $row;
     }
 
+    public function resolvePreviewImage(int $actor,int $photoId,string $privateRoot): ?array
+    {
+        $this->allow($actor,'CMS_GALLERY_PREVIEW');
+        if($photoId<1)return null;
+        $q=$this->pdo->prepare("SELECT d.storage_key,d.mime_type,d.size_bytes,d.checksum_sha256,d.scan_status
+          FROM galeri_foto f JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
+          WHERE f.id=:id AND f.publication_status<>'DELETED' AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id
+            AND d.scan_status='CLEAN' AND d.mime_type='image/webp' LIMIT 1");
+        $q->execute(['id'=>$photoId]);$row=$q->fetch(PDO::FETCH_ASSOC);if(!$row)return null;
+        $key=(string)$row['storage_key'];if(!preg_match('/^[a-f0-9]{48}\\.webp$/D',$key))return null;
+        $root=realpath($privateRoot);$path=$root===false?false:realpath($root.DIRECTORY_SEPARATOR.$key);
+        if($path===false||!str_starts_with($path,$root.DIRECTORY_SEPARATOR)||!is_file($path)||!is_readable($path))return null;
+        $size=filesize($path);$hash=hash_file('sha256',$path);
+        if(!is_int($size)||$size!==(int)$row['size_bytes']||!is_string($hash)||!hash_equals((string)$row['checksum_sha256'],$hash))return null;
+        return ['path'=>$path,'mime_type'=>'image/webp','size_bytes'=>$size];
+    }
+
     private function allow(int $actor,string $permission): void
     {
         $this->authorization->require($actor,$permission,self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
