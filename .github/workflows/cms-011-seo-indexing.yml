@@ -22,6 +22,10 @@ on:
       - 'reconstruction/rb03-29/build_package.sh'
       - '.github/workflows/cms-011-seo-indexing.yml'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   php-contract:
     runs-on: ubuntu-latest
