@@ -95,7 +95,7 @@ final class GalleryService
         if ($row === false) return null;
         $key = (string)$row['storage_key'];
         if (!preg_match('/^[a-f0-9]{48}\.webp$/D', $key)) return null;
-        if ($privateStorageRoot === '' || is_link($privateStorageRoot)) return null;
+        if ($privateStorageRoot === '' || is_link(rtrim($privateStorageRoot, DIRECTORY_SEPARATOR) ?: DIRECTORY_SEPARATOR)) return null;
         $root = realpath($privateStorageRoot);
         $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? realpath((string)$_SERVER['DOCUMENT_ROOT']) : false;
         if ($root === false || $docRoot === false || $root === DIRECTORY_SEPARATOR || $root === $docRoot
