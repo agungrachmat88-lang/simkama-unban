@@ -39,7 +39,7 @@ final class CmsSeoService
 
         $this->pdo->beginTransaction();
         try {
-            $q = $this->pdo->prepare('SELECT id,page_type FROM cms_page WHERE id=:id FOR UPDATE');
+            $q = $this->pdo->prepare('SELECT id,page_type,status,author_user_id FROM cms_page WHERE id=:id FOR UPDATE');
             $q->execute(['id' => $pageId]);
             $page = $q->fetch(PDO::FETCH_ASSOC);
             if (!$page) {
@@ -51,6 +51,13 @@ final class CmsSeoService
                 'GENERAL', 'SERVICE', 'PROFILE', 'FAQ' => 'CMS_PAGE_EDIT',
                 default => throw new InvalidArgumentException('Unsupported CMS page type.'),
             };
+            if ((string)$page['status'] === 'DRAFT' && (int)$page['author_user_id'] === $actorId) {
+                $permission = match ((string)$page['page_type']) {
+                    'NEWS' => 'CMS_NEWS_CREATE',
+                    'ANNOUNCEMENT' => 'CMS_ANNOUNCEMENT_CREATE',
+                    default => 'CMS_PAGE_CREATE',
+                };
+            }
             $this->authorization->require($actorId, $permission, 'SYSTEM', 'SYSTEM', 1);
             $write = $this->pdo->prepare(
                 'INSERT INTO cms_page_seo(page_id,seo_title,seo_description,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at)
