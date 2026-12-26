@@ -87,7 +87,7 @@ The following previously-open components have now been implemented on the active
 - Homepage's approved gallery section now links to `/galeri`; public gallery renders published categories and category filters.
 - `gallery_public_http_contract.php`, expanded `mysql_gallery_directory.php`, expanded media safety tests, and `gallery_admin_browser.spec.js` added.
 - Fixed-htdocs packaging includes the gallery admin page and assets; package verification asserts these files exist.
-- Permission catalog migration inserts only the eight gallery permission definitions. It intentionally creates no role-permission grant or data scope. IAM enforcement continues to require exact active assignment, role permission, and exact active SYSTEM scope.
+- Permission catalog migration inserts only the eight gallery permission definitions. It intentionally creates no role-permission grant or data scope. IAM enforcement continues to require exact active assignment, role permission, and exact active GLOBAL_TECHNICAL scope.
 
 ## 10. Current acceptance state and remaining blockers
 
@@ -96,7 +96,7 @@ The following previously-open components have now been implemented on the active
 **Still OPEN / NOT ACCEPTED because objective proof is incomplete:**
 1. CI workflows for the latest branch head have been created but GitHub Actions runs are still queued; no PASS is claimed until jobs actually complete.
 2. A live ClamAV daemon/socket has not been configured or demonstrated. Upload intentionally fails closed when the scanner is unavailable.
-3. No institutional Super Admin role-permission grant and active SYSTEM scope have been evidenced. The migration only registers permission codes; it does not grant them. The disposable MySQL test grants them only inside the isolated test fixture.
+3. No institutional Super Admin role-permission grant and active GLOBAL_TECHNICAL scope have been evidenced. The migration only registers permission codes; it does not grant them. The disposable MySQL test grants them only inside the isolated test fixture.
 4. Browser tests use a controlled API fixture; they validate admin UI interactions/layout, not a production-connected authenticated user or live media upload. Public gallery route HTTP tests use injected projections; actual DB visibility is covered separately by MySQL tests.
 5. The package is a build artifact only; no deployment, production migration or live environment configuration is authorized.
 
@@ -113,7 +113,7 @@ Runtime configuration expected for eventual enablement:
 - Branch head read back from Git ref: 95da9a6cbd816f5facc7deeaee8aaa40ca10a238.
 - PR #36 read back: OPEN, DRAFT, UNMERGED.
 - F-02 workflow run 51871889607 on this head: all eight jobs (including gallery-admin-browser) were QUEUED at the time of inspection. No test result or screenshot artifact is represented as passing.
-- Latest code changes explicitly require the approved role label Super Admin in addition to an active permission assignment and exact active SYSTEM scope. The permission migration still does not grant permissions.
+- Latest code changes explicitly require the approved role label Super Admin in addition to an active permission assignment and exact active GLOBAL_TECHNICAL scope. The permission migration still does not grant permissions.
 - Disposable MySQL fixture contains a Super Admin and a non-Super Admin principal. Integration assertions reject both an unassigned principal and a non-Super Admin principal even if the latter is given the gallery permission in the fixture.
 - GalleryAdminService reorder is idempotent when requested order is already current; activity dates are calendar-validated.
 - A closure-capture defect in the authenticated session resolver was corrected by explicitly capturing the session manager.
