@@ -33,7 +33,7 @@ try {
     if (!is_string($dimensionFixture)) throw new RuntimeException('Cannot create dimension fixture.');
     try {
         $pngHeader = static function (int $width, int $height): string {
-            return "\\x89PNG\\r\\n\\x1a\\n" . pack('N',13) . 'IHDR'
+            return "\x89PNG\r\n\x1a\n" . pack('N',13) . 'IHDR'
                 . pack('N',$width) . pack('N',$height) . chr(8) . chr(2) . chr(0) . chr(0) . chr(0) . pack('N',0);
         };
         file_put_contents($dimensionFixture, $pngHeader(4000,2000));
