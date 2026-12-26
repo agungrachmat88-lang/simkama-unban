@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Simkama\\Cms011;
+namespace Simkama\Cms011;
 
 use PDO;
-use Simkama\\Http\\HttpRequest;
-use Simkama\\Http\\HttpResponse;
+use Simkama\Http\HttpRequest;
+use Simkama\Http\HttpResponse;
 use Throwable;
 
 final class CmsSeoPublicController
