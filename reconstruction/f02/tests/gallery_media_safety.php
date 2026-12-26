@@ -24,6 +24,18 @@ try {
     check($meta['mime_type'] === 'image/png', 'PNG MIME validation failed.');
     check($meta['width'] === 1 && $meta['height'] === 1, 'PNG dimensions validation failed.');
 
+    if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) {
+        throw new RuntimeException('GD with WebP support is required for gallery upload sanitization.');
+    }
+    $sanitized = tempnam(sys_get_temp_dir(), 'simkama-gallery-webp-');
+    if (!is_string($sanitized)) throw new RuntimeException('Cannot create sanitized image fixture.');
+    try {
+        $validator->sanitizeToWebp($tmp, $sanitized);
+        $webp = $validator->inspect($sanitized, 'sanitized.webp');
+        check($webp['mime_type'] === 'image/webp', 'Sanitized image is not WebP.');
+        check($webp['width'] === 1 && $webp['height'] === 1, 'Sanitized image dimensions changed unexpectedly.');
+    } finally { @unlink($sanitized); }
+
     $mismatchRejected = false;
     try { $validator->inspect($tmp, 'test.jpg'); } catch (RuntimeException $e) { $mismatchRejected = true; }
     check($mismatchRejected, 'Extension/MIME mismatch was not rejected.');
@@ -56,7 +68,7 @@ try {
     $clam = new ClamAvInstreamScanner('unix:///nonexistent/simkama-clamd.sock', 1);
     check($clam->scan($tmp)->status === GalleryScanResult::ERROR, 'Unavailable scanner did not fail closed.');
 
-    echo "F02-P05 gallery media safety MIME, extension, corruption, size and fail-closed scanner tests PASS\n";
+    echo "F02-P05 gallery media safety MIME, extension, corruption, size, WebP sanitization and fail-closed scanner tests PASS\n";
 } finally {
     @unlink($tmp);
 }
