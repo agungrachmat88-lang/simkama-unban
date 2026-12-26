@@ -69,7 +69,7 @@ final class GalleryPublicController
                 }
                 $bytes = file_get_contents($path);
                 if (!is_string($bytes) || strlen($bytes) !== $size) return new HttpResponse(404, ['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'], 'Not found');
-                return new HttpResponse(200, ['Content-Type'=>'image/webp','Content-Length'=>(string)$size,'Cache-Control'=>'public, max-age=300, must-revalidate','X-Content-Type-Options'=>'nosniff','Content-Security-Policy'=>"default-src 'none'; sandbox"], $bytes);
+                return new HttpResponse(200, ['Content-Type'=>'image/webp','Content-Length'=>(string)$size,'Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff','Content-Security-Policy'=>"default-src 'none'; sandbox"], $bytes);
             }
             return $this->error(404, 'Halaman tidak ditemukan', 'Halaman yang Anda cari tidak tersedia.');
         } catch (\InvalidArgumentException $e) {
