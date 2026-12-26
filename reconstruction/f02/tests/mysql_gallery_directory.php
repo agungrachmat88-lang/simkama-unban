@@ -40,7 +40,7 @@ $internalId=(int)$pdo->lastInsertId();
 $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute(['id'=>$internalId,'doc'=>$docInternal]);
 
 // Isolated test grants only: Super Admin and another role both have permission rows,
-// but only Super Admin with exact active SYSTEM scope may administer gallery.
+// but only Super Admin with exact active GLOBAL_TECHNICAL scope may administer gallery.
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 1,id FROM iam_permission");
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 2,id FROM iam_permission");
 $pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2),(3,2,UTC_TIMESTAMP(),'ACTIVE',2),(4,1,UTC_TIMESTAMP(),'ACTIVE',2),(5,1,UTC_TIMESTAMP(),'ACTIVE',2),(5,2,UTC_TIMESTAMP(),'ACTIVE',2)");
