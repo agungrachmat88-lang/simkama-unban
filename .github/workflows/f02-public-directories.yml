@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'docs/governance/F-02-public-pages-completeness-scope.md'
+      - 'docs/governance/F-02-P05-gallery-media-security-contract.md'
       - 'index.html'
       - 'reconstruction/f02/**'
       - 'reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql'
