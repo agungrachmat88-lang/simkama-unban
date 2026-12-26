@@ -18,6 +18,7 @@ use Simkama\Cms008\CmsScholarshipService;
 use Simkama\Cms\CmsPageService;
 use Simkama\Cms009\CmsFaqPublicController;
 use Simkama\Cms010\CmsNavigationHttpController;
+use Simkama\Cms011\CmsSeoPublicController;
 
 $root=dirname(__DIR__,3);
 require_once $root.'/reconstruction/rb03-28/bootstrap.php';
