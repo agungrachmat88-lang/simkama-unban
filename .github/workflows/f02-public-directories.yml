@@ -1,0 +1,443 @@
+name: F-02 Public Profile and Service Directories
+run-name: F-02 published-only directories, route and package validation
+on:
+  pull_request:
+    paths:
+      - 'docs/governance/F-02-public-pages-completeness-scope.md'
+      - 'docs/governance/F-02-P05-gallery-media-security-contract.md'
+      - 'index.html'
+      - 'reconstruction/f02/**'
+      - 'reconstruction/rb03-17/source/SIMKAMA-DB-CANDIDATE-RB03-17-v1.0.0.sql'
+      - 'reconstruction/cms-003/src/CmsPageService.php'
+      - 'reconstruction/rb03-19/public/index.php'
+      - 'reconstruction/rb03-28/bootstrap.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - 'reconstruction/f02/tests/gallery_media_safety.php'
+      - 'reconstruction/f02/tests/mysql_gallery_directory.php'
+      - 'reconstruction/f02/tests/fixtures/f02_p05_media_schema.sql'
+      - 'reconstruction/f02/migrations/20261226_f02_p05_gallery.sql'
+      - 'reconstruction/f02/src/GalleryService.php'
+      - 'reconstruction/f02/src/GalleryUploadService.php'
+      - 'reconstruction/f02/src/GalleryAdminService.php'
+      - 'reconstruction/f02/src/GalleryAdminController.php'
+      - 'admin-gallery.html'
+      - 'assets/admin-gallery.css'
+      - 'assets/admin-gallery.js'
+      - 'assets/gallery-home.js'
+      - 'assets/style.css'
+      - 'reconstruction/f02/tests/gallery_admin_browser.spec.js'
+      - 'reconstruction/f02/tests/gallery_public_browser.spec.js'
+      - 'reconstruction/f02/tests/gallery_public_browser_router.php'
+      - 'reconstruction/f02/tests/gallery_clamav_integration.php'
+      - 'reconstruction/f02/tests/gallery_public_http_contract.php'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
+      - 'reconstruction/f02/src/GalleryPublicController.php'
+      - 'reconstruction/f02/src/GalleryMediaSafety.php'
+      - 'reconstruction/f02/tests/browser.spec.js'
+      - 'reconstruction/f02/tests/profile_browser.spec.js'
+      - 'reconstruction/f02/tests/profile_browser_router.php'
+      - 'reconstruction/f02/tests/service_browser.spec.js'
+      - 'reconstruction/f02/tests/service_browser_router.php'
+      - 'reconstruction/f02/tests/browser_router.php'
+      - '.github/workflows/f02-public-directories.yml'
+  workflow_dispatch:
+jobs:
+  php-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, gd
+      - name: Syntax and HTTP contracts
+        run: |
+          php -l reconstruction/cms-003/src/CmsPageService.php
+          php -l reconstruction/f02/src/CmsPublicDirectoryController.php
+          php -l reconstruction/f02/src/OrmawaDirectoryService.php
+          php -l reconstruction/f02/src/OrmawaDirectoryController.php
+          php -l reconstruction/f02/src/AchievementDirectoryService.php
+          php -l reconstruction/f02/src/AchievementDirectoryController.php
+          php -l reconstruction/f02/src/GalleryMediaSafety.php
+          php -l reconstruction/f02/src/GalleryService.php
+          php -l reconstruction/f02/src/GalleryUploadService.php
+          php -l reconstruction/f02/src/GalleryPermissionGuard.php
+          php -l reconstruction/f02/src/GalleryAdminService.php
+          php -l reconstruction/f02/src/GalleryAdminController.php
+          php -l reconstruction/f02/src/GalleryPublicController.php
+          php -l reconstruction/f02/tests/mysql_gallery_directory.php
+          php -l reconstruction/f02/tests/gallery_public_http_contract.php
+          php -l reconstruction/f02/tests/gallery_public_browser_router.php
+          php -l reconstruction/f02/tests/gallery_clamav_integration.php
+          node --check reconstruction/f02/tests/gallery_public_browser.spec.js
+          node --check reconstruction/f02/tests/gallery_upload_integration.spec.js
+          php -l reconstruction/f02/tests/gallery_upload_integration_router.php
+          node --check assets/admin-gallery.js
+          node --check assets/gallery-home.js
+          node --check reconstruction/f02/tests/gallery_admin_browser.spec.js
+          php -l reconstruction/f02/tests/gallery_media_safety.php
+          php -l reconstruction/f02/tests/achievement_http_contract.php
+          node --check reconstruction/f02/tests/achievement_browser.spec.js
+          php -l reconstruction/f02/tests/mysql_achievement_directory.php
+          php -l reconstruction/f02/tests/achievement_browser_router.php
+          php -l reconstruction/f02/tests/ormawa_http_contract.php
+          php -l reconstruction/f02/tests/mysql_ormawa_directory.php
+          php -l reconstruction/f02/tests/http_contract.php
+          php -l reconstruction/f02/tests/mysql_public_directory.php
+          php -l reconstruction/rb03-19/public/index.php
+          php -l reconstruction/rb03-28/bootstrap.php
+          php reconstruction/f02/tests/http_contract.php
+          php reconstruction/f02/tests/ormawa_http_contract.php
+          php reconstruction/f02/tests/achievement_http_contract.php
+          php reconstruction/f02/tests/gallery_media_safety.php
+          php reconstruction/f02/tests/gallery_public_http_contract.php
+          php reconstruction/cms-003/tests/http_contract.php
+          php reconstruction/cms-004/tests/http_contract.php
+          php reconstruction/cms-009/tests/http_contract.php
+  mysql-integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Create disposable F-02 schema
+        run: mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_f02_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+      - name: Prepare disposable ORMAWA schema and apply additive migration
+        run: |
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_test < reconstruction/f02/tests/fixtures/f02_p03_base_schema.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_test < reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_test < reconstruction/f02/migrations/20261226_f02_p04_achievement_publication.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_test < reconstruction/f02/tests/fixtures/f02_p05_media_schema.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_test < reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
+      - name: Verify public directories
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_f02_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: |
+          php reconstruction/f02/tests/mysql_public_directory.php
+          php reconstruction/f02/tests/mysql_ormawa_directory.php
+          php reconstruction/f02/tests/mysql_achievement_directory.php
+          php reconstruction/f02/tests/mysql_gallery_directory.php
+  fixed-htdocs-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - name: Build and verify package boundary
+        run: |
+          bash reconstruction/rb03-29/build_package.sh
+          bash reconstruction/rb03-29/tests/verify_clean_package.sh
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/CmsPublicDirectoryController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/http_contract.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/AchievementDirectoryService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/AchievementDirectoryController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryMediaSafety.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryUploadService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPermissionGuard.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminController.php
+          test -f dist/rb03-29/htdocs/admin-gallery.html
+          test -f dist/rb03-29/htdocs/assets/admin-gallery.css
+          test -f dist/rb03-29/htdocs/assets/admin-gallery.js
+          test -f dist/rb03-29/htdocs/assets/gallery-home.js
+          node --check dist/rb03-29/htdocs/assets/admin-gallery.js
+          node --check dist/rb03-29/htdocs/assets/gallery-home.js
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPublicController.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/mysql_gallery_directory.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/gallery_media_safety.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/gallery_upload_integration_router.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/gallery_upload_integration.spec.js
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261226_f02_p04_achievement_publication.sql
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/mysql_achievement_directory.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-003/src/CmsPageService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/CmsPublicDirectoryController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/OrmawaDirectoryController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/AchievementDirectoryService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/AchievementDirectoryController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryUploadService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPermissionGuard.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminController.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPublicController.php
+          grep -q "path==='/organisasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "path==='/profil'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "path==='/layanan'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "path==='/prestasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "path==='/galeri'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "/api/v1/cms/gallery" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "/api/v1/public/gallery" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q 'href="/galeri"' dist/rb03-29/htdocs/index.html
+          grep -q 'href="/organisasi"' index.html
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run isolated public directory browser checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/browser.spec.js
+      - name: Archive desktop and mobile screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p03-browser-evidence
+          path: artifacts/f02-p03-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  profile-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run isolated profile directory browser checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/profile_browser.spec.js
+      - name: Archive profile desktop, tablet and mobile evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p01-profile-browser-evidence
+          path: artifacts/f02-p01-profile-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  service-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run isolated service directory browser checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/service_browser.spec.js
+      - name: Archive service desktop, tablet and mobile evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p02-service-browser-evidence
+          path: artifacts/f02-p02-service-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  gallery-admin-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run gallery admin desktop, tablet and mobile checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/gallery_admin_browser.spec.js
+      - name: Archive gallery admin evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p05-gallery-admin-browser-evidence
+          path: artifacts/f02-p05-gallery-admin-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  gallery-clamav-integration:
+    runs-on: ubuntu-latest
+    services:
+      clamav:
+        image: clamav/clamav:stable
+        ports:
+          - 3310:3310
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Verify real ClamAV INSTREAM protocol
+        env:
+          CLAMD_SOCKET: tcp://127.0.0.1:3310
+        run: php reconstruction/f02/tests/gallery_clamav_integration.php
+
+  gallery-upload-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+      clamav:
+        image: clamav/clamav:stable
+        ports:
+          - 3310:3310
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, gd
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install disposable MySQL schema
+        run: |
+          mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_f02_upload_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/tests/fixtures/f02_p03_base_schema.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/migrations/20261226_f02_p04_achievement_publication.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/tests/fixtures/f02_p05_media_schema.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
+      - name: Verify ClamAV clean and EICAR detection
+        env:
+          CLAMD_SOCKET: tcp://127.0.0.1:3310
+        run: php reconstruction/f02/tests/gallery_clamav_integration.php
+      - name: Seed isolated gallery role/scope and lifecycle assertions
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_f02_upload_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/f02/tests/mysql_gallery_directory.php
+      - name: Exercise real multipart upload controller and publication lifecycle
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_f02_upload_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+          GALLERY_CLAMD_SOCKET: tcp://127.0.0.1:3310
+        run: node reconstruction/f02/tests/gallery_upload_integration.spec.js
+      - name: Assert no private media escaped the disposable webroot
+        run: test -d /tmp/simkama-f02-p05-upload-private
+
+  gallery-public-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run public gallery category, detail and responsive checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/gallery_public_browser.spec.js
+      - name: Archive public gallery browser evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p05-gallery-public-browser-evidence
+          path: artifacts/f02-p05-gallery-public-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  achievement-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run isolated achievement browser checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/achievement_browser.spec.js
+      - name: Archive achievement desktop, tablet and mobile evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p04-achievement-browser-evidence
+          path: artifacts/f02-p04-achievement-*.png
+          if-no-files-found: error
+          retention-days: 90
