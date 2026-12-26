@@ -141,3 +141,10 @@ The guard is called by service boundaries (not only HTTP controllers), including
 - Added public Playwright coverage for category filtering, detail, actual WebP image decode, alt text, empty state, and desktop/tablet/mobile overflow; screenshots are archived as `f02-p05-gallery-public-browser-evidence`.
 - Added a live ClamAV container CI job. It checks the INSTREAM adapter against a clean fixture and the harmless EICAR antivirus test signature. This validates scanner protocol integration in CI only; it does not configure the future production/runtime daemon.
 - All current-head F-02 jobs remain QUEUED at the time of this update. No CI PASS, screenshot artifact, or successful ClamAV integration is claimed until completed runs are observed.
+
+
+## 13. Final authorization test refinement — 2026-12-26
+
+The Super Admin guard now joins role, permission and scope on the **same** active `iam_penugasan_peran` assignment. This closes a cross-assignment authorization flaw where a user could otherwise combine a Super Admin assignment without scope with a different role assignment carrying the gallery permission and scope. The disposable MySQL fixture includes that mixed-assignment negative case, alongside non-Super Admin and missing-scope denials.
+
+The workflow also installs GD in the PHP contract job for the WebP sanitization capability. Latest workflow runs are still QUEUED; acceptance remains OPEN / NOT ACCEPTED.
