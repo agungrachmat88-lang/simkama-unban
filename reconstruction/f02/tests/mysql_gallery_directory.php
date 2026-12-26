@@ -48,7 +48,7 @@ $assignmentRows=$pdo->query("SELECT a.id,a.user_id,r.kode_peran FROM iam_penugas
 $assignmentIds=[];
 foreach($assignmentRows as $row)$assignmentIds[$row['user_id'].'|'.$row['kode_peran']]=(int)$row['id'];
 foreach([2=>'SUPER_ADMIN',3=>'OPERATOR_ORMAWA',5=>'OPERATOR_ORMAWA'] as $userId=>$roleCode){
-    $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'GLOBAL_TECHNICAL','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignmentIds[$userId.'|'.$roleCode]]);
+    $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'GLOBAL_TECHNICAL','GLOBAL_TECHNICAL',1,UTC_TIMESTAMP())")->execute(['id'=>$assignmentIds[$userId.'|'.$roleCode]]);
 }
 
 $service=new GalleryService($pdo,new AuditLogger($pdo));
