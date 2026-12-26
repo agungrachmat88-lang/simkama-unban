@@ -66,6 +66,10 @@ $catId=$admin->saveCategory(2,['nama'=>'Workshop','slug'=>'workshop','status'=>'
 if($catId<1)throw new RuntimeException('Super Admin category create failed.');
 $admin->updatePhoto(2,$photoId,['judul'=>'Judul diperbarui','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$category,'deskripsi'=>'Deskripsi diperbarui','alt_text'=>'Foto kegiatan mahasiswa']);
 $preview=$admin->preview(2,$photoId);if($preview['judul']!=='Judul diperbarui')throw new RuntimeException('Gallery preview did not return updated metadata.');
+if($preview['deskripsi']!=='Deskripsi diperbarui')throw new RuntimeException('Gallery edit projection lost the existing description.');
+$inactiveCategory=$admin->saveCategory(2,['nama'=>'Arsip','slug'=>'arsip','status'=>'INACTIVE']);
+$inactiveRejected=false;try{$admin->updatePhoto(2,$photoId,['judul'=>'Invalid category','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$inactiveCategory,'deskripsi'=>'','alt_text'=>'Foto kegiatan mahasiswa']);}catch(RuntimeException $e){$inactiveRejected=true;}
+if(!$inactiveRejected)throw new RuntimeException('Gallery photo was allowed to reference an inactive category.');
 $admin->reorder(2,[$pendingId,$photoId]);
 $admin->reorder(2,[$pendingId,$photoId]);
 $service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
