@@ -113,7 +113,12 @@ const assert = require('node:assert/strict');
   assert.equal(finalVerify.publication_status,'UNPUBLISHED');
   assert.equal(finalVerify.classification,'INTERNAL');
 
-  console.log('F02-P05 real multipart HTTP upload, session, CSRF, HTTPS Origin, Super Admin scope, ClamAV, private storage, publish/unpublish and public media integration PASS');
+  response=await upload({token:admin.session_token,csrf:admin.csrf_token,filename:'fifth-attempt.jpg'});
+  assert.equal(response.status,422,'fifth upload attempt is processed but invalid MIME/extension is rejected');
+  response=await upload({token:admin.session_token,csrf:admin.csrf_token,filename:'sixth-attempt.jpg'});
+  assert.equal(response.status,429,'sixth upload attempt within fifteen minutes is rate limited');
+
+  console.log('F02-P05 real multipart HTTP upload, session, CSRF, HTTPS Origin, Super Admin scope, ClamAV, private storage, rollback, rate limit, publish/unpublish and public media integration PASS');
  } finally {
   if(server.exitCode===null&&server.signalCode===null){
    await new Promise(resolve=>{server.once('exit',resolve);server.kill('SIGTERM');});
