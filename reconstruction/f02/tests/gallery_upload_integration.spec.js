@@ -109,7 +109,8 @@ const assert = require('node:assert/strict');
 
   console.log('F02-P05 real multipart HTTP upload, session, CSRF, HTTPS Origin, Super Admin scope, ClamAV, private storage, publish/unpublish and public media integration PASS');
  } finally {
-  server.kill('SIGTERM');
-  await new Promise(resolve=>server.once('exit',resolve));
+  if(server.exitCode===null&&server.signalCode===null){
+   await new Promise(resolve=>{server.once('exit',resolve);server.kill('SIGTERM');});
+  }
  }
 })().catch(error=>{console.error(error);process.exit(1);});
