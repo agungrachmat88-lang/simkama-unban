@@ -54,6 +54,7 @@ foreach([2=>'SUPER_ADMIN',3=>'OPERATOR_ORMAWA',5=>'OPERATOR_ORMAWA'] as $userId=
 }
 
 $service=new GalleryService($pdo,new AuditLogger($pdo));
+$admin=GalleryAdminService::fromPdo($pdo);
 // Missing DOCUMENT_ROOT is not evidence that a path is private: upload, public delivery and preview must fail closed.
 $privateRoot=sys_get_temp_dir().'/simkama-gallery-private-'.bin2hex(random_bytes(6));
 if(!mkdir($privateRoot,0700,true))throw new RuntimeException('Cannot create private-root test fixture.');
@@ -65,7 +66,7 @@ $originalDocumentRoot=$_SERVER['DOCUMENT_ROOT']??null;
 unset($_SERVER['DOCUMENT_ROOT']);
 if($service->resolvePublicImage(str_repeat('b',32),$privateRoot)!==null)throw new RuntimeException('Public media resolution did not fail closed when DOCUMENT_ROOT was unavailable.');
 if($admin->resolvePreviewImage(2,$photoId,$privateRoot)!==null)throw new RuntimeException('Admin preview did not fail closed when DOCUMENT_ROOT was unavailable.');
-$uploadService=new \\Simkama\\F02\\GalleryUploadService($pdo,new AuditLogger($pdo),new \\Simkama\\F02\\GalleryImageValidator(),new \\Simkama\\F02\\ClamAvInstreamScanner('unix:///nonexistent/simkama-clamd.sock',1),$privateRoot);
+$uploadService=new \Simkama\F02\GalleryUploadService($pdo,new AuditLogger($pdo),new \Simkama\F02\GalleryImageValidator(),new \Simkama\F02\ClamAvInstreamScanner('unix:///nonexistent/simkama-clamd.sock',1),$privateRoot);
 $prepareRoot=new ReflectionMethod($uploadService,'preparePrivateRoot');
 $prepareRoot->setAccessible(true);
 $uploadRootRejected=false;
@@ -75,7 +76,6 @@ if($originalDocumentRoot!==null)$_SERVER['DOCUMENT_ROOT']=$originalDocumentRoot;
 @unlink($privateRoot.DIRECTORY_SEPARATOR.$mediaKey);@rmdir($privateRoot);
 $pdo->prepare("UPDATE dokumen_lampiran SET storage_key=:key,size_bytes=4,checksum_sha256=:hash WHERE id=:id")->execute(['key'=>str_repeat('a',48).'.webp','hash'=>hash('sha256','test'),'id'=>$docClean]);
 
-$admin=GalleryAdminService::fromPdo($pdo);
 $list=$service->publicList();
 if(count($list['items'])!==1||$list['items'][0]['slug']!=='kegiatan-kampus-2026')throw new RuntimeException('Published gallery projection did not fail closed for pending scan.');
 if($service->publicDetail('foto-pending-scan')!==null)throw new RuntimeException('Pending scan detail was exposed.');
