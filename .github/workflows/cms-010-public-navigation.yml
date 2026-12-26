@@ -160,7 +160,7 @@ jobs:
           test ! -e dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-010/tests
           (cd dist/rb03-29 && find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
           (cd dist/rb03-29 && zip -qr SIMKAMA-UNBAN-CMS-011-fixed-htdocs.zip htdocs)
-          sha256sum dist/rb03-29/SIMKAMA-UNBAN-CMS-010-fixed-htdocs.zip
+          sha256sum dist/rb03-29/SIMKAMA-UNBAN-CMS-011-fixed-htdocs.zip
       - name: Archive fixed-htdocs CMS-010 candidate
         uses: actions/upload-artifact@v4
         with:
