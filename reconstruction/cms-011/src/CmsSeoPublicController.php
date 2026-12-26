@@ -14,7 +14,7 @@ final class CmsSeoPublicController
 
     public static function fromPdo(PDO $pdo): self
     {
-        return new self($pdo, self::validatedOrigin(getenv('PUBLIC_CANONICAL_ORIGIN') ?: ''));
+        return new self($pdo, (string)(getenv('PUBLIC_CANONICAL_ORIGIN') ?: ''));
     }
 
     public function handle(HttpRequest $request): HttpResponse
@@ -42,6 +42,7 @@ final class CmsSeoPublicController
 
     private function sitemap(): string
     {
+        $origin = self::validatedOrigin($this->origin);
         $q = $this->pdo->query(
             "SELECT p.slug,p.page_type,p.updated_at,s.canonical_path,s.robots_index
              FROM cms_page p LEFT JOIN cms_page_seo s ON s.page_id=p.id
@@ -61,7 +62,7 @@ final class CmsSeoPublicController
         ksort($items, SORT_STRING);
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
         foreach ($items as $path => $updated) {
-            $loc = htmlspecialchars($this->origin . $path, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $loc = htmlspecialchars($origin . $path, ENT_XML1 | ENT_QUOTES, 'UTF-8');
             $date = '';
             try { $date = (new \\DateTimeImmutable($updated))->format('Y-m-d'); } catch (Throwable $e) { $date = ''; }
             $xml .= '<url><loc>' . $loc . '</loc>' . ($date !== '' ? '<lastmod>'.$date.'</lastmod>' : '') . '</url>';
