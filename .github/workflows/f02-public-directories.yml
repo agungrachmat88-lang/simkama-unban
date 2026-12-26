@@ -23,6 +23,8 @@ on:
       - 'assets/admin-gallery.css'
       - 'assets/admin-gallery.js'
       - 'reconstruction/f02/tests/gallery_admin_browser.spec.js'
+      - 'reconstruction/f02/tests/gallery_public_browser.spec.js'
+      - 'reconstruction/f02/tests/gallery_public_browser_router.php'
       - 'reconstruction/f02/tests/gallery_public_http_contract.php'
       - 'reconstruction/rb03-29/build_package.sh'
       - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
@@ -63,6 +65,8 @@ jobs:
           php -l reconstruction/f02/src/GalleryPublicController.php
           php -l reconstruction/f02/tests/mysql_gallery_directory.php
           php -l reconstruction/f02/tests/gallery_public_http_contract.php
+          php -l reconstruction/f02/tests/gallery_public_browser_router.php
+          node --check reconstruction/f02/tests/gallery_public_browser.spec.js
           node --check assets/admin-gallery.js
           node --check reconstruction/f02/tests/gallery_admin_browser.spec.js
           php -l reconstruction/f02/tests/gallery_media_safety.php
@@ -289,6 +293,33 @@ jobs:
         with:
           name: f02-p05-gallery-admin-browser-evidence
           path: artifacts/f02-p05-gallery-admin-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  gallery-public-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run public gallery category, detail and responsive checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/gallery_public_browser.spec.js
+      - name: Archive public gallery browser evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p05-gallery-public-browser-evidence
+          path: artifacts/f02-p05-gallery-public-*.png
           if-no-files-found: error
           retention-days: 90
 
