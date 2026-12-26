@@ -45,7 +45,7 @@ check("Contact information is not fabricated", 'id="kontak"' in html and "belum 
 check("Alumni feature has a verified-publication empty state", 'id="alumni"' in html and "Informasi alumni belum dipublikasikan" in html)
 check("Public downloads are not fabricated or exposed", 'id="unduhan"' in html and "Belum ada dokumen publik" in html)
 check("Portal search is explicitly unavailable until a public index exists", 'id="pencarian"' in html and "Pencarian belum diaktifkan" in html)
-aspiration = re.search(r'<section[^>]*id="aspirasi"[^>]*>[\\s\\S]*?</section>', html)
+aspiration = re.search(r'<section[^>]*id="aspirasi"[^>]*>[\s\S]*?</section>', html)
 check("Aspirations/complaints do not collect data before privacy governance", bool(aspiration) and "Kanal aspirasi belum diaktifkan" in aspiration.group(0) and "<form" not in aspiration.group(0))
 check("Service cards target verified routes or actual homepage anchors", all(href in html for href in ['href="/news"', 'href="/announcements"', 'href="/agenda"', 'href="/beasiswa"', 'href="#organisasi"', 'href="#prestasi"']))
 check("No unsupported online transaction claims", "Portal hanya menampilkan transaksi daring jika modul layanannya telah tersedia." in html)
