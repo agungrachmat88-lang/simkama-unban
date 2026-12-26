@@ -78,6 +78,8 @@ $admin->reorder(2,[$pendingId,$photoId]);
 $service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
 $admin->deletePhoto(2,$pendingId);
 if($service->publicDetail('kegiatan-kampus-2026')!==null)throw new RuntimeException('Unpublished gallery photo remained public.');
+$classification=$pdo->query("SELECT d.classification FROM dokumen_lampiran d WHERE d.id=".(int)$docClean)->fetchColumn();
+if($classification!=='INTERNAL')throw new RuntimeException('Unpublished gallery media remained classified as PUBLIC.');
 $history=(int)$pdo->query("SELECT COUNT(*) FROM workflow_riwayat_status WHERE object_type='GALERI_FOTO'")->fetchColumn();
 $audit=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code='GALLERY_PUBLICATION_CHANGED'")->fetchColumn();
 if($history!==1||$audit!==1)throw new RuntimeException('Gallery lifecycle audit/history not recorded.');
