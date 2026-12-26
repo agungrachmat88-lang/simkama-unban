@@ -69,7 +69,7 @@ final class GalleryUploadService
 
             $doc = $this->pdo->prepare("INSERT INTO dokumen_lampiran
                 (owner_type,owner_id,original_name,storage_key,mime_type,size_bytes,checksum_sha256,classification,scan_status,uploaded_by_user_id)
-                VALUES ('GALERI_FOTO',0,:name,:key,'image/webp',:size,:hash,'PUBLIC','CLEAN',:actor)");
+                VALUES ('GALERI_FOTO',0,:name,:key,'image/webp',:size,:hash,'INTERNAL','CLEAN',:actor)");
             $doc->execute(['name'=>substr(basename($file['name']),0,255),'key'=>$key,'size'=>$size,'hash'=>$hash,'actor'=>$actorId]);
             $docId = (int)$this->pdo->lastInsertId();
             $publicId = bin2hex(random_bytes(16));
