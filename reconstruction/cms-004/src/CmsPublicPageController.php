@@ -79,7 +79,15 @@ final class CmsPublicPageController
         $metaDescription = $seoDescription !== '' ? $seoDescription : ($summary !== '' ? $summary : $rawTitle);
         $robots = ((int)($seo['robots_index'] ?? 1) === 1 ? 'index' : 'noindex') . ',' . ((int)($seo['robots_follow'] ?? 1) === 1 ? 'follow' : 'nofollow');
         $canonicalPath = trim((string)($seo['canonical_path'] ?? ''));
-        $canonicalOrigin = rtrim((string)(getenv('PUBLIC_CANONICAL_ORIGIN') ?: ''), '/');
+        $originInput = trim((string)(getenv('PUBLIC_CANONICAL_ORIGIN') ?: ''));
+        $originParts = parse_url($originInput);
+        $canonicalOrigin = is_array($originParts)
+            && strtolower((string)($originParts['scheme'] ?? '')) === 'https'
+            && !empty($originParts['host'])
+            && !isset($originParts['user'], $originParts['pass'], $originParts['query'], $originParts['fragment'])
+            && (!isset($originParts['path']) || $originParts['path'] === '' || $originParts['path'] === '/')
+                ? 'https://' . strtolower((string)$originParts['host']) . (isset($originParts['port']) && (int)$originParts['port'] !== 443 ? ':' . (int)$originParts['port'] : '')
+                : '';
         $canonicalUrl = $canonicalOrigin !== '' && $canonicalPath !== '' && str_starts_with($canonicalPath, '/') && !str_starts_with($canonicalPath, '//')
             ? $canonicalOrigin . $canonicalPath
             : ($canonicalOrigin !== '' ? $canonicalOrigin . '/pages/' . rawurlencode((string)$page['slug']) : '');
