@@ -7,14 +7,14 @@ require_once __DIR__ . '/../../cms-003/src/CmsPageHttpController.php';
 require_once __DIR__ . '/../../rb03-19/src/HttpRequest.php';
 require_once __DIR__ . '/../../rb03-19/src/HttpResponse.php';
 
-use Simkama\\Cms\\CmsPageHttpController;
-use Simkama\\Http\\HttpRequest;
+use Simkama\Cms\CmsPageHttpController;
+use Simkama\Http\HttpRequest;
 
 $called = null;
 $controller = new CmsPageHttpController(
     static fn(?string $token): ?array => $token === 'valid-session' ? ['user_id'=>9] : null,
     static function(array $principal, ?string $csrf): void {
-        if ($csrf !== 'valid-csrf') throw new \\Simkama\\Security\\CsrfRejected('csrf');
+        if ($csrf !== 'valid-csrf') throw new \Simkama\\Security\\CsrfRejected('csrf');
     },
     static function(string $action, array $args) use (&$called): mixed {
         $called = ['action'=>$action,'args'=>$args];
