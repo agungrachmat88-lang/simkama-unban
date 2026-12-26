@@ -199,7 +199,7 @@
           const actions = document.createElement('td');
           const type = item.page_type || currentContentType;
           if (item.status === 'DRAFT' && has(permissionCode('EDIT',type))) actions.appendChild(actionButton('Edit',editPage,item.id));
-          if (item.status === 'PUBLISHED' && ['GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT'].includes(type) && has(permissionCode('EDIT',type))) actions.appendChild(actionButton('SEO',editSeo,item.id));
+          if (['GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT'].includes(type) && has(permissionCode('EDIT',type))) actions.appendChild(actionButton('SEO',editSeo,item.id));
           if (has(permissionCode('PREVIEW',type))) actions.appendChild(actionButton('Pratinjau',previewPage,item.id));
           if (item.status === 'DRAFT' && has(permissionCode('PUBLISH',type))) actions.appendChild(actionButton('Terbitkan',publishPage,item.id,'button-danger'));
           row.appendChild(actions); body.appendChild(row);
