@@ -11,12 +11,19 @@ const assert = require('node:assert/strict');
   page.on('dialog',dialog=>dialog.accept());
   let uploadSeen=false,publishSeen=false,reorderSeen=false;
   const permissions=Object.fromEntries(['CMS_GALLERY_READ','CMS_GALLERY_CREATE','CMS_GALLERY_EDIT','CMS_GALLERY_DELETE','CMS_GALLERY_PREVIEW','CMS_GALLERY_PUBLISH','CMS_GALLERY_MEDIA_UPLOAD','CMS_GALLERY_REORDER'].map(x=>[x,true]));
-  const photos=[{id:7,public_id:'b'.repeat(32),slug:'workshop-2026',judul:'Workshop Mahasiswa',tanggal_kegiatan:'2026-12-20',alt_text:'Mahasiswa mengikuti workshop',kategori_id:1,kategori_nama:'Workshop',publication_status:'DRAFT',scan_status:'CLEAN',classification:'PUBLIC',deskripsi:'Kegiatan pengembangan kompetensi.'}];
+  const photos=[
+   {id:7,public_id:'b'.repeat(32),slug:'workshop-2026',judul:'Workshop Mahasiswa',tanggal_kegiatan:'2026-12-20',alt_text:'Mahasiswa mengikuti workshop',kategori_id:1,kategori_nama:'Workshop',publication_status:'DRAFT',scan_status:'CLEAN',classification:'INTERNAL',deskripsi:'Kegiatan pengembangan kompetensi.'},
+   {id:8,public_id:'c'.repeat(32),slug:'foto-arsip',judul:'Foto Arsip',tanggal_kegiatan:'2026-12-19',alt_text:'Foto arsip kegiatan',kategori_id:1,kategori_nama:'Workshop',publication_status:'DELETED',scan_status:'CLEAN',classification:'INTERNAL',deskripsi:'Foto yang dihapus secara logis.'}
+  ];
   await page.route('**/api/v1/**',async route=>{
    const req=route.request(),url=new URL(req.url()),method=req.method(),path=url.pathname;
    if(path==='/api/v1/auth/session')return route.fulfill({json:{authenticated:true,username:'superadmin',csrf_token:'c'.repeat(64),permissions}});
    if(path==='/api/v1/cms/gallery/categories'&&method==='GET')return route.fulfill({json:{items:[{id:1,slug:'workshop',nama:'Workshop',status:'ACTIVE',sort_order:1}]}});
-   if(path==='/api/v1/cms/gallery/photos'&&method==='GET')return route.fulfill({json:{items:photos}});
+   if(path==='/api/v1/cms/gallery/photos'&&method==='GET'){
+    const status=url.searchParams.get('status')||'';
+    const items=status?photos.filter(p=>p.publication_status===status):photos.filter(p=>p.publication_status!=='DELETED');
+    return route.fulfill({json:{items}});
+   }
    if(path==='/api/v1/cms/gallery/upload'&&method==='POST'){uploadSeen=true;return route.fulfill({status:201,json:{photo_id:8,status:'DRAFT'}});}
    if(path==='/api/v1/cms/gallery/photos/7/preview')return route.fulfill({json:photos[0]});
    if(path==='/api/v1/cms/gallery/photos/7/image')return route.fulfill({status:200,contentType:'image/webp',body:Buffer.from('RIFF0000WEBP')});
@@ -31,6 +38,16 @@ const assert = require('node:assert/strict');
   assert.equal(response.status(),200);
   await page.getByRole('heading',{name:'Galeri Kegiatan Mahasiswa'}).waitFor();
   await page.getByText('Workshop Mahasiswa').waitFor();
+  assert.equal(await page.locator('#save-order').isEnabled(),true,'default active-photo list should allow complete ordering');
+  await page.locator('#status-filter').selectOption('DELETED');
+  await page.getByText('Foto Arsip').waitFor();
+  assert.equal(await page.getByRole('button',{name:'Naikkan urutan'}).count(),0,'filtered/deleted list must not expose reorder controls');
+  assert.equal(await page.locator('#save-order').isDisabled(),true,'filtered/deleted list must disable Save Order');
+  assert.equal(await page.locator('#photos button[data-edit="8"]').count(),0,'deleted photo must not expose edit action');
+  assert.match(await page.locator('#order-hint').textContent(),/dinonaktifkan/i);
+  await page.locator('#status-filter').selectOption('');
+  await page.getByText('Workshop Mahasiswa').waitFor();
+  assert.equal(await page.locator('#save-order').isEnabled(),true,'clearing status filter should restore full-list ordering');
   await page.screenshot({path:'artifacts/f02-p05-gallery-admin-desktop.png',fullPage:true});
   await page.getByRole('button',{name:'Preview'}).click();
   await page.locator('#preview-dialog[open]').waitFor();
