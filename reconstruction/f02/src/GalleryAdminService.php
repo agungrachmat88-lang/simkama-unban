@@ -8,7 +8,7 @@ use RuntimeException;
 use Simkama\Security\AuthorizationService;
 use Simkama\Security\AuditLogger;
 
-/** Super Admin/admin workspace operations. Exact CMS permission + SYSTEM scope required. */
+/** Super Admin/admin workspace operations. Exact CMS permission + GLOBAL_TECHNICAL scope required. */
 final class GalleryAdminService
 {
     public function __construct(private readonly PDO $pdo, private readonly AuditLogger $audit) {}
@@ -119,7 +119,7 @@ final class GalleryAdminService
         $q->execute(['id'=>$photoId]);$row=$q->fetch(PDO::FETCH_ASSOC);if(!$row)return null;
         $key=(string)$row['storage_key'];if(!preg_match('/^[a-f0-9]{48}\\.webp$/D',$key))return null;
         $root=realpath($privateRoot);$docRoot=isset($_SERVER['DOCUMENT_ROOT'])?realpath((string)$_SERVER['DOCUMENT_ROOT']):false;
-        if($root===false||($docRoot!==false&&($root===$docRoot||str_starts_with($root.DIRECTORY_SEPARATOR,rtrim($docRoot,DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR))))return null;
+        if($root===false||$docRoot===false||$root===$docRoot||str_starts_with($root.DIRECTORY_SEPARATOR,rtrim($docRoot,DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR))return null;
         $path=realpath($root.DIRECTORY_SEPARATOR.$key);
         if($path===false||!str_starts_with($path,$root.DIRECTORY_SEPARATOR)||!is_file($path)||!is_readable($path))return null;
         $size=filesize($path);$hash=hash_file('sha256',$path);
