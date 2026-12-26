@@ -25,10 +25,22 @@ const loadCategories=async()=>{
  $('#categories').innerHTML=d.items.length?d.items.map(c=>'<span class="category">'+esc(c.nama)+' · '+esc(c.status)+' <button type="button" data-edit-category="'+c.id+'" class="secondary">Edit</button></span>').join(''):'<p class="empty">Belum ada kategori.</p>';
  $('#upload-category').innerHTML='<option value="">Pilih kategori</option>'+d.items.filter(c=>c.status==='ACTIVE').map(c=>'<option value="'+c.id+'">'+esc(c.nama)+'</option>').join('');
 };
+const renderPhotos=()=>{
+  const filter=$('#status-filter').value;
+  const reorderAllowed=filter===''&&photos.length<200;
+  $('#save-order').disabled=!reorderAllowed;
+  $('#order-hint').textContent=filter!==''?'Pengurutan dinonaktifkan saat filter status aktif. Pilih Semua status untuk mengurutkan seluruh foto aktif.':photos.length>=200?'Pengurutan dinonaktifkan pada 200 foto atau lebih; daftar harus dimuat penuh sebelum diurutkan.':'Urutan mencakup seluruh foto aktif. Gunakan tombol panah lalu simpan urutan.';
+  $('#photos').innerHTML=photos.length?photos.map((p,i)=>{
+   const orderButtons=reorderAllowed?'<button class="secondary" data-up="'+i+'" aria-label="Naikkan urutan">↑</button><button class="secondary" data-down="'+i+'" aria-label="Turunkan urutan">↓</button>':'';
+   const mutable=p.publication_status!=='DELETED';
+   const actions=(mutable?'<button class="secondary" data-edit="'+p.id+'">Edit</button>':'')+'<button class="secondary" data-preview="'+p.id+'">Preview</button><button class="secondary" data-history="'+p.id+'">Riwayat</button>'+(mutable?(p.publication_status==='PUBLISHED'?'<button data-unpublish="'+p.id+'">Tarik</button>':'<button data-publish="'+p.id+'">Terbitkan</button>')+'<button data-delete="'+p.id+'" class="secondary">Hapus</button>':'');
+   return '<article class="photo" data-id="'+p.id+'"><img src="/api/v1/cms/gallery/photos/'+p.id+'/image" alt=""><div><h3>'+esc(p.judul)+'</h3><p>'+esc(p.kategori_nama)+' · '+esc(p.tanggal_kegiatan)+' · <span class="status">'+esc(p.publication_status)+'</span></p><p>Media: '+esc(p.scan_status)+' / '+esc(p.classification)+'</p></div><div class="actions">'+orderButtons+actions+'</div></article>';
+  }).join(''):'<p class="empty">Belum ada foto pada status ini.</p>';
+};
 const loadPhotos=async()=>{
- const d=await request('/api/v1/cms/gallery/photos?status='+encodeURIComponent($('#status-filter').value));
- photos=d.items||[];
- $('#photos').innerHTML=photos.length?photos.map((p,i)=>'<article class="photo" data-id="'+p.id+'"><img src="/api/v1/cms/gallery/photos/'+p.id+'/image" alt=""><div><h3>'+esc(p.judul)+'</h3><p>'+esc(p.kategori_nama)+' · '+esc(p.tanggal_kegiatan)+' · <span class="status">'+esc(p.publication_status)+'</span></p><p>Media: '+esc(p.scan_status)+' / '+esc(p.classification)+'</p></div><div class="actions"><button class="secondary" data-up="'+i+'" aria-label="Naikkan urutan">↑</button><button class="secondary" data-down="'+i+'" aria-label="Turunkan urutan">↓</button><button class="secondary" data-edit="'+p.id+'">Edit</button><button class="secondary" data-preview="'+p.id+'">Preview</button><button class="secondary" data-history="'+p.id+'">Riwayat</button>'+(p.publication_status==='PUBLISHED'?'<button data-unpublish="'+p.id+'">Tarik</button>':'<button data-publish="'+p.id+'">Terbitkan</button>')+'<button data-delete="'+p.id+'" class="secondary">Hapus</button></div></article>').join(''):'<p class="empty">Belum ada foto pada status ini.</p>';
+  const d=await request('/api/v1/cms/gallery/photos?status='+encodeURIComponent($('#status-filter').value));
+  photos=d.items||[];
+  renderPhotos();
 };
 const refresh=async()=>{await loadCategories();await loadPhotos();};
 $('#upload-form').addEventListener('submit',async e=>{
@@ -57,7 +69,7 @@ $('#photos').addEventListener('click',async e=>{
   if(b.dataset.delete){requirePermission('CMS_GALLERY_DELETE');if(!confirm('Hapus foto ini dari galeri? Berkas kanonis dipertahankan sesuai kebijakan retensi.'))return;await request('/api/v1/cms/gallery/photos/'+b.dataset.delete,{method:'DELETE'});await loadPhotos();notice('Foto ditandai dihapus.');}
  }catch(err){notice(err.message,'error');}
 });
-function renderOrder(){const host=$('#photos');host.innerHTML=photos.map((p,i)=>'<article class="photo" data-id="'+p.id+'"><img src="/api/v1/cms/gallery/photos/'+p.id+'/image" alt=""><div><h3>'+esc(p.judul)+'</h3><p>'+esc(p.kategori_nama)+' · '+esc(p.tanggal_kegiatan)+' · '+esc(p.publication_status)+'</p></div><div class="actions"><button class="secondary" data-up="'+i+'">↑</button><button class="secondary" data-down="'+i+'">↓</button></div></article>').join('');}
+function renderOrder(){renderPhotos();}
 $('#save-order').addEventListener('click',async()=>{
  try{requirePermission('CMS_GALLERY_REORDER');await request('/api/v1/cms/gallery/reorder',{method:'POST',body:JSON.stringify({ordered_ids:photos.map(p=>Number(p.id))})});await loadPhotos();notice('Urutan galeri disimpan.');}
  catch(err){notice(err.message,'error');}
