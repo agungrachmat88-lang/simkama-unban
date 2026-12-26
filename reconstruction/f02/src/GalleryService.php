@@ -46,7 +46,16 @@ final class GalleryService
         $stmt->bindValue(':lim', $size, PDO::PARAM_INT);
         $stmt->bindValue(':off', ($page - 1) * $size, PDO::PARAM_INT);
         $stmt->execute();
-        return ['items' => $stmt->fetchAll(PDO::FETCH_ASSOC), 'page' => $page, 'page_size' => $size,
+        $categoryQuery=$this->pdo->query("SELECT c.slug,c.nama,COUNT(f.id) AS photo_count
+          FROM galeri_kategori c JOIN galeri_foto f ON f.kategori_id=c.id
+          JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
+          WHERE c.status='ACTIVE' AND f.publication_status='PUBLISHED' AND f.published_at<=UTC_TIMESTAMP()
+            AND f.unpublished_at IS NULL AND d.classification='PUBLIC' AND d.scan_status='CLEAN'
+            AND d.mime_type IN ('image/jpeg','image/png','image/webp')
+            AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id
+          GROUP BY c.id,c.slug,c.nama ORDER BY c.sort_order,c.nama");
+        return ['items' => $stmt->fetchAll(PDO::FETCH_ASSOC), 'categories'=>$categoryQuery->fetchAll(PDO::FETCH_ASSOC),
+            'selected_category'=>$category, 'page' => $page, 'page_size' => $size,
             'total' => $total, 'page_count' => (int)ceil($total / $size)];
     }
 
