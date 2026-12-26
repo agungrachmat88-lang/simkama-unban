@@ -39,7 +39,7 @@ $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 1,id FROM iam_permission");
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 2,id FROM iam_permission");
 $pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2),(3,2,UTC_TIMESTAMP(),'ACTIVE',2),(4,1,UTC_TIMESTAMP(),'ACTIVE',2)");
-$assignments=$pdo->query("SELECT id,user_id FROM iam_penugasan_peran ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
+$assignments=$pdo->query("SELECT user_id,id FROM iam_penugasan_peran ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
 $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignments[2]]);
 $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignments[3]]);
 
