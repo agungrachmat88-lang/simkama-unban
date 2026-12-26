@@ -177,7 +177,7 @@ final class CmsPageService
             'page_type'=>(string)$p['page_type'],'category'=>$p['category']===null?null:(string)$p['category'],'status'=>(string)$p['status'],
             'published_at'=>$p['published_at']===null?null:(string)$p['published_at'],
             'valid_until'=>$p['valid_until']===null?null:(string)$p['valid_until'],
-            'created_at'=>(string)$p['created_at'],'updated_at'=>(string)$p['updated_at',
+            'created_at'=>(string)$p['created_at'],'updated_at'=>(string)$p['updated_at'],
             'seo'=>[
                 'seo_title'=>$seo['seo_title']===null?null:(string)$seo['seo_title'],
                 'seo_description'=>$seo['seo_description']===null?null:(string)$seo['seo_description'],
