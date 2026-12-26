@@ -104,7 +104,7 @@ final class GalleryUploadService
         }
         @chmod($this->privateStorageRoot,0700);
         $root = realpath($this->privateStorageRoot);
-        if ($root === false || ($docRoot !== false && str_starts_with($root . DIRECTORY_SEPARATOR, rtrim($docRoot,DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR))) {
+        if ($root === false || $docRoot === false || $root === $docRoot || str_starts_with($root . DIRECTORY_SEPARATOR, rtrim($docRoot,DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR)) {
             throw new RuntimeException('Private media directory must be outside the document root.');
         }
         return $root;
