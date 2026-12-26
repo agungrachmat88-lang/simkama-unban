@@ -76,7 +76,7 @@ if(!$inactiveRejected)throw new RuntimeException('Gallery photo was allowed to r
 $admin->reorder(2,[$pendingId,$photoId]);
 $admin->reorder(2,[$pendingId,$photoId]);
 $service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
-$admin->deletePhoto(2,$pendingId);
+$admin->deletePhoto(2,$photoId);
 if($service->publicDetail('kegiatan-kampus-2026')!==null)throw new RuntimeException('Unpublished gallery photo remained public.');
 $classification=$pdo->query("SELECT d.classification FROM dokumen_lampiran d WHERE d.id=".(int)$docClean)->fetchColumn();
 if($classification!=='INTERNAL')throw new RuntimeException('Unpublished gallery media remained classified as PUBLIC.');
