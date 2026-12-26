@@ -65,7 +65,7 @@ $pdo->exec("CREATE TABLE cms_page(
  valid_until DATETIME NULL,
  updated_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-$pdo->exec("CREATE TABLE cms_content_revision(
+$pdo->exec("CREATE TABLE IF NOT EXISTS cms_content_revision(
  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
  page_id BIGINT UNSIGNED NOT NULL,
  version_no INT UNSIGNED NOT NULL,
