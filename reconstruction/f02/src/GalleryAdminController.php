@@ -107,7 +107,7 @@ final class GalleryAdminController
         if($request->path==='/api/v1/cms/gallery/photos')return HttpResponse::json(200,$this->admin->listPhotos($actor,$request->query));
         if(preg_match('#^/api/v1/cms/gallery/photos/([1-9][0-9]{0,17})/preview$#D',$request->path,$m))return HttpResponse::json(200,$this->admin->preview($actor,(int)$m[1]));
         if(preg_match('#^/api/v1/cms/gallery/photos/([1-9][0-9]{0,17})/history$#D',$request->path,$m)){
-            $this->authorization->require($actor,'CMS_GALLERY_READ','SYSTEM','SYSTEM',1);
+            (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actor,'CMS_GALLERY_READ');
             $q=$this->pdo->prepare("SELECT event_code,event_at,metadata FROM security_audit_log WHERE object_type='GALERI_FOTO' AND object_id=:id ORDER BY event_at DESC,id DESC LIMIT 100");
             $q->execute(['id'=>(int)$m[1]]);return HttpResponse::json(200,['items'=>$q->fetchAll(PDO::FETCH_ASSOC)]);
         }
