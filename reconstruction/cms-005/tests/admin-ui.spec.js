@@ -130,7 +130,6 @@ async function main() {
     await page.getByLabel('SEO title (maks. 200 karakter)').fill('Published SEO Title');
     await page.getByRole('button',{name:'Simpan metadata SEO'}).click();
     check(seoPayloads.some(x=>x.id===2 && x.body.seo_title==='Published SEO Title'),'Published page SEO editor did not persist metadata.');
-    await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     page.on('dialog', dialog => dialog.accept());
     await page.locator('#page-rows').getByRole('button',{name:'Terbitkan'}).first().click();
     check(publishCalled,'Publish action was not submitted');
