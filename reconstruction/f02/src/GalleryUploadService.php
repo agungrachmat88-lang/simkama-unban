@@ -117,7 +117,7 @@ final class GalleryUploadService
     private function preparePrivateRoot(): string
     {
         if ($this->privateStorageRoot === '' || !str_starts_with($this->privateStorageRoot, DIRECTORY_SEPARATOR)
-            || is_link($this->privateStorageRoot)) {
+            || is_link(rtrim($this->privateStorageRoot, DIRECTORY_SEPARATOR) ?: DIRECTORY_SEPARATOR)) {
             throw new RuntimeException('Private media root must be an absolute, non-symlink path.');
         }
         $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? realpath((string)$_SERVER['DOCUMENT_ROOT']) : false;
@@ -138,7 +138,7 @@ final class GalleryUploadService
             throw new RuntimeException('Private media directory must be outside the document root and filesystem root.');
         }
         $permissions = @fileperms($root);
-        if (!is_int($permissions) || ($permissions & 0077) !== 0 || !is_writable($root)) {
+        if (!is_int($permissions) || ($permissions & 0077) !== 0 || ($permissions & 0700) !== 0700 || !is_readable($root) || !is_writable($root) || !is_executable($root)) {
             throw new RuntimeException('Private media directory must be writable and restricted to its owner (0700 or stricter).');
         }
         return $root;
