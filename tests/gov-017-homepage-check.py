@@ -37,7 +37,7 @@ check("No real or fabricated student totals", all(value.strip() == "—" for _, 
 
 
 check("Approved public navigation sections are represented", all(f'href="#{anchor}"' in html for anchor in ["profil", "informasi", "pengembangan", "alumni", "layanan", "sumber-daya", "aspirasi", "kontak"]))
-profile = re.search(r'<section[^>]*id="profil"[^>]*>[\\s\\S]*?</section>', html)
+profile = re.search(r'<section[^>]*id="profil"[^>]*>[\s\S]*?</section>', html)
 check("Institutional profile is distinct from the SIMKAMA portal introduction", bool(profile) and "PROFIL KEMAHASISWAAN" in profile.group(0) and "Profil resmi belum dipublikasikan" in profile.group(0) and 'id="tentang-simkama"' in html)
 check("Organization and UKM directory has an explicit safe empty state", 'id="organisasi"' in html and "Profil organisasi akan ditampilkan" in html)
 check("Achievement showcase is verification-gated", 'id="prestasi"' in html and "setelah diverifikasi" in html)
