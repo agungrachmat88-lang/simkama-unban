@@ -28,6 +28,18 @@ final class GalleryUploadService
     public function upload(array $file, int $actorId, int $categoryId, string $title, string $date, string $description, string $altText): int
     {
         (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actorId,'CMS_GALLERY_MEDIA_UPLOAD');
+        $lockName='simkama-gallery-upload-'.$actorId;
+        $lock=$this->pdo->prepare('SELECT GET_LOCK(:name,0)');
+        $lock->execute(['name'=>$lockName]);
+        if((int)$lock->fetchColumn()!==1)throw new GalleryUploadRateLimited('Gallery upload request limit reached.');
+        try {
+            $attempts=$this->pdo->prepare("SELECT COUNT(*) FROM security_audit_log WHERE actor_user_id=:actor AND event_code='GALLERY_UPLOAD_ATTEMPTED' AND event_at>=DATE_SUB(NOW(),INTERVAL 15 MINUTE)");
+            $attempts->execute(['actor'=>$actorId]);
+            if((int)$attempts->fetchColumn()>=5){
+                $this->audit->record($actorId,'GALLERY_UPLOAD_RATE_LIMITED','GALLERY_UPLOAD',null,['reason'=>'Five upload attempts within fifteen minutes']);
+                throw new GalleryUploadRateLimited('Gallery upload request limit reached.');
+            }
+            $this->audit->record($actorId,'GALLERY_UPLOAD_ATTEMPTED','GALLERY_UPLOAD',null,['reason'=>'Gallery upload request received']);
         if ($actorId < 1 || $categoryId < 1 || ($file['error'] ?? null) !== UPLOAD_ERR_OK
             || !is_string($file['tmp_name'] ?? null) || !is_uploaded_file($file['tmp_name']) || !is_string($file['name'] ?? null)) {
             throw new RuntimeException('Invalid upload request.');
@@ -90,6 +102,9 @@ final class GalleryUploadService
             throw $e;
         } finally {
             if (is_file($staging)) @unlink($staging);
+        }
+        } finally {
+            try{$release=$this->pdo->prepare('SELECT RELEASE_LOCK(:name)');$release->execute(['name'=>$lockName]);}catch(Throwable $ignored){}
         }
     }
 
