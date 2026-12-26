@@ -30,6 +30,7 @@ async function main() {
     let csrf = 'csrf-test-memory-only';
     let createPayload = null;
     let updatePayload = null;
+    const seoPayloads = [];
     let failNextUpdate = true;
     let publishCalled = false;
     let sessionCalls = 0;
@@ -66,7 +67,9 @@ async function main() {
         check(req.headers()['x-csrf-token'] === csrf,'Create request omitted CSRF token');
         return json(route,201,{page_id:10,status:'DRAFT'});
       }
-      if (url.pathname === '/api/v1/cms/pages/1' && method === 'GET') return json(route,200,{id:1,title:'Panduan Editor',slug:'panduan-editor',summary:'Ringkasan',body:'Teks awal',page_type:'GENERAL',status:'DRAFT',valid_until:null});
+      if (url.pathname === '/api/v1/cms/pages/1' && method === 'GET') return json(route,200,{id:1,title:'Panduan Editor',slug:'panduan-editor',summary:'Ringkasan',body:'Teks awal',page_type:'GENERAL',status:'DRAFT',valid_until:null,seo:{seo_title:'Judul SEO',seo_description:'Deskripsi SEO',canonical_path:'/pages/panduan-editor',robots_index:1,robots_follow:1}});
+      if (url.pathname === '/api/v1/cms/pages/2' && method === 'GET') return json(route,200,{id:2,title:'Tentang Portal',slug:'tentang-portal',summary:'Ringkasan',body:'Konten terbit',page_type:'GENERAL',status:'PUBLISHED',seo:{seo_title:'',seo_description:'',canonical_path:null,robots_index:1,robots_follow:1}});
+      if (/^\\/api\\/v1\\/cms\\/pages\\/[0-9]+\\/seo$/.test(url.pathname) && method === 'PUT') { seoPayloads.push({id:Number(url.pathname.split('/')[5]),body}); check(req.headers()['x-csrf-token'] === csrf,'SEO update request omitted CSRF token'); return json(route,200,{ok:true}); }
       if (url.pathname === '/api/v1/cms/pages/1' && method === 'PUT') {
         updatePayload = body;
         check(req.headers()['x-csrf-token'] === csrf,'Update request omitted CSRF token');
@@ -100,12 +103,15 @@ async function main() {
     await page.getByText('Panduan Editor').waitFor();
     await page.getByRole('button',{name:'Edit'}).click();
     await page.getByLabel('Isi halaman (teks biasa)').fill('Teks yang harus dipertahankan');
+    await page.getByLabel('SEO title (maks. 200 karakter)').fill('SEO Draft Title');
+    await page.getByLabel('Meta description (maks. 320 karakter)').fill('SEO draft description');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     await page.getByText('Halaman berubah atau tidak lagi dapat diedit.').waitFor();
     check(await page.getByLabel('Isi halaman (teks biasa)').inputValue()==='Teks yang harus dipertahankan','Recoverable save error cleared the draft form.');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Isi diperbarui');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     check(updatePayload && updatePayload.body==='Isi diperbarui','Draft edit was not submitted after retry.');
+    check(seoPayloads.some(x=>x.id===1 && x.body.seo_title==='SEO Draft Title'),'Draft SEO metadata was not submitted.');
     await page.getByRole('button',{name:'Pratinjau'}).click();
     await page.getByText('Pratinjau — belum dipublikasikan').waitFor();
     check(await page.locator('#preview-body').textContent().then(t=>t.includes('<script>alert(1)</script>')),'Preview text payload missing');
@@ -117,6 +123,13 @@ async function main() {
     await page.getByLabel('Isi halaman (teks biasa)').fill('Konten baru');
     await page.getByRole('button',{name:'Simpan draft'}).click();
     check(createPayload && createPayload.slug==='halaman-baru','Draft creation was not submitted');
+    check(seoPayloads.some(x=>x.id===10),'New page SEO metadata was not submitted.');
+    await page.getByRole('button',{name:'Kembali ke daftar'}).click();
+    await page.getByRole('button',{name:'SEO'}).click();
+    await page.getByRole('heading',{name:'Kelola metadata SEO'}).waitFor();
+    await page.getByLabel('SEO title (maks. 200 karakter)').fill('Published SEO Title');
+    await page.getByRole('button',{name:'Simpan metadata SEO'}).click();
+    check(seoPayloads.some(x=>x.id===2 && x.body.seo_title==='Published SEO Title'),'Published page SEO editor did not persist metadata.');
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
     page.on('dialog', dialog => dialog.accept());
     await page.locator('#page-rows').getByRole('button',{name:'Terbitkan'}).first().click();
@@ -148,7 +161,7 @@ async function main() {
     check(await restricted.locator('.skip-link').evaluate(el => document.activeElement === el),'Skip link is not keyboard reachable');
     await restrictedContext.close();
     await context.close();
-    console.log(`CMS-005 Playwright browser tests: ${assertions}/24 assertions PASS`);
+    console.log(`CMS-005 Playwright browser tests: ${assertions} assertions PASS`);
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
