@@ -91,9 +91,9 @@ try{
     }
     if($request->path==='/galeri'||str_starts_with($request->path,'/galeri/')||preg_match('#^/media/galeri/[a-f0-9]{32}$#D',$request->path)){
         $storageRoot=getenv('GALLERY_PRIVATE_STORAGE');
-        if(!is_string($storageRoot)||$storageRoot===''||!str_starts_with($storageRoot,DIRECTORY_SEPARATOR)||str_starts_with($storageRoot,$root.'/reconstruction/rb03-29/package/htdocs')){
-            HttpResponse::json(503,['error'=>'service_unavailable'])->send();
-        }
+        // The directory and detail pages remain available even when media storage is not configured.
+        // Image resolution itself fails closed until a private absolute storage root is available.
+        if(!is_string($storageRoot)||!str_starts_with($storageRoot,DIRECTORY_SEPARATOR))$storageRoot='';
         $galleryService=new GalleryService($controllers[12],new AuditLogger($controllers[12]));
         $galleryController=new GalleryPublicController(
             static fn(array $filters):array=>$galleryService->publicList($filters),
