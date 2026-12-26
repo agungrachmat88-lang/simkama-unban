@@ -36,6 +36,7 @@ $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 1,id FROM iam_permission");
 $pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2)");
 $assignment=(int)$pdo->lastInsertId();
+$pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (3,1,UTC_TIMESTAMP(),'ACTIVE',2)");
 $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignment]);
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 2,id FROM iam_permission");
 $pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (3,2,UTC_TIMESTAMP(),'ACTIVE',2)");
@@ -48,6 +49,8 @@ if(count($list['items'])!==1 || $list['items'][0]['slug']!=='kegiatan-kampus-202
 if($service->publicDetail('foto-pending-scan')!==null) throw new RuntimeException('Pending scan detail was exposed.');
 $denied=false;try{$admin->listCategories(1);}catch(\Simkama\Security\AuthorizationDenied $e){$denied=true;}
 if(!$denied)throw new RuntimeException('Unassigned user was allowed to read gallery administration.');
+$noScopeDenied=false;try{$admin->listCategories(3);}catch(\\Simkama\\Security\\AuthorizationDenied $e){$noScopeDenied=true;}
+if(!$noScopeDenied)throw new RuntimeException('User with role permission but without active SYSTEM scope was allowed.');
 $nonAdminDenied=false;try{$admin->listCategories(3);}catch(\\Simkama\\Security\\AuthorizationDenied $e){$nonAdminDenied=true;}
 if(!$nonAdminDenied)throw new RuntimeException('Non-Super Admin with a gallery permission was allowed into gallery administration.');
 $catId=$admin->saveCategory(2,['nama'=>'Workshop','slug'=>'workshop','status'=>'ACTIVE']);
