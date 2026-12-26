@@ -70,7 +70,7 @@ final class CmsSeoService
             ]);
             $this->audit->record($actorId, 'CMS_PAGE_SEO_UPDATED', 'cms_page', $pageId, [], $ip);
             $this->pdo->commit();
-        } catch (\\Throwable $e) {
+        } catch (\${name} $e) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
