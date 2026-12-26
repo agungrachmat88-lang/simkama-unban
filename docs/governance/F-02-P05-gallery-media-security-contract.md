@@ -132,3 +132,12 @@ Added `GalleryPermissionGuard.php` after reviewing the approved role baseline. G
 The guard is called by service boundaries (not only HTTP controllers), including the upload and publication services. The disposable IAM fixture now models both `SUPER_ADMIN` and `ADMIN_KEMAHASISWAAN`; its MySQL test verifies denial for an unassigned user, a non-Super Admin even when test-granted the same permission and scope, and a Super Admin assignment without the exact active scope. These grants exist only in the disposable CI fixture. The production migration still registers permission definitions only and does not grant them.
 
 **Current decision remains OPEN / NOT ACCEPTED** until current-head CI is completed and a real scanner/runtime configuration plus institutional Super Admin permission/scope assignment is evidenced.
+
+
+## 12. Expanded security and browser verification — 2026-12-26
+
+- MySQL fixture now includes a clean PUBLIC record, a pending-scan record, and a CLEAN INTERNAL record. Public projection/detail tests assert that only the clean PUBLIC record is exposed.
+- Added a path-traversal media-key rejection test.
+- Added public Playwright coverage for category filtering, detail, actual WebP image decode, alt text, empty state, and desktop/tablet/mobile overflow; screenshots are archived as `f02-p05-gallery-public-browser-evidence`.
+- Added a live ClamAV container CI job. It checks the INSTREAM adapter against a clean fixture and the harmless EICAR antivirus test signature. This validates scanner protocol integration in CI only; it does not configure the future production/runtime daemon.
+- All current-head F-02 jobs remain QUEUED at the time of this update. No CI PASS, screenshot artifact, or successful ClamAV integration is claimed until completed runs are observed.
