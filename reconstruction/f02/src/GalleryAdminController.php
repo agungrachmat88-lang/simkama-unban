@@ -77,8 +77,8 @@ final class GalleryAdminController
             }
             if($request->method==='POST'&&$request->path==='/api/v1/cms/gallery/upload'){
                 (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actor,'CMS_GALLERY_MEDIA_UPLOAD');
-                $file=$_FILES['photo']??null;
-                if(!is_array($file)||($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK)return HttpResponse::json(422,['error'=>'invalid_upload']);
+                $file=$_FILES['photo']??['error'=>UPLOAD_ERR_NO_FILE];
+                if(!is_array($file))$file=['error'=>UPLOAD_ERR_NO_FILE];
                 $body=$_POST;
                 if($this->uploads===null)return HttpResponse::json(503,['error'=>'media_scanner_unavailable']);
                 $id=$this->uploads->upload($file,$actor,(int)($body['kategori_id']??0),(string)($body['judul']??''),(string)($body['tanggal_kegiatan']??''),(string)($body['deskripsi']??''),(string)($body['alt_text']??''));
