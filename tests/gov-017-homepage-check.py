@@ -28,7 +28,7 @@ routes = ["/news", "/announcements", "/agenda", "/beasiswa", "/faq"]
 check("Existing public routes remain linked", all(f'href="{route}"' in html for route in routes))
 images = re.findall(r'<img\b[^>]*>', html, flags=re.I)
 check("All images have alt text and lazy/eager loading", len(images) >= 7 and all(re.search(r'\balt="[^"]+"', image) and re.search(r'\bloading="(?:lazy|eager)"', image) for image in images))
-check("Responsive tablet and mobile breakpoints", "@media (max-width: 980px)" in css and "@media (max-width: 980px)" in css and "@media (max-width: 520px)" in css)
+check("Responsive tablet and mobile breakpoints", "@media (max-width: 900px)" in css and "@media (max-width: 980px)" in css and "@media (max-width: 760px)" in css and "@media (max-width: 520px)" in css)
 check("Visible focus and reduced-motion support", ":focus-visible" in css and "prefers-reduced-motion" in css)
 check("Accessible mobile menu state", 'aria-controls="links"' in html and 'aria-expanded="false"' in html and "aria-expanded" in js and "Escape" in js)
 check("Missing optional #info listener defect removed", "getElementById('info')" not in js and 'getElementById("info")' not in js)
