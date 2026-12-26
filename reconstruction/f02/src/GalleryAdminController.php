@@ -127,10 +127,9 @@ final class GalleryAdminController
     {
         if($origin===null||$this->appOrigin===''||$origin!==$this->appOrigin)return false;
         $expected=parse_url($this->appOrigin);$actual=parse_url($origin);
-        return is_array($expected)&&is_array($actual)&&($expected['scheme']??null)==='https'&&($actual['scheme']??null)==='https'
-            && !isset($actual['user'],$actual['pass'],$actual['query'],$actual['fragment'])
-            && !isset($expected['user'],$expected['pass'],$expected['query'],$expected['fragment'])
-            && ($expected['path']??'')===''&&isset($expected['host'],$actual['host'])
+        if(!is_array($expected)||!is_array($actual)||($expected['scheme']??null)!=='https'||($actual['scheme']??null)!=='https')return false;
+        foreach(['user','pass','query','fragment'] as $part)if(isset($expected[$part])||isset($actual[$part]))return false;
+        return ($expected['path']??'')===''&&isset($expected['host'],$actual['host'])
             && strtolower((string)$expected['host'])===strtolower((string)$actual['host'])
             && ($expected['port']??443)===($actual['port']??443);
     }
