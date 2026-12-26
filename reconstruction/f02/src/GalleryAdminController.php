@@ -31,7 +31,7 @@ final class GalleryAdminController
     public function __construct(private readonly PDO $pdo, string $appOrigin, string $fingerprintKey, string $storageRoot, string $clamSocket)
     {
         $audit=new AuditLogger($pdo);$sessions=new SessionManager($pdo,$audit);
-        $this->authenticate=Closure::fromCallable(static fn(?string $token):?array=>$sessions->authenticate($token));
+        $this->authenticate=Closure::fromCallable(static function(?string $token) use($sessions):?array{return $sessions->authenticate($token);});
         $this->assertCsrf=Closure::fromCallable(static function(array $principal,?string $csrf)use($sessions):void{$sessions->assertCsrf($principal,$csrf);});
         $this->admin=GalleryAdminService::fromPdo($pdo);
         $this->gallery=new GalleryService($pdo,new AuditLogger($pdo));
