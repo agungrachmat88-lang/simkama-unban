@@ -8,7 +8,14 @@ const assert = require('node:assert/strict');
   let ready=false;for(let i=0;i<40;i++){try{const r=await fetch('http://127.0.0.1:8092/galeri');if(r.ok){ready=true;break;}}catch{}await new Promise(x=>setTimeout(x,250));}
   assert.equal(ready,true,'isolated public gallery preview must start');
   const page=await browser.newPage({viewport:{width:1440,height:950}});
-  let response=await page.goto('http://127.0.0.1:8092/',{waitUntil:'networkidle'});
+  page.setDefaultTimeout(10000);
+  page.setDefaultNavigationTimeout(15000);
+  await page.route('**/*',route=>{
+   const url=new URL(route.request().url());
+   if(url.hostname!=='127.0.0.1'&&url.hostname!=='localhost')return route.abort();
+   return route.continue();
+  });
+  let response=await page.goto('http://127.0.0.1:8092/',{waitUntil:'domcontentloaded'});
   assert.equal(response.status(),200);
   await page.locator('.gallery-home-card').first().waitFor();
   assert.equal(await page.locator('.gallery-home-card').count(),2);
