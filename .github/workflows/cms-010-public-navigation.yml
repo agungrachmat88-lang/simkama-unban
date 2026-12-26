@@ -5,6 +5,10 @@ on:
     paths:
       - 'docs/cms/CMS-010-public-navigation-management-specification.md'
       - 'reconstruction/cms-010/**'
+      - 'reconstruction/cms-011/**'
+      - 'reconstruction/cms-004/src/CmsPublicPageController.php'
+      - 'reconstruction/cms-011/**'
+      - 'reconstruction/cms-004/src/CmsPublicPageController.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-20/src/AuthHttpController.php'
       - 'reconstruction/rb03-28/bootstrap.php'
@@ -39,6 +43,9 @@ jobs:
           extensions: mbstring,pdo_mysql
       - name: Syntax and CMS regression contracts
         run: |
+          php -l reconstruction/cms-011/src/CmsSeoService.php
+          php -l reconstruction/cms-011/src/CmsSeoPublicController.php
+          php -l reconstruction/cms-004/src/CmsPublicPageController.php
           php -l reconstruction/cms-010/src/CmsNavigationService.php
           php -l reconstruction/cms-010/src/CmsNavigationHttpController.php
           php -l reconstruction/cms-010/tests/mysql_navigation.php
@@ -46,6 +53,7 @@ jobs:
           php -l reconstruction/rb03-20/src/AuthHttpController.php
           php -l reconstruction/rb03-28/bootstrap.php
           php reconstruction/cms-003/tests/http_contract.php
+          php reconstruction/cms-004/tests/http_contract.php
           php reconstruction/cms-004/tests/http_contract.php
           php reconstruction/cms-005/tests/http_contract.php
           php reconstruction/cms-006/tests/http_contract.php
@@ -83,6 +91,14 @@ jobs:
           DB_PASSWORD: root
           DB_PORT: 3306
         run: php reconstruction/rb03-17/tests/baseline_verification.php
+      - name: Validate CMS-011 SEO metadata and public indexing
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_cms011_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/cms-011/tests/mysql_seo_indexing.php
       - name: Validate navigation lifecycle, HTTP and authorization
         env:
           DB_HOST: 127.0.0.1
@@ -119,10 +135,14 @@ jobs:
         run: |
           bash reconstruction/rb03-29/build_package.sh
           bash reconstruction/rb03-29/tests/verify_clean_package.sh
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-011/src/CmsSeoService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-011/src/CmsSeoPublicController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-010/src/CmsNavigationService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-010/src/CmsNavigationHttpController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "CmsNavigationHttpController" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "CmsSeoPublicController" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-011/migrations/001_cms_page_seo.sql
           test ! -e dist/rb03-29/htdocs/_simkama_private/reconstruction/cms-010/tests
           (cd dist/rb03-29 && find htdocs -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
           (cd dist/rb03-29 && zip -qr SIMKAMA-UNBAN-CMS-010-fixed-htdocs.zip htdocs)
