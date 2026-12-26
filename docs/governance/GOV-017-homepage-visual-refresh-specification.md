@@ -69,10 +69,11 @@ Excluded: new backend APIs, database migrations, operational registration/applic
 
 ## 8. Acceptance criteria
 
-1. All CMS-001 homepage sections H01-H14 are represented or explicitly hidden when no eligible data exists.
+1. All approved homepage sections H01-H18 are represented or explicitly hidden when no eligible data exists; no approved section may be omitted solely because its data source is not yet available.
 2. Public navigation follows the approved CMS-001 hierarchy without dead or guessed routes.
 3. Existing verified public routes remain intact.
 4. Service cards have accurate destinations and do not misrepresent an information page as an operational transaction.
+4a. Profile, Alumni, ORMAWA/UKM, Achievements, Gallery, Downloads, Search, Aspirations/Complaints and Contact are represented by verified routes or real homepage sections with honest availability states.
 5. Statistics remain neutral until official aggregate data is available.
 6. ORMAWA, achievement and gallery content are publication/verification-gated.
 7. No unverified contacts, fabricated content, private attachments or student data are exposed.
