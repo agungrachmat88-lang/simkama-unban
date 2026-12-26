@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
   let ready=false;for(let i=0;i<40;i++){try{const r=await fetch('http://127.0.0.1:8091/admin-gallery.html');if(r.ok){ready=true;break;}}catch{}await new Promise(x=>setTimeout(x,250));}
   assert.equal(ready,true,'gallery admin static preview must start');
   const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  page.on('dialog',dialog=>dialog.accept());
   let uploadSeen=false,publishSeen=false,reorderSeen=false;
   const permissions=Object.fromEntries(['CMS_GALLERY_READ','CMS_GALLERY_CREATE','CMS_GALLERY_EDIT','CMS_GALLERY_DELETE','CMS_GALLERY_PREVIEW','CMS_GALLERY_PUBLISH','CMS_GALLERY_MEDIA_UPLOAD','CMS_GALLERY_REORDER'].map(x=>[x,true]));
   const photos=[{id:7,public_id:'b'.repeat(32),slug:'workshop-2026',judul:'Workshop Mahasiswa',tanggal_kegiatan:'2026-12-20',alt_text:'Mahasiswa mengikuti workshop',kategori_id:1,kategori_nama:'Workshop',publication_status:'DRAFT',scan_status:'CLEAN',classification:'PUBLIC',deskripsi:'Kegiatan pengembangan kompetensi.'}];
