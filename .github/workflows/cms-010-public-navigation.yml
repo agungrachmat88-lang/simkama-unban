@@ -7,8 +7,6 @@ on:
       - 'reconstruction/cms-010/**'
       - 'reconstruction/cms-011/**'
       - 'reconstruction/cms-004/src/CmsPublicPageController.php'
-      - 'reconstruction/cms-011/**'
-      - 'reconstruction/cms-004/src/CmsPublicPageController.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-20/src/AuthHttpController.php'
       - 'reconstruction/rb03-28/bootstrap.php'
@@ -22,6 +20,8 @@ on:
     paths:
       - 'docs/cms/CMS-010-public-navigation-management-specification.md'
       - 'reconstruction/cms-010/**'
+      - 'reconstruction/cms-011/**'
+      - 'reconstruction/cms-004/src/CmsPublicPageController.php'
       - 'reconstruction/rb03-19/public/index.php'
       - 'reconstruction/rb03-20/src/AuthHttpController.php'
       - 'reconstruction/rb03-28/bootstrap.php'
