@@ -98,3 +98,20 @@ A subsequent source read-back confirms the previously recorded code findings hav
 PR #36 is now based on main and reports mergeable=true / mergeable_state=unstable; the old F-01 branch-base conflict is resolved. The same-head checks for a6f6f276 are newly queued/in progress (36 check-runs, no failures reported at this snapshot). An earlier commit 3bd3d20c added the 8M-pixel boundary test. Do not treat source correction or queued checks as acceptance: F02-P05 remains OPEN / NOT ACCEPTED until the latest-head PHP, MySQL, ClamAV, upload integration, public/admin browser, package and CMS regression checks all complete successfully, followed by post-merge checks.
 
 The production boundaries remain unchanged: no real storage path or ClamAV daemon is provisioned, no Super Admin gallery permissions are granted, and no production data/migration/deployment is authorized.
+
+## 10. Superseding branch and remediation reconciliation — 26 December 2026
+
+This section supersedes the earlier Section 3 statement that PR #36 remained based on the old F-01 branch and was non-mergeable. A fresh read of PR #36 confirms its base is now main at fa9899d9325fae2e955d1a9d32ee0de9ee3995ce, the GOV-022 review commit. The PR remains OPEN / DRAFT / UNMERGED. The F-02 branch includes the current main baseline; do not repeat a blind rebase or overwrite accepted F-01/CMS-011 files.
+
+The direct source audit findings from the supplemental review have been remediated in the active F-02 branch:
+- GalleryPermissionGuard now requires scope_ref_type='GLOBAL_TECHNICAL'; the disposable MySQL fixture uses the same canonical tuple.
+- Upload preparation, public image resolution and authenticated preview fail closed if DOCUMENT_ROOT cannot be resolved; filesystem root, document-root descendants and symlink storage paths are rejected.
+- Existing private directories are no longer chmodded opportunistically. The service requires an owner-only writable directory (0700 or stricter) and rejects group/world-accessible permissions.
+- GD pixel ceiling reduced to 8,000,000 pixels; boundary tests cover the maximum and over-limit image dimensions.
+- ClamAV INSTREAM command header now uses the write-all loop, as do payload frames.
+- Upload service rejects every PHP upload status other than UPLOAD_ERR_OK before file processing.
+- Disposable MySQL tests now cover absent DOCUMENT_ROOT, safe external private storage, document-root descendants, filesystem root, weak permissions, preview/public resolution and upload-error rejection.
+
+**Current validation head:** 330549c1138804d7502ae6885d8bde88cafbb4b0. Same-head F-02 and CMS/GOV regression workflows have been queued. No CI/browser result is claimed until every required workflow on this exact head completes. The older 51889181803 run is historical evidence for its earlier head only.
+
+**Current decision:** GOV-022 remains ACCEPTED / CLOSED for governance review only. F02-P05 remains OPEN / NOT ACCEPTED pending same-head CI, browser evidence, and closure of the separate production policy/configuration prerequisites. No production migration, role grant, ClamAV service provisioning, private-storage configuration, hosting upload, paid usage or deployment is authorized.
