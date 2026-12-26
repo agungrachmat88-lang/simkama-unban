@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Simkama\Cms;
 
 use PDO;
+use Simkama\\Cms011\\CmsSeoService;
 use PDOException;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
@@ -20,11 +21,11 @@ final class CmsPageHttpController
     public function __construct(private readonly mixed $authenticate,private readonly mixed $assertCsrf,private readonly mixed $invoke,private readonly string $appOrigin='') {}
     public static function fromPdo(PDO $pdo):self
     {
-        $audit=new AuditLogger($pdo);$sessions=new SessionManager($pdo,$audit);$service=CmsPageService::fromPdo($pdo);
+        $audit=new AuditLogger($pdo);$sessions=new SessionManager($pdo,$audit);$service=CmsPageService::fromPdo($pdo);$seo=CmsSeoService::fromPdo($pdo);
         return new self(
             static fn(?string $token):?array=>$sessions->authenticate($token),
             static function(array $principal,?string $csrf)use($sessions):void{$sessions->assertCsrf($principal,$csrf);},
-            static function(string $action,array $args)use($service):mixed {
+            static function(string $action,array $args)use($service,$seo):mixed {
                 return match($action){
                     'create'=>$service->createDraft($args['actor_id'],$args['input'],$args['ip']),
                     'update'=>$service->updateDraft($args['actor_id'],$args['id'],$args['input'],$args['ip']),
@@ -36,6 +37,7 @@ final class CmsPageHttpController
                     'list'=>$service->listForAdmin($args['actor_id'],$args['filters']),
                     'detail'=>$service->detailForAdmin($args['actor_id'],$args['id']),
                     'dashboard'=>$service->dashboardSummary($args['actor_id']),
+                    'seo_save'=>$seo->save($args['actor_id'],$args['id'],$args['input'],$args['ip']),
                     default=>throw new \LogicException('Unknown CMS action')
                 };
             },
@@ -82,6 +84,7 @@ final class CmsPageHttpController
             if($route['action']==='create')return HttpResponse::json(201,['page_id'=>($this->invoke)('create',$args),'status'=>'DRAFT']);
             if($route['action']==='update')($this->invoke)('update',$args);
             if($route['action']==='publish')($this->invoke)('publish',$args);
+            if($route['action']==='seo_save')($this->invoke)('seo_save',$args);
             return HttpResponse::json(200,['ok'=>true]);
         }catch(AuthenticationDenied $e){return HttpResponse::json(401,['error'=>'authentication_required']);}
         catch(CsrfRejected $e){return HttpResponse::json(403,['error'=>'csrf_rejected']);}
@@ -108,6 +111,9 @@ final class CmsPageHttpController
             $id=filter_var($m[1],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id===false)return null;
             if($method==='GET'&&$m[2]==='preview')return ['action'=>'preview','id'=>$id];
             if($method==='POST'&&$m[2]==='publish')return ['action'=>'publish','id'=>$id];
+        }
+        if($method==='PUT'&&preg_match('#^/api/v1/cms/pages/([1-9][0-9]{0,17})/seo$#D',$path,$m)){
+            $id=filter_var($m[1],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id!==false)return ['action'=>'seo_save','id'=>$id];
         }
         if($method==='PUT'&&preg_match('#^/api/v1/cms/pages/([1-9][0-9]{0,17})$#D',$path,$m)){
             $id=filter_var($m[1],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id!==false)return ['action'=>'update','id'=>$id];
