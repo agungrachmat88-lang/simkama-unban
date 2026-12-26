@@ -13,6 +13,7 @@ use Simkama\F02\AchievementDirectoryService;
 use Simkama\F02\AchievementDirectoryController;
 use Simkama\F02\GalleryService;
 use Simkama\F02\GalleryPublicController;
+use Simkama\F02\GalleryAdminController;
 use Simkama\Security\AuditLogger;
 use Simkama\Cms\CmsPageHttpController;
 use Simkama\Cms004\CmsPublicPageController;
@@ -76,6 +77,17 @@ try{
             static fn(string $slug):?array=>$achievementService->publicDetail($slug)
         );
         $achievementController->handle($request)->send();
+    }
+    if(str_starts_with($request->path,'/api/v1/cms/gallery')){
+        $galleryStorage=getenv('GALLERY_PRIVATE_STORAGE');
+        $clamSocket=getenv('GALLERY_CLAMD_SOCKET');
+        $fingerprintKey=getenv('LOGIN_FINGERPRINT_KEY');
+        if(!is_string($galleryStorage)||$galleryStorage===''||!is_string($clamSocket)||$clamSocket===''||!is_string($fingerprintKey)||strlen($fingerprintKey)<32){
+            HttpResponse::json(503,['error'=>'service_unavailable'])->send();
+        }
+        require_once $root.'/reconstruction/f02/src/GalleryMediaSafety.php';
+        $adminController=new GalleryAdminController($controllers[12],(string)(getenv('APP_ORIGIN')?:''),$fingerprintKey,$galleryStorage,$clamSocket);
+        $adminController->handle($request)->send();
     }
     if($request->path==='/galeri'||str_starts_with($request->path,'/galeri/')||preg_match('#^/media/galeri/[a-f0-9]{32}$#D',$request->path)){
         $storageRoot=getenv('GALLERY_PRIVATE_STORAGE');
