@@ -53,18 +53,24 @@ final class GalleryUploadService
         if (!$dt || $dt->format('Y-m-d') !== $date) throw new RuntimeException('Invalid activity date.');
 
         $meta = $this->validator->inspect($file['tmp_name'], $file['name']);
-        if ($this->scanner->scan($file['tmp_name'])->status !== GalleryScanResult::CLEAN) {
+        $sourceScan=$this->scanner->scan($file['tmp_name']);
+        if ($sourceScan->status !== GalleryScanResult::CLEAN) {
+            $this->audit->record($actorId,'GALLERY_MEDIA_SCAN_FAILED','GALLERY_UPLOAD',null,['reason'=>'Source image scan did not return CLEAN']);
             throw new RuntimeException('Source image did not pass malware scanning.');
         }
+        $this->audit->record($actorId,'GALLERY_MEDIA_SCAN_CLEAN','GALLERY_UPLOAD',null,['reason'=>'Source image passed ClamAV INSTREAM']);
         $root = $this->preparePrivateRoot();
         $staging = tempnam($root, '.gallery-stage-');
         if (!is_string($staging)) throw new RuntimeException('Cannot create private staging file.');
         $finalPath = null;
         try {
             $this->validator->sanitizeToWebp($file['tmp_name'], $staging);
-            if ($this->scanner->scan($staging)->status !== GalleryScanResult::CLEAN) {
+            $sanitizedScan=$this->scanner->scan($staging);
+            if ($sanitizedScan->status !== GalleryScanResult::CLEAN) {
+                $this->audit->record($actorId,'GALLERY_MEDIA_SCAN_FAILED','GALLERY_UPLOAD',null,['reason'=>'Sanitized image scan did not return CLEAN']);
                 throw new RuntimeException('Sanitized image did not pass malware scanning.');
             }
+            $this->audit->record($actorId,'GALLERY_MEDIA_SCAN_CLEAN','GALLERY_UPLOAD',null,['reason'=>'Sanitized WebP passed ClamAV INSTREAM']);
             $size = filesize($staging); $hash = hash_file('sha256', $staging);
             if (!is_int($size) || $size < 1 || $size > GalleryImageValidator::MAX_BYTES || !is_string($hash)) {
                 throw new RuntimeException('Sanitized image metadata invalid.');
