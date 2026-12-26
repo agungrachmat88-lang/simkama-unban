@@ -27,7 +27,7 @@ final class GalleryUploadService
 
     public function upload(array $file, int $actorId, int $categoryId, string $title, string $date, string $description, string $altText): int
     {
-        (new \\Simkama\\Security\\AuthorizationService($this->pdo))->require($actorId,'CMS_GALLERY_MEDIA_UPLOAD','SYSTEM','SYSTEM',1);
+        (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actorId,'CMS_GALLERY_MEDIA_UPLOAD');
         $role=$this->pdo->prepare("SELECT 1 FROM iam_penugasan_peran a
           JOIN iam_peran r ON r.id=a.role_id AND r.status_aktif=1
           JOIN iam_cakupan_data s ON s.user_role_assignment_id=a.id
