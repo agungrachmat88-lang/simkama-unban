@@ -75,7 +75,7 @@ final class GalleryAdminController
                 $this->admin->reorder($actor,$ids);return HttpResponse::json(200,['ok'=>true]);
             }
             if($request->method==='POST'&&$request->path==='/api/v1/cms/gallery/upload'){
-                $this->authorization->require($actor,'CMS_GALLERY_MEDIA_UPLOAD','SYSTEM','SYSTEM',1);
+                (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actor,'CMS_GALLERY_MEDIA_UPLOAD');
                 $file=$_FILES['photo']??null;
                 if(!is_array($file)||($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK)return HttpResponse::json(422,['error'=>'invalid_upload']);
                 $body=$_POST;
