@@ -47,7 +47,7 @@ $pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status
 $assignmentRows=$pdo->query("SELECT a.id,a.user_id,r.kode_peran FROM iam_penugasan_peran a JOIN iam_peran r ON r.id=a.role_id ORDER BY a.id")->fetchAll(PDO::FETCH_ASSOC);
 $assignmentIds=[];
 foreach($assignmentRows as $row)$assignmentIds[$row['user_id'].'|'.$row['kode_peran']]=(int)$row['id'];
-foreach([2=>'SUPER_ADMIN',3=>'ADMIN_KEMAHASISWAAN',5=>'ADMIN_KEMAHASISWAAN'] as $userId=>$roleCode){
+foreach([2=>'SUPER_ADMIN',3=>'OPERATOR_ORMAWA',5=>'OPERATOR_ORMAWA'] as $userId=>$roleCode){
     $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignmentIds[$userId.'|'.$roleCode]]);
 }
 
