@@ -26,6 +26,8 @@ $insertDoc=$pdo->prepare("INSERT INTO dokumen_lampiran(owner_type,owner_id,origi
 $hash=hash('sha256','test');
 $insertDoc->execute(['owner'=>0,'hash'=>$hash,'scan'=>'CLEAN']);$docClean=(int)$pdo->lastInsertId();
 $insertDoc->execute(['owner'=>0,'hash'=>$hash,'scan'=>'PENDING']);$docPending=(int)$pdo->lastInsertId();
+$pdo->exec("INSERT INTO dokumen_lampiran(owner_type,owner_id,original_name,storage_key,mime_type,size_bytes,checksum_sha256,classification,scan_status,uploaded_by_user_id) VALUES ('GALERI_FOTO',0,'internal.webp','".str_repeat('d',48).".webp','image/webp',4,'".$hash."','INTERNAL','CLEAN',1)");
+$docInternal=(int)$pdo->lastInsertId();
 $insertPhoto=$pdo->prepare("INSERT INTO galeri_foto(public_id,slug,kategori_id,dokumen_lampiran_id,judul,tanggal_kegiatan,deskripsi,alt_text,publication_status,sort_order,published_at,unpublished_at,created_by_user_id,updated_by_user_id,created_at,updated_at) VALUES (:public,:slug,:category,:doc,:title,'2026-12-20','Deskripsi kegiatan','Mahasiswa mengikuti kegiatan kampus','PUBLISHED',:sort,UTC_TIMESTAMP(),NULL,1,1,UTC_TIMESTAMP(),UTC_TIMESTAMP())");
 $insertPhoto->execute(['public'=>str_repeat('b',32),'slug'=>'kegiatan-kampus-2026','category'=>$category,'doc'=>$docClean,'title'=>'Kegiatan Kampus 2026','sort'=>1]);
 $photoId=(int)$pdo->lastInsertId();
@@ -33,6 +35,9 @@ $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute
 $insertPhoto->execute(['public'=>str_repeat('c',32),'slug'=>'foto-pending-scan','category'=>$category,'doc'=>$docPending,'title'=>'Tidak boleh tampil','sort'=>2]);
 $pendingId=(int)$pdo->lastInsertId();
 $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute(['id'=>$pendingId,'doc'=>$docPending]);
+$insertPhoto->execute(['public'=>str_repeat('d',32),'slug'=>'foto-internal','category'=>$category,'doc'=>$docInternal,'title'=>'Tidak untuk publik','sort'=>3]);
+$internalId=(int)$pdo->lastInsertId();
+$pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute(['id'=>$internalId,'doc'=>$docInternal]);
 
 // Isolated test grants only: Super Admin and another role both have permission rows,
 // but only Super Admin with exact active SYSTEM scope may administer gallery.
@@ -48,6 +53,7 @@ $admin=GalleryAdminService::fromPdo($pdo);
 $list=$service->publicList();
 if(count($list['items'])!==1||$list['items'][0]['slug']!=='kegiatan-kampus-2026')throw new RuntimeException('Published gallery projection did not fail closed for pending scan.');
 if($service->publicDetail('foto-pending-scan')!==null)throw new RuntimeException('Pending scan detail was exposed.');
+if($service->publicDetail('foto-internal')!==null)throw new RuntimeException('Internal gallery media was exposed.');
 
 foreach([1,3,4] as $deniedUser){
     $denied=false;try{$admin->listCategories($deniedUser);}catch(AuthorizationDenied $e){$denied=true;}
