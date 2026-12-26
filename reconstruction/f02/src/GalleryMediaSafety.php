@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Simkama\\F02;
+namespace Simkama\F02;
 
 use RuntimeException;
 
@@ -52,7 +52,7 @@ final class ClamAvInstreamScanner implements GalleryMalwareScanner
 
         try {
             stream_set_timeout($socket, $this->timeoutSeconds);
-            if (fwrite($socket, "zINSTREAM\\0") === false) return GalleryScanResult::error();
+            if (fwrite($socket, "zINSTREAM\0") === false) return GalleryScanResult::error();
             $handle = @fopen($absolutePath, 'rb');
             if (!is_resource($handle)) return GalleryScanResult::error();
 
@@ -74,11 +74,11 @@ final class ClamAvInstreamScanner implements GalleryMalwareScanner
                 $part = fread($socket, 512 - strlen($response));
                 if ($part === false || $part === '') break;
                 $response .= $part;
-                if (str_contains($response, "\\0")) break;
+                if (str_contains($response, "\0")) break;
             }
             $meta = stream_get_meta_data($socket);
             if (($meta['timed_out'] ?? false) || $response === '') return GalleryScanResult::error();
-            $response = trim(str_replace("\\0", '', $response));
+            $response = trim(str_replace("\0", '', $response));
 
             if (preg_match('/^stream: OK$/D', $response)) return GalleryScanResult::clean();
             if (preg_match('/^stream: (.+) FOUND$/D', $response, $m)) return GalleryScanResult::infected($m[1]);
@@ -127,7 +127,7 @@ final class GalleryImageValidator
             throw new RuntimeException('Unsupported image extension.');
         }
 
-        $finfo = new \\finfo(FILEINFO_MIME_TYPE);
+        $finfo = new \finfo(FILEINFO_MIME_TYPE);
         $mime = $finfo->file($temporaryPath);
         $allowed = ['image/jpeg', 'image/png', 'image/webp'];
         if (!is_string($mime) || !in_array($mime, $allowed, true)) {
