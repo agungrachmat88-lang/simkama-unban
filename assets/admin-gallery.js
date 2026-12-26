@@ -9,7 +9,7 @@ const request=async(url,options={})=>{
  if(options.body&&!(options.body instanceof FormData))headers['Content-Type']='application/json';
  const response=await fetch(url,{credentials:'same-origin',...options,headers});
  const data=await response.json().catch(()=>({error:'invalid_response'}));
- if(!response.ok)throw new Error(data.error||('HTTP '+response.status));
+ if(!response.ok){if(response.status===401&&location.pathname!=='/admin.html')location.href='/admin.html';throw new Error(data.error||('HTTP '+response.status));}
  return data;
 };
 const requirePermission=code=>{if(permissions[code]!==true)throw new Error('Akses tidak diberikan: '+code);};
