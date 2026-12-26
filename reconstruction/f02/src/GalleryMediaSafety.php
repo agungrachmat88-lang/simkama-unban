@@ -52,7 +52,7 @@ final class ClamAvInstreamScanner implements GalleryMalwareScanner
 
         try {
             stream_set_timeout($socket, $this->timeoutSeconds);
-            if (fwrite($socket, "zINSTREAM\0") === false) return GalleryScanResult::error();
+            if (!$this->writeAll($socket, "zINSTREAM\0")) return GalleryScanResult::error();
             $handle = @fopen($absolutePath, 'rb');
             if (!is_resource($handle)) return GalleryScanResult::error();
 
@@ -110,7 +110,7 @@ final class GalleryImageValidator
     public const MAX_BYTES = 8388608;
     public const MAX_WIDTH = 6000;
     public const MAX_HEIGHT = 6000;
-    public const MAX_PIXELS = 30000000;
+    public const MAX_PIXELS = 8000000;
 
     public function inspect(string $temporaryPath, string $clientName): array
     {
