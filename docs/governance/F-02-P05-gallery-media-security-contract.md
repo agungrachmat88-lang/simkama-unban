@@ -126,7 +126,7 @@ Runtime configuration expected for eventual enablement:
 
 Added `GalleryPermissionGuard.php` after reviewing the approved role baseline. Gallery administration, audit history, private preview, media upload and publication now require all of:
 - exact effective permission code,
-- active `SYSTEM / SYSTEM / 1` data scope,
+- active `GLOBAL_TECHNICAL / GLOBAL_TECHNICAL / 1` data scope,
 - active, in-period assignment to the exact `SUPER_ADMIN` role.
 
 The guard is called by service boundaries (not only HTTP controllers), including the upload and publication services. The disposable IAM fixture now models both `SUPER_ADMIN` and `ADMIN_KEMAHASISWAAN`; its MySQL test verifies denial for an unassigned user, a non-Super Admin even when test-granted the same permission and scope, and a Super Admin assignment without the exact active scope. These grants exist only in the disposable CI fixture. The production migration still registers permission definitions only and does not grant them.
