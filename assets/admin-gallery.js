@@ -43,7 +43,7 @@ $('#category-form').addEventListener('submit',async e=>{
 });
 $('#categories').addEventListener('click',async e=>{
  const b=e.target.closest('[data-edit-category]');if(!b)return;
- try{requirePermission('CMS_GALLERY_EDIT');const id=Number(b.dataset.editCategory);const nama=prompt('Nama kategori baru:');if(!nama)return;const slug=prompt('Slug kategori (huruf kecil dan tanda hubung):');if(!slug)return;await request('/api/v1/cms/gallery/categories/'+id,{method:'PUT',body:JSON.stringify({nama,slug,status:'ACTIVE'})});await loadCategories();notice('Kategori diperbarui.');}
+ try{requirePermission('CMS_GALLERY_EDIT');const id=Number(b.dataset.editCategory);const nama=prompt('Nama kategori baru:');if(!nama)return;const slug=prompt('Slug kategori (huruf kecil dan tanda hubung):');if(!slug)return;const status=prompt('Status kategori: ACTIVE atau INACTIVE','ACTIVE');if(!['ACTIVE','INACTIVE'].includes(status))throw new Error('Status kategori tidak valid.');await request('/api/v1/cms/gallery/categories/'+id,{method:'PUT',body:JSON.stringify({nama,slug,status})});await loadCategories();notice('Kategori diperbarui.');}
  catch(err){notice(err.message,'error');}
 });
 $('#photos').addEventListener('click',async e=>{
