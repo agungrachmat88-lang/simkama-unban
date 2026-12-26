@@ -6,8 +6,8 @@ CREATE TABLE iam_permission(id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY K
 CREATE TABLE iam_role_permission(role_id BIGINT UNSIGNED NOT NULL,permission_id BIGINT UNSIGNED NOT NULL,PRIMARY KEY(role_id,permission_id)) ENGINE=InnoDB;
 CREATE TABLE iam_penugasan_peran(id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,user_id BIGINT UNSIGNED NOT NULL,role_id BIGINT UNSIGNED NOT NULL,periode_mulai DATETIME NOT NULL,periode_selesai DATETIME NULL,status_penugasan VARCHAR(30) NOT NULL,assigned_by_user_id BIGINT UNSIGNED NOT NULL) ENGINE=InnoDB;
 CREATE TABLE iam_cakupan_data(id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,user_role_assignment_id BIGINT UNSIGNED NOT NULL,scope_type VARCHAR(40) NOT NULL,scope_ref_type VARCHAR(60) NOT NULL,scope_ref_id BIGINT UNSIGNED NULL,valid_from DATETIME NOT NULL,valid_until DATETIME NULL) ENGINE=InnoDB;
-INSERT INTO iam_peran(id,kode_peran,nama_peran,status_aktif) VALUES (1,'SUPER_ADMIN','Super Admin',1);
-INSERT INTO iam_pengguna(id) VALUES (2);
+INSERT INTO iam_peran(id,kode_peran,nama_peran,status_aktif) VALUES (1,'SUPER_ADMIN','Super Admin',1),(2,'OPERATOR_ORMAWA','Operator ORMAWA',1);
+INSERT INTO iam_pengguna(id) VALUES (2),(3);
 
 CREATE TABLE dokumen_lampiran (
  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
