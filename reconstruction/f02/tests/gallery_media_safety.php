@@ -15,9 +15,17 @@ function check(bool $condition, string $message): void
 $tmp = tempnam(sys_get_temp_dir(), 'simkama-gallery-');
 if (!is_string($tmp)) throw new RuntimeException('Cannot create test file.');
 try {
-    $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p1sAAAAASUVORK5CYII=', true);
-    if (!is_string($png)) throw new RuntimeException('Invalid test fixture.');
-    file_put_contents($tmp, $png);
+    if (!function_exists('imagecreatetruecolor') || !function_exists('imagepng')) {
+        throw new RuntimeException('GD with PNG support is required for gallery media tests.');
+    }
+    $fixtureImage = imagecreatetruecolor(2, 2);
+    if ($fixtureImage === false) throw new RuntimeException('Cannot create valid PNG fixture.');
+    imagefilledrectangle($fixtureImage, 0, 0, 1, 1, imagecolorallocate($fixtureImage, 30, 90, 160));
+    if (!imagepng($fixtureImage, $tmp)) {
+        imagedestroy($fixtureImage);
+        throw new RuntimeException('Cannot encode valid PNG fixture.');
+    }
+    imagedestroy($fixtureImage);
 
     $validator = new GalleryImageValidator();
     $meta = $validator->inspect($tmp, 'test.png');
