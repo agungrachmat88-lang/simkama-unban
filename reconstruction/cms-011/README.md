@@ -16,6 +16,11 @@ Apply `migrations/001_cms_page_seo.sql` only to a disposable database copied fro
 ## Service contract
 `CmsSeoService::save(actorId, pageId, input, ip)` requires existing `CMS_PAGE_EDIT` authorization at SYSTEM/SYSTEM/1. It cannot publish, unpublish or modify page content. Canonical paths must be same-origin absolute paths without query, fragment, protocol-relative prefix or control characters.
 
+## API contract
+- `PUT /api/v1/cms/pages/{id}/seo` saves SEO metadata for an existing page.
+- Uses the existing CMS session cookie, same-origin HTTPS Origin check and CSRF token.
+- Reuses the existing page-type-specific edit permission and audit log; no new role or permission seed is introduced.
+
 ## Public routes
 - `GET /robots.txt`
 - `GET /sitemap.xml`
