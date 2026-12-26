@@ -44,6 +44,7 @@ $insert->execute(['public-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()
 $insert->execute(['draft-page','GENERAL','DRAFT',null,null]);
 $insert->execute(['expired-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-7200),date('Y-m-d H:i:s', time()-3600)]);
 $insert->execute(['future-page','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()+3600),null]);
+$insert->execute(['published-news','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
 $insert->execute(['noindex-page','FAQ','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
 $pdo->exec("INSERT INTO cms_page_seo(page_id,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,0,1,1,NOW() FROM cms_page WHERE slug='noindex-page'");
 
@@ -53,7 +54,7 @@ $checks = [];
 $map = $controller->handle(new HttpRequest('GET','/sitemap.xml'));
 $checks['sitemap returns XML'] = $map->status === 200 && str_contains($map->headers['Content-Type'],'application/xml');
 $checks['sitemap contains currently published page'] = str_contains($map->body,'https://simkama.example.ac.id/pages/public-page');
-$checks['sitemap uses editorial route mapping'] = str_contains($map->body,'/news/') === false; // no currently eligible news record
+$checks['sitemap uses editorial route mapping'] = str_contains($map->body,'https://simkama.example.ac.id/news/published-news');
 $checks['sitemap excludes draft'] = !str_contains($map->body,'draft-page');
 $checks['sitemap excludes expired'] = !str_contains($map->body,'expired-page');
 $checks['sitemap excludes future publication'] = !str_contains($map->body,'future-page');
