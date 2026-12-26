@@ -93,6 +93,15 @@ final class GalleryAdminController
 
     private function read(HttpRequest $request,int $actor):HttpResponse
     {
+        if(preg_match('#^/api/v1/cms/gallery/photos/([1-9][0-9]{0,17})/image$#D',$request->path,$m)){
+            $root=getenv('GALLERY_PRIVATE_STORAGE');
+            if(!is_string($root)||$root==='')return HttpResponse::json(503,['error'=>'service_unavailable']);
+            $image=$this->admin->resolvePreviewImage($actor,(int)$m[1],$root);
+            if(!is_array($image))return HttpResponse::json(404,['error'=>'not_found']);
+            $bytes=file_get_contents($image['path']);
+            if(!is_string($bytes)||strlen($bytes)!==(int)$image['size_bytes'])return HttpResponse::json(404,['error'=>'not_found']);
+            return new HttpResponse(200,['Content-Type'=>'image/webp','Content-Length'=>(string)strlen($bytes),'Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff',"Content-Security-Policy"=>"default-src 'none'; sandbox"],$bytes);
+        }
         if($request->path==='/api/v1/cms/gallery/categories')return HttpResponse::json(200,['items'=>$this->admin->listCategories($actor)]);
         if($request->path==='/api/v1/cms/gallery/photos')return HttpResponse::json(200,$this->admin->listPhotos($actor,$request->query));
         if(preg_match('#^/api/v1/cms/gallery/photos/([1-9][0-9]{0,17})/preview$#D',$request->path,$m))return HttpResponse::json(200,$this->admin->preview($actor,(int)$m[1]));
