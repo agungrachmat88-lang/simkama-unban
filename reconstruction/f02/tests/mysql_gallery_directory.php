@@ -104,6 +104,7 @@ if((fileperms($insecureRoot)&0077)!==0055)throw new RuntimeException('Upload pre
 $symlinkRoot=sys_get_temp_dir().'/simkama-gallery-symlink-'.bin2hex(random_bytes(6));
 if(!symlink($privateRoot,$symlinkRoot))throw new RuntimeException('Cannot create private-storage symlink fixture.');
 if($service->resolvePublicImage(str_repeat('b',32),$symlinkRoot)!==null)throw new RuntimeException('Public resolver accepted a symlinked private storage root.');
+if($service->resolvePublicImage(str_repeat('b',32),$symlinkRoot.DIRECTORY_SEPARATOR)!==null)throw new RuntimeException('Public resolver accepted a trailing-slash symlinked private storage root.');
 if($admin->resolvePreviewImage(2,$photoId,$symlinkRoot)!==null)throw new RuntimeException('Admin preview accepted a symlinked private storage root.');
 $symlinkRejected=false;try{$invokeRoot($uploadForRoot($symlinkRoot));}catch(ReflectionException|RuntimeException $e){$symlinkRejected=true;}
 if(!$symlinkRejected)throw new RuntimeException('Upload storage preparation accepted a symlinked private storage root.');
