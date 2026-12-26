@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Simkama\Cms;
 
 use PDO;
-use Simkama\\Cms011\\CmsSeoService;
+use Simkama\Cms011\CmsSeoService;
 use PDOException;
 use Simkama\Http\HttpRequest;
 use Simkama\Http\HttpResponse;
@@ -93,6 +93,7 @@ final class CmsPageHttpController
         catch(CmsPageConflict $e){return HttpResponse::json(409,['error'=>'conflict']);}
         catch(PDOException $e){$conflict=(string)$e->getCode()==='23000';return HttpResponse::json($conflict?409:503,['error'=>$conflict?'conflict':'service_unavailable']);}
         catch(CmsPageValidation $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
+        catch(\\InvalidArgumentException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
 
