@@ -21,6 +21,7 @@ $pdo = new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",
 
 $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
 $pdo->exec('DROP TABLE IF EXISTS cms_page_seo');
+$pdo->exec('DROP TABLE IF EXISTS cms_content_revision');
 $pdo->exec('DROP TABLE IF EXISTS cms_page');
 $pdo->exec('DROP TABLE IF EXISTS iam_pengguna');
 $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
