@@ -11,12 +11,8 @@ use Simkama\Security\AuditLogger;
 /** Super Admin/admin workspace operations. Exact CMS permission + SYSTEM scope required. */
 final class GalleryAdminService
 {
-    private const SCOPE_TYPE='SYSTEM';
-    private const SCOPE_REF_TYPE='SYSTEM';
-    private const SCOPE_REF_ID=1;
-
-    public function __construct(private readonly PDO $pdo, private readonly AuthorizationService $authorization, private readonly AuditLogger $audit) {}
-    public static function fromPdo(PDO $pdo): self { return new self($pdo,new AuthorizationService($pdo),new AuditLogger($pdo)); }
+    public function __construct(private readonly PDO $pdo, private readonly AuditLogger $audit) {}
+    public static function fromPdo(PDO $pdo): self { return new self($pdo,new AuditLogger($pdo)); }
 
     public function listCategories(int $actor): array
     {
