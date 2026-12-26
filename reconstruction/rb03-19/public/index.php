@@ -51,7 +51,7 @@ function simkamaControllers():?array
         PDO::ATTR_EMULATE_PREPARES=>false,
         PDO::ATTR_TIMEOUT=>8
     ]);
-    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo),CmsPageHttpController::fromPdo($pdo),CmsPublicPageController::fromPdo($pdo),new CmsEditorialPublicController(CmsPageService::fromPdo($pdo),static function(int $pageId)use($pdo):array{$q=$pdo->prepare('SELECT seo_title,seo_description,canonical_path,robots_index,robots_follow FROM cms_page_seo WHERE page_id=:id LIMIT 1');$q->execute(['id'=>$pageId]);return $q->fetch(PDO::FETCH_ASSOC)?:[];}),CmsEventHttpController::fromPdo($pdo),new CmsEventPublicController(CmsEventService::fromPdo($pdo)),CmsScholarshipHttpController::fromPdo($pdo),new CmsScholarshipPublicController(CmsScholarshipService::fromPdo($pdo)),new CmsFaqPublicController(static fn(array $filters):array=>CmsPageService::fromPdo($pdo)->publicFaqList($filters)),CmsNavigationHttpController::fromPdo($pdo,$appOrigin,array_values(array_filter(array_map('trim',explode(',',(string)(getenv('CMS_NAVIGATION_EXTERNAL_HOSTS')?:'')))))),CmsSeoPublicController::fromPdo($pdo)];
+    return [AuthHttpController::fromPdo($pdo,$appOrigin,$fingerprintKey),BindingHttpController::fromPdo($pdo),Bp001HttpController::fromPdo($pdo),CmsPageHttpController::fromPdo($pdo),CmsPublicPageController::fromPdo($pdo),new CmsEditorialPublicController(CmsPageService::fromPdo($pdo),static function(int $pageId)use($pdo):array{$q=$pdo->prepare('SELECT seo_title,seo_description,canonical_path,robots_index,robots_follow FROM cms_page_seo WHERE page_id=:id LIMIT 1');$q->execute(['id'=>$pageId]);return $q->fetch(PDO::FETCH_ASSOC)?:[];}),CmsEventHttpController::fromPdo($pdo),new CmsEventPublicController(CmsEventService::fromPdo($pdo)),CmsScholarshipHttpController::fromPdo($pdo),new CmsScholarshipPublicController(CmsScholarshipService::fromPdo($pdo)),new CmsFaqPublicController(static fn(array $filters):array=>CmsPageService::fromPdo($pdo)->publicFaqList($filters)),CmsNavigationHttpController::fromPdo($pdo,$appOrigin,array_values(array_filter(array_map('trim',explode(',',(string)(getenv('CMS_NAVIGATION_EXTERNAL_HOSTS')?:'')))))),CmsSeoPublicController::fromPdo($pdo),$pdo];
 }
 
 try{
@@ -59,6 +59,50 @@ try{
     if(!$controllers){HttpResponse::json(503,['error'=>'service_unavailable'])->send();}
     $request=HttpRequest::fromGlobals();
     if($request->path==='/robots.txt'||$request->path==='/sitemap.xml')$controllers[12]->handle($request)->send();
+    if($request->path==='/profil'||$request->path==='/layanan'){
+        $directory=new CmsPublicDirectoryController(static fn(string $type,array $filters):array=>CmsPageService::fromPdo($controllers[13])->publicDirectoryList($type,$filters));
+        $directory->handle($request)->send();
+    }
+    if($request->path==='/prestasi'||str_starts_with($request->path,'/prestasi/')){
+        $achievementService=new AchievementDirectoryService($controllers[13]);
+        $achievementController=new AchievementDirectoryController(
+            static fn(array $filters):array=>$achievementService->publicList($filters),
+            static fn(string $slug):?array=>$achievementService->publicDetail($slug)
+        );
+        $achievementController->handle($request)->send();
+    }
+    if(str_starts_with($request->path,'/api/v1/cms/gallery')){
+        $galleryStorage=getenv('GALLERY_PRIVATE_STORAGE');
+        $clamSocket=getenv('GALLERY_CLAMD_SOCKET');
+        $fingerprintKey=getenv('LOGIN_FINGERPRINT_KEY');
+        if(!is_string($fingerprintKey)||strlen($fingerprintKey)<32){
+            HttpResponse::json(503,['error'=>'service_unavailable'])->send();
+        }
+        require_once $root.'/reconstruction/f02/src/GalleryMediaSafety.php';
+        $adminController=new GalleryAdminController($controllers[13],(string)(getenv('APP_ORIGIN')?:''),$fingerprintKey,is_string($galleryStorage)?$galleryStorage:'',is_string($clamSocket)?$clamSocket:'');
+        $adminController->handle($request)->send();
+    }
+    if($request->path==='/api/v1/public/gallery'||$request->path==='/galeri'||str_starts_with($request->path,'/galeri/')||preg_match('#^/media/galeri/[a-f0-9]{32}$#D',$request->path)){
+        $storageRoot=getenv('GALLERY_PRIVATE_STORAGE');
+        // The directory and detail pages remain available even when media storage is not configured.
+        // Image resolution itself fails closed until a private absolute storage root is available.
+        if(!is_string($storageRoot)||!str_starts_with($storageRoot,DIRECTORY_SEPARATOR))$storageRoot='';
+        $galleryService=new GalleryService($controllers[13],new AuditLogger($controllers[13]));
+        $galleryController=new GalleryPublicController(
+            static fn(array $filters):array=>$galleryService->publicList($filters),
+            static fn(string $slug):?array=>$galleryService->publicDetail($slug),
+            static fn(string $id):?array=>$galleryService->resolvePublicImage($id,$storageRoot)
+        );
+        $galleryController->handle($request)->send();
+    }
+    if($request->path==='/organisasi'){
+        $directoryService=new OrmawaDirectoryService($controllers[13]);
+        $directory=new OrmawaDirectoryController(
+            static fn(array $filters):array=>$directoryService->publicList($filters),
+            static fn(string $type,string $code):?array=>$directoryService->publicDetail($type,$code)
+        );
+        $directory->handle($request)->send();
+    }
     if($request->path==='/news'||$request->path==='/announcements'||str_starts_with($request->path,'/news/')||str_starts_with($request->path,'/announcements/'))$controllers[5]->handle($request)->send();
     if($request->path==='/agenda'||str_starts_with($request->path,'/agenda/'))$controllers[7]->handle($request)->send();
     if($request->path==='/beasiswa'||str_starts_with($request->path,'/beasiswa/'))$controllers[9]->handle($request)->send();

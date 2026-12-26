@@ -1,0 +1,86 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__.'/../../rb03-16/src/Exceptions.php';
+require_once __DIR__.'/../../rb03-16/src/AuditLogger.php';
+require_once __DIR__.'/../../rb03-16/src/AuthorizationService.php';
+require_once __DIR__.'/../src/GalleryPermissionGuard.php';
+require_once __DIR__.'/../src/GalleryAdminService.php';
+require_once __DIR__.'/../src/GalleryService.php';
+
+use Simkama\F02\GalleryService;
+use Simkama\F02\GalleryAdminService;
+use Simkama\Security\AuditLogger;
+use Simkama\Security\AuthorizationDenied;
+
+$host=getenv('DB_HOST')?:'127.0.0.1';
+$name=getenv('DB_NAME')?:'simkama_f02_test';
+$user=getenv('DB_USER')?:'root';
+$pass=getenv('DB_PASSWORD')?:'root';
+$port=getenv('DB_PORT')?:'3306';
+$pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);
+
+$pdo->exec("INSERT INTO galeri_kategori(slug,nama,status,sort_order,created_at,updated_at) VALUES ('kegiatan-kampus','Kegiatan Kampus','ACTIVE',1,UTC_TIMESTAMP(),UTC_TIMESTAMP())");
+$category=(int)$pdo->lastInsertId();
+$insertDoc=$pdo->prepare("INSERT INTO dokumen_lampiran(owner_type,owner_id,original_name,storage_key,mime_type,size_bytes,checksum_sha256,classification,scan_status,uploaded_by_user_id) VALUES ('GALERI_FOTO',:owner,'foto.webp','".str_repeat('a',48).".webp','image/webp',4,:hash,'PUBLIC',:scan,1)");
+$hash=hash('sha256','test');
+$insertDoc->execute(['owner'=>0,'hash'=>$hash,'scan'=>'CLEAN']);$docClean=(int)$pdo->lastInsertId();
+$insertDoc->execute(['owner'=>0,'hash'=>$hash,'scan'=>'PENDING']);$docPending=(int)$pdo->lastInsertId();
+$pdo->exec("INSERT INTO dokumen_lampiran(owner_type,owner_id,original_name,storage_key,mime_type,size_bytes,checksum_sha256,classification,scan_status,uploaded_by_user_id) VALUES ('GALERI_FOTO',0,'internal.webp','".str_repeat('d',48).".webp','image/webp',4,'".$hash."','INTERNAL','CLEAN',1)");
+$docInternal=(int)$pdo->lastInsertId();
+$insertPhoto=$pdo->prepare("INSERT INTO galeri_foto(public_id,slug,kategori_id,dokumen_lampiran_id,judul,tanggal_kegiatan,deskripsi,alt_text,publication_status,sort_order,published_at,unpublished_at,created_by_user_id,updated_by_user_id,created_at,updated_at) VALUES (:public,:slug,:category,:doc,:title,'2026-12-20','Deskripsi kegiatan','Mahasiswa mengikuti kegiatan kampus','PUBLISHED',:sort,UTC_TIMESTAMP(),NULL,1,1,UTC_TIMESTAMP(),UTC_TIMESTAMP())");
+$insertPhoto->execute(['public'=>str_repeat('b',32),'slug'=>'kegiatan-kampus-2026','category'=>$category,'doc'=>$docClean,'title'=>'Kegiatan Kampus 2026','sort'=>1]);
+$photoId=(int)$pdo->lastInsertId();
+$pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute(['id'=>$photoId,'doc'=>$docClean]);
+$insertPhoto->execute(['public'=>str_repeat('c',32),'slug'=>'foto-pending-scan','category'=>$category,'doc'=>$docPending,'title'=>'Tidak boleh tampil','sort'=>2]);
+$pendingId=(int)$pdo->lastInsertId();
+$pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute(['id'=>$pendingId,'doc'=>$docPending]);
+$insertPhoto->execute(['public'=>str_repeat('d',32),'slug'=>'foto-internal','category'=>$category,'doc'=>$docInternal,'title'=>'Tidak untuk publik','sort'=>3]);
+$internalId=(int)$pdo->lastInsertId();
+$pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute(['id'=>$internalId,'doc'=>$docInternal]);
+
+// Isolated test grants only: Super Admin and another role both have permission rows,
+// but only Super Admin with exact active GLOBAL_TECHNICAL scope may administer gallery.
+$pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 1,id FROM iam_permission");
+$pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 2,id FROM iam_permission");
+$pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2),(3,2,UTC_TIMESTAMP(),'ACTIVE',2),(4,1,UTC_TIMESTAMP(),'ACTIVE',2),(5,1,UTC_TIMESTAMP(),'ACTIVE',2),(5,2,UTC_TIMESTAMP(),'ACTIVE',2)");
+$assignmentRows=$pdo->query("SELECT a.id,a.user_id,r.kode_peran FROM iam_penugasan_peran a JOIN iam_peran r ON r.id=a.role_id ORDER BY a.id")->fetchAll(PDO::FETCH_ASSOC);
+$assignmentIds=[];
+foreach($assignmentRows as $row)$assignmentIds[$row['user_id'].'|'.$row['kode_peran']]=(int)$row['id'];
+foreach([2=>'SUPER_ADMIN',3=>'OPERATOR_ORMAWA',5=>'OPERATOR_ORMAWA'] as $userId=>$roleCode){
+    $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'GLOBAL_TECHNICAL','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignmentIds[$userId.'|'.$roleCode]]);
+}
+
+$service=new GalleryService($pdo,new AuditLogger($pdo));
+$admin=GalleryAdminService::fromPdo($pdo);
+$list=$service->publicList();
+if(count($list['items'])!==1||$list['items'][0]['slug']!=='kegiatan-kampus-2026')throw new RuntimeException('Published gallery projection did not fail closed for pending scan.');
+if($service->publicDetail('foto-pending-scan')!==null)throw new RuntimeException('Pending scan detail was exposed.');
+if($service->publicDetail('foto-internal')!==null)throw new RuntimeException('Internal gallery media was exposed.');
+$pdo->prepare("UPDATE dokumen_lampiran SET storage_key='../etc/passwd' WHERE id=:id")->execute(['id'=>$docClean]);
+if($service->resolvePublicImage(str_repeat('b',32),sys_get_temp_dir())!==null)throw new RuntimeException('Path traversal media key was accepted.');
+$pdo->prepare("UPDATE dokumen_lampiran SET storage_key=:key WHERE id=:id")->execute(['key'=>str_repeat('a',48).'.webp','id'=>$docClean]);
+
+foreach([1,3,4,5] as $deniedUser){
+    $denied=false;try{$admin->listCategories($deniedUser);}catch(AuthorizationDenied $e){$denied=true;}
+    if(!$denied)throw new RuntimeException('Gallery admin access was granted to a user without the exact Super Admin role and active GLOBAL_TECHNICAL scope.');
+}
+$catId=$admin->saveCategory(2,['nama'=>'Workshop','slug'=>'workshop','status'=>'ACTIVE']);
+if($catId<1)throw new RuntimeException('Super Admin category create failed.');
+$admin->updatePhoto(2,$photoId,['judul'=>'Judul diperbarui','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$category,'deskripsi'=>'Deskripsi diperbarui','alt_text'=>'Foto kegiatan mahasiswa']);
+$preview=$admin->preview(2,$photoId);if($preview['judul']!=='Judul diperbarui')throw new RuntimeException('Gallery preview did not return updated metadata.');
+if($preview['deskripsi']!=='Deskripsi diperbarui')throw new RuntimeException('Gallery edit projection lost the existing description.');
+$inactiveCategory=$admin->saveCategory(2,['nama'=>'Arsip','slug'=>'arsip','status'=>'INACTIVE']);
+$inactiveRejected=false;try{$admin->updatePhoto(2,$photoId,['judul'=>'Invalid category','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$inactiveCategory,'deskripsi'=>'','alt_text'=>'Foto kegiatan mahasiswa']);}catch(RuntimeException $e){$inactiveRejected=true;}
+if(!$inactiveRejected)throw new RuntimeException('Gallery photo was allowed to reference an inactive category.');
+$admin->reorder(2,[$pendingId,$photoId]);
+$admin->reorder(2,[$pendingId,$photoId]);
+$service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
+$admin->deletePhoto(2,$photoId);
+if($service->publicDetail('kegiatan-kampus-2026')!==null)throw new RuntimeException('Unpublished gallery photo remained public.');
+$classification=$pdo->query("SELECT d.classification FROM dokumen_lampiran d WHERE d.id=".(int)$docClean)->fetchColumn();
+if($classification!=='INTERNAL')throw new RuntimeException('Unpublished gallery media remained classified as PUBLIC.');
+$history=(int)$pdo->query("SELECT COUNT(*) FROM workflow_riwayat_status WHERE object_type='GALERI_FOTO'")->fetchColumn();
+$audit=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code='GALLERY_PUBLICATION_CHANGED'")->fetchColumn();
+if($history!==1||$audit!==1)throw new RuntimeException('Gallery lifecycle audit/history not recorded.');
+echo "F02-P05 gallery MySQL published-only, Super Admin role, exact scope, CRUD, preview, reorder and audit tests PASS\n";
