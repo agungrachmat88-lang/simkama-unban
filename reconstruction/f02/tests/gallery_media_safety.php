@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/GalleryMediaSafety.php';
 
-use Simkama\\F02\\ClamAvInstreamScanner;
-use Simkama\\F02\\GalleryImageValidator;
-use Simkama\\F02\\GalleryScanResult;
+use Simkama\F02\ClamAvInstreamScanner;
+use Simkama\F02\GalleryImageValidator;
+use Simkama\F02\GalleryScanResult;
 
 function check(bool $condition, string $message): void
 {
@@ -31,7 +31,7 @@ try {
     $clam = new ClamAvInstreamScanner('unix:///nonexistent/simkama-clamd.sock', 1);
     check($clam->scan($tmp)->status === GalleryScanResult::ERROR, 'Unavailable scanner did not fail closed.');
 
-    echo "F02-P05 gallery media safety tests PASS\\n";
+    echo "F02-P05 gallery media safety tests PASS\n";
 } finally {
     @unlink($tmp);
 }
