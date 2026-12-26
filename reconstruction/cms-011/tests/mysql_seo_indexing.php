@@ -5,8 +5,8 @@ require_once __DIR__ . '/../../rb03-19/src/HttpRequest.php';
 require_once __DIR__ . '/../../rb03-19/src/HttpResponse.php';
 require_once __DIR__ . '/../src/CmsSeoPublicController.php';
 
-use Simkama\\Cms011\\CmsSeoPublicController;
-use Simkama\\Http\\HttpRequest;
+use Simkama\Cms011\CmsSeoPublicController;
+use Simkama\Http\HttpRequest;
 
 $host = getenv('DB_HOST') ?: '127.0.0.1';
 $name = getenv('DB_NAME') ?: 'simkama_cms011_test';
