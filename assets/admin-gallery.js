@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=s=>document.querySelector(s);
-let csrf='',permissions={},photos=[];
+let csrf='',permissions={},photos=[],categories=[];
 const notice=(msg,type='success')=>{const n=$('#notice');n.textContent=msg;n.className=type;};
 const request=async(url,options={})=>{
  const headers={...(options.headers||{})};
@@ -21,7 +21,7 @@ const loadSession=async()=>{
  requirePermission('CMS_GALLERY_READ');
 };
 const loadCategories=async()=>{
- const d=await request('/api/v1/cms/gallery/categories');
+ const d=await request('/api/v1/cms/gallery/categories');categories=d.items||[];
  $('#categories').innerHTML=d.items.length?d.items.map(c=>'<span class="category">'+esc(c.nama)+' · '+esc(c.status)+' <button type="button" data-edit-category="'+c.id+'" class="secondary">Edit</button></span>').join(''):'<p class="empty">Belum ada kategori.</p>';
  $('#upload-category').innerHTML='<option value="">Pilih kategori</option>'+d.items.filter(c=>c.status==='ACTIVE').map(c=>'<option value="'+c.id+'">'+esc(c.nama)+'</option>').join('');
 };
@@ -50,7 +50,7 @@ $('#photos').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  try{
   if(b.dataset.up!==undefined||b.dataset.down!==undefined){const i=Number(b.dataset.up??b.dataset.down),j=b.dataset.up!==undefined?i-1:i+1;if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]];renderOrder();return;}
-  if(b.dataset.edit){requirePermission('CMS_GALLERY_EDIT');const p=photos.find(x=>Number(x.id)===Number(b.dataset.edit));if(!p)return;const judul=prompt('Judul foto:',p.judul);if(judul===null)return;const alt_text=prompt('Alt text:',p.alt_text);if(alt_text===null)return;const tanggal_kegiatan=prompt('Tanggal YYYY-MM-DD:',p.tanggal_kegiatan);if(tanggal_kegiatan===null)return;const deskripsi=prompt('Deskripsi:',p.deskripsi||'');if(deskripsi===null)return;await request('/api/v1/cms/gallery/photos/'+p.id,{method:'PUT',body:JSON.stringify({judul,alt_text,tanggal_kegiatan,deskripsi,kategori_id:Number(p.kategori_id)})});await loadPhotos();notice('Data foto diperbarui.');}
+  if(b.dataset.edit){requirePermission('CMS_GALLERY_EDIT');const p=photos.find(x=>Number(x.id)===Number(b.dataset.edit));if(!p)return;const judul=prompt('Judul foto:',p.judul);if(judul===null)return;const alt_text=prompt('Alt text:',p.alt_text);if(alt_text===null)return;const tanggal_kegiatan=prompt('Tanggal YYYY-MM-DD:',p.tanggal_kegiatan);if(tanggal_kegiatan===null)return;const deskripsi=prompt('Deskripsi:',p.deskripsi||'');if(deskripsi===null)return;const categoryOptions=categories.filter(x=>x.status==='ACTIVE').map(x=>x.id+': '+x.nama).join('\\n');const kategori_id=Number(prompt('ID kategori aktif:\\n'+categoryOptions,String(p.kategori_id)));if(!categories.some(x=>x.status==='ACTIVE'&&Number(x.id)===kategori_id))throw new Error('Kategori aktif tidak valid.');await request('/api/v1/cms/gallery/photos/'+p.id,{method:'PUT',body:JSON.stringify({judul,alt_text,tanggal_kegiatan,deskripsi,kategori_id})});await loadPhotos();notice('Data foto diperbarui.');}
   if(b.dataset.preview){requirePermission('CMS_GALLERY_PREVIEW');const p=await request('/api/v1/cms/gallery/photos/'+b.dataset.preview+'/preview');$('#preview-content').innerHTML='<h2>'+esc(p.judul)+'</h2><p>'+esc(p.kategori_nama)+' · '+esc(p.tanggal_kegiatan)+' · '+esc(p.publication_status)+'</p><img style="display:block;max-width:100%;max-height:65vh;object-fit:contain" src="/api/v1/cms/gallery/photos/'+p.id+'/image" alt="'+esc(p.alt_text)+'"><p>'+esc(p.deskripsi||'')+'</p><small>Alt text: '+esc(p.alt_text)+'</small>';$('#preview-dialog').showModal();}
   if(b.dataset.history){requirePermission('CMS_GALLERY_READ');const h=await request('/api/v1/cms/gallery/photos/'+b.dataset.history+'/history');alert('RIWAYAT PERUBAHAN\n'+(h.items||[]).map(x=>x.event_at+' · '+x.event_code+' · '+x.metadata).join('\n'));}
   if(b.dataset.publish||b.dataset.unpublish){requirePermission('CMS_GALLERY_PUBLISH');const id=b.dataset.publish||b.dataset.unpublish;const action=b.dataset.publish?'publish':'unpublish';if(!confirm(action==='publish'?'Terbitkan foto ini?':'Tarik foto ini dari publikasi?'))return;await request('/api/v1/cms/gallery/photos/'+id+'/'+action,{method:'POST',body:'{}'});await loadPhotos();notice(action==='publish'?'Foto diterbitkan.':'Publikasi foto ditarik.');}
