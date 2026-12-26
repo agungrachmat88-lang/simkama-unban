@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-BASE="https://simkama.example.test"
-RESOLVE=(--resolve simkama.example.test:443:127.0.0.1 --insecure --silent --show-error)
+HTTPS_PORT="${HTTPS_PORT:-443}"
+ORIGIN="https://simkama.example.test"
+if [[ "$HTTPS_PORT" != "443" ]]; then ORIGIN="$ORIGIN:$HTTPS_PORT"; fi
+BASE="$ORIGIN"
+RESOLVE=(--resolve "simkama.example.test:$HTTPS_PORT:127.0.0.1" --insecure --silent --show-error)
 FIXTURES="dist/rb03-31/fixtures.json"
 PASS=0
 FAIL=0
@@ -29,8 +32,8 @@ login() {
   touch "$jar"
   local code
   code="$(curl "${RESOLVE[@]}" -c "$jar" -b "$jar" -o "$response" -w '%{http_code}' \
-    -H 'Origin: https://simkama.example.test' -H 'Content-Type: application/json' \
-    -d "{\"username\":\"$username\",\"password\":\"Synthetic-RB031!\"}" \
+    -H "Origin: $ORIGIN" -H 'Content-Type: application/json' \
+    -d "{\\"username\\":\\"$username\\",\\"password\\":\\"Synthetic-RB031!\\"}" \
     "$BASE/api/v1/auth/login")"
   if ! check_status "$name login" 200 "$code" >&2; then return 1; fi
   jq -e '.authenticated == true and (.csrf_token|length == 64)' "$response" >/dev/null
@@ -40,7 +43,7 @@ login() {
 post_json() {
   local name="$1" jar="$2" csrf="$3" path="$4" body="$5" expected="$6" idempotency="${7:-}"
   local args=("${RESOLVE[@]}" -b "$jar" -c "$jar" -o "/tmp/rb031-$name.json" -w '%{http_code}'
-    -H 'Origin: https://simkama.example.test' -H 'Content-Type: application/json' -H "X-CSRF-Token: $csrf")
+    -H "Origin: $ORIGIN" -H 'Content-Type: application/json' -H "X-CSRF-Token: $csrf")
   if [[ -n "$idempotency" ]]; then args+=(-H "Idempotency-Key: $idempotency"); fi
   local code
   code="$(curl "${args[@]}" -d "$body" "$BASE$path")"
