@@ -47,7 +47,7 @@ CREATE TABLE galeri_foto (
 
 -- Permission catalog only. No role grants or data scopes are created here.
 INSERT INTO iam_permission (kode_permission,nama_permission,domain,deskripsi)
-SELECT v.kode,v.nama,'CMS','Akses galeri sesuai penugasan peran aktif dan cakupan data SYSTEM.'
+SELECT v.kode,v.nama,'CMS','Akses galeri sesuai penugasan peran aktif dan cakupan data GLOBAL_TECHNICAL.'
 FROM (
  SELECT 'CMS_GALLERY_READ' AS kode,'Read gallery' AS nama UNION ALL
  SELECT 'CMS_GALLERY_CREATE','Create gallery content' UNION ALL
