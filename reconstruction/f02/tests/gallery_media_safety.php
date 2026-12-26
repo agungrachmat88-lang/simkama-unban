@@ -28,6 +28,23 @@ try {
     imagedestroy($fixtureImage);
 
     $validator = new GalleryImageValidator();
+    // Exercise the declared pixel ceiling from PNG headers without allocating a huge bitmap.
+    $dimensionFixture = tempnam(sys_get_temp_dir(), 'simkama-gallery-dimensions-');
+    if (!is_string($dimensionFixture)) throw new RuntimeException('Cannot create dimension fixture.');
+    try {
+        $pngHeader = static function (int $width, int $height): string {
+            return "\\x89PNG\\r\\n\\x1a\\n" . pack('N',13) . 'IHDR'
+                . pack('N',$width) . pack('N',$height) . chr(8) . chr(2) . chr(0) . chr(0) . chr(0) . pack('N',0);
+        };
+        file_put_contents($dimensionFixture, $pngHeader(4000,2000));
+        $atPixelLimit = $validator->inspect($dimensionFixture,'limit.png');
+        check($atPixelLimit['width'] * $atPixelLimit['height'] === GalleryImageValidator::MAX_PIXELS, 'Maximum pixel boundary was not accepted.');
+        file_put_contents($dimensionFixture, $pngHeader(4001,2000));
+        $pixelLimitRejected = false;
+        try { $validator->inspect($dimensionFixture,'over-limit.png'); } catch (RuntimeException $e) { $pixelLimitRejected = true; }
+        check($pixelLimitRejected, 'Image exceeding the memory-safe pixel ceiling was not rejected.');
+    } finally { @unlink($dimensionFixture); }
+
     $meta = $validator->inspect($tmp, 'test.png');
     check($meta['mime_type'] === 'image/png', 'PNG MIME validation failed.');
     check($meta['width'] === 2 && $meta['height'] === 2, 'PNG dimensions validation failed.');
