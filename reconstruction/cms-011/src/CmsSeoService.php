@@ -94,7 +94,7 @@ final class CmsSeoService
             );
             $snapshot->execute(['version' => $version, 'actor' => $actorId, 'page_id' => $pageId]);
             if ($snapshot->rowCount() !== 1) {
-                throw new \\RuntimeException('SEO revision snapshot was not persisted.');
+                throw new \RuntimeException('SEO revision snapshot was not persisted.');
             }
             $this->audit->record($actorId, 'CMS_PAGE_SEO_UPDATED', 'cms_page', $pageId, [], $ip);
             $this->pdo->commit();
