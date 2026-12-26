@@ -63,7 +63,7 @@ $insert->execute(['expired-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time(
 $insert->execute(['future-page','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()+3600),null]);
 $insert->execute(['published-news','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
 $insert->execute(['noindex-page','FAQ','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
-$pdo->exec("INSERT INTO cms_page_seo(page_id,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,'/public/canonical-page',1,1,1,NOW() FROM cms_page WHERE slug='public-page'");
+$pdo->exec("INSERT INTO cms_page_seo(page_id,seo_title,seo_description,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,'Public SEO Title','Public SEO Description','/public/canonical-page',1,1,1,NOW() FROM cms_page WHERE slug='public-page'");
 $pdo->exec("INSERT INTO cms_page_seo(page_id,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,0,1,1,NOW() FROM cms_page WHERE slug='noindex-page'");
 $pdo->exec("INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at,seo_title_snapshot,seo_description_snapshot,canonical_path_snapshot,robots_index_snapshot,robots_follow_snapshot)
  SELECT p.id,1,p.slug,p.slug,NULL,'body',p.status,1,'SEO metadata updated',NOW(),s.seo_title,s.seo_description,s.canonical_path,s.robots_index,s.robots_follow
@@ -78,7 +78,7 @@ $checks['sitemap returns XML'] = $map->status === 200 && str_contains($map->head
 $revisionColumns = $pdo->query("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='cms_content_revision' AND column_name IN ('seo_title_snapshot','seo_description_snapshot','canonical_path_snapshot','robots_index_snapshot','robots_follow_snapshot')")->fetchColumn();
 $checks['revision migration adds all five SEO snapshot fields'] = (int)$revisionColumns === 5;
 $revision = $pdo->query("SELECT seo_title_snapshot,seo_description_snapshot,canonical_path_snapshot,robots_index_snapshot,robots_follow_snapshot FROM cms_content_revision WHERE page_id=(SELECT id FROM cms_page WHERE slug='public-page') AND version_no=1")->fetch(PDO::FETCH_ASSOC);
-$checks['revision snapshot retains SEO metadata and robots directives'] = is_array($revision) && $revision['seo_title_snapshot'] === null && $revision['canonical_path_snapshot'] === '/public/canonical-page' && (int)$revision['robots_index_snapshot'] === 1 && (int)$revision['robots_follow_snapshot'] === 1;
+$checks['revision snapshot retains SEO metadata and robots directives'] = is_array($revision) && $revision['seo_title_snapshot'] === 'Public SEO Title' && $revision['seo_description_snapshot'] === 'Public SEO Description' && $revision['canonical_path_snapshot'] === '/public/canonical-page' && (int)$revision['robots_index_snapshot'] === 1 && (int)$revision['robots_follow_snapshot'] === 1;
 $checks['sitemap contains currently published page'] = str_contains($map->body,'https://simkama.example.ac.id/public/canonical-page');
 $checks['sitemap uses editorial route mapping'] = str_contains($map->body,'https://simkama.example.ac.id/news/published-news');
 $checks['sitemap excludes draft'] = !str_contains($map->body,'draft-page');
