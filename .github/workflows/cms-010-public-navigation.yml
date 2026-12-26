@@ -33,6 +33,10 @@ on:
       - 'assets/admin.js'
       - '.github/workflows/cms-010-public-navigation.yml'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   php-contract:
     runs-on: ubuntu-latest

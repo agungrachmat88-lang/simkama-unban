@@ -218,6 +218,45 @@ final class CmsPageService
 
 
     /** Public published-only FAQ directory using the existing CMS page records. */
+    /** Public published-only directory for PROFILE or SERVICE pages; reuses the shared CMS page lifecycle. */
+    public function publicDirectoryList(string $type,array $filters=[]):array
+    {
+        if(!in_array($type,['PROFILE','SERVICE'],true))throw new CmsPageNotFound();
+        $search=$filters['search']??'';
+        $page=$filters['page']??1;
+        $pageSize=$filters['page_size']??10;
+        if(!is_string($search)||strlen($search)>100||preg_match('//u',$search)!==1)throw new CmsPageValidation('Invalid search.');
+        if(is_string($page)&&preg_match('/^[1-9][0-9]{0,4}$/D',$page))$page=(int)$page;
+        if(is_string($pageSize)&&preg_match('/^[1-9][0-9]{0,2}$/D',$pageSize))$pageSize=(int)$pageSize;
+        if(!is_int($page)||$page<1||$page>10000||!is_int($pageSize)||$pageSize<1||$pageSize>50)throw new CmsPageValidation('Invalid pagination.');
+        $where="page_type=:type AND status='PUBLISHED' AND published_at<=NOW() AND (valid_until IS NULL OR valid_until>NOW())";
+        $params=['type'=>$type];
+        if(trim($search)!==''){
+            $escaped=str_replace(['!','%','_'],['!!','!%','!_'],trim($search));
+            $where.=" AND (title LIKE :search_title ESCAPE '!' OR summary LIKE :search_summary ESCAPE '!')";
+            $params['search_title']='%'.$escaped.'%';
+            $params['search_summary']='%'.$escaped.'%';
+        }
+        $count=$this->pdo->prepare("SELECT COUNT(*) FROM cms_page WHERE {$where}");
+        foreach($params as $key=>$value)$count->bindValue(':'.$key,$value,PDO::PARAM_STR);
+        $count->execute();
+        $total=(int)$count->fetchColumn();
+        $offset=($page-1)*$pageSize;
+        $query=$this->pdo->prepare("SELECT slug,title,summary,category,published_at FROM cms_page WHERE {$where} ORDER BY published_at DESC,id DESC LIMIT :limit OFFSET :offset");
+        foreach($params as $key=>$value)$query->bindValue(':'.$key,$value,PDO::PARAM_STR);
+        $query->bindValue(':limit',$pageSize,PDO::PARAM_INT);
+        $query->bindValue(':offset',$offset,PDO::PARAM_INT);
+        $query->execute();
+        $items=[];
+        foreach($query->fetchAll(PDO::FETCH_ASSOC) as $row)$items[]=[
+            'slug'=>(string)$row['slug'],'title'=>(string)$row['title'],
+            'summary'=>$row['summary']===null?null:(string)$row['summary'],
+            'category'=>$row['category']===null?null:(string)$row['category'],
+            'published_at'=>(string)$row['published_at']
+        ];
+        return ['items'=>$items,'page'=>$page,'page_size'=>$pageSize,'total'=>$total,'page_count'=>(int)ceil($total/$pageSize)];
+    }
+
     public function publicFaqList(array $filters=[]):array
     {
         $search=$filters['search']??'';

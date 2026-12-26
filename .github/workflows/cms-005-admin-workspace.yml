@@ -18,6 +18,10 @@ on:
       - 'assets/style.css'
       - 'index.html'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   php-contract:
     runs-on: ubuntu-latest

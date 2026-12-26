@@ -45,6 +45,7 @@
     byId('nav-events').hidden = !has('CMS_EVENT_READ');
     byId('nav-scholarships').hidden = !has('CMS_SCHOLARSHIP_READ');
     byId('nav-navigation').hidden = !has('CMS_NAVIGATION_READ');
+    byId('nav-gallery').hidden = !has('CMS_GALLERY_READ');
     const any = has('CMS_DASHBOARD_VIEW') || has('CMS_PAGE_READ') || has('CMS_NEWS_READ') || has('CMS_ANNOUNCEMENT_READ') || has('CMS_EVENT_READ') || has('CMS_SCHOLARSHIP_READ') || has('CMS_NAVIGATION_READ');
     if (!any) { showView('no-access-view'); return; }
     if (has('CMS_DASHBOARD_VIEW')) { showView('dashboard-view'); return; }
