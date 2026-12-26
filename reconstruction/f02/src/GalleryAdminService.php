@@ -103,7 +103,7 @@ final class GalleryAdminService
     public function preview(int $actor, int $id): array
     {
         $this->allow($actor,'CMS_GALLERY_PREVIEW');
-        $q=$this->pdo->prepare("SELECT f.id,f.public_id,f.slug,f.judul,f.tanggal_kegiatan,f.deskripsi,f.alt_text,f.publication_status,c.nama AS kategori_nama,d.scan_status,d.classification FROM galeri_foto f JOIN galeri_kategori c ON c.id=f.kategori_id JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id WHERE f.id=:id");
+        $q=$this->pdo->prepare("SELECT f.id,f.public_id,f.slug,f.judul,f.tanggal_kegiatan,f.deskripsi,f.alt_text,f.publication_status,c.nama AS kategori_nama,d.scan_status,d.classification FROM galeri_foto f JOIN galeri_kategori c ON c.id=f.kategori_id JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id WHERE f.id=:id AND f.publication_status<>'DELETED'");
         $q->execute(['id'=>$id]);$row=$q->fetch(PDO::FETCH_ASSOC);
         if(!$row)throw new RuntimeException('Gallery photo not found.');
         return $row;
