@@ -190,6 +190,7 @@ jobs:
           grep -q "path==='/prestasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/galeri'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "/api/v1/cms/gallery" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "/api/v1/public/gallery" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q 'href="/galeri"' dist/rb03-29/htdocs/index.html
           grep -q 'href="/organisasi"' index.html
 
