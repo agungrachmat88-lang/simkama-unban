@@ -22,6 +22,7 @@ on:
       - 'admin-gallery.html'
       - 'assets/admin-gallery.css'
       - 'assets/admin-gallery.js'
+      - 'reconstruction/f02/tests/gallery_admin_browser.spec.js'
       - 'reconstruction/rb03-29/build_package.sh'
       - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
       - 'reconstruction/f02/src/GalleryPublicController.php'
@@ -59,6 +60,8 @@ jobs:
           php -l reconstruction/f02/src/GalleryAdminController.php
           php -l reconstruction/f02/src/GalleryPublicController.php
           php -l reconstruction/f02/tests/mysql_gallery_directory.php
+          node --check assets/admin-gallery.js
+          node --check reconstruction/f02/tests/gallery_admin_browser.spec.js
           php -l reconstruction/f02/tests/gallery_media_safety.php
           php -l reconstruction/f02/tests/achievement_http_contract.php
           node --check reconstruction/f02/tests/achievement_browser.spec.js
@@ -146,6 +149,7 @@ jobs:
           test -f dist/rb03-29/htdocs/admin-gallery.html
           test -f dist/rb03-29/htdocs/assets/admin-gallery.css
           test -f dist/rb03-29/htdocs/assets/admin-gallery.js
+          node --check dist/rb03-29/htdocs/assets/admin-gallery.js
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPublicController.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/mysql_gallery_directory.php
@@ -251,6 +255,33 @@ jobs:
         with:
           name: f02-p02-service-browser-evidence
           path: artifacts/f02-p02-service-*.png
+          if-no-files-found: error
+          retention-days: 90
+
+  gallery-admin-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run gallery admin desktop, tablet and mobile checks
+        run: |
+          mkdir -p artifacts
+          node reconstruction/f02/tests/gallery_admin_browser.spec.js
+      - name: Archive gallery admin evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: f02-p05-gallery-admin-browser-evidence
+          path: artifacts/f02-p05-gallery-admin-*.png
           if-no-files-found: error
           retention-days: 90
 
