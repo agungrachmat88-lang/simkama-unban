@@ -11,6 +11,9 @@ use Simkama\F02\OrmawaDirectoryController;
 use Simkama\F02\OrmawaDirectoryService;
 use Simkama\F02\AchievementDirectoryService;
 use Simkama\F02\AchievementDirectoryController;
+use Simkama\F02\GalleryService;
+use Simkama\F02\GalleryPublicController;
+use Simkama\Security\AuditLogger;
 use Simkama\Cms\CmsPageHttpController;
 use Simkama\Cms004\CmsPublicPageController;
 use Simkama\Cms006\CmsEditorialPublicController;
@@ -73,6 +76,19 @@ try{
             static fn(string $slug):?array=>$achievementService->publicDetail($slug)
         );
         $achievementController->handle($request)->send();
+    }
+    if($request->path==='/galeri'||str_starts_with($request->path,'/galeri/')||preg_match('#^/media/galeri/[a-f0-9]{32}$#D',$request->path)){
+        $storageRoot=getenv('GALLERY_PRIVATE_STORAGE');
+        if(!is_string($storageRoot)||$storageRoot===''||!str_starts_with($storageRoot,DIRECTORY_SEPARATOR)||str_starts_with($storageRoot,$root.'/reconstruction/rb03-29/package/htdocs')){
+            HttpResponse::json(503,['error'=>'service_unavailable'])->send();
+        }
+        $galleryService=new GalleryService($controllers[12],new AuditLogger($controllers[12]));
+        $galleryController=new GalleryPublicController(
+            static fn(array $filters):array=>$galleryService->publicList($filters),
+            static fn(string $slug):?array=>$galleryService->publicDetail($slug),
+            static fn(string $id):?array=>$galleryService->resolvePublicImage($id,$storageRoot)
+        );
+        $galleryController->handle($request)->send();
     }
     if($request->path==='/organisasi'){
         $directoryService=new OrmawaDirectoryService($controllers[12]);
