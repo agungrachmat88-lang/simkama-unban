@@ -32,8 +32,8 @@ final class GalleryUploadService
             || !is_uploaded_file($file['tmp_name']) || !is_string($file['name'] ?? null)) {
             throw new RuntimeException('Invalid upload request.');
         }
-        $title = trim($title); $altText = trim($altText);
-        if ($title === '' || strlen($title) > 180 || $altText === '' || strlen($altText) > 250
+        $title = trim($title); $altText = trim($altText); $description = trim($description);
+        if ($title === '' || mb_strlen($title) > 180 || $altText === '' || mb_strlen($altText) > 250 || mb_strlen($description) > 5000
             || !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date)) {
             throw new RuntimeException('Invalid gallery metadata.');
         }
