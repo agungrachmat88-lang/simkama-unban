@@ -110,7 +110,7 @@ final class GalleryService
         if ($photoId < 1 || $actorId < 1 || !in_array($status, ['PUBLISHED','UNPUBLISHED','DRAFT'], true)) {
             throw new InvalidArgumentException('Invalid gallery lifecycle request.');
         }
-        (new \\Simkama\\Security\\AuthorizationService($this->pdo))->require($actorId,'CMS_GALLERY_PUBLISH','SYSTEM','SYSTEM',1);
+        (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actorId,'CMS_GALLERY_PUBLISH');
         $this->pdo->beginTransaction();
         try {
             $lock = $this->pdo->prepare('SELECT publication_status FROM galeri_foto WHERE id=:id FOR UPDATE');
