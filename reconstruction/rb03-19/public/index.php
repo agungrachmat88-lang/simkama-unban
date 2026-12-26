@@ -89,7 +89,7 @@ try{
         $adminController=new GalleryAdminController($controllers[12],(string)(getenv('APP_ORIGIN')?:''),$fingerprintKey,is_string($galleryStorage)?$galleryStorage:'',is_string($clamSocket)?$clamSocket:'');
         $adminController->handle($request)->send();
     }
-    if($request->path==='/galeri'||str_starts_with($request->path,'/galeri/')||preg_match('#^/media/galeri/[a-f0-9]{32}$#D',$request->path)){
+    if($request->path==='/api/v1/public/gallery'||$request->path==='/galeri'||str_starts_with($request->path,'/galeri/')||preg_match('#^/media/galeri/[a-f0-9]{32}$#D',$request->path)){
         $storageRoot=getenv('GALLERY_PRIVATE_STORAGE');
         // The directory and detail pages remain available even when media storage is not configured.
         // Image resolution itself fails closed until a private absolute storage root is available.
