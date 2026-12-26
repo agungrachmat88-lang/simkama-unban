@@ -166,3 +166,10 @@ The additional review found and corrected these defects:
 **IAM policy exception requiring formal confirmation:** the owner-approved gallery requirement names Super Admin as the operator for content CRUD and publication. The separate IAM-001 baseline describes Super Admin as technical-only and excludes routine content decisions; it also names GLOBAL_TECHNICAL as the Super Admin scope. This implementation follows the explicit gallery requirement at product-design level, but institutional authorization for Super Admin to make gallery publication decisions must be confirmed before production provisioning. Do not silently broaden the role or create production grants.
 
 **Latest state:** corrections are committed on the existing F-02 branch. GitHub Actions has created current-head validation runs, but they remain QUEUED; no PASS or screenshot artifact is claimed. Live runtime storage, ClamAV service configuration and institutional permission/scope provisioning remain unverified. P05 remains **OPEN / NOT ACCEPTED**.
+
+
+## 15. Homepage gallery integration — 2026-12-26
+
+The homepage gallery section now consumes the published-only `GET /api/v1/public/gallery` projection and renders up to four approved photos with category, activity date, alt text, and detail links. It retains a truthful empty state when no eligible photo is published or when the API is unavailable. The browser fixture now serves the homepage and static assets and checks that gallery cards and the full-gallery link render. The public gallery API is also covered by the PHP HTTP contract and fixed-package route assertion.
+
+This is an implementation addition only; its browser and CI evidence remains pending until the current-head workflow completes.
