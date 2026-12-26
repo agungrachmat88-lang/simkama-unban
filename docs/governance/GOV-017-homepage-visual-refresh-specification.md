@@ -37,6 +37,10 @@ The homepage must represent each approved CMS-001 section. A section with no eli
 | F01-H12 | Quick links to student services | Published service descriptions, requirements, steps and official route/contact | Existing verified routes only |
 | F01-H13 | FAQ preview | Published FAQ records | /faq |
 | F01-H14 | Footer and contact information | Verified public institutional contacts and legal links only | Safe empty state until approved site settings exist |
+| F01-H15 | Alumni and alumni network | Only verified and approved public alumni information | Safe empty state until source and publication approval exist |
+| F01-H16 | Public downloads | Only approved, validated public documents with source/owner and version | Safe empty state until document repository and approval are available |
+| F01-H17 | Portal-wide search | Search only indexed public/published content; exclude private, draft and restricted records | Explicit unavailable state until public search index exists |
+| F01-H18 | Student aspirations and complaints | Privacy-safe channel with approved handler, access control, retention and response procedure | Informational safe state only; no submission form until separate governance/security review |
 
 ## 4. Navigation requirements
 
@@ -57,7 +61,7 @@ Cards must accurately describe their destination. Existing verified routes are /
 
 ## 7. Scope
 
-Included: homepage content composition; accurate public navigation; homepage section anchors; responsive styles; empty-state behavior; static contract tests; revised GOV-017 specification. The homepage may link to existing public routes and must not duplicate their data.
+Included: homepage content composition; accurate public navigation; homepage section anchors; responsive styles; empty-state behavior; representation of Alumni, public downloads, portal-wide search and aspirations/complaints with explicit safe states; static contract tests; revised GOV-017 specification. The homepage may link to existing public routes and must not duplicate their data.
 
 Excluded: new backend APIs, database migrations, operational registration/application workflows, media-library backend, ORMAWA/achievement CRUD, official site settings, alumni module, production deployment, and changes to the seven-role IAM baseline. Those require separately registered work items after dependency and data-source review.
 
@@ -75,6 +79,10 @@ Excluded: new backend APIs, database migrations, operational registration/applic
 10. Static homepage contract tests pass.
 11. Existing CMS, route, PHP, package and Railway test environment behavior is unchanged by this frontend-only work item.
 12. Production remains untouched.
+13. Alumni is represented without inventing profiles or activity records.
+14. Public downloads are represented without exposing unapproved files or fabricated documents.
+15. Search is clearly marked unavailable until a public-only search index exists; no nonfunctional search form is presented as operational.
+16. Aspirations/complaints are represented without collecting submissions until privacy, access, handler, retention and response governance is approved.
 
 ## 9. Validation and acceptance record
 
