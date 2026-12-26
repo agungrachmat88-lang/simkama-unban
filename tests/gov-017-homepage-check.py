@@ -36,12 +36,17 @@ check("Image failure fallback is implemented", 'data-fallback' in html and "has-
 check("No real or fabricated student totals", all(value.strip() == "—" for _, value in stats) and "data-stat" in html)
 
 
-check("Approved public navigation sections are represented", all(f'href="#{anchor}"' in html for anchor in ["profil", "informasi", "pengembangan", "layanan", "kontak"]))
+check("Approved public navigation sections are represented", all(f'href="#{anchor}"' in html for anchor in ["profil", "informasi", "pengembangan", "alumni", "layanan", "sumber-daya", "aspirasi", "kontak"]))
 check("Organization and UKM directory has an explicit safe empty state", 'id="organisasi"' in html and "Profil organisasi akan ditampilkan" in html)
 check("Achievement showcase is verification-gated", 'id="prestasi"' in html and "setelah diverifikasi" in html)
 check("Gallery preview has a publication-gated empty state", 'id="galeri"' in html and "setelah diunggah, diperiksa, dan dipublikasikan" in html)
 check("Scholarship information remains linked to existing public route", 'id="beasiswa"' in html and 'href="/beasiswa"' in html)
 check("Contact information is not fabricated", 'id="kontak"' in html and "belum dipublikasikan" in html)
+check("Alumni feature has a verified-publication empty state", 'id="alumni"' in html and "Informasi alumni belum dipublikasikan" in html)
+check("Public downloads are not fabricated or exposed", 'id="unduhan"' in html and "Belum ada dokumen publik" in html)
+check("Portal search is explicitly unavailable until a public index exists", 'id="pencarian"' in html and "Pencarian belum diaktifkan" in html)
+aspiration = re.search(r'<section[^>]*id="aspirasi"[^>]*>[\\s\\S]*?</section>', html)
+check("Aspirations/complaints do not collect data before privacy governance", bool(aspiration) and "Kanal aspirasi belum diaktifkan" in aspiration.group(0) and "<form" not in aspiration.group(0))
 check("Service cards target verified routes or actual homepage anchors", all(href in html for href in ['href="/news"', 'href="/announcements"', 'href="/agenda"', 'href="/beasiswa"', 'href="#organisasi"', 'href="#prestasi"']))
 check("No unsupported online transaction claims", "Portal hanya menampilkan transaksi daring jika modul layanannya telah tersedia." in html)
 
