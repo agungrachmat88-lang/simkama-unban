@@ -49,6 +49,7 @@ if($catId<1)throw new RuntimeException('Super Admin category create failed.');
 $admin->updatePhoto(2,$photoId,['judul'=>'Judul diperbarui','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$category,'deskripsi'=>'Deskripsi diperbarui','alt_text'=>'Foto kegiatan mahasiswa']);
 $preview=$admin->preview(2,$photoId);if($preview['judul']!=='Judul diperbarui')throw new RuntimeException('Gallery preview did not return updated metadata.');
 $admin->reorder(2,[$pendingId,$photoId]);
+$admin->reorder(2,[$pendingId,$photoId]);
 $service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
 $admin->deletePhoto(2,$pendingId);
 if($service->publicDetail('kegiatan-kampus-2026')!==null) throw new RuntimeException('Unpublished gallery photo remained public.');
