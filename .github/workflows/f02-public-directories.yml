@@ -23,6 +23,8 @@ on:
       - 'admin-gallery.html'
       - 'assets/admin-gallery.css'
       - 'assets/admin-gallery.js'
+      - 'assets/gallery-home.js'
+      - 'assets/style.css'
       - 'reconstruction/f02/tests/gallery_admin_browser.spec.js'
       - 'reconstruction/f02/tests/gallery_public_browser.spec.js'
       - 'reconstruction/f02/tests/gallery_public_browser_router.php'
@@ -71,6 +73,7 @@ jobs:
           php -l reconstruction/f02/tests/gallery_clamav_integration.php
           node --check reconstruction/f02/tests/gallery_public_browser.spec.js
           node --check assets/admin-gallery.js
+          node --check assets/gallery-home.js
           node --check reconstruction/f02/tests/gallery_admin_browser.spec.js
           php -l reconstruction/f02/tests/gallery_media_safety.php
           php -l reconstruction/f02/tests/achievement_http_contract.php
