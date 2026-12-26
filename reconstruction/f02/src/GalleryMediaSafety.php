@@ -101,6 +101,8 @@ final class ClamAvInstreamScanner implements GalleryMalwareScanner
     }
 }
 
+final class GalleryUploadRateLimited extends RuntimeException {}
+
 /**
  * Validation helper shared by the upload endpoint and tests.
  * Decoding/re-encoding is sanitization, not a substitute for malware scanning.
