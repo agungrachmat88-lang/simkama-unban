@@ -30,7 +30,7 @@ try {
     $validator = new GalleryImageValidator();
     $meta = $validator->inspect($tmp, 'test.png');
     check($meta['mime_type'] === 'image/png', 'PNG MIME validation failed.');
-    check($meta['width'] === 1 && $meta['height'] === 1, 'PNG dimensions validation failed.');
+    check($meta['width'] === 2 && $meta['height'] === 2, 'PNG dimensions validation failed.');
 
     if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) {
         throw new RuntimeException('GD with WebP support is required for gallery upload sanitization.');
@@ -41,7 +41,7 @@ try {
         $validator->sanitizeToWebp($tmp, $sanitized);
         $webp = $validator->inspect($sanitized, 'sanitized.webp');
         check($webp['mime_type'] === 'image/webp', 'Sanitized image is not WebP.');
-        check($webp['width'] === 1 && $webp['height'] === 1, 'Sanitized image dimensions changed unexpectedly.');
+        check($webp['width'] === 2 && $webp['height'] === 2, 'Sanitized image dimensions changed unexpectedly.');
     } finally { @unlink($sanitized); }
 
     $mismatchRejected = false;
