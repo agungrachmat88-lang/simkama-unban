@@ -43,3 +43,19 @@ CREATE TABLE galeri_foto (
   CONSTRAINT fk_galeri_foto_creator FOREIGN KEY (created_by_user_id) REFERENCES iam_pengguna(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
   CONSTRAINT fk_galeri_foto_updater FOREIGN KEY (updated_by_user_id) REFERENCES iam_pengguna(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- Permission catalog only. No role grants or data scopes are created here.
+INSERT INTO iam_permission (kode_permission,nama_permission,domain,deskripsi)
+SELECT v.kode,v.nama,'CMS','Akses galeri sesuai penugasan peran aktif dan cakupan data SYSTEM.'
+FROM (
+ SELECT 'CMS_GALLERY_READ' AS kode,'Read gallery' AS nama UNION ALL
+ SELECT 'CMS_GALLERY_CREATE','Create gallery content' UNION ALL
+ SELECT 'CMS_GALLERY_EDIT','Edit gallery content' UNION ALL
+ SELECT 'CMS_GALLERY_DELETE','Delete gallery content' UNION ALL
+ SELECT 'CMS_GALLERY_PREVIEW','Preview gallery content' UNION ALL
+ SELECT 'CMS_GALLERY_PUBLISH','Publish or withdraw gallery content' UNION ALL
+ SELECT 'CMS_GALLERY_MEDIA_UPLOAD','Upload gallery media' UNION ALL
+ SELECT 'CMS_GALLERY_REORDER','Reorder gallery content'
+) v
+WHERE NOT EXISTS (SELECT 1 FROM iam_permission p WHERE p.kode_permission=v.kode);
