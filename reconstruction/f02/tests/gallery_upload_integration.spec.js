@@ -87,6 +87,7 @@ const assert = require('node:assert/strict');
   assert.equal(verified.outside_webroot,true);
   assert.equal(verified.mode,384,'private media file must be mode 0600');
   assert.equal(verified.checksum_valid,true);
+  assert.equal(verified.scan_clean_events,2,'source and sanitized WebP scan outcomes must both be audited');
 
   const headers={Cookie:`__Host-simkama_session=${admin.session_token}`,Origin:'https://simkama.test','X-CSRF-Token':admin.csrf_token,'Content-Type':'application/json'};
   response=await fetch(base+`/api/v1/cms/gallery/photos/${created.photo_id}/publish`,{method:'POST',headers,body:'{}'});
