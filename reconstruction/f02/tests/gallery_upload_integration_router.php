@@ -60,7 +60,8 @@ if($request->method==='GET'&&$request->path==='/test/verify'){
   'classification'=>$row['classification'],'scan_status'=>$row['scan_status'],
   'mime_type'=>$row['mime_type'],'size_bytes'=>(int)$row['size_bytes'],
   'file_exists'=>$exists,'outside_webroot'=>$outside,'mode'=>$mode,
-  'checksum_valid'=>is_string($hash)&&hash_equals((string)$row['checksum_sha256'],$hash)
+  'checksum_valid'=>is_string($hash)&&hash_equals((string)$row['checksum_sha256'],$hash),
+  'scan_clean_events'=>(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE actor_user_id=2 AND event_code='GALLERY_MEDIA_SCAN_CLEAN'")->fetchColumn()
  ])->send();
 }
 if(str_starts_with($request->path,'/api/v1/cms/gallery')){
