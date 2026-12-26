@@ -92,19 +92,25 @@ final class GalleryAdminService
         $this->allow($actor,'CMS_GALLERY_DELETE');
         $this->pdo->beginTransaction();
         try {
-            $lock=$this->pdo->prepare("SELECT f.publication_status FROM galeri_foto f
+            $lock=$this->pdo->prepare("SELECT f.publication_status,d.id AS document_id FROM galeri_foto f
               JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
               WHERE f.id=:id AND f.publication_status<>'DELETED'
                 AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id FOR UPDATE");
             $lock->execute(['id'=>$id]);
-            $old=$lock->fetchColumn();
-            if(!is_string($old))throw new RuntimeException('Gallery photo not found or already deleted.');
-            $q=$this->pdo->prepare("UPDATE galeri_foto f JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
-              SET f.publication_status='DELETED',f.unpublished_at=UTC_TIMESTAMP(),f.updated_by_user_id=:actor,f.updated_at=UTC_TIMESTAMP(),
-                  d.classification='INTERNAL'
-              WHERE f.id=:id AND f.publication_status<>'DELETED' AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id");
+            $row=$lock->fetch(PDO::FETCH_ASSOC);
+            if(!is_array($row)||!is_string($row['publication_status']??null))throw new RuntimeException('Gallery photo not found or already deleted.');
+            $old=$row['publication_status'];$documentId=(int)$row['document_id'];
+            $q=$this->pdo->prepare("UPDATE galeri_foto SET publication_status='DELETED',unpublished_at=UTC_TIMESTAMP(),
+              updated_by_user_id=:actor,updated_at=UTC_TIMESTAMP() WHERE id=:id AND publication_status<>'DELETED'");
             $q->execute(['actor'=>$actor,'id'=>$id]);
             if($q->rowCount()!==1)throw new RuntimeException('Gallery photo could not be deleted safely.');
+            $doc=$this->pdo->prepare("UPDATE dokumen_lampiran SET classification='INTERNAL'
+              WHERE id=:doc AND owner_type='GALERI_FOTO' AND owner_id=:photo");
+            $doc->execute(['doc'=>$documentId,'photo'=>$id]);
+            $verify=$this->pdo->prepare("SELECT 1 FROM dokumen_lampiran
+              WHERE id=:doc AND owner_type='GALERI_FOTO' AND owner_id=:photo AND classification='INTERNAL'");
+            $verify->execute(['doc'=>$documentId,'photo'=>$id]);
+            if($verify->fetchColumn()===false)throw new RuntimeException('Gallery media could not be withdrawn safely.');
             $history=$this->pdo->prepare("INSERT INTO workflow_riwayat_status
               (object_type,object_id,from_status,to_status,changed_by_user_id,changed_at,reason)
               VALUES ('GALERI_FOTO',:id,:old,'DELETED',:actor,UTC_TIMESTAMP(),'Logical delete; canonical media retained')");
