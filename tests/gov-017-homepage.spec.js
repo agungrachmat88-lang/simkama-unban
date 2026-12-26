@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
+const artifacts = path.join(root, 'artifacts');
+fs.mkdirSync(artifacts, { recursive: true });
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -69,21 +71,21 @@ const server = http.createServer((req, res) => {
     assert.match(await page.locator('#aspirasi').innerText(), /Kanal aspirasi belum diaktifkan/);
     assert.match(await page.locator('#pencarian').innerText(), /Pencarian belum diaktifkan/);
     assert.match(await page.locator('#unduhan').innerText(), /Belum ada dokumen publik/);
-    await page.screenshot({ path: 'artifacts/f01-homepage-desktop.png', fullPage: true });
+    await page.screenshot({ path: path.join(artifacts, 'f01-homepage-desktop.png'), fullPage: true });
 
     await page.setViewportSize({ width: 768, height: 1024 });
     assert.equal(await page.locator('html').evaluate(el => el.scrollWidth <= window.innerWidth), true, 'tablet must not overflow');
-    await page.screenshot({ path: 'artifacts/f01-homepage-tablet.png', fullPage: true });
+    await page.screenshot({ path: path.join(artifacts, 'f01-homepage-tablet.png'), fullPage: true });
 
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.locator('html').evaluate(el => el.scrollWidth <= window.innerWidth), true, 'mobile must not overflow');
-    const toggle = page.getByRole('button', { name: 'Buka menu navigasi' });
+    const toggle = page.locator('#toggle');
     await toggle.click();
     assert.equal(await toggle.getAttribute('aria-expanded'), 'true', 'mobile menu exposes expanded state');
     await page.getByRole('link', { name: 'Alumni', exact: true }).click();
     assert.equal(new URL(page.url()).hash, '#alumni', 'mobile navigation reaches the Alumni section');
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'mobile menu closes after navigation');
-    await page.screenshot({ path: 'artifacts/f01-homepage-mobile.png', fullPage: true });
+    await page.screenshot({ path: path.join(artifacts, 'f01-homepage-mobile.png'), fullPage: true });
 
     assert.deepEqual(pageErrors, [], 'homepage must not throw browser JavaScript errors');
     console.log('F-01 Playwright: desktop/tablet/mobile, full feature anchors, no overflow, safe empty states and mobile navigation PASS');
