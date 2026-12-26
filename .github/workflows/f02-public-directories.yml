@@ -72,6 +72,8 @@ jobs:
           php -l reconstruction/f02/tests/gallery_public_browser_router.php
           php -l reconstruction/f02/tests/gallery_clamav_integration.php
           node --check reconstruction/f02/tests/gallery_public_browser.spec.js
+          node --check reconstruction/f02/tests/gallery_upload_integration.spec.js
+          php -l reconstruction/f02/tests/gallery_upload_integration_router.php
           node --check assets/admin-gallery.js
           node --check assets/gallery-home.js
           node --check reconstruction/f02/tests/gallery_admin_browser.spec.js
@@ -171,6 +173,8 @@ jobs:
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/mysql_gallery_directory.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/gallery_media_safety.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/gallery_upload_integration_router.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/gallery_upload_integration.spec.js
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261226_f02_p04_achievement_publication.sql
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/mysql_achievement_directory.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql
@@ -322,6 +326,67 @@ jobs:
         env:
           CLAMD_SOCKET: tcp://127.0.0.1:3310
         run: php reconstruction/f02/tests/gallery_clamav_integration.php
+
+  gallery-upload-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+      clamav:
+        image: clamav/clamav:stable
+        ports:
+          - 3310:3310
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP 8.4 setup
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, gd
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install disposable MySQL schema
+        run: |
+          mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE simkama_f02_upload_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/tests/fixtures/f02_p03_base_schema.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/migrations/20261225_f02_p03_ormawa_public_profile.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/migrations/20261226_f02_p04_achievement_publication.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/tests/fixtures/f02_p05_media_schema.sql
+          mysql -h127.0.0.1 -uroot -proot simkama_f02_upload_test < reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
+      - name: Verify ClamAV clean and EICAR detection
+        env:
+          CLAMD_SOCKET: tcp://127.0.0.1:3310
+        run: php reconstruction/f02/tests/gallery_clamav_integration.php
+      - name: Seed isolated gallery role/scope and lifecycle assertions
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_f02_upload_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+        run: php reconstruction/f02/tests/mysql_gallery_directory.php
+      - name: Exercise real multipart upload controller and publication lifecycle
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: simkama_f02_upload_test
+          DB_USER: root
+          DB_PASSWORD: root
+          DB_PORT: 3306
+          GALLERY_CLAMD_SOCKET: tcp://127.0.0.1:3310
+        run: node reconstruction/f02/tests/gallery_upload_integration.spec.js
+      - name: Assert no private media escaped the disposable webroot
+        run: test -d /tmp/simkama-f02-p05-upload-private
 
   gallery-public-browser:
     runs-on: ubuntu-latest
