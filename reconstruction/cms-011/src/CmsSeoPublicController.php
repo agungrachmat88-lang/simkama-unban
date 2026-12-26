@@ -23,7 +23,11 @@ final class CmsSeoPublicController
             return new HttpResponse(405, ['Content-Type'=>'text/plain; charset=utf-8','Allow'=>'GET','Cache-Control'=>'no-store'], 'Method Not Allowed');
         }
         if ($request->path === '/robots.txt') {
-            return new HttpResponse(200, ['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'public, max-age=300','X-Content-Type-Options'=>'nosniff'], $this->robots());
+            try {
+                return new HttpResponse(200, ['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'public, max-age=300','X-Content-Type-Options'=>'nosniff'], $this->robots());
+            } catch (Throwable $e) {
+                return new HttpResponse(503, ['Content-Type'=>'text/plain; charset=utf-8','Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'], 'Robots policy temporarily unavailable.');
+            }
         }
         if ($request->path === '/sitemap.xml') {
             try {
