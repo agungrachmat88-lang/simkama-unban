@@ -115,3 +115,10 @@ The direct source audit findings from the supplemental review have been remediat
 **Current validation head:** 330549c1138804d7502ae6885d8bde88cafbb4b0. Same-head F-02 and CMS/GOV regression workflows have been queued. No CI/browser result is claimed until every required workflow on this exact head completes. The older 51889181803 run is historical evidence for its earlier head only.
 
 **Current decision:** GOV-022 remains ACCEPTED / CLOSED for governance review only. F02-P05 remains OPEN / NOT ACCEPTED pending same-head CI, browser evidence, and closure of the separate production policy/configuration prerequisites. No production migration, role grant, ClamAV service provisioning, private-storage configuration, hosting upload, paid usage or deployment is authorized.
+
+
+## 11. F02-P05 branch integration update — 26 December 2026
+
+The F02 branch has now been rebased/merged onto the latest accepted main baseline. The integration commit is ada4a0c213cbc19d50a57fcc549e8fb0fab54cb4 (two parents: prior F02 head 91d3451b318a409eb1797cb60388d545f9e04490 and accepted main baseline 330549c1138804d7502ae6885d8bde88cafbb4b0). PR #36 now targets main, reports mergeable=true / unstable, and the old base-branch conflict is resolved. The merged diff preserves the F01/CMS-011 baseline and includes the F02 modules, gallery admin/public routes, media-safety code, upload integration tests and fixed-htdocs packaging.
+
+Same-head validation for ada4a0c213cbc19d50a57fcc549e8fb0fab54cb4 has 36 check-runs, 30 pending at the first poll, zero failures; ten relevant workflow runs are queued. This is a CI snapshot only. F02-P05 remains OPEN / NOT ACCEPTED until all same-head checks complete, any failures are fixed, and post-merge checks pass.
