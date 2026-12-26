@@ -321,6 +321,7 @@
       const type = page.page_type || 'GENERAL';
       if (!['GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT'].includes(type) || !has(permissionCode('EDIT',type))) return;
       currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' ? type : 'PAGE';
+      byId('page-type').value = type;
       currentPageId = Number(page.id);
       seoOnlyMode = true;
       const seo = page.seo || {};
