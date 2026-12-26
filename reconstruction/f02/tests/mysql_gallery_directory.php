@@ -54,6 +54,9 @@ $list=$service->publicList();
 if(count($list['items'])!==1||$list['items'][0]['slug']!=='kegiatan-kampus-2026')throw new RuntimeException('Published gallery projection did not fail closed for pending scan.');
 if($service->publicDetail('foto-pending-scan')!==null)throw new RuntimeException('Pending scan detail was exposed.');
 if($service->publicDetail('foto-internal')!==null)throw new RuntimeException('Internal gallery media was exposed.');
+$pdo->prepare("UPDATE dokumen_lampiran SET storage_key='../etc/passwd' WHERE id=:id")->execute(['id'=>$docClean]);
+if($service->resolvePublicImage($publicId,sys_get_temp_dir())!==null)throw new RuntimeException('Path traversal media key was accepted.');
+$pdo->prepare("UPDATE dokumen_lampiran SET storage_key=:key WHERE id=:id")->execute(['key'=>str_repeat('a',48).'.webp','id'=>$docClean]);
 
 foreach([1,3,4] as $deniedUser){
     $denied=false;try{$admin->listCategories($deniedUser);}catch(AuthorizationDenied $e){$denied=true;}
