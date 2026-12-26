@@ -52,7 +52,7 @@ final class GalleryAdminService
         $status=$filters['status']??'';
         if(!in_array($status,['','DRAFT','PUBLISHED','UNPUBLISHED','DELETED'],true)) throw new RuntimeException('Invalid gallery status filter.');
         $where=$status===''?'1=1':'f.publication_status=:status';
-        $q=$this->pdo->prepare("SELECT f.id,f.public_id,f.slug,f.judul,f.tanggal_kegiatan,f.alt_text,f.publication_status,f.sort_order,f.kategori_id,c.nama AS kategori_nama,d.scan_status,d.classification FROM galeri_foto f JOIN galeri_kategori c ON c.id=f.kategori_id JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id WHERE {$where} ORDER BY f.sort_order,f.tanggal_kegiatan DESC,f.id DESC LIMIT 200");
+        $q=$this->pdo->prepare("SELECT f.id,f.public_id,f.slug,f.judul,f.tanggal_kegiatan,f.deskripsi,f.alt_text,f.publication_status,f.sort_order,f.kategori_id,c.nama AS kategori_nama,d.scan_status,d.classification FROM galeri_foto f JOIN galeri_kategori c ON c.id=f.kategori_id JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id WHERE {$where} ORDER BY f.sort_order,f.tanggal_kegiatan DESC,f.id DESC LIMIT 200");
         if($status!=='')$q->execute(['status'=>$status]); else $q->execute();
         return $q->fetchAll(PDO::FETCH_ASSOC);
     }
