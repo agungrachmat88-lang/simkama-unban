@@ -132,7 +132,7 @@ final class GalleryAdminService
         $role=$this->pdo->prepare("SELECT 1 FROM iam_penugasan_peran a
           JOIN iam_peran r ON r.id=a.role_id AND r.status_aktif=1
           JOIN iam_cakupan_data s ON s.user_role_assignment_id=a.id
-          WHERE a.user_id=:user AND r.kode_peran='SUPER_ADMIN' AND a.status_penugasan='ACTIVE'
+          WHERE a.user_id=:user AND r.nama_peran='Super Admin' AND a.status_penugasan='ACTIVE'
             AND a.periode_mulai<=NOW() AND (a.periode_selesai IS NULL OR a.periode_selesai>NOW())
             AND s.scope_type='SYSTEM' AND s.scope_ref_type='SYSTEM' AND s.scope_ref_id=1
             AND s.valid_from<=NOW() AND (s.valid_until IS NULL OR s.valid_until>NOW()) LIMIT 1");
