@@ -114,6 +114,8 @@ const assert = require('node:assert/strict');
   assert.equal(finalVerify.publication_status,'UNPUBLISHED');
   assert.equal(finalVerify.classification,'INTERNAL');
 
+  response=await upload({token:admin.session_token,csrf:admin.csrf_token,filename:'fourth-attempt.jpg'});
+  assert.equal(response.status,422,'fourth upload attempt is processed but invalid MIME/extension is rejected');
   response=await upload({token:admin.session_token,csrf:admin.csrf_token,filename:'fifth-attempt.jpg'});
   assert.equal(response.status,422,'fifth upload attempt is processed but invalid MIME/extension is rejected');
   response=await upload({token:admin.session_token,csrf:admin.csrf_token,filename:'sixth-attempt.jpg'});
