@@ -73,3 +73,19 @@ Alumni, contact, downloads and search remain NOT STARTED / NOT ACTIVE. They must
 
 ## 8. Production boundary
 No production migration, role grant, account provisioning, content import, hosting upload, scanner configuration, private storage configuration or deployment occurred. Production approval remains **NO**.
+
+
+## 9. Supplemental source/security audit — 26 December 2026
+
+A direct read-back of the current F02 branch at head 4ed42d3c11475fc9b356114e165f8a69aabecdf6 found two additional source/documentation inconsistencies that remain open and must be corrected before F02-P05 acceptance:
+
+1. **Canonical IAM scope mismatch:** F02-P05 contract section 11 requires the exact scope tuple GLOBAL_TECHNICAL / GLOBAL_TECHNICAL / 1. However, GalleryPermissionGuard currently filters scope_ref_type='SYSTEM', the disposable MySQL fixture inserts 'SYSTEM', and GalleryAdminService still documents a SYSTEM scope. This contradicts the accepted contract and canonical scope vocabulary. Align guard, fixture, tests and comments to scope_ref_type='GLOBAL_TECHNICAL'; do not create or preserve a separate SYSTEM scope.
+2. **Private storage fail-open on unknown document root:** GalleryUploadService::preparePrivateRoot, GalleryService::resolvePublicImage and GalleryAdminService::resolvePrivatePreview only reject a root inside DOCUMENT_ROOT when realpath(DOCUMENT_ROOT) succeeds. If DOCUMENT_ROOT is absent or cannot be resolved, the current code can accept an unverified storage location. Fail closed when the document root cannot be resolved; reject filesystem root, document root itself, and any descendant of document root. Do not chmod an arbitrary pre-existing directory (including filesystem root); validate dedicated private directory permissions instead.
+
+Additional hardening to include in the same P05 corrective pass:
+- Bound GD image decode memory by reducing the maximum pixel count to a value compatible with the PHP runtime memory limit and test the upper boundary.
+- Use a write-all operation for the ClamAV INSTREAM command header as well as payload frames.
+- Validate UPLOAD_ERR_OK at the upload service boundary, not only in the HTTP controller.
+- Add isolated tests for missing/unresolvable DOCUMENT_ROOT, root path rejection, document-root descendant rejection, private directory permissions, canonical scope tuple, and upload rollback/orphan cleanup.
+
+These are source-level findings from the current branch, not merely hypothetical production configuration concerns. F02-P05 remains OPEN / NOT ACCEPTED until corrected on a main-based branch and all same-head CI/browser/package regressions pass. The separate IAM-001 Super Admin technical-only/content-publication policy exception and absent production ClamAV/storage provisioning remain production blockers; no production grants or runtime configuration are authorized.
