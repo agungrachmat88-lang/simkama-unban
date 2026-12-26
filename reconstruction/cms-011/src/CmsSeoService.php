@@ -84,7 +84,7 @@ final class CmsSeoService
             throw new InvalidArgumentException($field . ' must be valid UTF-8 text.');
         }
         $value = trim(preg_replace('/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/u', '', $value) ?? '');
-        if (mb_strlen($value, 'UTF-8') > $max) {
+        if (preg_match_all('/./us', $value, $matches) === false || count($matches[0]) > $max) {
             throw new InvalidArgumentException($field . ' exceeds its maximum length.');
         }
         return $value;
