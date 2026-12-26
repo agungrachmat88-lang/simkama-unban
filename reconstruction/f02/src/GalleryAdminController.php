@@ -23,7 +23,8 @@ final class GalleryAdminController
     private Closure $assertCsrf;
     private GalleryAdminService $admin;
     private GalleryService $gallery;
-    private GalleryUploadService $uploads;
+    private ?GalleryUploadService $uploads=null;
+    private string $storageRoot;
     private AuthorizationService $authorization;
     private string $appOrigin;
 
@@ -34,7 +35,8 @@ final class GalleryAdminController
         $this->assertCsrf=Closure::fromCallable(static function(array $principal,?string $csrf)use($sessions):void{$sessions->assertCsrf($principal,$csrf);});
         $this->admin=GalleryAdminService::fromPdo($pdo);
         $this->gallery=new GalleryService($pdo,new AuditLogger($pdo));
-        $this->uploads=new GalleryUploadService($pdo,$audit,new GalleryImageValidator(),new ClamAvInstreamScanner($clamSocket),$storageRoot);
+        $this->storageRoot=$storageRoot;
+        if($clamSocket!==''&&$storageRoot!=='')$this->uploads=new GalleryUploadService($pdo,$audit,new GalleryImageValidator(),new ClamAvInstreamScanner($clamSocket),$storageRoot);
         $this->authorization=new AuthorizationService($pdo);
         $this->appOrigin=$appOrigin;
     }
@@ -79,6 +81,7 @@ final class GalleryAdminController
                 $file=$_FILES['photo']??null;
                 if(!is_array($file)||($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_OK)return HttpResponse::json(422,['error'=>'invalid_upload']);
                 $body=$_POST;
+                if($this->uploads===null)return HttpResponse::json(503,['error'=>'media_scanner_unavailable']);
                 $id=$this->uploads->upload($file,$actor,(int)($body['kategori_id']??0),(string)($body['judul']??''),(string)($body['tanggal_kegiatan']??''),(string)($body['deskripsi']??''),(string)($body['alt_text']??''));
                 return HttpResponse::json(201,['photo_id'=>$id,'status'=>'DRAFT']);
             }
@@ -94,8 +97,8 @@ final class GalleryAdminController
     private function read(HttpRequest $request,int $actor):HttpResponse
     {
         if(preg_match('#^/api/v1/cms/gallery/photos/([1-9][0-9]{0,17})/image$#D',$request->path,$m)){
-            $root=getenv('GALLERY_PRIVATE_STORAGE');
-            if(!is_string($root)||$root==='')return HttpResponse::json(503,['error'=>'service_unavailable']);
+            $root=$this->storageRoot;
+            if($root==='')return HttpResponse::json(503,['error'=>'service_unavailable']);
             $image=$this->admin->resolvePreviewImage($actor,(int)$m[1],$root);
             if(!is_array($image))return HttpResponse::json(404,['error'=>'not_found']);
             $bytes=file_get_contents($image['path']);
