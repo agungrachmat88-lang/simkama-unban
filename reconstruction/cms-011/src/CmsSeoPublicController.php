@@ -70,7 +70,7 @@ final class CmsSeoPublicController
         foreach ($items as $path => $updated) {
             $loc = htmlspecialchars($origin . $path, ENT_XML1 | ENT_QUOTES, 'UTF-8');
             $date = '';
-            try { $date = (new \Throwable($updated))->format('Y-m-d'); } catch (Throwable $e) { $date = ''; }
+            try { $date = (new DateTimeImmutable($updated))->format('Y-m-d'); } catch (Throwable $e) { $date = ''; }
             $xml .= '<url><loc>' . $loc . '</loc>' . ($date !== '' ? '<lastmod>'.$date.'</lastmod>' : '') . '</url>';
         }
         return $xml . '</urlset>';
@@ -92,7 +92,7 @@ final class CmsSeoPublicController
             || empty($parts['host']) || isset($parts['user']) || isset($parts['pass'])
             || isset($parts['query']) || isset($parts['fragment'])
             || (isset($parts['path']) && $parts['path'] !== '' && $parts['path'] !== '/')) {
-            throw new \Throwable('PUBLIC_CANONICAL_ORIGIN must be an HTTPS origin without path, credentials, query or fragment.');
+            throw new \RuntimeException('PUBLIC_CANONICAL_ORIGIN must be an HTTPS origin without path, credentials, query or fragment.');
         }
         $host = strtolower((string)$parts['host']);
         $port = isset($parts['port']) && (int)$parts['port'] !== 443 ? ':' . (int)$parts['port'] : '';
