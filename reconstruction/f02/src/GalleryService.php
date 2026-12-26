@@ -122,7 +122,7 @@ final class GalleryService
             if ($status === 'PUBLISHED') {
                 $media = $this->pdo->prepare("SELECT 1 FROM galeri_foto f JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
                   JOIN galeri_kategori c ON c.id=f.kategori_id
-                  WHERE f.id=:id AND c.status='ACTIVE' AND d.classification='PUBLIC' AND d.scan_status='CLEAN'
+                  WHERE f.id=:id AND c.status='ACTIVE' AND d.scan_status='CLEAN'
                     AND d.mime_type IN ('image/jpeg','image/png','image/webp')
                     AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id");
                 $media->execute(['id' => $photoId]);
@@ -133,6 +133,11 @@ final class GalleryService
                 unpublished_at=CASE WHEN :status3='UNPUBLISHED' THEN UTC_TIMESTAMP() ELSE NULL END,
                 updated_by_user_id=:actor,updated_at=UTC_TIMESTAMP() WHERE id=:id");
             $update->execute(['status'=>$status,'status2'=>$status,'status3'=>$status,'actor'=>$actorId,'id'=>$photoId]);
+            $classification=$status==='PUBLISHED'?'PUBLIC':'INTERNAL';
+            $mediaClassification=$this->pdo->prepare("UPDATE dokumen_lampiran d JOIN galeri_foto f ON f.dokumen_lampiran_id=d.id
+              SET d.classification=:classification WHERE f.id=:id AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id AND d.scan_status='CLEAN'");
+            $mediaClassification->execute(['classification'=>$classification,'id'=>$photoId]);
+            if($mediaClassification->rowCount()!==1)throw new RuntimeException('Gallery media classification could not be updated safely.');
             $history = $this->pdo->prepare("INSERT INTO workflow_riwayat_status
                 (object_type,object_id,from_status,to_status,changed_by_user_id,changed_at,reason)
                 VALUES ('GALERI_FOTO',:id,:old,:new,:actor,UTC_TIMESTAMP(),:reason)");
