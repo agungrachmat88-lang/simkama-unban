@@ -995,3 +995,29 @@ Production remains NOT APPROVED. Parent P65-RB.03 remains IN PROGRESS / OPEN.
 **Boundary:** CMS pages have distinct destinations and shared navigation; institutional news, announcements and other content remain empty until authorized publication. No content import, credentials, roles, schema, production hosting or production deployment were changed. Production approval remains NO.
 
 **Dual-archive evidence:** GitHub PR #32 and official asset `assets/logo-universitas-bandung.webp`; Dropbox GOV-020 scope, artifact and acceptance supplements; Master Project Register Dropbox revision 334 and GitHub main read-back reconciliation.
+
+
+## 39. GOV-021 — Post-CMS-011 Public Feature Scope and Dependency Review
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-021 | Post-CMS-011 Public Feature Scope and Dependency Review | Inventory approved public homepage/page families, route/data/permission dependencies and select the next governed public-feature increment | ACCEPTED / CLOSED — governance review only | 10/10 review criteria PASS; GitHub docs/governance/GOV-021-post-cms011-public-feature-scope-review.md commit 2e55332dd4b896462b9608b4abea29c9d1643a72; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABtg revision 1 read back. |
+
+## 40. GOV-022 — Post-F-01 F-02 Scope and Dependency Review
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| GOV-022 | Post-F-01 F-02 Scope and Dependency Review | Reconcile F02-P01–P04 closures, review F02-P05 gallery dependencies/security, and register one active next item | ACCEPTED / CLOSED — governance review only | 10/10 governance criteria PASS; canonical report docs/governance/GOV-022-post-f01-f02-scope-review.md; Dropbox Paper id:bGi8Yah1SZ0AAAAAAAABvA revision 2. Superseding source/remediation reconciliation appended in GitHub. |
+
+## 41. F-02 — Current work position after GOV-022
+
+| Work ID | Work item | Scope / deliverable | Status | Acceptance / evidence |
+| --- | --- | --- | --- | --- |
+| F02-P01 | Profil Kemahasiswaan | Published-only public profile directory reusing CMS-003/004 | ACCEPTED / CLOSED — technical scope only | Closure evidence recorded in F-02 scope specification. |
+| F02-P02 | Layanan Mahasiswa | Published-only informational service directory reusing CMS/FAQ | ACCEPTED / CLOSED — technical scope only | Dedicated Playwright desktop/tablet/mobile evidence and CMS regression recorded. |
+| F02-P03 | ORMAWA/UKM | Read-only directory with verified and disclosure-approved public projection | ACCEPTED / CLOSED — technical scope only | Disposable MySQL, HTTP, browser and package evidence recorded. |
+| F02-P04 | Prestasi Mahasiswa | Privacy-safe achievement showcase with verification and consent gates | ACCEPTED / CLOSED — technical scope only | Disposable MySQL, HTTP, browser and package evidence recorded. |
+| F02-P05 | Galeri Kegiatan Mahasiswa | Public/admin gallery, safe upload, malware scan, private storage, publication lifecycle and homepage integration | IN PROGRESS / NOT ACCEPTED — sole active F-02 sub-item | PR #36 remains DRAFT / OPEN / UNMERGED. Security remediation committed through 330549c1138804d7502ae6885d8bde88cafbb4b0; same-head CI queued. No acceptance claimed. |
+| F02-P06–P09 | Alumni, Kontak, Pusat Unduhan, Pencarian | Separate future source/consent/file/search contracts | DEFERRED / NOT ACTIVE | Do not start until F02-P05 is accepted and the register is reconciled. |
+
+**Current F-02 control:** F02-P05 is the sole active sub-item. F-02 overall remains IN PROGRESS / NOT ACCEPTED. Production approval remains NO. No production migration, role grant, institutional content import, paid provider usage, hosting upload or deployment is authorized.
