@@ -110,6 +110,7 @@ async function main() {
     check(await page.getByLabel('Isi halaman (teks biasa)').inputValue()==='Teks yang harus dipertahankan','Recoverable save error cleared the draft form.');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Isi diperbarui');
     await page.getByRole('button',{name:'Simpan draft'}).click();
+    await page.getByText('Draft berhasil disimpan.').waitFor();
     check(updatePayload && updatePayload.body==='Isi diperbarui','Draft edit was not submitted after retry.');
     check(seoPayloads.some(x=>x.id===1 && x.body.seo_title==='SEO Draft Title'),'Draft SEO metadata was not submitted.');
     await page.getByRole('button',{name:'Pratinjau'}).click();
@@ -122,6 +123,7 @@ async function main() {
     await page.getByLabel('Slug',{exact:true}).fill('halaman-baru');
     await page.getByLabel('Isi halaman (teks biasa)').fill('Konten baru');
     await page.getByRole('button',{name:'Simpan draft'}).click();
+    await page.getByText('Draft berhasil disimpan.').waitFor();
     check(createPayload && createPayload.slug==='halaman-baru','Draft creation was not submitted');
     check(seoPayloads.some(x=>x.id===10),'New page SEO metadata was not submitted.');
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
@@ -129,6 +131,7 @@ async function main() {
     await page.getByRole('heading',{name:'Kelola metadata SEO'}).waitFor();
     await page.getByLabel('SEO title (maks. 200 karakter)').fill('Published SEO Title');
     await page.getByRole('button',{name:'Simpan metadata SEO'}).click();
+    await page.getByText('Tentang Portal').waitFor();
     check(seoPayloads.some(x=>x.id===2 && x.body.seo_title==='Published SEO Title'),'Published page SEO editor did not persist metadata.');
     page.on('dialog', dialog => dialog.accept());
     await page.locator('#page-rows').getByRole('button',{name:'Terbitkan'}).first().click();
