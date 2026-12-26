@@ -138,10 +138,19 @@ if($preview['deskripsi']!=='Deskripsi diperbarui')throw new RuntimeException('Ga
 $inactiveCategory=$admin->saveCategory(2,['nama'=>'Arsip','slug'=>'arsip','status'=>'INACTIVE']);
 $inactiveRejected=false;try{$admin->updatePhoto(2,$photoId,['judul'=>'Invalid category','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$inactiveCategory,'deskripsi'=>'','alt_text'=>'Foto kegiatan mahasiswa']);}catch(RuntimeException $e){$inactiveRejected=true;}
 if(!$inactiveRejected)throw new RuntimeException('Gallery photo was allowed to reference an inactive category.');
-$admin->reorder(2,[$pendingId,$photoId]);
-$admin->reorder(2,[$pendingId,$photoId]);
+$admin->reorder(2,[$pendingId,$photoId,$internalId]);
+$admin->reorder(2,[$pendingId,$photoId,$internalId]);
 $service->setPublicationStatus($photoId,2,'UNPUBLISHED','Test withdrawal');
 $admin->deletePhoto(2,$photoId);
+$activeAfterDelete=$admin->listPhotos(2,['status'=>'']);
+$deletedAfterDelete=$admin->listPhotos(2,['status'=>'DELETED']);
+$activeIds=array_map(static fn(array $p):int=>(int)$p['id'],$activeAfterDelete['items']);
+$deletedIds=array_map(static fn(array $p):int=>(int)$p['id'],$deletedAfterDelete['items']);
+if(in_array($photoId,$activeIds,true))throw new RuntimeException('Default admin list must exclude logically deleted gallery photos.');
+if(!in_array($photoId,$deletedIds,true))throw new RuntimeException('Deleted gallery photos must remain visible under the explicit DELETED filter.');
+$partialOrderRejected=false;
+try{$admin->reorder(2,[$pendingId]);}catch(RuntimeException $e){$partialOrderRejected=true;}
+if(!$partialOrderRejected)throw new RuntimeException('Partial gallery reorder must be rejected to prevent duplicate or inconsistent sort positions.');
 if($service->publicDetail('kegiatan-kampus-2026')!==null)throw new RuntimeException('Unpublished gallery photo remained public.');
 $classification=$pdo->query("SELECT d.classification FROM dokumen_lampiran d WHERE d.id=".(int)$docClean)->fetchColumn();
 if($classification!=='INTERNAL')throw new RuntimeException('Unpublished gallery media remained classified as PUBLIC.');
