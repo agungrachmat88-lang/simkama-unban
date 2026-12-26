@@ -35,6 +35,7 @@ jobs:
           php -l reconstruction/cms-004/src/CmsPublicPageController.php
           php -l reconstruction/rb03-19/public/index.php
           php -l reconstruction/rb03-28/bootstrap.php
+          php reconstruction/cms-003/tests/http_contract.php
           php reconstruction/cms-004/tests/http_contract.php
           php reconstruction/cms-005/tests/http_contract.php
           php reconstruction/cms-006/tests/http_contract.php
