@@ -23,6 +23,7 @@ on:
       - 'assets/admin-gallery.css'
       - 'assets/admin-gallery.js'
       - 'reconstruction/f02/tests/gallery_admin_browser.spec.js'
+      - 'reconstruction/f02/tests/gallery_public_http_contract.php'
       - 'reconstruction/rb03-29/build_package.sh'
       - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
       - 'reconstruction/f02/src/GalleryPublicController.php'
@@ -60,6 +61,7 @@ jobs:
           php -l reconstruction/f02/src/GalleryAdminController.php
           php -l reconstruction/f02/src/GalleryPublicController.php
           php -l reconstruction/f02/tests/mysql_gallery_directory.php
+          php -l reconstruction/f02/tests/gallery_public_http_contract.php
           node --check assets/admin-gallery.js
           node --check reconstruction/f02/tests/gallery_admin_browser.spec.js
           php -l reconstruction/f02/tests/gallery_media_safety.php
@@ -77,6 +79,7 @@ jobs:
           php reconstruction/f02/tests/ormawa_http_contract.php
           php reconstruction/f02/tests/achievement_http_contract.php
           php reconstruction/f02/tests/gallery_media_safety.php
+          php reconstruction/f02/tests/gallery_public_http_contract.php
           php reconstruction/cms-003/tests/http_contract.php
           php reconstruction/cms-004/tests/http_contract.php
           php reconstruction/cms-009/tests/http_contract.php
@@ -174,6 +177,7 @@ jobs:
           grep -q "path==='/prestasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/galeri'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "/api/v1/cms/gallery" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q 'href="/galeri"' dist/rb03-29/htdocs/index.html
           grep -q 'href="/organisasi"' index.html
 
   browser:
