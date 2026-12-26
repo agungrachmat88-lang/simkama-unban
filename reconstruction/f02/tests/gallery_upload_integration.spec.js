@@ -27,21 +27,21 @@ const assert = require('node:assert/strict');
   const png=Buffer.from(await pngResponse.arrayBuffer());
   assert.ok(png.length>30,'GD must generate a valid PNG fixture');
 
-  const makeForm=(filename)=>{
+  const makeForm=(filename,category='1')=>{
    const form=new FormData();
    form.append('photo',new Blob([png],{type:'image/png'}),filename);
-   form.append('kategori_id','1');
+   form.append('kategori_id',category);
    form.append('judul','Uji Upload Galeri');
    form.append('tanggal_kegiatan','2026-12-26');
    form.append('deskripsi','Uji alur unggah galeri end-to-end.');
    form.append('alt_text','Foto uji unggah galeri');
    return form;
   };
-  const upload=async({token,csrf,origin='https://simkama.test',filename='valid.png',includeCsrf=true})=>{
+  const upload=async({token,csrf,origin='https://simkama.test',filename='valid.png',category='1',includeCsrf=true})=>{
    const headers={Cookie:`__Host-simkama_session=${token}`};
    if(origin!==null)headers.Origin=origin;
    if(includeCsrf)headers['X-CSRF-Token']=csrf;
-   return fetch(base+'/api/v1/cms/gallery/upload',{method:'POST',headers,body:makeForm(filename)});
+   return fetch(base+'/api/v1/cms/gallery/upload',{method:'POST',headers,body:makeForm(filename,category)});
   };
 
   let response=await upload({token:admin.session_token,csrf:admin.csrf_token,origin:'https://evil.example'});
@@ -58,6 +58,12 @@ const assert = require('node:assert/strict');
 
   const categories=await fetch(base+'/api/v1/cms/gallery/categories',{headers:{Cookie:`__Host-simkama_session=${admin.session_token}`}});
   assert.equal(categories.status,200,'Super Admin may read gallery categories');
+
+  const beforeRollback=await (await fetch(base+'/test/stats')).json();
+  response=await upload({token:admin.session_token,csrf:admin.csrf_token,category:'99999'});
+  assert.equal(response.status,422,'invalid category must roll back a sanitized upload');
+  const afterRollback=await (await fetch(base+'/test/stats')).json();
+  assert.deepEqual(afterRollback,beforeRollback,'failed upload must not leave a database row or orphaned private file');
 
   response=await upload({token:admin.session_token,csrf:admin.csrf_token});
   assert.equal(response.status,201,'valid multipart upload must complete through the real controller and ClamAV scanner');
