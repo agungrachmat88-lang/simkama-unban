@@ -1,4 +1,24 @@
 -- Disposable F-02-P05 fixture only; canonical file registry and workflow/audit shape.
+-- Session fields are included only to exercise the real HTTP upload controller in CI.
+ALTER TABLE iam_pengguna
+  ADD COLUMN username VARCHAR(80) NOT NULL DEFAULT 'ci-gallery-user',
+  ADD COLUMN status_akun VARCHAR(30) NOT NULL DEFAULT 'ACTIVE';
+
+CREATE TABLE iam_auth_session (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ user_id BIGINT UNSIGNED NOT NULL,
+ session_token_hash CHAR(64) NOT NULL,
+ csrf_token_hash CHAR(64) NOT NULL,
+ created_at DATETIME NOT NULL,
+ last_seen_at DATETIME NOT NULL,
+ expires_at DATETIME NOT NULL,
+ revoked_at DATETIME NULL,
+ revoke_reason VARCHAR(40) NULL,
+ UNIQUE KEY uq_fixture_session_token (session_token_hash),
+ KEY ix_fixture_session_user_expiry (user_id,expires_at),
+ CONSTRAINT fk_fixture_session_user FOREIGN KEY (user_id) REFERENCES iam_pengguna(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 -- Minimal IAM schema copied from the canonical RB03-17 table contract for disposable CI only.
 CREATE TABLE iam_peran(id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,kode_peran VARCHAR(60) NOT NULL,nama_peran VARCHAR(120) NOT NULL,deskripsi TEXT NULL,status_aktif TINYINT NOT NULL) ENGINE=InnoDB;
