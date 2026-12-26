@@ -69,7 +69,7 @@ async function main() {
       }
       if (url.pathname === '/api/v1/cms/pages/1' && method === 'GET') return json(route,200,{id:1,title:'Panduan Editor',slug:'panduan-editor',summary:'Ringkasan',body:'Teks awal',page_type:'GENERAL',status:'DRAFT',valid_until:null,seo:{seo_title:'Judul SEO',seo_description:'Deskripsi SEO',canonical_path:'/pages/panduan-editor',robots_index:1,robots_follow:1}});
       if (url.pathname === '/api/v1/cms/pages/2' && method === 'GET') return json(route,200,{id:2,title:'Tentang Portal',slug:'tentang-portal',summary:'Ringkasan',body:'Konten terbit',page_type:'GENERAL',status:'PUBLISHED',seo:{seo_title:'',seo_description:'',canonical_path:null,robots_index:1,robots_follow:1}});
-      if (/^\\/api\\/v1\\/cms\\/pages\\/[0-9]+\\/seo$/.test(url.pathname) && method === 'PUT') { seoPayloads.push({id:Number(url.pathname.split('/')[5]),body}); check(req.headers()['x-csrf-token'] === csrf,'SEO update request omitted CSRF token'); return json(route,200,{ok:true}); }
+      if (/^\/api\/v1\/cms\/pages\/[0-9]+\/seo$/.test(url.pathname) && method === 'PUT') { seoPayloads.push({id:Number(url.pathname.split('/')[5]),body}); check(req.headers()['x-csrf-token'] === csrf,'SEO update request omitted CSRF token'); return json(route,200,{ok:true}); }
       if (url.pathname === '/api/v1/cms/pages/1' && method === 'PUT') {
         updatePayload = body;
         check(req.headers()['x-csrf-token'] === csrf,'Update request omitted CSRF token');
