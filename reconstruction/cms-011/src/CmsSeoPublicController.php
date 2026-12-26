@@ -37,7 +37,8 @@ final class CmsSeoPublicController
 
     private function robots(): string
     {
-        return "User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /_simkama_private/\nSitemap: {$this->origin}/sitemap.xml\n";
+        $origin = self::validatedOrigin($this->origin);
+        return "User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /_simkama_private/\nSitemap: {$origin}/sitemap.xml\n";
     }
 
     private function sitemap(): string
