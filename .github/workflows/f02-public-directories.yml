@@ -164,7 +164,9 @@ jobs:
           test -f dist/rb03-29/htdocs/admin-gallery.html
           test -f dist/rb03-29/htdocs/assets/admin-gallery.css
           test -f dist/rb03-29/htdocs/assets/admin-gallery.js
+          test -f dist/rb03-29/htdocs/assets/gallery-home.js
           node --check dist/rb03-29/htdocs/assets/admin-gallery.js
+          node --check dist/rb03-29/htdocs/assets/gallery-home.js
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPublicController.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/mysql_gallery_directory.php
