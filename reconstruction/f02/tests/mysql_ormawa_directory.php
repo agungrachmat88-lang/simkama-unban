@@ -2,6 +2,9 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../rb03-28/bootstrap.php';
+// Explicitly load the P03 service in this isolated integration test. The
+// production bootstrap remains the application autoload authority.
+require_once __DIR__ . '/../src/OrmawaDirectoryService.php';
 
 use Simkama\F02\OrmawaDirectoryService;
 
