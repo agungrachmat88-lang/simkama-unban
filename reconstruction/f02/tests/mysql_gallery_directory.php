@@ -55,7 +55,7 @@ foreach([2=>'SUPER_ADMIN',3=>'OPERATOR_ORMAWA',5=>'OPERATOR_ORMAWA'] as $userId=
 
 $service=new GalleryService($pdo,new AuditLogger($pdo));
 $admin=GalleryAdminService::fromPdo($pdo);
-// Missing DOCUMENT_ROOT is not evidence that a path is private: upload, public delivery and preview must fail closed.
+// Storage boundary matrix: unknown webroot, filesystem root, webroot descendants and weak permissions all fail closed.
 $privateRoot=sys_get_temp_dir().'/simkama-gallery-private-'.bin2hex(random_bytes(6));
 if(!mkdir($privateRoot,0700,true))throw new RuntimeException('Cannot create private-root test fixture.');
 $mediaKey=str_repeat('e',48).'.webp';
@@ -63,17 +63,51 @@ $mediaBytes='private-gallery-fixture';
 file_put_contents($privateRoot.DIRECTORY_SEPARATOR.$mediaKey,$mediaBytes);
 $pdo->prepare("UPDATE dokumen_lampiran SET storage_key=:key,size_bytes=:size,checksum_sha256=:hash WHERE id=:id")->execute(['key'=>$mediaKey,'size'=>strlen($mediaBytes),'hash'=>hash('sha256',$mediaBytes),'id'=>$docClean]);
 $originalDocumentRoot=$_SERVER['DOCUMENT_ROOT']??null;
+$uploadForRoot=static fn(string $path): \Simkama\F02\GalleryUploadService => new \Simkama\F02\GalleryUploadService($pdo,new AuditLogger($pdo),new \Simkama\F02\GalleryImageValidator(),new \Simkama\F02\ClamAvInstreamScanner('unix:///nonexistent/simkama-clamd.sock',1),$path);
+$invokeRoot=static function(\Simkama\F02\GalleryUploadService $upload): string {
+    $method=new ReflectionMethod($upload,'preparePrivateRoot');$method->setAccessible(true);
+    return (string)$method->invoke($upload);
+};
 unset($_SERVER['DOCUMENT_ROOT']);
 if($service->resolvePublicImage(str_repeat('b',32),$privateRoot)!==null)throw new RuntimeException('Public media resolution did not fail closed when DOCUMENT_ROOT was unavailable.');
 if($admin->resolvePreviewImage(2,$photoId,$privateRoot)!==null)throw new RuntimeException('Admin preview did not fail closed when DOCUMENT_ROOT was unavailable.');
-$uploadService=new \Simkama\F02\GalleryUploadService($pdo,new AuditLogger($pdo),new \Simkama\F02\GalleryImageValidator(),new \Simkama\F02\ClamAvInstreamScanner('unix:///nonexistent/simkama-clamd.sock',1),$privateRoot);
-$prepareRoot=new ReflectionMethod($uploadService,'preparePrivateRoot');
-$prepareRoot->setAccessible(true);
-$uploadRootRejected=false;
-try{$prepareRoot->invoke($uploadService);}catch(ReflectionException|RuntimeException $e){$uploadRootRejected=true;}
-if(!$uploadRootRejected)throw new RuntimeException('Upload storage preparation did not fail closed when DOCUMENT_ROOT was unavailable.');
+$missingRootRejected=false;try{$invokeRoot($uploadForRoot($privateRoot));}catch(ReflectionException|RuntimeException $e){$missingRootRejected=true;}
+if(!$missingRootRejected)throw new RuntimeException('Upload storage preparation did not fail closed when DOCUMENT_ROOT was unavailable.');
+$uploadErrorRejected=false;
+try{$uploadForRoot($privateRoot)->upload(['error'=>UPLOAD_ERR_PARTIAL,'tmp_name'=>'','name'=>'partial.png'],2,$category,'Partial upload','2026-12-20','','Alt');}catch(RuntimeException $e){$uploadErrorRejected=true;}
+if(!$uploadErrorRejected)throw new RuntimeException('Upload service accepted a PHP upload error other than UPLOAD_ERR_OK.');
+
+$docRootFixture=sys_get_temp_dir().'/simkama-gallery-webroot-'.bin2hex(random_bytes(6));
+if(!mkdir($docRootFixture,0700,true))throw new RuntimeException('Cannot create document-root fixture.');
+$_SERVER['DOCUMENT_ROOT']=$docRootFixture;
+$resolved=$service->resolvePublicImage(str_repeat('b',32),$privateRoot);
+if(!is_array($resolved)||$resolved['path']!==$privateRoot.DIRECTORY_SEPARATOR.$mediaKey)throw new RuntimeException('Valid owner-only private storage outside document root was not resolvable.');
+$previewResolved=$admin->resolvePreviewImage(2,$photoId,$privateRoot);
+if(!is_array($previewResolved)||$previewResolved['path']!==$privateRoot.DIRECTORY_SEPARATOR.$mediaKey)throw new RuntimeException('Valid owner-only private preview storage was not resolvable.');
+
+$insideRoot=$docRootFixture.'/nested-private';
+if(!mkdir($insideRoot,0700,true))throw new RuntimeException('Cannot create nested storage fixture.');
+file_put_contents($insideRoot.DIRECTORY_SEPARATOR.$mediaKey,$mediaBytes);
+if($service->resolvePublicImage(str_repeat('b',32),$insideRoot)!==null)throw new RuntimeException('Public resolver accepted storage beneath DOCUMENT_ROOT.');
+if($admin->resolvePreviewImage(2,$photoId,$insideRoot)!==null)throw new RuntimeException('Admin preview accepted storage beneath DOCUMENT_ROOT.');
+$insideRejected=false;try{$invokeRoot($uploadForRoot($insideRoot));}catch(ReflectionException|RuntimeException $e){$insideRejected=true;}
+if(!$insideRejected)throw new RuntimeException('Upload storage preparation accepted a directory beneath DOCUMENT_ROOT.');
+
+$insecureRoot=sys_get_temp_dir().'/simkama-gallery-insecure-'.bin2hex(random_bytes(6));
+if(!mkdir($insecureRoot,0755,true))throw new RuntimeException('Cannot create insecure storage fixture.');
+file_put_contents($insecureRoot.DIRECTORY_SEPARATOR.$mediaKey,$mediaBytes);
+if($service->resolvePublicImage(str_repeat('b',32),$insecureRoot)!==null)throw new RuntimeException('Public resolver accepted group/world-accessible storage.');
+if($admin->resolvePreviewImage(2,$photoId,$insecureRoot)!==null)throw new RuntimeException('Admin preview accepted group/world-accessible storage.');
+$insecureRejected=false;try{$invokeRoot($uploadForRoot($insecureRoot));}catch(ReflectionException|RuntimeException $e){$insecureRejected=true;}
+if(!$insecureRejected)throw new RuntimeException('Upload storage preparation accepted weak directory permissions.');
+if((fileperms($insecureRoot)&0077)!==0055)throw new RuntimeException('Upload preparation changed permissions on a pre-existing insecure directory.');
+$filesystemRootRejected=false;try{$invokeRoot($uploadForRoot(DIRECTORY_SEPARATOR));}catch(ReflectionException|RuntimeException $e){$filesystemRootRejected=true;}
+if(!$filesystemRootRejected)throw new RuntimeException('Upload storage preparation accepted filesystem root.');
+
 if($originalDocumentRoot!==null)$_SERVER['DOCUMENT_ROOT']=$originalDocumentRoot;else unset($_SERVER['DOCUMENT_ROOT']);
 @unlink($privateRoot.DIRECTORY_SEPARATOR.$mediaKey);@rmdir($privateRoot);
+@unlink($insideRoot.DIRECTORY_SEPARATOR.$mediaKey);@rmdir($insideRoot);@rmdir($docRootFixture);
+@unlink($insecureRoot.DIRECTORY_SEPARATOR.$mediaKey);@rmdir($insecureRoot);
 $pdo->prepare("UPDATE dokumen_lampiran SET storage_key=:key,size_bytes=4,checksum_sha256=:hash WHERE id=:id")->execute(['key'=>str_repeat('a',48).'.webp','hash'=>hash('sha256','test'),'id'=>$docClean]);
 
 $list=$service->publicList();
