@@ -27,9 +27,9 @@ const loadCategories=async()=>{
 };
 const renderPhotos=()=>{
   const filter=$('#status-filter').value;
-  const reorderAllowed=filter===''&&photos.length<200;
+  const reorderAllowed=filter===''&&photos.length>0&&photos.length<200;
   $('#save-order').disabled=!reorderAllowed;
-  $('#order-hint').textContent=filter!==''?'Pengurutan dinonaktifkan saat filter status aktif. Pilih Semua status untuk mengurutkan seluruh foto aktif.':photos.length>=200?'Pengurutan dinonaktifkan pada 200 foto atau lebih; daftar harus dimuat penuh sebelum diurutkan.':'Urutan mencakup seluruh foto aktif. Gunakan tombol panah lalu simpan urutan.';
+  $('#order-hint').textContent=filter!==''?'Pengurutan dinonaktifkan saat filter status aktif. Pilih Semua status untuk mengurutkan seluruh foto aktif.':photos.length===0?'Belum ada foto aktif untuk diurutkan.':photos.length>=200?'Pengurutan dinonaktifkan pada 200 foto atau lebih; pengurutan galeri besar memerlukan pengelolaan halaman khusus.':'Urutan mencakup seluruh foto aktif. Gunakan tombol panah lalu simpan urutan.';
   $('#photos').innerHTML=photos.length?photos.map((p,i)=>{
    const orderButtons=reorderAllowed?'<button class="secondary" data-up="'+i+'" aria-label="Naikkan urutan">↑</button><button class="secondary" data-down="'+i+'" aria-label="Turunkan urutan">↓</button>':'';
    const mutable=p.publication_status!=='DELETED';
