@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Simkama\F02;
 
+require_once __DIR__ . '/GalleryMediaSafety.php';
+
 use PDO;
 use RuntimeException;
 use Throwable;
