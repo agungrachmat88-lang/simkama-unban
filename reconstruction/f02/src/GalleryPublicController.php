@@ -27,6 +27,24 @@ final class GalleryPublicController
     {
         if ($request->method !== 'GET') return $this->error(404, 'Halaman tidak ditemukan', 'Halaman yang Anda cari tidak tersedia.');
         try {
+            if ($request->path === '/api/v1/public/gallery') {
+                $data=($this->list)($request->query);
+                if(!is_array($data)||!isset($data['items'])||!is_array($data['items']))throw new RuntimeException('Invalid gallery projection.');
+                $items=[];
+                foreach($data['items'] as $item){
+                    if(!is_array($item))continue;
+                    $items[]=[
+                        'public_id'=>(string)($item['public_id']??''),
+                        'slug'=>(string)($item['slug']??''),
+                        'judul'=>(string)($item['judul']??''),
+                        'tanggal_kegiatan'=>(string)($item['tanggal_kegiatan']??''),
+                        'alt_text'=>(string)($item['alt_text']??''),
+                        'kategori_slug'=>(string)($item['kategori_slug']??''),
+                        'kategori_nama'=>(string)($item['kategori_nama']??'')
+                    ];
+                }
+                return new HttpResponse(200,['Content-Type'=>'application/json; charset=utf-8','Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff'],json_encode(['items'=>$items,'categories'=>$data['categories']??[]],JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE));
+            }
             if ($request->path === '/galeri') {
                 $data = ($this->list)($request->query);
                 if (!is_array($data) || !isset($data['items']) || !is_array($data['items'])) throw new RuntimeException('Invalid gallery projection.');
