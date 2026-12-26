@@ -4,6 +4,13 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../rb03-19/src/HttpRequest.php';
 require_once __DIR__ . '/../../rb03-19/src/HttpResponse.php';
 require_once __DIR__ . '/../src/CmsSeoPublicController.php';
+require_once __DIR__ . '/../../rb03-16/src/Exceptions.php';
+require_once __DIR__ . '/../../rb03-16/src/AuthorizationService.php';
+require_once __DIR__ . '/../../rb03-16/src/AuditLogger.php';
+require_once __DIR__ . '/../../cms-003/src/CmsPageService.php';
+require_once __DIR__ . '/../src/CmsSeoService.php';
+
+use Simkama\\Cms011\\CmsSeoService;
 
 use Simkama\Cms011\CmsSeoPublicController;
 use Simkama\Http\HttpRequest;
@@ -23,13 +30,35 @@ $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
 $pdo->exec('DROP TABLE IF EXISTS cms_page_seo');
 $pdo->exec('DROP TABLE IF EXISTS cms_content_revision');
 $pdo->exec('DROP TABLE IF EXISTS cms_page');
+$pdo->exec('DROP TABLE IF EXISTS security_audit_log');
+$pdo->exec('DROP TABLE IF EXISTS iam_cakupan_data');
+$pdo->exec('DROP TABLE IF EXISTS iam_penugasan_peran');
+$pdo->exec('DROP TABLE IF EXISTS iam_role_permission');
+$pdo->exec('DROP TABLE IF EXISTS iam_permission');
+$pdo->exec('DROP TABLE IF EXISTS iam_peran');
 $pdo->exec('DROP TABLE IF EXISTS iam_pengguna');
 $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
 $pdo->exec("CREATE TABLE iam_pengguna(id BIGINT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=InnoDB");
 $pdo->exec("INSERT INTO iam_pengguna(id) VALUES(1)");
+$pdo->exec("CREATE TABLE iam_peran(id BIGINT UNSIGNED PRIMARY KEY,kode_peran VARCHAR(60),nama_peran VARCHAR(120),deskripsi TEXT,status_aktif TINYINT) ENGINE=InnoDB");
+$pdo->exec("CREATE TABLE iam_permission(id BIGINT UNSIGNED PRIMARY KEY,kode_permission VARCHAR(100),nama_permission VARCHAR(150),domain VARCHAR(60),deskripsi TEXT) ENGINE=InnoDB");
+$pdo->exec("CREATE TABLE iam_role_permission(role_id BIGINT UNSIGNED,permission_id BIGINT UNSIGNED,PRIMARY KEY(role_id,permission_id)) ENGINE=InnoDB");
+$pdo->exec("CREATE TABLE iam_penugasan_peran(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_id BIGINT UNSIGNED,role_id BIGINT UNSIGNED,periode_mulai DATETIME,periode_selesai DATETIME NULL,status_penugasan VARCHAR(30),assigned_by_user_id BIGINT UNSIGNED) ENGINE=InnoDB");
+$pdo->exec("CREATE TABLE iam_cakupan_data(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_role_assignment_id BIGINT UNSIGNED,scope_type VARCHAR(40),scope_ref_type VARCHAR(60),scope_ref_id BIGINT UNSIGNED,valid_from DATETIME,valid_until DATETIME NULL) ENGINE=InnoDB");
+$pdo->exec("CREATE TABLE security_audit_log(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,actor_user_id BIGINT UNSIGNED NULL,event_code VARCHAR(100) NOT NULL,object_type VARCHAR(60),object_id BIGINT UNSIGNED,event_at DATETIME NOT NULL,ip_address VARBINARY(16),metadata JSON NULL) ENGINE=InnoDB");
+$pdo->exec("INSERT INTO iam_peran(id,kode_peran,nama_peran,status_aktif) VALUES(1,'CMS_EDITOR','CMS editor',1)");
+$pdo->exec("INSERT INTO iam_permission(id,kode_permission,nama_permission,domain) VALUES(1,'CMS_PAGE_EDIT','Edit CMS page','CMS')");
+$pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) VALUES(1,1)");
+$pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES(1,1,NOW(),'ACTIVE',1)");
+$assignmentId=(int)$pdo->lastInsertId();
+$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES(?,'SYSTEM','SYSTEM',1,NOW())")->execute([$assignmentId]);
 $pdo->exec("CREATE TABLE cms_page(
  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
  slug VARCHAR(220) NOT NULL UNIQUE,
+ title VARCHAR(200) NOT NULL DEFAULT '',
+ category VARCHAR(80) NULL,
+ body LONGTEXT NOT NULL DEFAULT '',
+ author_user_id BIGINT UNSIGNED NOT NULL DEFAULT 1,
  page_type VARCHAR(40) NOT NULL,
  status VARCHAR(30) NOT NULL,
  published_at DATETIME NULL,
@@ -64,6 +93,14 @@ $insert->execute(['expired-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time(
 $insert->execute(['future-page','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()+3600),null]);
 $insert->execute(['published-news','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
 $insert->execute(['noindex-page','FAQ','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
+$insert->execute(['service-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
+$servicePageId=(int)$pdo->lastInsertId();
+$pdo->prepare("INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(?,1,?,'Service Page',NULL,'Original body','PUBLISHED',1,'Initial content',NOW())")->execute([$servicePageId,'service-page']);
+$seoService=CmsSeoService::fromPdo($pdo);
+$seoService->save(1,$servicePageId,['seo_title'=>'Service SEO Title','seo_description'=>'Service SEO Description','canonical_path'=>'/pages/service-page','robots_index'=>false,'robots_follow'=>true]);
+$serviceRevision=$pdo->query("SELECT version_no,seo_title_snapshot,seo_description_snapshot,canonical_path_snapshot,robots_index_snapshot,robots_follow_snapshot FROM cms_content_revision WHERE page_id=".(int)$servicePageId." ORDER BY version_no DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+$checksService = is_array($serviceRevision) && (int)$serviceRevision['version_no']===2 && $serviceRevision['seo_title_snapshot']==='Service SEO Title' && $serviceRevision['seo_description_snapshot']==='Service SEO Description' && $serviceRevision['canonical_path_snapshot']==='/pages/service-page' && (int)$serviceRevision['robots_index_snapshot']===0 && (int)$serviceRevision['robots_follow_snapshot']===1;
+$serviceAudit=(int)$pdo->query("SELECT COUNT(*) FROM security_audit_log WHERE event_code='CMS_PAGE_SEO_UPDATED' AND object_id=".(int)$servicePageId)->fetchColumn();
 $pdo->exec("INSERT INTO cms_page_seo(page_id,seo_title,seo_description,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,'Public SEO Title','Public SEO Description','/public/canonical-page',1,1,1,NOW() FROM cms_page WHERE slug='public-page'");
 $pdo->exec("INSERT INTO cms_page_seo(page_id,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,0,1,1,NOW() FROM cms_page WHERE slug='noindex-page'");
 $pdo->exec("INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at,seo_title_snapshot,seo_description_snapshot,canonical_path_snapshot,robots_index_snapshot,robots_follow_snapshot)
@@ -74,6 +111,8 @@ $pdo->exec("INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,ti
 putenv('PUBLIC_CANONICAL_ORIGIN=https://simkama.example.ac.id');
 $controller = CmsSeoPublicController::fromPdo($pdo);
 $checks = [];
+$checks['CmsSeoService persists SEO metadata in the existing revision stream'] = $checksService;
+$checks['CmsSeoService writes a matching audit event'] = $serviceAudit === 1;
 $map = $controller->handle(new HttpRequest('GET','/sitemap.xml'));
 $checks['sitemap returns XML'] = $map->status === 200 && str_contains($map->headers['Content-Type'],'application/xml');
 $revisionColumns = $pdo->query("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='cms_content_revision' AND column_name IN ('seo_title_snapshot','seo_description_snapshot','canonical_path_snapshot','robots_index_snapshot','robots_follow_snapshot')")->fetchColumn();
