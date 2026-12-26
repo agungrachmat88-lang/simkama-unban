@@ -111,7 +111,7 @@ final class GalleryAdminService
             $history->execute(['id'=>$id,'old'=>$old,'actor'=>$actor]);
             $this->audit->record($actor,'GALLERY_PHOTO_DELETED','GALERI_FOTO',$id,['reason'=>'Logical delete; canonical media retained for retention policy']);
             $this->pdo->commit();
-        }catch(\\Throwable $e){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e;}
+        }catch(\Throwable $e){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e;}
     }
 
     public function preview(int $actor, int $id): array
