@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-HTTPS_PORT="${HTTPS_PORT:-443}"
+HTTPS_PORT="\${HTTPS_PORT:-443}"
 ORIGIN="https://simkama.example.test"
 if [[ "$HTTPS_PORT" != "443" ]]; then ORIGIN="$ORIGIN:$HTTPS_PORT"; fi
 BASE="$ORIGIN"
@@ -31,9 +31,9 @@ login() {
   local response="/tmp/rb031-$name-login.json"
   touch "$jar"
   local code
-  code="$(curl "${RESOLVE[@]}" -c "$jar" -b "$jar" -o "$response" -w '%{http_code}' \
+  code="$(curl "\${RESOLVE[@]}" -c "$jar" -b "$jar" -o "$response" -w '%{http_code}' \
     -H "Origin: $ORIGIN" -H 'Content-Type: application/json' \
-    -d "{\\"username\\":\\"$username\\",\\"password\\":\\"Synthetic-RB031!\\"}" \
+    -d "{\"username\":\"$username\",\"password\":\"Synthetic-RB031!\"}" \
     "$BASE/api/v1/auth/login")"
   if ! check_status "$name login" 200 "$code" >&2; then return 1; fi
   jq -e '.authenticated == true and (.csrf_token|length == 64)' "$response" >/dev/null
@@ -41,12 +41,12 @@ login() {
 }
 
 post_json() {
-  local name="$1" jar="$2" csrf="$3" path="$4" body="$5" expected="$6" idempotency="${7:-}"
-  local args=("${RESOLVE[@]}" -b "$jar" -c "$jar" -o "/tmp/rb031-$name.json" -w '%{http_code}'
+  local name="$1" jar="$2" csrf="$3" path="$4" body="$5" expected="$6" idempotency="\${7:-}"
+  local args=("\${RESOLVE[@]}" -b "$jar" -c "$jar" -o "/tmp/rb031-$name.json" -w '%{http_code}'
     -H "Origin: $ORIGIN" -H 'Content-Type: application/json' -H "X-CSRF-Token: $csrf")
   if [[ -n "$idempotency" ]]; then args+=(-H "Idempotency-Key: $idempotency"); fi
   local code
-  code="$(curl "${args[@]}" -d "$body" "$BASE$path")"
+  code="$(curl "\${args[@]}" -d "$body" "$BASE$path")"
   check_status "$name" "$expected" "$code"
 }
 
@@ -70,7 +70,7 @@ binding_id="$(php reconstruction/rb03-31/tests/inspect_e2e.php binding_id)"
 verify_binding_body='{"source_code":"OFFICIAL_SIS","source_reference":"SYNTHETIC-RB031-SIS-REFERENCE","actor_id":999999}'
 post_json binding-verify "$binding_verifier_jar" "$binding_verifier_csrf" "/api/v1/identity-bindings/$binding_id/verify" "$verify_binding_body" 200
 
-unauth_code="$(curl "${RESOLVE[@]}" -o /tmp/rb031-unauth.json -w '%{http_code}' -H 'Content-Type: application/json' -d '{"changes":{"nama_tampil":"Spoof"},"reason":"Synthetic unauthenticated attempt"}' "$BASE/api/v1/student-data-requests/self")"
+unauth_code="$(curl "\${RESOLVE[@]}" -o /tmp/rb031-unauth.json -w '%{http_code}' -H 'Content-Type: application/json' -d '{"changes":{"nama_tampil":"Spoof"},"reason":"Synthetic unauthenticated attempt"}' "$BASE/api/v1/student-data-requests/self")"
 check_status "unauthenticated self-service rejected" 401 "$unauth_code"
 
 spoof_body='{"student_id":999999,"actor_id":999999,"changes":{"nama_tampil":"Spoof"},"reason":"Synthetic attempt with client-supplied student ID"}'
