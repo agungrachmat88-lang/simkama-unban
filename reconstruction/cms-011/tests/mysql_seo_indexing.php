@@ -35,9 +35,26 @@ $pdo->exec("CREATE TABLE cms_page(
  valid_until DATETIME NULL,
  updated_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+$pdo->exec("CREATE TABLE cms_content_revision(
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ page_id BIGINT UNSIGNED NOT NULL,
+ version_no INT UNSIGNED NOT NULL,
+ slug_snapshot VARCHAR(220) NOT NULL,
+ title_snapshot VARCHAR(200) NOT NULL,
+ category_snapshot VARCHAR(80) NULL,
+ body_snapshot LONGTEXT NOT NULL,
+ status_snapshot VARCHAR(30) NOT NULL,
+ changed_by_user_id BIGINT UNSIGNED NOT NULL,
+ change_note VARCHAR(500) NULL,
+ created_at DATETIME NOT NULL,
+ UNIQUE KEY uq_page_version(page_id,version_no)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $migration = file_get_contents(__DIR__ . '/../migrations/001_cms_page_seo.sql');
 if (!is_string($migration)) throw new RuntimeException('Cannot read CMS-011 migration.');
 $pdo->exec($migration);
+$revisionMigration = file_get_contents(__DIR__ . '/../migrations/002_cms_seo_revision_snapshots.sql');
+if (!is_string($revisionMigration)) throw new RuntimeException('Cannot read CMS-011 revision migration.');
+$pdo->exec($revisionMigration);
 
 $insert = $pdo->prepare('INSERT INTO cms_page(slug,page_type,status,published_at,valid_until,updated_at) VALUES(?,?,?,?,?,NOW())');
 $insert->execute(['public-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
@@ -48,12 +65,20 @@ $insert->execute(['published-news','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()
 $insert->execute(['noindex-page','FAQ','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
 $pdo->exec("INSERT INTO cms_page_seo(page_id,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,'/public/canonical-page',1,1,1,NOW() FROM cms_page WHERE slug='public-page'");
 $pdo->exec("INSERT INTO cms_page_seo(page_id,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,0,1,1,NOW() FROM cms_page WHERE slug='noindex-page'");
+$pdo->exec("INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at,seo_title_snapshot,seo_description_snapshot,canonical_path_snapshot,robots_index_snapshot,robots_follow_snapshot)
+ SELECT p.id,1,p.slug,p.slug,NULL,'body',p.status,1,'SEO metadata updated',NOW(),s.seo_title,s.seo_description,s.canonical_path,s.robots_index,s.robots_follow
+ FROM cms_page p JOIN cms_page_seo s ON s.page_id=p.id WHERE p.slug='public-page'");
+
 
 putenv('PUBLIC_CANONICAL_ORIGIN=https://simkama.example.ac.id');
 $controller = CmsSeoPublicController::fromPdo($pdo);
 $checks = [];
 $map = $controller->handle(new HttpRequest('GET','/sitemap.xml'));
 $checks['sitemap returns XML'] = $map->status === 200 && str_contains($map->headers['Content-Type'],'application/xml');
+$revisionColumns = $pdo->query("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='cms_content_revision' AND column_name IN ('seo_title_snapshot','seo_description_snapshot','canonical_path_snapshot','robots_index_snapshot','robots_follow_snapshot')")->fetchColumn();
+$checks['revision migration adds all five SEO snapshot fields'] = (int)$revisionColumns === 5;
+$revision = $pdo->query("SELECT seo_title_snapshot,seo_description_snapshot,canonical_path_snapshot,robots_index_snapshot,robots_follow_snapshot FROM cms_content_revision WHERE page_id=(SELECT id FROM cms_page WHERE slug='public-page') AND version_no=1")->fetch(PDO::FETCH_ASSOC);
+$checks['revision snapshot retains SEO metadata and robots directives'] = is_array($revision) && $revision['seo_title_snapshot'] === null && $revision['canonical_path_snapshot'] === '/public/canonical-page' && (int)$revision['robots_index_snapshot'] === 1 && (int)$revision['robots_follow_snapshot'] === 1;
 $checks['sitemap contains currently published page'] = str_contains($map->body,'https://simkama.example.ac.id/public/canonical-page');
 $checks['sitemap uses editorial route mapping'] = str_contains($map->body,'https://simkama.example.ac.id/news/published-news');
 $checks['sitemap excludes draft'] = !str_contains($map->body,'draft-page');
