@@ -119,7 +119,9 @@ final class GalleryAdminService
             AND d.scan_status='CLEAN' AND d.mime_type='image/webp' LIMIT 1");
         $q->execute(['id'=>$photoId]);$row=$q->fetch(PDO::FETCH_ASSOC);if(!$row)return null;
         $key=(string)$row['storage_key'];if(!preg_match('/^[a-f0-9]{48}\\.webp$/D',$key))return null;
-        $root=realpath($privateRoot);$path=$root===false?false:realpath($root.DIRECTORY_SEPARATOR.$key);
+        $root=realpath($privateRoot);$docRoot=isset($_SERVER['DOCUMENT_ROOT'])?realpath((string)$_SERVER['DOCUMENT_ROOT']):false;
+        if($root===false||($docRoot!==false&&($root===$docRoot||str_starts_with($root.DIRECTORY_SEPARATOR,rtrim($docRoot,DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR))))return null;
+        $path=realpath($root.DIRECTORY_SEPARATOR.$key);
         if($path===false||!str_starts_with($path,$root.DIRECTORY_SEPARATOR)||!is_file($path)||!is_readable($path))return null;
         $size=filesize($path);$hash=hash_file('sha256',$path);
         if(!is_int($size)||$size!==(int)$row['size_bytes']||!is_string($hash)||!hash_equals((string)$row['checksum_sha256'],$hash))return null;
