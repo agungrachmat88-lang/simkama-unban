@@ -89,3 +89,12 @@ Additional hardening to include in the same P05 corrective pass:
 - Add isolated tests for missing/unresolvable DOCUMENT_ROOT, root path rejection, document-root descendant rejection, private directory permissions, canonical scope tuple, and upload rollback/orphan cleanup.
 
 These are source-level findings from the current branch, not merely hypothetical production configuration concerns. F02-P05 remains OPEN / NOT ACCEPTED until corrected on a main-based branch and all same-head CI/browser/package regressions pass. The separate IAM-001 Super Admin technical-only/content-publication policy exception and absent production ClamAV/storage provisioning remain production blockers; no production grants or runtime configuration are authorized.
+
+
+## 10. F02-P05 remediation and baseline update — 26 December 2026
+
+A subsequent source read-back confirms the previously recorded code findings have been addressed in the current F02 branch: the guard and MySQL fixture use scope_ref_type='GLOBAL_TECHNICAL'; upload, public-media and admin-preview storage checks reject an unresolved DOCUMENT_ROOT and filesystem/document-root descendants; private directories require owner-only permissions; image pixel ceiling is 8,000,000; ClamAV INSTREAM header uses writeAll; and the upload service validates UPLOAD_ERR_OK. The current test fixture includes explicit missing-DOCUMENT_ROOT fail-closed assertions. The latest source state is F02 branch head a6f6f27690840bff3f0f77e85b70382ce188afbe.
+
+PR #36 is now based on main and reports mergeable=true / mergeable_state=unstable; the old F-01 branch-base conflict is resolved. The same-head checks for a6f6f276 are newly queued/in progress (36 check-runs, no failures reported at this snapshot). An earlier commit 3bd3d20c added the 8M-pixel boundary test. Do not treat source correction or queued checks as acceptance: F02-P05 remains OPEN / NOT ACCEPTED until the latest-head PHP, MySQL, ClamAV, upload integration, public/admin browser, package and CMS regression checks all complete successfully, followed by post-merge checks.
+
+The production boundaries remain unchanged: no real storage path or ClamAV daemon is provisioned, no Super Admin gallery permissions are granted, and no production data/migration/deployment is authorized.
