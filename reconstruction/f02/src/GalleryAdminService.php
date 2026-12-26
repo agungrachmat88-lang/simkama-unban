@@ -47,7 +47,7 @@ final class GalleryAdminService
         $this->allow($actor,'CMS_GALLERY_READ');
         $status=$filters['status']??'';
         if(!in_array($status,['','DRAFT','PUBLISHED','UNPUBLISHED','DELETED'],true)) throw new RuntimeException('Invalid gallery status filter.');
-        $where=$status===''?'1=1':'f.publication_status=:status';
+        $where=$status===''?"f.publication_status<>'DELETED'":'f.publication_status=:status';
         $q=$this->pdo->prepare("SELECT f.id,f.public_id,f.slug,f.judul,f.tanggal_kegiatan,f.deskripsi,f.alt_text,f.publication_status,f.sort_order,f.kategori_id,c.nama AS kategori_nama,d.scan_status,d.classification FROM galeri_foto f JOIN galeri_kategori c ON c.id=f.kategori_id JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id WHERE {$where} ORDER BY f.sort_order,f.tanggal_kegiatan DESC,f.id DESC LIMIT 200");
         if($status!=='')$q->execute(['status'=>$status]); else $q->execute();
         return $q->fetchAll(PDO::FETCH_ASSOC);
@@ -75,6 +75,12 @@ final class GalleryAdminService
         if(count($orderedIds)<1||count($orderedIds)>200||count(array_unique($orderedIds))!==count($orderedIds)) throw new RuntimeException('Invalid gallery ordering.');
         $this->pdo->beginTransaction();
         try{
+            $all=$this->pdo->query("SELECT id FROM galeri_foto WHERE publication_status<>'DELETED' ORDER BY id FOR UPDATE")->fetchAll(PDO::FETCH_COLUMN);
+            if(count($all)>200)throw new RuntimeException('Gallery ordering is limited to 200 active photos per operation.');
+            $expected=array_map('intval',$all);
+            $provided=array_map('intval',$orderedIds);
+            sort($expected);sort($provided);
+            if($expected!==$provided)throw new RuntimeException('Gallery ordering must include every active photo exactly once.');
             $exists=$this->pdo->prepare("SELECT 1 FROM galeri_foto WHERE id=:id AND publication_status<>'DELETED'");
             $update=$this->pdo->prepare("UPDATE galeri_foto SET sort_order=:sort,updated_by_user_id=:actor,updated_at=NOW() WHERE id=:id AND publication_status<>'DELETED'");
             foreach(array_values($orderedIds) as $index=>$id){
