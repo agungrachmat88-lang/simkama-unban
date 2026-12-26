@@ -4,6 +4,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 HTDOCS="$ROOT/dist/rb03-29/htdocs"
 test -f "$HTDOCS/index.html"
 test -f "$HTDOCS/admin.html"
+test -f "$HTDOCS/auth-test.html"
 test -f "$HTDOCS/assets/admin.css"
 test -f "$HTDOCS/assets/admin.js"
 test -d "$HTDOCS/_simkama_private/reconstruction/cms-005"
@@ -30,6 +31,10 @@ test -f "$HTDOCS/_simkama_private/reconstruction/cms-009/src/CmsFaqPublicControl
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-010/README.md"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-010/src/CmsNavigationService.php"
 test -f "$HTDOCS/_simkama_private/reconstruction/cms-010/src/CmsNavigationHttpController.php"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-011/README.md"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-011/src/CmsSeoService.php"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-011/migrations/001_cms_page_seo.sql"
+test -f "$HTDOCS/_simkama_private/reconstruction/cms-011/migrations/002_cms_seo_revision_snapshots.sql"
 test ! -e "$HTDOCS/_simkama_private/reconstruction/cms-008/tests"
 test ! -e "$HTDOCS/_simkama_private/reconstruction/cms-009/tests"
 test ! -e "$HTDOCS/_simkama_private/reconstruction/cms-010/tests"
@@ -41,4 +46,4 @@ for fixture in ".env" "database.sql" "probe.php" "assets/probe.txt"; do
     exit 1
   fi
 done
-echo "PASS | fixed-htdocs package contains runtime modules and isolated testing bootstrap; no disposable fixtures"
+echo "PASS | fixed-htdocs package contains portal entry page, CMS-011 runtime modules and isolated testing bootstrap; no disposable fixtures"

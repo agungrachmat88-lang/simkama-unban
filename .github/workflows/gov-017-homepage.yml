@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'assets/**'
       - 'tests/gov-017-homepage-check.py'
+      - 'tests/gov-017-homepage.spec.js'
       - '.github/workflows/gov-017-homepage.yml'
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - 'index.html'
       - 'assets/**'
       - 'tests/gov-017-homepage-check.py'
+      - 'tests/gov-017-homepage.spec.js'
       - '.github/workflows/gov-017-homepage.yml'
 
 permissions:
@@ -27,3 +29,20 @@ jobs:
         run: node --check assets/app.js
       - name: Verify homepage content, links, accessibility and responsive contract
         run: python3 tests/gov-017-homepage-check.py
+  homepage-browser:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.52.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Playwright test dependency
+        run: npm install --no-save playwright@1.52.0
+      - name: Verify homepage in real Chromium at desktop, tablet and mobile viewports
+        run: node tests/gov-017-homepage.spec.js
+      - name: Archive homepage browser screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: f01-homepage-browser-evidence
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 90
