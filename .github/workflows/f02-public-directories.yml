@@ -57,6 +57,7 @@ jobs:
           php -l reconstruction/f02/src/GalleryMediaSafety.php
           php -l reconstruction/f02/src/GalleryService.php
           php -l reconstruction/f02/src/GalleryUploadService.php
+          php -l reconstruction/f02/src/GalleryPermissionGuard.php
           php -l reconstruction/f02/src/GalleryAdminService.php
           php -l reconstruction/f02/src/GalleryAdminController.php
           php -l reconstruction/f02/src/GalleryPublicController.php
@@ -147,6 +148,7 @@ jobs:
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryMediaSafety.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryService.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryUploadService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPermissionGuard.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminService.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminController.php
           test -f dist/rb03-29/htdocs/admin-gallery.html
@@ -168,6 +170,7 @@ jobs:
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/AchievementDirectoryController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryUploadService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPermissionGuard.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPublicController.php
