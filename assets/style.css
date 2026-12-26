@@ -135,6 +135,13 @@ a { color: inherit; }
 .footer-main p { margin: 0; color: #c1d0e2; font-size: 11px; line-height: 1.8; }
 .footer-help { color: #cce2ff; font-size: 11px; font-weight: 750; text-decoration: none; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 18px; padding-top: 17px; padding-bottom: 18px; border-top: 1px solid rgba(214,231,251,.14); color: #93a9c4; font-size: 9px; }
+@media (max-width: 900px) {
+  .menu-toggle { display: block; }
+  .nav-links { display: none; position: absolute; top: calc(100% - 1px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 22px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; box-shadow: 0 16px 28px rgba(18,59,112,.1); }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { padding: 13px 4px; font-size: 13px; }
+  .nav-links .nav-login { margin-top: 8px; padding: 13px 16px; text-align: center; }
+}
 @media (max-width: 980px) {
   .nav-links { gap: 13px; }
   .nav-links a { font-size: 11px; }
