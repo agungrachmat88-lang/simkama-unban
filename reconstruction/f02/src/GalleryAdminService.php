@@ -76,8 +76,13 @@ final class GalleryAdminService
         if(count($orderedIds)<1||count($orderedIds)>200||count(array_unique($orderedIds))!==count($orderedIds)) throw new RuntimeException('Invalid gallery ordering.');
         $this->pdo->beginTransaction();
         try{
+            $exists=$this->pdo->prepare("SELECT 1 FROM galeri_foto WHERE id=:id AND publication_status<>'DELETED'");
             $update=$this->pdo->prepare("UPDATE galeri_foto SET sort_order=:sort,updated_by_user_id=:actor,updated_at=NOW() WHERE id=:id AND publication_status<>'DELETED'");
-            foreach(array_values($orderedIds) as $index=>$id){if(!is_int($id)||$id<1)throw new RuntimeException('Invalid gallery id.');$update->execute(['sort'=>$index+1,'actor'=>$actor,'id'=>$id]);if(!$this->exists('galeri_foto',$id))throw new RuntimeException('Gallery ordering contains unavailable item.');}
+            foreach(array_values($orderedIds) as $index=>$id){
+                if(!is_int($id)||$id<1)throw new RuntimeException('Invalid gallery id.');
+                $exists->execute(['id'=>$id]);if($exists->fetchColumn()===false)throw new RuntimeException('Gallery ordering contains unavailable item.');
+                $update->execute(['sort'=>$index+1,'actor'=>$actor,'id'=>$id]);
+            }
             $this->audit->record($actor,'GALLERY_PHOTO_REORDERED','GALERI_FOTO',null,['reason'=>'Gallery order changed']);
             $this->pdo->commit();
         }catch(\Throwable $e){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e;}
