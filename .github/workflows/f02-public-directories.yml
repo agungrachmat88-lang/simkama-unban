@@ -29,6 +29,8 @@ on:
       - 'reconstruction/f02/tests/gallery_public_browser.spec.js'
       - 'reconstruction/f02/tests/gallery_public_browser_router.php'
       - 'reconstruction/f02/tests/gallery_clamav_integration.php'
+      - 'reconstruction/f02/tests/gallery_upload_integration.spec.js'
+      - 'reconstruction/f02/tests/gallery_upload_integration_router.php'
       - 'reconstruction/f02/tests/gallery_public_http_contract.php'
       - 'reconstruction/rb03-29/build_package.sh'
       - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
