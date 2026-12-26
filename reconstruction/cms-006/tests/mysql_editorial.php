@@ -4,7 +4,7 @@ declare(strict_types=1);
 $host=getenv('DB_HOST')?:'127.0.0.1';$name=getenv('DB_NAME')?:'simkama_cms006_test';$user=getenv('DB_USER')?:'root';$pass=getenv('DB_PASSWORD')?:'root';$port=getenv('DB_PORT')?:'3306';
 $pdo=new PDO("mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);
 $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
-foreach(['security_audit_log','iam_auth_session','cms_content_revision','cms_page','iam_cakupan_data','iam_penugasan_peran','iam_role_permission','iam_permission','iam_peran','iam_pengguna'] as $table)$pdo->exec("DROP TABLE IF EXISTS {$table}");
+foreach(['cms_page_seo','security_audit_log','iam_auth_session','cms_content_revision','cms_page','iam_cakupan_data','iam_penugasan_peran','iam_role_permission','iam_permission','iam_peran','iam_pengguna'] as $table)$pdo->exec("DROP TABLE IF EXISTS {$table}");
 $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
 
 $ddl=[
@@ -25,6 +25,9 @@ if(!is_string($migration))throw new RuntimeException('CMS-006 migration file mis
 $statements=preg_split('/;\s*(?:\r?\n|$)/',$migration)?:[];
 foreach($statements as $statement)if(trim($statement)!=='')$pdo->exec(trim($statement));
 foreach($statements as $statement)if(trim($statement)!=='')$pdo->exec(trim($statement));
+$seoMigration=file_get_contents(__DIR__.'/../../cms-011/migrations/001_cms_page_seo.sql');
+if(!is_string($seoMigration))throw new RuntimeException('CMS-011 SEO migration file missing.');
+$pdo->exec($seoMigration);
 $columns=$pdo->query("SELECT column_name FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name IN ('cms_page','cms_content_revision')")->fetchAll(PDO::FETCH_COLUMN);
 if(!in_array('category',$columns,true)||!in_array('category_snapshot',$columns,true))throw new RuntimeException('CMS-006 category columns missing after idempotent migration.');
 $permissionCount=(int)$pdo->query("SELECT COUNT(*) FROM iam_permission WHERE kode_permission LIKE 'CMS_NEWS_%' OR kode_permission LIKE 'CMS_ANNOUNCEMENT_%'")->fetchColumn();
@@ -87,11 +90,14 @@ $pageOne=$service->publicListByType('NEWS',['page'=>1,'page_size'=>1]);
 if($pageOne['total']!==3||$pageOne['page_count']!==3||count($pageOne['items'])!==1)throw new RuntimeException('Public news pagination bounds/count failed.');
 $publicDetail=$service->publicByTypeAndSlug('NEWS','berita-digital-unban');
 if($publicDetail['category']!=='Kemahasiswaan'||$publicDetail['status']!=='PUBLISHED'||empty($publicDetail['published_at']))throw new RuntimeException('Public news detail failed.');
-$publicController=new CmsEditorialPublicController($service);
+$pdo->prepare("INSERT INTO cms_page_seo(page_id,seo_title,seo_description,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at) VALUES(?, 'SEO Berita Digital', 'Deskripsi SEO berita', '/news/seo-berita', 0, 1, 2, NOW())")->execute([$newsId]);
+putenv('PUBLIC_CANONICAL_ORIGIN=https://simkama.example.ac.id');
+$publicController=new CmsEditorialPublicController($service,static function(int $pageId)use($pdo):array{$q=$pdo->prepare('SELECT seo_title,seo_description,canonical_path,robots_index,robots_follow FROM cms_page_seo WHERE page_id=:id LIMIT 1');$q->execute(['id'=>$pageId]);return $q->fetch(PDO::FETCH_ASSOC)?:[];});
 $listResponse=$publicController->handle(new HttpRequest('GET','/news',[],[],'',['category'=>'Kemahasiswaan']));
 if($listResponse->status!==200||!str_contains($listResponse->body,'Berita Digital UNBAN')||!str_contains($listResponse->body,'&lt;img'))throw new RuntimeException('Public /news list route or summary escaping failed.');
 $detailResponse=$publicController->handle(new HttpRequest('GET','/news/berita-digital-unban'));
 if($detailResponse->status!==200||!str_contains($detailResponse->body,'Berita Digital UNBAN')||!str_contains($detailResponse->body,'&lt;script&gt;')||str_contains($detailResponse->body,'<script>'))throw new RuntimeException('Public /news/{slug} route or XSS escaping failed.');
+if(!str_contains($detailResponse->body,'<title>SEO Berita Digital</title>')||!str_contains($detailResponse->body,'name="robots" content="noindex,follow"')||!str_contains($detailResponse->body,'rel="canonical" href="https://simkama.example.ac.id/news/seo-berita"'))throw new RuntimeException('CMS-011 SEO metadata was not rendered on editorial detail.');
 $announcementResponse=$publicController->handle(new HttpRequest('GET','/announcements/pengumuman-beasiswa'));
 if($announcementResponse->status!==200||!str_contains($announcementResponse->body,'Pengumuman Beasiswa'))throw new RuntimeException('Public /announcements/{slug} route failed.');
 $crossRoute=$publicController->handle(new HttpRequest('GET','/news/pengumuman-beasiswa'));
