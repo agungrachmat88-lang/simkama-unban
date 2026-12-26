@@ -39,7 +39,7 @@ final class CmsSeoService
 
         $this->pdo->beginTransaction();
         try {
-            $q = $this->pdo->prepare('SELECT id,page_type FROM cms_page WHERE id=:id FOR UPDATE');
+            $q = $this->pdo->prepare('SELECT id,page_type,status,author_user_id FROM cms_page WHERE id=:id FOR UPDATE');
             $q->execute(['id' => $pageId]);
             $page = $q->fetch(PDO::FETCH_ASSOC);
             if (!$page) {
@@ -51,6 +51,13 @@ final class CmsSeoService
                 'GENERAL', 'SERVICE', 'PROFILE', 'FAQ' => 'CMS_PAGE_EDIT',
                 default => throw new InvalidArgumentException('Unsupported CMS page type.'),
             };
+            if ((string)$page['status'] === 'DRAFT' && (int)$page['author_user_id'] === $actorId) {
+                $permission = match ((string)$page['page_type']) {
+                    'NEWS' => 'CMS_NEWS_CREATE',
+                    'ANNOUNCEMENT' => 'CMS_ANNOUNCEMENT_CREATE',
+                    default => 'CMS_PAGE_CREATE',
+                };
+            }
             $this->authorization->require($actorId, $permission, 'SYSTEM', 'SYSTEM', 1);
             $write = $this->pdo->prepare(
                 'INSERT INTO cms_page_seo(page_id,seo_title,seo_description,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at)
@@ -68,6 +75,27 @@ final class CmsSeoService
                 'robots_follow' => $follow ? 1 : 0,
                 'actor' => $actorId,
             ]);
+
+            // SEO changes are first-class CMS revisions, not an unversioned side record.
+            $versionQuery = $this->pdo->prepare('SELECT COALESCE(MAX(version_no),0)+1 FROM cms_content_revision WHERE page_id=:id');
+            $versionQuery->execute(['id' => $pageId]);
+            $version = (int)$versionQuery->fetchColumn();
+            $snapshot = $this->pdo->prepare(
+                'INSERT INTO cms_content_revision(
+                    page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,
+                    changed_by_user_id,change_note,created_at,seo_title_snapshot,seo_description_snapshot,
+                    canonical_path_snapshot,robots_index_snapshot,robots_follow_snapshot
+                 )
+                 SELECT p.id,:version,p.slug,p.title,p.category,p.body,p.status,:actor,
+                    \'SEO metadata updated\',NOW(),s.seo_title,s.seo_description,s.canonical_path,
+                    s.robots_index,s.robots_follow
+                 FROM cms_page p JOIN cms_page_seo s ON s.page_id=p.id
+                 WHERE p.id=:page_id'
+            );
+            $snapshot->execute(['version' => $version, 'actor' => $actorId, 'page_id' => $pageId]);
+            if ($snapshot->rowCount() !== 1) {
+                throw new \RuntimeException('SEO revision snapshot was not persisted.');
+            }
             $this->audit->record($actorId, 'CMS_PAGE_SEO_UPDATED', 'cms_page', $pageId, [], $ip);
             $this->pdo->commit();
         } catch (\Throwable $e) {

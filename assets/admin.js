@@ -10,6 +10,7 @@
   let currentStatus = '';
   let currentCategory = '';
   let currentContentType = 'PAGE';
+  let seoOnlyMode = false;
 
   const byId = (id) => document.getElementById(id);
   const loginView = byId('login-view');
@@ -198,6 +199,7 @@
           const actions = document.createElement('td');
           const type = item.page_type || currentContentType;
           if (item.status === 'DRAFT' && has(permissionCode('EDIT',type))) actions.appendChild(actionButton('Edit',editPage,item.id));
+          if (item.status === 'PUBLISHED' && ['GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT'].includes(type) && has(permissionCode('EDIT',type))) actions.appendChild(actionButton('SEO',editSeo,item.id));
           if (has(permissionCode('PREVIEW',type))) actions.appendChild(actionButton('Pratinjau',previewPage,item.id));
           if (item.status === 'DRAFT' && has(permissionCode('PUBLISH',type))) actions.appendChild(actionButton('Terbitkan',publishPage,item.id,'button-danger'));
           row.appendChild(actions); body.appendChild(row);
@@ -245,6 +247,10 @@
     const type = currentContentType === 'PAGE' ? 'GENERAL' : currentContentType;
     byId('page-type').value = type;
     byId('page-type').disabled = currentContentType !== 'PAGE';
+    seoOnlyMode = false;
+    byId('seo-form').reset();
+    byId('seo-form').hidden = !(['GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT'].includes(type) && (has(permissionCode('CREATE',type)) || has(permissionCode('EDIT',type))));
+    byId('page-form').hidden = false;
     byId('page-type').querySelectorAll('option').forEach(option => { option.hidden = (['NEWS','ANNOUNCEMENT','EVENT','SCHOLARSHIP'].includes(option.value) && option.value !== currentContentType) || (!['NEWS','ANNOUNCEMENT','EVENT','SCHOLARSHIP'].includes(option.value) && currentContentType !== 'PAGE'); });
     byId('page-category').hidden = currentContentType === 'PAGE';
     byId('page-category-label').hidden = currentContentType === 'PAGE';
@@ -262,6 +268,14 @@
       if (!has(permissionCode('EDIT',type)) || !has(permissionCode('READ',type))) return;
       currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' || type === 'EVENT' || type === 'SCHOLARSHIP' ? type : 'PAGE';
       currentPageId = Number(page.id);
+      seoOnlyMode = false;
+      byId('seo-form').hidden = !['GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT'].includes(type) || !has(permissionCode('EDIT',type));
+      const seo = page.seo || {};
+      byId('seo-title').value = seo.seo_title || '';
+      byId('seo-description').value = seo.seo_description || '';
+      byId('seo-canonical-path').value = seo.canonical_path || '';
+      byId('seo-robots-index').checked = Number(seo.robots_index ?? 1) === 1;
+      byId('seo-robots-follow').checked = Number(seo.robots_follow ?? 1) === 1;
       byId('page-form').hidden = false;
       byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : type === 'SCHOLARSHIP' ? 'Edit beasiswa' : 'Edit draft';
       byId('page-title').value = page.title || '';
@@ -301,6 +315,53 @@
       showView('editor-view');
     } catch (error) { showMessage(workspaceMessage,friendly(error)); }
   }
+  async function editSeo(id) {
+    try {
+      const page = await api('/api/v1/cms/pages/' + encodeURIComponent(id));
+      const type = page.page_type || 'GENERAL';
+      if (!['GENERAL','SERVICE','PROFILE','FAQ','NEWS','ANNOUNCEMENT'].includes(type) || !has(permissionCode('EDIT',type))) return;
+      currentContentType = type === 'NEWS' || type === 'ANNOUNCEMENT' ? type : 'PAGE';
+      byId('page-type').value = type;
+      currentPageId = Number(page.id);
+      seoOnlyMode = true;
+      const seo = page.seo || {};
+      byId('seo-title').value = seo.seo_title || '';
+      byId('seo-description').value = seo.seo_description || '';
+      byId('seo-canonical-path').value = seo.canonical_path || '';
+      byId('seo-robots-index').checked = Number(seo.robots_index ?? 1) === 1;
+      byId('seo-robots-follow').checked = Number(seo.robots_follow ?? 1) === 1;
+      byId('page-form').hidden = true;
+      byId('preview-panel').hidden = true;
+      byId('seo-form').hidden = false;
+      byId('editor-title').textContent = 'Kelola metadata SEO';
+      showView('editor-view');
+    } catch (error) { showMessage(workspaceMessage,friendly(error)); }
+  }
+  async function saveSeoMetadata() {
+    if (!currentPageId) throw new ApiError(422,'page_required');
+    const type = byId('page-type').value;
+    if (!has(permissionCode('EDIT',type)) && !has(permissionCode('CREATE',type))) throw new ApiError(403,'forbidden');
+    const body = {
+      seo_title:byId('seo-title').value.trim(),
+      seo_description:byId('seo-description').value.trim(),
+      canonical_path:byId('seo-canonical-path').value.trim() || null,
+      robots_index:byId('seo-robots-index').checked,
+      robots_follow:byId('seo-robots-follow').checked
+    };
+    await api('/api/v1/cms/pages/' + encodeURIComponent(currentPageId) + '/seo',{method:'PUT',body});
+  }
+  async function submitSeoOnly(event) {
+    event.preventDefault();
+    if (!byId('seo-form').reportValidity()) return;
+    try {
+      await saveSeoMetadata();
+      showMessage(byId('seo-message'),'Metadata SEO berhasil disimpan.',true);
+      if (seoOnlyMode) {
+        await loadPages();
+        showView('pages-view');
+      }
+    } catch (error) { showMessage(byId('seo-message'),friendly(error)); }
+  }
   async function saveDraft(event) {
     event.preventDefault();
     if (!byId('page-form').reportValidity()) return;
@@ -315,6 +376,7 @@
         const result = await api(type === 'EVENT' ? '/api/v1/cms/events' : type === 'SCHOLARSHIP' ? '/api/v1/cms/scholarships' : '/api/v1/cms/pages',{method:'POST',body:readForm()});
         currentPageId = Number(type === 'EVENT' ? result.event_id : type === 'SCHOLARSHIP' ? result.scholarship_id : result.page_id);
       }
+      if (!byId('seo-form').hidden) await saveSeoMetadata();
       byId('editor-title').textContent = type === 'NEWS' ? 'Edit berita' : type === 'ANNOUNCEMENT' ? 'Edit pengumuman' : type === 'EVENT' ? 'Edit kegiatan' : type === 'SCHOLARSHIP' ? 'Edit beasiswa' : 'Edit draft';
       byId('preview-button').hidden = !has(permissionCode('PREVIEW',type));
       byId('publish-button').hidden = !has(permissionCode('PUBLISH',type));
@@ -497,9 +559,10 @@
   byId('page-previous').addEventListener('click',async () => { if(currentPage>1){currentPage--;await loadPages();} });
   byId('page-next').addEventListener('click',async () => { if(currentPage<currentPageCount){currentPage++;await loadPages();} });
   byId('page-form').addEventListener('submit',saveDraft);
+  byId('seo-form').addEventListener('submit',submitSeoOnly);
   byId('preview-button').addEventListener('click',() => previewPage());
   byId('publish-button').addEventListener('click',() => publishPage());
-  byId('back-to-pages').addEventListener('click',async () => { byId('page-form').hidden = false; byId('preview-panel').hidden = true; showView('pages-view'); await loadPages(); });
+  byId('back-to-pages').addEventListener('click',async () => { byId('page-form').hidden = false; byId('seo-form').hidden = true; byId('preview-panel').hidden = true; showView('pages-view'); await loadPages(); });
 
   bootstrapSession(true).then(async () => {
     if (has('CMS_DASHBOARD_VIEW')) await loadDashboard();
