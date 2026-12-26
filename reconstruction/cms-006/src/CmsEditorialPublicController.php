@@ -49,7 +49,7 @@ final class CmsEditorialPublicController
                 if($page<$pageCount)$pagination.='<a href="'.$base.'?'.http_build_query(['page'=>$next,'search'=>$search,'category'=>$category]).'">Berikutnya →</a>';
                 $pagination.='</nav>';
             }
-            return new HttpResponse(200,$this->headers(),$this->shell($title,$title,'<form method="get" class="filters"><label>Cari<input name="search" maxlength="100" value="'.$this->escape($search).'"></label><label>Kategori<input name="category" maxlength="80" value="'.$this->escape($category).'"></label><button type="submit">Terapkan</button></form><section class="items">'.$items.'</section>'.$pagination));
+            return new HttpResponse(200,$this->headers(),$this->shell($title,$title,'<form method="get" class="filters"><label>Cari<input name="search" maxlength="100" value="'.$this->escape($search).'"></label><label>Kategori<input name="category" maxlength="80" value="'.$this->escape($category).'"></label><button type="submit">Terapkan</button></form><section class="items">'.$items.'</section>'.$pagination,[], $base));
         }catch(CmsPageNotFound $e){return $this->errorPage(404,'Konten tidak ditemukan','Konten yang Anda cari tidak tersedia.');}
         catch(CmsPageValidation $e){return $this->errorPage(400,'Permintaan tidak valid','Parameter pencarian atau filter tidak valid.');}
         catch(Throwable $e){return $this->errorPage(503,'Layanan sementara tidak tersedia','Silakan coba kembali beberapa saat lagi.');}
