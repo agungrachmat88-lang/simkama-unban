@@ -63,7 +63,7 @@ $pdo->prepare("UPDATE dokumen_lampiran SET storage_key=:key WHERE id=:id")->exec
 
 foreach([1,3,4,5] as $deniedUser){
     $denied=false;try{$admin->listCategories($deniedUser);}catch(AuthorizationDenied $e){$denied=true;}
-    if(!$denied)throw new RuntimeException('Gallery admin access was granted to a user without the exact Super Admin role and active SYSTEM scope.');
+    if(!$denied)throw new RuntimeException('Gallery admin access was granted to a user without the exact Super Admin role and active GLOBAL_TECHNICAL scope.');
 }
 $catId=$admin->saveCategory(2,['nama'=>'Workshop','slug'=>'workshop','status'=>'ACTIVE']);
 if($catId<1)throw new RuntimeException('Super Admin category create failed.');
