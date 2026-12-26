@@ -74,3 +74,35 @@ Implemented on the active F-02 branch after the initial contract:
 - CI for the current head `61a5bdccc491fc371d8aacf89359b4b391577d29` has not yet completed. Earlier package CI caught a PHP namespace separator defect; that defect was corrected, but the corrected code is awaiting fresh CI evidence.
 
 **Decision remains OPEN / NOT ACCEPTED.** Do not treat the metadata migration, scanner adapter, or public read path as final feature acceptance. P06 remains blocked until all acceptance criteria pass.
+
+
+## 9. Latest implementation increment — 2026-12-26
+
+The following previously-open components have now been implemented on the active PR branch:
+- `GalleryAdminService.php`: permission- and scope-gated category create/edit/activation, photo listing/edit, logical deletion, reorder, and preview metadata.
+- `GalleryAdminController.php`: authenticated cookie-session routes under `/api/v1/cms/gallery`; mutating requests require same-origin HTTPS and CSRF; publication and media upload permissions are rechecked by service boundaries. Draft image preview is available only through a permission-gated, no-store endpoint.
+- `GalleryUploadService.php`: upload service now independently enforces `CMS_GALLERY_MEDIA_UPLOAD`, not merely the controller.
+- `GalleryService::setPublicationStatus`: publication service now independently enforces `CMS_GALLERY_PUBLISH`.
+- `admin-gallery.html`, `assets/admin-gallery.css`, `assets/admin-gallery.js`: responsive Super Admin workspace for category management, photo upload, edit, reorder, preview, history, publish/unpublish and logical delete. The existing CMS workspace exposes the gallery entry only when effective `CMS_GALLERY_READ` is true.
+- Homepage's approved gallery section now links to `/galeri`; public gallery renders published categories and category filters.
+- `gallery_public_http_contract.php`, expanded `mysql_gallery_directory.php`, expanded media safety tests, and `gallery_admin_browser.spec.js` added.
+- Fixed-htdocs packaging includes the gallery admin page and assets; package verification asserts these files exist.
+- Permission catalog migration inserts only the eight gallery permission definitions. It intentionally creates no role-permission grant or data scope. IAM enforcement continues to require exact active assignment, role permission, and exact active SYSTEM scope.
+
+## 10. Current acceptance state and remaining blockers
+
+**Implemented, awaiting CI validation:** public list/detail/category filtering, gated media response, admin service/controller/UI, upload pipeline integration, lifecycle/audit, responsive admin browser tests, HTTP contracts, disposable MySQL integration, package inclusion.
+
+**Still OPEN / NOT ACCEPTED because objective proof is incomplete:**
+1. CI workflows for the latest branch head have been created but GitHub Actions runs are still queued; no PASS is claimed until jobs actually complete.
+2. A live ClamAV daemon/socket has not been configured or demonstrated. Upload intentionally fails closed when the scanner is unavailable.
+3. No institutional Super Admin role-permission grant and active SYSTEM scope have been evidenced. The migration only registers permission codes; it does not grant them. The disposable MySQL test grants them only inside the isolated test fixture.
+4. Browser tests use a controlled API fixture; they validate admin UI interactions/layout, not a production-connected authenticated user or live media upload. Public gallery route HTTP tests use injected projections; actual DB visibility is covered separately by MySQL tests.
+5. The package is a build artifact only; no deployment, production migration or live environment configuration is authorized.
+
+Runtime configuration expected for eventual enablement:
+- `GALLERY_PRIVATE_STORAGE`: absolute private storage directory outside document root.
+- `GALLERY_CLAMD_SOCKET`: reachable ClamAV daemon socket (for example, a local Unix socket).
+- Existing `APP_ORIGIN` and `LOGIN_FINGERPRINT_KEY` remain required by the authentication runtime.
+
+**Decision: OPEN / NOT ACCEPTED.** Do not start P06. No production role grants, migration, deployment, merge or paid service use.
