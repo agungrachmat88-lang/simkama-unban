@@ -127,7 +127,7 @@ async function main() {
     check(createPayload && createPayload.slug==='halaman-baru','Draft creation was not submitted');
     check(seoPayloads.some(x=>x.id===10),'New page SEO metadata was not submitted.');
     await page.getByRole('button',{name:'Kembali ke daftar'}).click();
-    await page.getByRole('button',{name:'SEO'}).click();
+    await page.locator('#page-rows').getByRole('row').filter({hasText:'Tentang Portal'}).getByRole('button',{name:'SEO'}).click();
     await page.getByRole('heading',{name:'Kelola metadata SEO'}).waitFor();
     await page.getByLabel('SEO title (maks. 200 karakter)').fill('Published SEO Title');
     await page.getByRole('button',{name:'Simpan metadata SEO'}).click();
