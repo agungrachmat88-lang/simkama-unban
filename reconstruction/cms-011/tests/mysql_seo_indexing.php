@@ -46,6 +46,7 @@ $insert->execute(['expired-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time(
 $insert->execute(['future-page','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()+3600),null]);
 $insert->execute(['published-news','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
 $insert->execute(['noindex-page','FAQ','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
+$pdo->exec("INSERT INTO cms_page_seo(page_id,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,'/public/canonical-page',1,1,1,NOW() FROM cms_page WHERE slug='public-page'");
 $pdo->exec("INSERT INTO cms_page_seo(page_id,robots_index,robots_follow,updated_by_user_id,updated_at) SELECT id,0,1,1,NOW() FROM cms_page WHERE slug='noindex-page'");
 
 putenv('PUBLIC_CANONICAL_ORIGIN=https://simkama.example.ac.id');
@@ -53,7 +54,7 @@ $controller = CmsSeoPublicController::fromPdo($pdo);
 $checks = [];
 $map = $controller->handle(new HttpRequest('GET','/sitemap.xml'));
 $checks['sitemap returns XML'] = $map->status === 200 && str_contains($map->headers['Content-Type'],'application/xml');
-$checks['sitemap contains currently published page'] = str_contains($map->body,'https://simkama.example.ac.id/pages/public-page');
+$checks['sitemap contains currently published page'] = str_contains($map->body,'https://simkama.example.ac.id/public/canonical-page');
 $checks['sitemap uses editorial route mapping'] = str_contains($map->body,'https://simkama.example.ac.id/news/published-news');
 $checks['sitemap excludes draft'] = !str_contains($map->body,'draft-page');
 $checks['sitemap excludes expired'] = !str_contains($map->body,'expired-page');
