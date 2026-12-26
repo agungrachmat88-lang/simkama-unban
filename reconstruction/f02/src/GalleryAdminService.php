@@ -90,13 +90,28 @@ final class GalleryAdminService
     public function deletePhoto(int $actor, int $id): void
     {
         $this->allow($actor,'CMS_GALLERY_DELETE');
-        $q=$this->pdo->prepare("UPDATE galeri_foto f JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
-          SET f.publication_status='DELETED',f.unpublished_at=UTC_TIMESTAMP(),f.updated_by_user_id=:actor,f.updated_at=UTC_TIMESTAMP(),
-              d.classification='INTERNAL'
-          WHERE f.id=:id AND f.publication_status<>'DELETED' AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id");
-        $q->execute(['actor'=>$actor,'id'=>$id]);
-        if($q->rowCount()!==1) throw new RuntimeException('Gallery photo not found or already deleted.');
-        $this->audit->record($actor,'GALLERY_PHOTO_DELETED','GALERI_FOTO',$id,['reason'=>'Logical delete; canonical media retained for retention policy']);
+        $this->pdo->beginTransaction();
+        try {
+            $lock=$this->pdo->prepare("SELECT f.publication_status FROM galeri_foto f
+              JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
+              WHERE f.id=:id AND f.publication_status<>'DELETED'
+                AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id FOR UPDATE");
+            $lock->execute(['id'=>$id]);
+            $old=$lock->fetchColumn();
+            if(!is_string($old))throw new RuntimeException('Gallery photo not found or already deleted.');
+            $q=$this->pdo->prepare("UPDATE galeri_foto f JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id
+              SET f.publication_status='DELETED',f.unpublished_at=UTC_TIMESTAMP(),f.updated_by_user_id=:actor,f.updated_at=UTC_TIMESTAMP(),
+                  d.classification='INTERNAL'
+              WHERE f.id=:id AND f.publication_status<>'DELETED' AND d.owner_type='GALERI_FOTO' AND d.owner_id=f.id");
+            $q->execute(['actor'=>$actor,'id'=>$id]);
+            if($q->rowCount()!==1)throw new RuntimeException('Gallery photo could not be deleted safely.');
+            $history=$this->pdo->prepare("INSERT INTO workflow_riwayat_status
+              (object_type,object_id,from_status,to_status,changed_by_user_id,changed_at,reason)
+              VALUES ('GALERI_FOTO',:id,:old,'DELETED',:actor,UTC_TIMESTAMP(),'Logical delete; canonical media retained')");
+            $history->execute(['id'=>$id,'old'=>$old,'actor'=>$actor]);
+            $this->audit->record($actor,'GALLERY_PHOTO_DELETED','GALERI_FOTO',$id,['reason'=>'Logical delete; canonical media retained for retention policy']);
+            $this->pdo->commit();
+        }catch(\\Throwable $e){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e;}
     }
 
     public function preview(int $actor, int $id): array
@@ -105,6 +120,7 @@ final class GalleryAdminService
         $q=$this->pdo->prepare("SELECT f.id,f.public_id,f.slug,f.judul,f.tanggal_kegiatan,f.deskripsi,f.alt_text,f.publication_status,c.nama AS kategori_nama,d.scan_status,d.classification FROM galeri_foto f JOIN galeri_kategori c ON c.id=f.kategori_id JOIN dokumen_lampiran d ON d.id=f.dokumen_lampiran_id WHERE f.id=:id AND f.publication_status<>'DELETED'");
         $q->execute(['id'=>$id]);$row=$q->fetch(PDO::FETCH_ASSOC);
         if(!$row)throw new RuntimeException('Gallery photo not found.');
+        $this->audit->record($actor,'GALLERY_PHOTO_PREVIEWED','GALERI_FOTO',$id,['reason'=>'Admin metadata preview opened']);
         return $row;
     }
 
@@ -126,6 +142,7 @@ final class GalleryAdminService
         if($path===false||!str_starts_with($path,$root.DIRECTORY_SEPARATOR)||!is_file($path)||!is_readable($path))return null;
         $size=filesize($path);$hash=hash_file('sha256',$path);
         if(!is_int($size)||$size!==(int)$row['size_bytes']||!is_string($hash)||!hash_equals((string)$row['checksum_sha256'],$hash))return null;
+        $this->audit->record($actor,'GALLERY_MEDIA_PREVIEWED','GALERI_FOTO',$photoId,['reason'=>'Admin private media preview opened']);
         return ['path'=>$path,'mime_type'=>'image/webp','size_bytes'=>$size];
     }
 
