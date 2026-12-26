@@ -8,7 +8,15 @@ const assert = require('node:assert/strict');
   let ready=false;for(let i=0;i<40;i++){try{const r=await fetch('http://127.0.0.1:8092/galeri');if(r.ok){ready=true;break;}}catch{}await new Promise(x=>setTimeout(x,250));}
   assert.equal(ready,true,'isolated public gallery preview must start');
   const page=await browser.newPage({viewport:{width:1440,height:950}});
-  let response=await page.goto('http://127.0.0.1:8092/galeri',{waitUntil:'networkidle'});
+  let response=await page.goto('http://127.0.0.1:8092/',{waitUntil:'networkidle'});
+  assert.equal(response.status(),200);
+  await page.locator('.gallery-home-card').first().waitFor();
+  assert.equal(await page.locator('.gallery-home-card').count(),2);
+  await page.locator('.gallery-home-card img').first().evaluate(img=>img.decode());
+  assert.equal(await page.locator('.gallery-home-card img').first().getAttribute('alt'),'Mahasiswa mengikuti workshop di kampus');
+  assert.equal(await page.getByRole('link',{name:'Lihat seluruh galeri →'}).getAttribute('href'),'/galeri');
+  await page.screenshot({path:'artifacts/f02-p05-gallery-homepage-desktop.png',fullPage:true});
+  response=await page.goto('http://127.0.0.1:8092/galeri',{waitUntil:'networkidle'});
   assert.equal(response.status(),200);
   await page.getByRole('heading',{name:'Galeri Kegiatan Mahasiswa'}).waitFor();
   assert.equal(await page.locator('.card').count(),2);
