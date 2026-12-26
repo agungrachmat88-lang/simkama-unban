@@ -10,7 +10,7 @@ require_once __DIR__ . '/../../rb03-16/src/AuditLogger.php';
 require_once __DIR__ . '/../../cms-003/src/CmsPageService.php';
 require_once __DIR__ . '/../src/CmsSeoService.php';
 
-use Simkama\\Cms011\\CmsSeoService;
+use Simkama\Cms011\CmsSeoService;
 
 use Simkama\Cms011\CmsSeoPublicController;
 use Simkama\Http\HttpRequest;
@@ -57,7 +57,7 @@ $pdo->exec("CREATE TABLE cms_page(
  slug VARCHAR(220) NOT NULL UNIQUE,
  title VARCHAR(200) NOT NULL DEFAULT '',
  category VARCHAR(80) NULL,
- body LONGTEXT NOT NULL DEFAULT '',
+ body LONGTEXT NOT NULL,
  author_user_id BIGINT UNSIGNED NOT NULL DEFAULT 1,
  page_type VARCHAR(40) NOT NULL,
  status VARCHAR(30) NOT NULL,
@@ -86,14 +86,14 @@ $revisionMigration = file_get_contents(__DIR__ . '/../migrations/002_cms_seo_rev
 if (!is_string($revisionMigration)) throw new RuntimeException('Cannot read CMS-011 revision migration.');
 $pdo->exec($revisionMigration);
 
-$insert = $pdo->prepare('INSERT INTO cms_page(slug,page_type,status,published_at,valid_until,updated_at) VALUES(?,?,?,?,?,NOW())');
-$insert->execute(['public-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
-$insert->execute(['draft-page','GENERAL','DRAFT',null,null]);
-$insert->execute(['expired-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-7200),date('Y-m-d H:i:s', time()-3600)]);
-$insert->execute(['future-page','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()+3600),null]);
-$insert->execute(['published-news','NEWS','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
-$insert->execute(['noindex-page','FAQ','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
-$insert->execute(['service-page','GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
+$insert = $pdo->prepare('INSERT INTO cms_page(slug,title,body,author_user_id,page_type,status,published_at,valid_until,updated_at) VALUES(?,?,?,?,?,?,?,?,NOW())');
+$insert->execute(['public-page','Public Page','Public body',1,'GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
+$insert->execute(['draft-page','Draft Page','Draft body',1,'GENERAL','DRAFT',null,null]);
+$insert->execute(['expired-page','Expired Page','Expired body',1,'GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-7200),date('Y-m-d H:i:s', time()-3600)]);
+$insert->execute(['future-page','Future Page','Future body',1,'NEWS','PUBLISHED',date('Y-m-d H:i:s', time()+3600),null]);
+$insert->execute(['published-news','Published News','News body',1,'NEWS','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
+$insert->execute(['noindex-page','Noindex Page','Noindex body',1,'FAQ','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
+$insert->execute(['service-page','Service Page','Original body',1,'GENERAL','PUBLISHED',date('Y-m-d H:i:s', time()-3600),null]);
 $servicePageId=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO cms_content_revision(page_id,version_no,slug_snapshot,title_snapshot,category_snapshot,body_snapshot,status_snapshot,changed_by_user_id,change_note,created_at) VALUES(?,1,?,'Service Page',NULL,'Original body','PUBLISHED',1,'Initial content',NOW())")->execute([$servicePageId,'service-page']);
 $seoService=CmsSeoService::fromPdo($pdo);
