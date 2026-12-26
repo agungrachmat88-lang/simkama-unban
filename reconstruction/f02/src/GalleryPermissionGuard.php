@@ -24,7 +24,7 @@ final class GalleryPermissionGuard
             AND a.status_penugasan='ACTIVE' AND a.periode_mulai<=NOW()
             AND (a.periode_selesai IS NULL OR a.periode_selesai>NOW())
             AND p.kode_permission=:permission
-            AND s.scope_type='GLOBAL_TECHNICAL' AND s.scope_ref_type='SYSTEM' AND s.scope_ref_id=1
+            AND s.scope_type='GLOBAL_TECHNICAL' AND s.scope_ref_type='GLOBAL_TECHNICAL' AND s.scope_ref_id=1
             AND s.valid_from<=NOW() AND (s.valid_until IS NULL OR s.valid_until>NOW())
           LIMIT 1");
         $q->execute(['user'=>$actorId,'permission'=>$permission]);
