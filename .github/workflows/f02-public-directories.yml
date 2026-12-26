@@ -17,6 +17,13 @@ on:
       - 'reconstruction/f02/migrations/20261226_f02_p05_gallery.sql'
       - 'reconstruction/f02/src/GalleryService.php'
       - 'reconstruction/f02/src/GalleryUploadService.php'
+      - 'reconstruction/f02/src/GalleryAdminService.php'
+      - 'reconstruction/f02/src/GalleryAdminController.php'
+      - 'admin-gallery.html'
+      - 'assets/admin-gallery.css'
+      - 'assets/admin-gallery.js'
+      - 'reconstruction/rb03-29/build_package.sh'
+      - 'reconstruction/rb03-29/tests/verify_clean_package.sh'
       - 'reconstruction/f02/src/GalleryPublicController.php'
       - 'reconstruction/f02/src/GalleryMediaSafety.php'
       - 'reconstruction/f02/tests/browser.spec.js'
@@ -48,6 +55,8 @@ jobs:
           php -l reconstruction/f02/src/GalleryMediaSafety.php
           php -l reconstruction/f02/src/GalleryService.php
           php -l reconstruction/f02/src/GalleryUploadService.php
+          php -l reconstruction/f02/src/GalleryAdminService.php
+          php -l reconstruction/f02/src/GalleryAdminController.php
           php -l reconstruction/f02/src/GalleryPublicController.php
           php -l reconstruction/f02/tests/mysql_gallery_directory.php
           php -l reconstruction/f02/tests/gallery_media_safety.php
@@ -132,6 +141,11 @@ jobs:
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryMediaSafety.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryService.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryUploadService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminService.php
+          test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminController.php
+          test -f dist/rb03-29/htdocs/admin-gallery.html
+          test -f dist/rb03-29/htdocs/assets/admin-gallery.css
+          test -f dist/rb03-29/htdocs/assets/admin-gallery.js
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPublicController.php
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/migrations/20261226_f02_p05_gallery.sql
           test -f dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/tests/mysql_gallery_directory.php
@@ -147,12 +161,15 @@ jobs:
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/AchievementDirectoryController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryService.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryUploadService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminService.php
+          php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryAdminController.php
           php -l dist/rb03-29/htdocs/_simkama_private/reconstruction/f02/src/GalleryPublicController.php
           grep -q "path==='/organisasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/profil'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/layanan'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/prestasi'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q "path==='/galeri'" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
+          grep -q "/api/v1/cms/gallery" dist/rb03-29/htdocs/_simkama_private/reconstruction/rb03-19/public/index.php
           grep -q 'href="/organisasi"' index.html
 
   browser:
