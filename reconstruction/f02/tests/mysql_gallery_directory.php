@@ -37,6 +37,10 @@ $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 1,id F
 $pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2)");
 $assignment=(int)$pdo->lastInsertId();
 $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignment]);
+$pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 2,id FROM iam_permission");
+$pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (3,2,UTC_TIMESTAMP(),'ACTIVE',2)");
+$nonAdminAssignment=(int)$pdo->lastInsertId();
+$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$nonAdminAssignment]);
 $service=new GalleryService($pdo,new AuditLogger($pdo));
 $admin=GalleryAdminService::fromPdo($pdo);
 $list=$service->publicList();
@@ -44,6 +48,8 @@ if(count($list['items'])!==1 || $list['items'][0]['slug']!=='kegiatan-kampus-202
 if($service->publicDetail('foto-pending-scan')!==null) throw new RuntimeException('Pending scan detail was exposed.');
 $denied=false;try{$admin->listCategories(1);}catch(\Simkama\Security\AuthorizationDenied $e){$denied=true;}
 if(!$denied)throw new RuntimeException('Unassigned user was allowed to read gallery administration.');
+$nonAdminDenied=false;try{$admin->listCategories(3);}catch(\\Simkama\\Security\\AuthorizationDenied $e){$nonAdminDenied=true;}
+if(!$nonAdminDenied)throw new RuntimeException('Non-Super Admin with a gallery permission was allowed into gallery administration.');
 $catId=$admin->saveCategory(2,['nama'=>'Workshop','slug'=>'workshop','status'=>'ACTIVE']);
 if($catId<1)throw new RuntimeException('Super Admin category create failed.');
 $admin->updatePhoto(2,$photoId,['judul'=>'Judul diperbarui','tanggal_kegiatan'=>'2026-12-20','kategori_id'=>$category,'deskripsi'=>'Deskripsi diperbarui','alt_text'=>'Foto kegiatan mahasiswa']);
