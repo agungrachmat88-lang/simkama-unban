@@ -6,7 +6,7 @@ namespace Simkama\F02;
 use PDO;
 use Simkama\Security\AuthorizationDenied;
 
-/** The exact same active SUPER_ADMIN assignment must own permission and SYSTEM scope. */
+/** The exact same active SUPER_ADMIN assignment must own permission and GLOBAL_TECHNICAL scope. */
 final class GalleryPermissionGuard
 {
     public function __construct(private readonly PDO $pdo) {}
@@ -28,6 +28,6 @@ final class GalleryPermissionGuard
             AND s.valid_from<=NOW() AND (s.valid_until IS NULL OR s.valid_until>NOW())
           LIMIT 1");
         $q->execute(['user'=>$actorId,'permission'=>$permission]);
-        if($q->fetchColumn()===false)throw new AuthorizationDenied('An active Super Admin assignment with the exact gallery permission and SYSTEM scope is required.');
+        if($q->fetchColumn()===false)throw new AuthorizationDenied('An active Super Admin assignment with the exact gallery permission and GLOBAL_TECHNICAL scope is required.');
     }
 }
