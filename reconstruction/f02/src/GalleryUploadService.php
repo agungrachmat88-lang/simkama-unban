@@ -27,6 +27,7 @@ final class GalleryUploadService
 
     public function upload(array $file, int $actorId, int $categoryId, string $title, string $date, string $description, string $altText): int
     {
+        (new \\Simkama\\Security\\AuthorizationService($this->pdo))->require($actorId,'CMS_GALLERY_MEDIA_UPLOAD','SYSTEM','SYSTEM',1);
         if ($actorId < 1 || $categoryId < 1 || !is_string($file['tmp_name'] ?? null)
             || !is_uploaded_file($file['tmp_name']) || !is_string($file['name'] ?? null)) {
             throw new RuntimeException('Invalid upload request.');
