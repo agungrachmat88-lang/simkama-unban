@@ -127,7 +127,7 @@ final class GalleryAdminService
 
     private function allow(int $actor,string $permission): void
     {
-        $this->authorization->require($actor,$permission,self::SCOPE_TYPE,self::SCOPE_REF_TYPE,self::SCOPE_REF_ID);
+        (new GalleryPermissionGuard($this->pdo))->requireSuperAdmin($actor,$permission);
         $role=$this->pdo->prepare("SELECT 1 FROM iam_penugasan_peran a
           JOIN iam_peran r ON r.id=a.role_id AND r.status_aktif=1
           JOIN iam_cakupan_data s ON s.user_role_assignment_id=a.id
