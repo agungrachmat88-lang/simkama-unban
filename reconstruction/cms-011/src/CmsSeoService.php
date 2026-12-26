@@ -45,13 +45,13 @@ final class CmsSeoService
             if (!$page) {
                 throw new CmsPageNotFound();
             }
-            $this->authorization->require(
-                $actorId,
-                'CMS_PAGE_EDIT',
-                'SYSTEM',
-                'SYSTEM',
-                1
-            );
+            $permission = match ((string)$page['page_type']) {
+                'NEWS' => 'CMS_NEWS_EDIT',
+                'ANNOUNCEMENT' => 'CMS_ANNOUNCEMENT_EDIT',
+                'GENERAL', 'SERVICE', 'PROFILE', 'FAQ' => 'CMS_PAGE_EDIT',
+                default => throw new InvalidArgumentException('Unsupported CMS page type.'),
+            };
+            $this->authorization->require($actorId, $permission, 'SYSTEM', 'SYSTEM', 1);
             $write = $this->pdo->prepare(
                 'INSERT INTO cms_page_seo(page_id,seo_title,seo_description,canonical_path,robots_index,robots_follow,updated_by_user_id,updated_at)
                  VALUES(:page_id,:seo_title,:seo_description,:canonical_path,:robots_index,:robots_follow,:actor,NOW())
