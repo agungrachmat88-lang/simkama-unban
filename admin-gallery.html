@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Pengelolaan Galeri | SIMKAMA UNBAN</title>
+<link rel="stylesheet" href="/assets/admin-gallery.css">
+</head>
+<body>
+<header><a href="/admin.html">SIMKAMA UNBAN</a><span>ADMINISTRASI KEMAHASISWAAN</span></header>
+<main>
+<section class="heading"><div><p class="eyebrow">CMS · MEDIA</p><h1>Galeri Kegiatan Mahasiswa</h1><p>Kelola kategori, unggahan, urutan, pratinjau, dan publikasi galeri.</p></div><a href="/galeri" target="_blank" rel="noopener">Lihat halaman publik ↗</a></section>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="panel"><div class="panel-head"><h2>Unggah foto kegiatan</h2><span class="hint">JPEG, PNG, WebP · Maks. 8 MB</span></div>
+<form id="upload-form" class="form-grid" enctype="multipart/form-data">
+<label>Judul foto<input name="judul" maxlength="180" required></label>
+<label>Kategori<select name="kategori_id" id="upload-category" required></select></label>
+<label>Tanggal kegiatan<input type="date" name="tanggal_kegiatan" required></label>
+<label>Alt text<input name="alt_text" maxlength="250" required></label>
+<label class="wide">Deskripsi<textarea name="deskripsi" rows="3"></textarea></label>
+<label class="wide">Berkas foto<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
+<div class="wide"><button type="submit">Unggah sebagai Draft</button></div>
+</form></section>
+<section class="panel"><div class="panel-head"><h2>Kategori galeri</h2></div>
+<form id="category-form" class="inline-form"><input name="nama" placeholder="Nama kategori" maxlength="120" required><input name="slug" placeholder="Slug (opsional)" maxlength="100"><input name="deskripsi" placeholder="Deskripsi"><button type="submit">Tambah kategori</button></form>
+<div id="categories" class="category-list"></div></section>
+<section class="panel"><div class="panel-head"><h2>Daftar foto</h2><div class="toolbar"><select id="status-filter"><option value="">Semua status</option><option>DRAFT</option><option>PUBLISHED</option><option>UNPUBLISHED</option><option>DELETED</option></select><button id="reload" type="button" class="secondary">Muat ulang</button></div></div>
+<p class="hint">Ubah urutan dengan menggeser tombol panah; simpan urutan untuk menerapkannya.</p><div id="photos" class="photo-list"></div><button id="save-order" type="button" class="secondary">Simpan urutan</button></section>
+</main>
+<script src="/assets/admin-gallery.js" defer></script>
+</body></html>
