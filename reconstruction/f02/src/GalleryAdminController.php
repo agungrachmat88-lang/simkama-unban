@@ -12,6 +12,7 @@ use Simkama\Security\AuthenticationDenied;
 use Simkama\Security\AuthorizationDenied;
 use Simkama\Security\CsrfRejected;
 use Simkama\Security\AuditLogger;
+use Simkama\F02\GalleryUploadRateLimited;
 use Simkama\Security\AuthorizationService;
 use RuntimeException;
 use Throwable;
@@ -88,6 +89,7 @@ final class GalleryAdminController
         catch(CsrfRejected $e){return HttpResponse::json(403,['error'=>'csrf_rejected']);}
         catch(AuthorizationDenied $e){return HttpResponse::json(403,['error'=>'forbidden']);}
         catch(\InvalidArgumentException|\JsonException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
+        catch(GalleryUploadRateLimited $e){return HttpResponse::json(429,['error'=>'rate_limited']);}
         catch(RuntimeException $e){return HttpResponse::json(422,['error'=>'invalid_request']);}
         catch(Throwable $e){return HttpResponse::json(503,['error'=>'service_unavailable']);}
     }
