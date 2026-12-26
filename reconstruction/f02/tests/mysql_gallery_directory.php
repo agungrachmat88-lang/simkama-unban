@@ -43,10 +43,13 @@ $pdo->prepare("UPDATE dokumen_lampiran SET owner_id=:id WHERE id=:doc")->execute
 // but only Super Admin with exact active SYSTEM scope may administer gallery.
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 1,id FROM iam_permission");
 $pdo->exec("INSERT INTO iam_role_permission(role_id,permission_id) SELECT 2,id FROM iam_permission");
-$pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2),(3,2,UTC_TIMESTAMP(),'ACTIVE',2),(4,1,UTC_TIMESTAMP(),'ACTIVE',2)");
-$assignments=$pdo->query("SELECT user_id,id FROM iam_penugasan_peran ORDER BY id")->fetchAll(PDO::FETCH_KEY_PAIR);
-$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignments[2]]);
-$pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignments[3]]);
+$pdo->exec("INSERT INTO iam_penugasan_peran(user_id,role_id,periode_mulai,status_penugasan,assigned_by_user_id) VALUES (2,1,UTC_TIMESTAMP(),'ACTIVE',2),(3,2,UTC_TIMESTAMP(),'ACTIVE',2),(4,1,UTC_TIMESTAMP(),'ACTIVE',2),(5,1,UTC_TIMESTAMP(),'ACTIVE',2),(5,2,UTC_TIMESTAMP(),'ACTIVE',2)");
+$assignmentRows=$pdo->query("SELECT a.id,a.user_id,r.kode_peran FROM iam_penugasan_peran a JOIN iam_peran r ON r.id=a.role_id ORDER BY a.id")->fetchAll(PDO::FETCH_ASSOC);
+$assignmentIds=[];
+foreach($assignmentRows as $row)$assignmentIds[$row['user_id'].'|'.$row['kode_peran']]=(int)$row['id'];
+foreach([2=>'SUPER_ADMIN',3=>'ADMIN_KEMAHASISWAAN',5=>'ADMIN_KEMAHASISWAAN'] as $userId=>$roleCode){
+    $pdo->prepare("INSERT INTO iam_cakupan_data(user_role_assignment_id,scope_type,scope_ref_type,scope_ref_id,valid_from) VALUES (:id,'SYSTEM','SYSTEM',1,UTC_TIMESTAMP())")->execute(['id'=>$assignmentIds[$userId.'|'.$roleCode]]);
+}
 
 $service=new GalleryService($pdo,new AuditLogger($pdo));
 $admin=GalleryAdminService::fromPdo($pdo);
@@ -58,7 +61,7 @@ $pdo->prepare("UPDATE dokumen_lampiran SET storage_key='../etc/passwd' WHERE id=
 if($service->resolvePublicImage(str_repeat('b',32),sys_get_temp_dir())!==null)throw new RuntimeException('Path traversal media key was accepted.');
 $pdo->prepare("UPDATE dokumen_lampiran SET storage_key=:key WHERE id=:id")->execute(['key'=>str_repeat('a',48).'.webp','id'=>$docClean]);
 
-foreach([1,3,4] as $deniedUser){
+foreach([1,3,4,5] as $deniedUser){
     $denied=false;try{$admin->listCategories($deniedUser);}catch(AuthorizationDenied $e){$denied=true;}
     if(!$denied)throw new RuntimeException('Gallery admin access was granted to a user without the exact Super Admin role and active SYSTEM scope.');
 }
