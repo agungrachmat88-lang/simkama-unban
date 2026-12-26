@@ -53,3 +53,24 @@ Before implementation can be accepted, verify the existing Super Admin permissio
 ## 6. Current decision
 
 This contract records the security and reuse baseline only. It does not claim that gallery routes, upload, scanner integration, administration, or public delivery have been implemented. F02-P05 remains **OPEN / NOT ACCEPTED**. P06 must not start until P05 is fully validated and closed.
+
+
+## 7. Implementation progress update — 2026-12-26
+
+Implemented on the active F-02 branch after the initial contract:
+- `20261226_f02_p05_gallery.sql`: category and photo metadata tables; photo rows reference `dokumen_lampiran.id`; no duplicate file registry.
+- `GalleryService.php`: published-only list/detail and opaque-ID image resolution. Every public read requires active category, PUBLISHED state, non-withdrawn state, PUBLIC classification, CLEAN scan state, permitted raster MIME, and the expected document owner relationship.
+- `GalleryPublicController.php`: `/galeri`, `/galeri/{slug}`, and `/media/galeri/{opaque-id}`; media response uses fixed WebP content type, nosniff and safe cache headers.
+- `GalleryUploadService.php`: private storage outside document root, actual MIME/extension/dimension validation, source and sanitized-image ClamAV INSTREAM checks, server-generated storage key, WebP re-encoding, checksum, canonical document row, and draft gallery metadata in a transaction. This service is not yet exposed through a complete authenticated admin endpoint.
+- `mysql_gallery_directory.php` and disposable fixture: published-only visibility, pending scan exclusion, unpublish revocation, workflow history and audit event checks.
+- Public routing is connected in the fixed-htdocs front controller.
+
+## 8. Remaining acceptance blockers
+
+- The authenticated Super Admin admin API/UI for category CRUD, photo CRUD/edit/delete, reorder, preview, publish/unpublish and history is not yet complete.
+- Permission codes are included in the session permission projection, but institutional role-permission and active scope grants are not evidenced. No grant has been inserted or assumed.
+- A real ClamAV daemon/socket and configuration is not available in this repository/runtime evidence. Scanner unavailability correctly fails closed; therefore a successful real upload cannot yet be demonstrated.
+- No end-to-end browser evidence for gallery list/category/detail/image and admin workflow has been archived.
+- CI for the current head `61a5bdccc491fc371d8aacf89359b4b391577d29` has not yet completed. Earlier package CI caught a PHP namespace separator defect; that defect was corrected, but the corrected code is awaiting fresh CI evidence.
+
+**Decision remains OPEN / NOT ACCEPTED.** Do not treat the metadata migration, scanner adapter, or public read path as final feature acceptance. P06 remains blocked until all acceptance criteria pass.
