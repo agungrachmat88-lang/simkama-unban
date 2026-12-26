@@ -112,6 +112,7 @@ async function main() {
     await page.getByRole('button',{name:'Simpan draft'}).click();
     await page.getByText('Draft berhasil disimpan.').waitFor();
     check(updatePayload && updatePayload.body==='Isi diperbarui','Draft edit was not submitted after retry.');
+    check(seoPayloads.some(x=>x.id===1 && x.body.seo_title==='SEO Draft Title'),'Draft SEO metadata was not submitted.');
     await page.getByRole('button',{name:'Pratinjau'}).click();
     await page.getByText('Pratinjau — belum dipublikasikan').waitFor();
     check(await page.locator('#preview-body').textContent().then(t=>t.includes('<script>alert(1)</script>')),'Preview text payload missing');
