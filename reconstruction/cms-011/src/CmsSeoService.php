@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace Simkama\\Cms011;
+namespace Simkama\Cms011;
 
 use PDO;
-use Simkama\\Security\\AuditLogger;
-use Simkama\\Security\\AuthorizationService;
-use Simkama\\Cms\\CmsPageNotFound;
+use Simkama\Security\AuditLogger;
+use Simkama\Security\AuthorizationService;
+use Simkama\Cms\CmsPageNotFound;
 use InvalidArgumentException;
 
 final class CmsSeoService
